@@ -30,6 +30,7 @@ permissions:
   id-token: write
 
 env:
+  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
   INBOX_BOT_TOKEN: ${{ secrets.INBOX_BOT_TOKEN }}
   TELEGRAM_OWNER_ID: ${{ secrets.TELEGRAM_OWNER_ID }}
   CLAUDE_TOOLS_READ: "Read,Write,Edit,Glob,Grep,Task,Agent"
@@ -133,7 +134,7 @@ jobs:
           git config user.name "ofis-boshliq"; git config user.email "inbox-agent@users.noreply.github.com"
           git add office/plan.json office/reports brain/learnings.md
           git diff --cached --quiet || git commit -q -m "ofis: kunlik reja [skip ci]"
-          for i in 1 2 3 4; do git pull -q --rebase && git push -q && break; sleep $((i*5)); done
+          bash office/gitpush.sh || true
       - run: python3 office/tools.py say boshliq office/reports/boshliq.md
         if: ${{ !inputs.reuse_plan && !inputs.only_channels }}
       - if: failure()
@@ -205,7 +206,7 @@ jobs:
           git config user.name "ofis-menejer"; git config user.email "inbox-agent@users.noreply.github.com"
           git add "$d"/*.md "$d"/*.txt "$d"/*.json "$d"/scene.html "$d"/sheet.jpg 2>/dev/null || true
           git diff --cached --quiet || git commit -q -m "ofis: ${{ matrix.id }} ish fayllari [skip ci]"
-          for i in 1 2 3 4; do git pull -q --rebase && git push -q && break; sleep $((i*7)); done
+          bash office/gitpush.sh || true
       - uses: actions/upload-artifact@v4
         if: success()
         with:
@@ -286,7 +287,7 @@ jobs:
             if [ -n "$(git status --porcelain)" ]; then
               git config user.name "ofis-menejer"; git config user.email "inbox-agent@users.noreply.github.com"
               git add -A && git commit -q -m "ofis: navbat va tuzatishlar ($(date -u +%F))"
-              for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep $((i*5)); done
+              bash office/gitpush.sh || true
               echo "$r: yozildi"
             fi
             cd "$GITHUB_WORKSPACE"
@@ -300,7 +301,7 @@ jobs:
           git config user.name "ofis-menejer"; git config user.email "inbox-agent@users.noreply.github.com"
           git add office/reports || true
           git diff --cached --quiet || git commit -q -m "ofis: kanallar va texnik hisobot [skip ci]"
-          for i in 1 2 3 4; do git pull -q --rebase && git push -q && break; sleep $((i*5)); done
+          bash office/gitpush.sh || true
 
   publish-queue:
     needs: [plan, make]
@@ -331,4 +332,4 @@ jobs:
           git config user.name "ofis-miya"; git config user.email "inbox-agent@users.noreply.github.com"
           git add -A brain office/jobs
           git diff --cached --quiet || git commit -q -m "miya: yangi darslar [skip ci]"
-          for i in 1 2 3 4; do git pull -q --rebase && git push -q && break; sleep $((i*5)); done
+          bash office/gitpush.sh || true

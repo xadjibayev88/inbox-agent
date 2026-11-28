@@ -21,7 +21,7 @@ done
 git config user.name "ofis-nashr"; git config user.email "inbox-agent@users.noreply.github.com"
 git add office/ready
 git diff --cached --quiet || git commit -q -m "ofis: tayyor videolar navbatga [skip ci]"
-for i in 1 2 3 4; do git pull -q --rebase && git push -q && break; sleep $((i*5)); done
+bash office/gitpush.sh || true
 for f in "$src"/*.mp4; do
   id=$(basename "$f" .mp4)
   python3 office/tools.py video "$f" "🎬 $id tayyor. Tavsiya qilingan vaqt: $(python3 office/tools.py when "$id") (Toshkent). Tavsif keyingi xabarda — nusxalab joylang."

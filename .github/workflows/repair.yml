@@ -90,7 +90,7 @@ jobs:
           if [ "$fixed" = "true" ] && [ "$(git status --porcelain -- . ':!office/repair' | wc -l)" -gt 0 ]; then
             git add -A -- . ':!office/repair'
             git commit -q -m "tuzatuvchi: $RUN_NAME — avtomatik ta'mir [skip ci]"
-            for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep $((i*5)); done
+            bash office/gitpush.sh || true
             # tuzatilgan kod bilan yangi ishga tushirish (rerun eski commit'da ishlaydi)
             gh workflow run "$(basename "$RUN_PATH")" --ref "${{ github.event.repository.default_branch }}" 2>/dev/null || gh run rerun "$RUN_ID" --failed || true
             act="tuzatdim va qayta ishga tushirdim"
