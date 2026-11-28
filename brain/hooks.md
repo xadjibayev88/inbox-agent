@@ -11,6 +11,9 @@ Eslatma: quyidagi foizlar mualliflar/vendorlarning o'z hisobi, tasdiqlangan benc
 - Sinov: video tanasi o'sha, faqat birinchi ~3 s almashadi (A/B). [Sendible](https://www.sendible.com/insights/video-hook-ideas)
 - Hook va'dasi videoda bajarilsin — oshirib va'da qilish ushlab turishni buzadi. [VidIQ](https://vidiq.com/blog/post/viral-video-hooks-youtube-shorts/)
 - Harakat o'rtasidan boshlash (kirish yo'q). [Opus](https://www.opus.pro/blog/youtube-shorts-hook-formulas)
+- Shorts'dan ketganlarning taxminan yarmi birinchi 3 s da ketadi -> hook 1-2 s da tushsin; ko'p ushlaydigan Shorts 15-45 s. [Kompozy, 2026-07-20](https://kompozy.io/how-to/youtube-shorts-optimization-tips)
+- 3 s ushlab turish 60% dan past bo'lsa — hook almashtiriladi; hook 2-2,5 s, ekrandagi matn kamida 2 s turadi; mobil ko'rishning 60% dan ortig'i ovozsiz. [Opus, yangil. 2026-10-29](https://www.opus.pro/blog/youtube-shorts-hook-formulas)
+- Re-hook: har band tugashidan oldin kichik ochilish ("uchinchisi esa..."); retention grafigidagi pasayish joyiga qo'yiladi. [Kompozy](https://kompozy.io/how-to/youtube-shorts-optimization-tips)
 
 ## Ilova reklamasi — Voilà! (fransuz)
 1. Problem-first: "You freeze when you try to speak X" -> "Fransuzcha gapirishda qotib qolasizmi?" — tomoshabin o'zini taniydi, yechim (Vivi) keyin. [Jelly Marketing](https://jellymarketing.ca/blog/stop-the-scroll-in-3-seconds-secrets-to-high-performing-short-form-video-hooks/)
@@ -21,6 +24,9 @@ Eslatma: quyidagi foizlar mualliflar/vendorlarning o'z hisobi, tasdiqlangan benc
 6. Curiosity gap: "This word is spelled nothing like it sounds" -> "Bu so'z yozilganidek o'qilmaydi" — javob videoda berilishi shart. [dev.to](https://dev.to/bulkdl/hook-engineering-the-science-of-the-first-3-seconds-in-short-form-video-2026-2jp9)
 7. Beginner basics: "Count 1-10 in X" -> "Fransuzcha 1 dan 10 gacha sanang" — boshlang'ich mavzu o'smoqda. [Virlo](https://virlo.ai/agents/french-teaching-v4mv3e)
 8. Funny AI tutor: "My AI tutor reacted to my mistake" -> "Vivi xatomga shunday javob berdi" — hazil, original audio. [Virlo](https://virlo.ai/agents/french-teaching-v4mv3e)
+9. Why is X hard: "Why is French so hard?" -> "Fransuzchada 'r' nega bunchalik qiyin?" — shikoyat bilan ochilish, mediana 321 657 (14 video). [UGCmaxx](https://ugcmaxx.com/blog/tiktok-formats-for-apps-fall-2026/)
+10. Tutor roasts me: "My tutor is roasting me" -> "Vivi talaffuzimga kulib yubordi" — do'stona kinoya, mediana 299 508 (15 video). [UGCmaxx](https://ugcmaxx.com/blog/tiktok-formats-for-apps-fall-2026/)
+11. Teeny-tiny text: "Zoom in on this word" -> "Shu kichik so'zni kattalashtiring" — ochilishni kutish, keyin so'z + tarjima. [Pepper Agency](https://www.pepperagency.com/blog/tiktok-instagram-trends-for-november-2026-and-how-brands-can-actually-use-them)
 
 ## Ilova reklamasi — Go Topic (koreys)
 1. Result-first: "Read X in 10 seconds" -> "Hangulni 10 soniyada o'qing" — aniq natija, bitta va'da. [AudiencePlayer](https://audienceplayer.com/how-to-go-viral-as-a-language-teacher-on-tiktok/)
@@ -31,24 +37,37 @@ Eslatma: quyidagi foizlar mualliflar/vendorlarning o'z hisobi, tasdiqlangan benc
 6. Karaoke-matn: "Read along" -> "Birga o'qing: har bo'g'in yonadi" — ekranda bo'g'inlar ketma-ket, ovozsiz ham tushunarli. [FluxNote](https://fluxnote.io/guides/tiktok-korean-learning-strategy) (vendor, ehtiyot)
 7. Series: "Day 1 of learning X" -> "Hangul 10 kunda: 1-kun" — seriya kutish hosil qiladi. [EMARKETER](https://www.emarketer.com/content/faq-on-short-form-video-advertising--new-formats--measurement-standards--creative-guidelines)
 8. Year-end: "Haven't done much this year?" -> "365 kun seriya: olov yonib turadi" — yil oxiri kayfiyati. [New Engen](https://newengen.com/insights/instagram-trends/)
+9. Before-state: "0% Korean, day one" -> "Koreyscha: 0%. Birinchi kun" — xom boshlanish, progress kutiladi. [Virlo](https://virlo.ai/blog/whats-trending-on-instagram)
+10. Why is X hard: "Why is Korean so hard?" -> "Koreyscha nega bunchalik qiyin?" — o'z fikrini taniydi, javob = bitta Hangul qoidasi. [UGCmaxx](https://ugcmaxx.com/blog/tiktok-formats-for-apps-fall-2026/)
+11. Tutor roasts me: "My tutor is roasting me" -> "Hori kulgisini tutolmadi" — mahsulotning o'zi hazil manbai, ohang do'stona. [UGCmaxx](https://ugcmaxx.com/blog/tiktok-formats-for-apps-fall-2026/)
 
 ## Faktlar (Bilarmidingiz) — faqat fakt-tekshiruvchidan o'tgan mavzular
 1. Myth-bust: "Everything you know about X is wrong" -> "Bu haqda bilganingiz noto'g'ri bo'lishi mumkin" — faqat haqiqatan inkor etilgan afsonaga. [Jelly Marketing](https://jellymarketing.ca/blog/stop-the-scroll-in-3-seconds-secrets-to-high-performing-short-form-video-hooks/)
 2. Surprising insight: "X is bigger than Y" -> "Bu Yerdan ham katta" (haqiqiy fakt bilan almashtiring) — kutilmagan taqqos. [Jelly Marketing](https://jellymarketing.ca/blog/stop-the-scroll-in-3-seconds-secrets-to-high-performing-short-form-video-hooks/)
 3. Curiosity gap: "Why does X happen?" -> "Nega osmon ko'k?" (mavzuga mos savol) — javob 10 s ichida. [dev.to](https://dev.to/bulkdl/hook-engineering-the-science-of-the-first-3-seconds-in-short-form-video-2026-2jp9)
 4. Mid-action: "Start with the answer's visual" -> "Mana, bu rasmga qarang" + kuchli kadr — kirishsiz boshlanish. [Opus](https://www.opus.pro/blog/youtube-shorts-hook-formulas)
+5. Contrarian claim: "Everyone repeats this. It's wrong." -> "Hamma takrorlaydi. Bu noto'g'ri" — bitta qarshi jumla, isboti 2 s ichida boshlanadi. [Opus 2026](https://www.opus.pro/blog/youtube-shorts-hook-formulas)
+6. Mistake warning: "Most people get this wrong" -> "Ko'pchilik buni xato qiladi" — ayblov emas, umumiy xato; tomoshabin o'zini tekshiradi. [Opus 2026](https://www.opus.pro/blog/youtube-shorts-hook-formulas)
+7. List tease: "3 facts — the third one..." -> "3 fakt; uchinchisi kutilmaganda" — uchinchi band oldidan micro-cliffhanger, ro'yxat oxirigacha ushlaydi. [Opus 2026](https://www.opus.pro/blog/youtube-shorts-hook-formulas)
+8. Teeny-tiny text: "Can you even read this?" -> "Buni o'qiy olasizmi?" — kichik matn 1-2 s da kattalashadi, ochilishni kutish (trends A.1). [Startups.co.uk](https://startups.co.uk/news/social-media-trends-november-2026/)
+9. Before-state: "This starts at zero" -> "Bugun noldan boshlaymiz" — natija emas, xom boshlanish; 0 dan chiqish kutiladi (trends A.6). [Virlo](https://virlo.ai/blog/whats-trending-on-instagram)
 
 ## Motivatsiya/biznes (apex_wealths) — savdo maslahati va va'da yo'q
 1. Result-first hikoya: "He started with nothing, then..." -> "U noldan boshladi. Mana qanday" — haqiqiy, tekshirilgan shaxs. [CapCut](https://www.capcut.com/create/short-form-video-hooks-first-3-second-patterns)
 2. Stop-doing: "Stop doing X" -> "Buni to'xtating: vaqtni yeydi" — "how to" dan "stop" ga o'tish bir kuzatuvda yaxshi chiqqan (anekdot). [HookConfessions](https://t.me/s/HookConfessions)
 3. Bold statement: "Most people miss this habit" -> "Bu odat farqni yaratadi" — jasur lekin isbotlanadigan da'vo. [Jelly Marketing](https://jellymarketing.ca/blog/stop-the-scroll-in-3-seconds-secrets-to-high-performing-short-form-video-hooks/)
 4. Real person: "Face/person in frame" -> odam yuzi bilan birinchi kadr — odam ko'rinsa ushlab turish yuqori (bitta nashr da'vosi). [Metricool](https://newsletter.metricool.com/p/8-ideas-for-your-short-videos-and-a-100-meter-world-record)
+5. Contrarian claim: "I did more after I stopped X" -> "Kamroq qildim — ko'proq ulgurdim" — qarshi da'vo, isboti shaxsiy tajriba (pul va'dasi yo'q). [Opus 2026](https://www.opus.pro/blog/youtube-shorts-hook-formulas)
+6. Viewer callout: "If you're starting a business, watch" -> "Biznes boshlayotganlar uchun bitta odat" — aniq auditoriya, noto'g'ri tomoshabin ketishi normal. [Kompozy](https://kompozy.io/how-to/youtube-shorts-optimization-tips)
 
 ## Iqtiboslar (@h6yotiy)
 1. Question: "Ever feel like X?" -> "Hech charchaganmisiz, lekin aytolmadingiz?" — tomoshabin o'zini taniydi. [Jelly Marketing](https://jellymarketing.ca/blog/stop-the-scroll-in-3-seconds-secrets-to-high-performing-short-form-video-hooks/)
 2. Bold statement: "One line that changes the day" -> "Bu bir jumla kunni o'zgartiradi" — iqtibos 3 s da ko'rinadi. [CapCut](https://www.capcut.com/create/short-form-video-hooks)
 3. Reminder: "Read this when you need it" -> "Kerak bo'lganda shuni o'qing" — ulashishga arziydigan foydali kadr. [dev.to](https://dev.to/stklen/instagram-reels-algorithm-2026-the-3-official-ranking-factors-mme)
 4. Series: "Quote of the day" -> "Kunning iqtibosi: 1-qism" — takroriy kutish. [EMARKETER](https://www.emarketer.com/content/faq-on-short-form-video-advertising--new-formats--measurement-standards--creative-guidelines)
+5. Loop: last line feeds first -> "Shuning uchun... (boshiga qaytadi)" — oxirgi kadr birinchisiga ulanadi, qayta ko'rish. [Kompozy](https://kompozy.io/how-to/youtube-shorts-optimization-tips)
+6. Line-by-line reveal: "Caption one line at a time" -> "Birinchi qator. Keyin ikkinchisi" — ovozsiz tomoshabin satr ketidan boradi. [Kompozy](https://kompozy.io/how-to/youtube-shorts-optimization-tips)
 
 ## Tekshirilmagan (ishlatishdan oldin sinab ko'ring)
 - "3 s ushlab turish 68%" (dev.to, bitta muallif); "problem-agitation hook CTR +15%" (bitta Meta-audit da'vosi); "62% -> 84%" (Telegram anekdot). Foydalanilmaydi, faqat sinov g'oyasi.
+- Opus: "500 dan 50 000 ko'rishga" (manbasiz kreator misoli); Kompozy: "loop 2x watch time" (vendor). Sinov g'oyasi, va'da emas.

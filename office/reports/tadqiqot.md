@@ -1,5 +1,6 @@
 # Tadqiqot hisoboti — 2026-11-28
-1. **"5 Stages of Being" va skit/pattern-interrupt formati** (trends.md): Vivi/Hori maskot reaksiyasi bilan — Voilà! va Go Topic Reels'lariga, ref-14 uslubida, 15 s.
-2. **Haqiqiy ilova ekranlari + tuzilgan sahna rejasi, ovozsiz tushunarli kinetik matn** (prompts.md, U1–U8): har videoga bitta usul olinib, qaysi biri olingani yoziladi; HTML + seek(t) ofisga mos.
-3. **Hook bank** (hooks.md): Voilà! 8, Go Topic 8 ta o'zbekcha hook (≤7 so'z), birinchi 1–3 soniyada qo'llanadi. Faktlar/motivatsiya hook'lari faqat umumiy shablon.
-Ogohlik: manbalar asosan blog/vendor; foizlar tasdiqlanmagan, Instagram/TikTok sahifalari ochilmadi, `prompts_new.json` bo'sh edi. Natija statistikasi chiqqach `learnings.md` bo'yicha tuzatiladi.
+
+1. **"AI-ustoz rejadan chiqadi" va "ustoz xatoga hazil bilan javob beradi"** — kuzda ilovalarning TikTok'larida eng ko'p ishlatilgan format (mediana ~239K–300K ko'rish, UGCMaxx 2026-10-31). Voilà!: Vivi xato javobga kutilmagan javob beradi; Go Topic: Hori do'stona kuladi, ekranda ilovaning haqiqiy darsi.
+2. **"How do you say X?" — gapni so'zma-so'z qurish** — ilovalar videolarining ~70% i "muammo → ilova javobi" tuzilishida. Ikkala ilovaga: 25 s, bitta gap, har so'z alohida kadr + pop SFX; Go Topic'da Hangul bo'g'inlari karaoke tarzida yonadi.
+3. **Teeny-tiny text reveal va before-state hook** — noyabr Reels trendi, ishlab chiqarish arzon. Kichik yozuv → zoom → bitta so'z + tarjima; yoki 0% → 100% progress. Voilà!/Go Topic Reels'iga dekabrgacha (format trendlari 3–4 hafta yashaydi).
+- Shorts: til nishasida mediana 37 s, nomli seriya ("Hangul: 1-kun") qaytuvchi tomoshabin beradi. Bilarmidingiz/apex_wealths/@h6yotiy uchun hook banki yangilandi (`brain/hooks.md`); prompt-motion.com dan yangi prompt kelmagan.
