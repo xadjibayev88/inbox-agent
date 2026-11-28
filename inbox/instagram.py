@@ -32,7 +32,10 @@ class Instagram:
     def _req(self, method: str, path: str, **kw) -> dict:
         r = requests.request(method, f"{API}/{path}", headers={"Authorization": f"Bearer {self.token}"},
                              timeout=40, **kw)
-        data = r.json() if r.content else {}
+        try:
+            data = r.json() if r.content else {}
+        except ValueError:
+            data = {}
         if r.status_code >= 400:
             raise RuntimeError(f"Instagram {path}: {(data.get('error') or {}).get('message', r.text[:200])}")
         return data

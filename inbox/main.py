@@ -132,9 +132,16 @@ def run() -> int:
         store.mark_seen(state, m["key"])
         log_entries.append(_log(m, res, sent=bool(res["reply"])))
 
-    others = [(s, m) for s, m in pairs if not m.get("is_owner")]
+    others = []
+    for s, m in pairs:
+        if m.get("is_owner"):
+            continue
+        if not m.get("addressed", True):
+            store.mark_seen(state, m["key"])  # begona guruh suhbati: o'qilmaydi, saqlanmaydi
+            continue
+        others.append((s, m))
     day_ago = store.now() - timedelta(days=1)
-    per_author = Counter(e.get("author_id") for e in store.read_log(day_ago) if e.get("sent"))
+    per_author = Counter(_who(e) for e in store.read_log(day_ago) if e.get("sent"))
     sent_total, to_notify = 0, []
 
     for i in range(0, len(others), lim["batch_size"]):
@@ -153,15 +160,17 @@ def run() -> int:
             sent = False
             if res["reply"]:
                 if sent_total >= lim["max_replies_per_run"]:
-                    res["blocked"] = "bu ishga tushishdagi javob limiti"
-                elif per_author[m["author_id"]] >= lim["max_replies_per_author_per_day"]:
+                    if m["source"] == "telegram":
+                        state.setdefault("pending", []).append(m)
+                    continue  # seen qilinmaydi: keyingi ishga tushishda javob oladi
+                elif per_author[_who(m)] >= lim["max_replies_per_author_per_day"]:
                     res["blocked"] = "bu odamga bugungi javob limiti"
                 else:
                     try:
                         src.reply(m, res["reply"])
                         sent = True
                         sent_total += 1
-                        per_author[m["author_id"]] += 1
+                        per_author[_who(m)] += 1
                     except Exception as e:  # noqa: BLE001
                         res["blocked"] = f"yuborilmadi: {e}"[:200]
                         problems.append(f"{m['source']}/{m['account']} javob: {e}"[:300])
@@ -196,6 +205,10 @@ def _log(m: dict, res: dict, sent: bool) -> dict:
             "author_id": m["author_id"], "text": m["text"][:500], "category": res["category"],
             "reply": res["reply"], "sent": sent, "notify": res["notify"], "note": res["note"],
             "blocked": res["blocked"]}
+
+
+def _who(e: dict) -> str:
+    return f"{e.get('source', '')}:{e.get('author_id') or e.get('author', '')}"
 
 
 def _safe_notify(tg: Telegram, text: str) -> None:
