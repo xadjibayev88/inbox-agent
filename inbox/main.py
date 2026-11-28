@@ -1,6 +1,6 @@
 """Bir marta ishga tushadi: barcha manbalardan yangi xabarlarni yig'adi, javob beradi, jurnalga yozadi.
 
-GitHub Actions har 15 daqiqada ishga tushiradi (.github/workflows/inbox.yml).
+GitHub Actions har 30 daqiqada ishga tushiradi (.github/workflows/inbox.yml).
 """
 from __future__ import annotations
 

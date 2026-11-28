@@ -8,7 +8,7 @@ Egasidan so'ramasdan har kuni o'zi ishlaydi. Hamma qaror shu fayl, `brain/memory
             /                     |                        \
    ✍️ 1-MENEJER             🎬 2-MENEJER               📤 3-MENEJER
    Kontent                  Video ishlab chiqarish      Nashr, tahlil, texnik
-    ├ ssenariychi            ├ motion-dizayner           ├ nashrchi (har 15 daqiqa, kod)
+    ├ ssenariychi            ├ motion-dizayner           ├ nashrchi (har 30 daqiqa, kod)
     ├ kanal-muharriri        └ sifat-nazoratchi          ├ analitik
     ├ iqtibos-muharriri                                  └ texnik-nazoratchi
     └ fakt-tekshiruvchi
@@ -23,7 +23,7 @@ Kanallar: Voilà! va Go Topic (ilova reklama videolari — egasi o'zi joylaydi),
 | 👔 Boshliq | Claude | Tahlildan keyin | Miya + xulosalar asosida kunlik reja tuzadi: qaysi ilova, qaysi funksiya, qaysi namuna/prompt, qachon joylanadi. Menejerlarga topshiriq beradi | `office/plan.json` |
 | ✍️ 1-menejer: kontent | Claude (`ssenariychi`) | Har topshiriq uchun | Sahnama-sahna ssenariy (vaqtlari bilan), ekrandagi so'zlar, ovoz nuqtalari, Instagram/YouTube/Telegram tavsiflari | `office/jobs/<id>/brief.md`, `caption.txt`, `title.txt` |
 | 🎬 2-menejer: video | Claude (`motion-dizayner`, `sifat-nazoratchi`) | 1-menejerdan keyin | Motion sahnani HTML'da quradi, renderlaydi, kadrlarni MOTION.md bo'yicha tekshiradi, xatoni tuzatib qayta renderlaydi | `office/ready/<id>.json` + video |
-| 📤 3-menejer: nashr | Kod (`inbox/publish.py`) | Har 15 daqiqa | Vaqti kelgan videoni Instagram, YouTube, Telegram'ga joylaydi, statistikani yig'adi | shifrlangan holat |
+| 📤 3-menejer: nashr | Kod (`inbox/publish.py`) | Har 30 daqiqa | Vaqti kelgan videoni Instagram, YouTube, Telegram'ga joylaydi, statistikani yig'adi | shifrlangan holat |
 | ✍️ 1-menejer: kanallar | Claude (`kanal-muharriri`, `iqtibos-muharriri`, `fakt-tekshiruvchi`) | Har kuni, rejadan keyin | Bilarmidingiz navbati < 4 yoki apex_wealths < 3 bo'lsa — fakt-tekshirilgan hikoyalar; dushanba — @h6yotiy uchun 5 iqtibos | `shorts-agent/queue*`, `status-agent/matnlar.json` (REPOS_PAT bilan) |
 | 📤 3-menejer: texnik | Claude (`texnik-nazoratchi`) + `office/health.py` | Har kuni | Barcha repolardagi avtomatlarni tekshiradi, sababini topadi, kichik xatoni tuzatadi | `office/reports/texnik.md` |
 

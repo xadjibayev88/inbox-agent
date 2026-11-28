@@ -1,6 +1,6 @@
 # inbox-agent
 
-Barcha akkauntlarga kelgan xabarlarni bitta agent boshqaradi. U GitHub Actions'da har 15 daqiqada bepul ishlaydi. Repo **public** bo'lishi kerak (private repolarda bepul daqiqalar cheklangan). Obunachilarning xabarlari va holat fayllari `BRAIN_KEY` bilan shifrlanib saqlanadi, shuning uchun ularni hech kim o'qiy olmaydi.
+Barcha akkauntlarga kelgan xabarlarni bitta agent boshqaradi. U GitHub Actions'da har 30 daqiqada bepul ishlaydi. Repo **public** bo'lishi kerak (private repolarda bepul daqiqalar cheklangan). Obunachilarning xabarlari va holat fayllari `BRAIN_KEY` bilan shifrlanib saqlanadi, shuning uchun ularni hech kim o'qiy olmaydi.
 
 | Manba | Nima qiladi |
 |---|---|
@@ -90,7 +90,7 @@ Token quyidagi ruxsatlar bilan olingan bo'lishi kerak:
 Direct ruxsati bo'lmasa, faqat izohlar ishlaydi. Agent bu holatda yiqilmaydi, faqat sizga xabar beradi.
 
 ### 6. Ishga tushirish
-Actions → "Inbox (xabarlar)" → Run workflow. Shundan keyin u har 15 daqiqada o'zi ishlaydi.
+Actions → "Inbox (xabarlar)" → Run workflow. Shundan keyin u har 30 daqiqada o'zi ishlaydi.
 
 ## Test
 ```
