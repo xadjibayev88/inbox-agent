@@ -23,3 +23,5 @@ Har ssenariydan oldin o'qiladi. Har ssenariy tugagach «Darslar» bo'limiga 1–
 - 20261128: Hook va'dasini job.json dagi g'oyadan qat'iy emas, ilovaning haqiqiy funksiyasiga moslab (README) tekshir: tasdiqlanmagan funksiya (masalan «Hori talaffuzi») olib tashlanadi.
 - 20261128: Voilà! narxi README.md (49 000) va brand.md (69 000) da zid: tavsifga narx yozilmaydi, brand.md/egasi tasdiqlamaguncha.
 - 20261128: Ilovada yo'q harakatni (masalan «buyurtma») skit hazili sifatida ishlatsang, brief'da «hazil» deb belgila — funksiya va'dasi bo'lib qolmasin.
+- 20261129: 20261129: job.json g'oyasidagi koreyscha so'z ham kurs ma'lumotida bormi — boshliq bosqichida tekshirilsin (bu safar «그래» yo'q edi, almashtirildi).
+- 20261129: 20261129: Super-only funksiya (Hori suhbati) ko'rsatilganda ekranda «Super» belgisi turishi shart — bepul deb tushunilmasin.
