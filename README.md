@@ -24,6 +24,14 @@ Birinchi ishga tushishda eski xabarlarga javob berilmaydi, faqat shundan keyin k
 
 **Kunlik xulosa:** har kuni 21:11 da (Toshkent vaqti) Telegram'ga keladi.
 
+## Video ofisi (Voilà! va Go Topic)
+
+Egasidan so'ramasdan har kuni ishlaydi (`office.yml`, 06:41 Toshkent): 📤 3-menejer statistikani tahlil qiladi → 👔 Boshliq kunlik reja tuzadi → har video uchun ✍️ 1-menejer ssenariy, 🎬 2-menejer motion-video yasaydi (render + sifat nazorati) → tayyor video navbatga qo'yiladi va egasiga oldindan yuboriladi → 3-menejer belgilangan vaqtda Instagram, YouTube, Telegram'ga joylaydi. Batafsil: `office/ORG.md`.
+
+Botda: `/ofis` — bugungi reja va holat, `/ofisochir <id>` — videoni joylamaslik.
+
+Joylash uchun kalitlar (har ilova uchun): `IG_TOKEN_VOILA`, `IG_TOKEN_GOTOPIC` (Instagram, `instagram_business_content_publish` ruxsati bilan), `YT_CLIENT_ID_/YT_CLIENT_SECRET_/YT_REFRESH_TOKEN_` + `VOILA`/`GOTOPIC` (YouTube), `TG_CHANNEL_VOILA`, `TG_CHANNEL_GOTOPIC` (inbox boti kanalda admin). Kaliti yo'q platforma kutib turadi; kalit qo'shilgach o'zi joylaydi.
+
 ## Kanalga rejalashtirilgan postlar
 
 Bu bo'lim avvalgi `TELEGRAM_POST` reposining o'rnini bosadi. Botga quyidagicha yozasiz:

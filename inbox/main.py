@@ -14,7 +14,7 @@ from pathlib import Path
 
 import requests
 
-from . import brain, digest, posts, store
+from . import brain, digest, posts, publish, store
 from .instagram import Instagram
 from .telegram import Telegram
 from .youtube import YouTube
@@ -59,6 +59,16 @@ def handle_owner(tg: Telegram, m: dict, state: dict) -> dict:
     elif low.startswith("/vazifa"):
         entry["reply"] = dispatch_task(text[len("/vazifa"):].strip(), m["ref"]["chat_id"])
         entry["category"] = "vazifa"
+    elif low.startswith("/ofisochir"):
+        vid = text[len("/ofisochir"):].strip()
+        known = {i["id"] for i in publish.ready_items()}
+        if vid in known:
+            state.setdefault("videos", {}).setdefault(vid, {})["cancelled"] = True
+            entry["reply"] = f"{vid} joylanmaydi (bekor qilindi)."
+        else:
+            entry["reply"] = "Bunday tayyor video yo'q. /ofis bilan ro'yxatni ko'ring."
+    elif low.startswith("/ofis"):
+        entry["reply"] = office_status(state)
     elif low.startswith("/postlar"):
         entry["reply"] = posts.listing(state)
     elif low.startswith("/postochir"):
@@ -78,6 +88,7 @@ def handle_owner(tg: Telegram, m: dict, state: dict) -> dict:
         entry["reply"] = ("Buyruqlar:\n/vazifa <ish> — Claude agentiga topshiriq\n/qoida <matn> — miyaga yangi qoida\n"
                           "/holat — tizim holati\n/xulosa — oxirgi 24 soat xulosasi\n"
                           "/post <sana vaqt> <matn> — kanalga rejalashtirilgan post (/postlar, /postochir)\n"
+                          "/ofis — video ofisi bugun nima qilyapti (/ofisochir <id> — videoni joylamaslik)\n"
                           "Oddiy yozsangiz ham bo'ladi: o'zim ish yoki savolligini ajrataman.")
     else:
         d = brain.owner_decide(text)
@@ -88,6 +99,26 @@ def handle_owner(tg: Telegram, m: dict, state: dict) -> dict:
             entry["reply"] = str(d.get("reply") or "Tushundim.")[:3500]
     tg.reply(m, entry["reply"])
     return entry
+
+
+def office_status(state: dict) -> str:
+    """Video ofisining bugungi rejasi va har bir videoning holati."""
+    plan_f = ROOT / "office" / "plan.json"
+    lines = []
+    if plan_f.exists():
+        plan = json.loads(plan_f.read_text(encoding="utf-8"))
+        lines.append(f"👔 Boshliq rejasi ({plan.get('date', '?')}): {plan.get('note', '')}")
+        for j in plan.get("jobs", []):
+            ready = (ROOT / "office" / "ready" / f"{j['id']}.json").exists()
+            st = state.get("videos", {}).get(j["id"], {})
+            done = [p for p, v in st.items() if isinstance(v, dict) and v.get("done")]
+            stage = ("📤 joylandi: " + ", ".join(done)) if done else ("🎬 tayyor, navbatda" if ready else "✍️ ishlanmoqda")
+            if st.get("cancelled"):
+                stage = "⛔ bekor qilingan"
+            lines.append(f"• {j['id']} — {j.get('idea', '')[:70]} → {stage} ({j.get('publish_at', '')} Toshkent)")
+    else:
+        lines.append("Ofis hali birinchi rejani tuzmagan (har kuni 06:41 da ishlaydi).")
+    return "\n".join(lines)
 
 
 def collect(sources: list, state: dict, problems: list) -> list[dict]:
@@ -196,6 +227,11 @@ def run() -> int:
             log_entries.append(_log(m, res, sent))
 
     post_notes = posts.send_due(state, posts.Channel(cfg.get("posts", {})))
+    try:
+        post_notes += publish.publish_due(state)  # 3-menejer: ofis videolari
+        publish.collect_stats(state)
+    except Exception as e:  # noqa: BLE001
+        problems.append(f"nashr: {e}"[:300])
     for n in post_notes:
         log.info("post: %s", n.split(":")[0])  # faqat holat, matnsiz (public log)
     if post_notes and tg.enabled:

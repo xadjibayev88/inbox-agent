@@ -1,0 +1,210 @@
+"""3-menejer (nashr): ofis tayyorlagan videolarni vaqti kelganda Instagram, YouTube va Telegram'ga joylaydi.
+
+Tayyor videolar: office/ready/<id>.json (ofis workflow'i yozadi):
+  {"id", "app": "voila|gotopic", "url": ochiq mp4 havola, "caption", "title", "publish_at": UTC ISO,
+   "platforms": ["instagram", "youtube", "telegram"]}
+Holat (qaysi platformaga joylandi) shifrlangan state["videos"] da saqlanadi.
+
+Kalitlar (Secrets), har ilova uchun alohida:
+  Instagram: IG_TOKEN_VOILA, IG_TOKEN_GOTOPIC
+  YouTube:   YT_CLIENT_ID_<APP>, YT_CLIENT_SECRET_<APP>, YT_REFRESH_TOKEN_<APP>
+  Telegram:  TG_CHANNEL_<APP> (inbox boti o'sha kanalda admin bo'lishi kerak)
+Kaliti yo'q platforma o'tkazib yuboriladi va egasiga bir marta aytiladi.
+"""
+from __future__ import annotations
+
+import json
+import logging
+import os
+import time
+from pathlib import Path
+
+import requests
+
+from . import store
+
+log = logging.getLogger("inbox")
+ROOT = Path(__file__).resolve().parent.parent
+READY = ROOT / "office" / "ready"
+IG = "https://graph.instagram.com/v23.0"
+MAX_TRIES = 3
+
+
+def _env(name: str) -> str:
+    return os.environ.get(name, "").strip()
+
+
+def ready_items() -> list[dict]:
+    out = []
+    for f in sorted(READY.glob("*.json")):
+        try:
+            out.append(json.loads(f.read_text(encoding="utf-8")))
+        except ValueError:
+            log.warning("Buzilgan fayl: %s", f.name)
+    return out
+
+
+def _live_url(item: dict) -> str:
+    """Asosiy havola (jsDelivr@sha) ochilmasa zaxira (raw, media branch) ishlatiladi."""
+    for u in (item.get("url"), item.get("url_alt")):
+        if not u:
+            continue
+        try:
+            if requests.get(u, headers={"Range": "bytes=0-1"}, timeout=30).status_code in (200, 206):
+                return u
+        except requests.RequestException:
+            pass
+    raise RuntimeError("video havolasi ochilmayapti")
+
+
+def _download(item: dict) -> bytes:
+    r = requests.get(_live_url(item), timeout=180)
+    r.raise_for_status()
+    return r.content
+
+
+# ---------------- platformalar ----------------
+def _instagram(item: dict) -> str:
+    token = _env(f"IG_TOKEN_{item['app'].upper()}")
+    if not token:
+        raise LookupError(f"IG_TOKEN_{item['app'].upper()} yo'q")
+    r = requests.post(f"{IG}/me/media", timeout=60, data={
+        "access_token": token, "media_type": "REELS", "video_url": _live_url(item),
+        "caption": item.get("caption", "")[:2200], "share_to_feed": "true"})
+    if not r.ok:
+        raise RuntimeError(f"Instagram {r.status_code}: {r.text[:300]}")
+    cid = r.json()["id"]
+    for _ in range(60):
+        s = requests.get(f"{IG}/{cid}", timeout=30,
+                         params={"access_token": token, "fields": "status_code"}).json()
+        if s.get("status_code") == "FINISHED":
+            break
+        if s.get("status_code") in ("ERROR", "EXPIRED"):
+            raise RuntimeError(f"Instagram videoni qabul qilmadi: {s}")
+        time.sleep(5)
+    else:
+        raise TimeoutError("Instagram videoni 5 daqiqada qayta ishlamadi")
+    r = requests.post(f"{IG}/me/media_publish", timeout=60, data={"access_token": token, "creation_id": cid})
+    if not r.ok:
+        raise RuntimeError(f"Instagram joylash {r.status_code}: {r.text[:300]}")
+    return r.json().get("id", "")
+
+
+def _youtube(item: dict) -> str:
+    app = item["app"].upper()
+    cid, sec, ref = _env(f"YT_CLIENT_ID_{app}"), _env(f"YT_CLIENT_SECRET_{app}"), _env(f"YT_REFRESH_TOKEN_{app}")
+    if not (cid and sec and ref):
+        raise LookupError(f"YT_*_{app} kalitlari yo'q")
+    tok = requests.post("https://oauth2.googleapis.com/token", timeout=30, data={
+        "client_id": cid, "client_secret": sec, "refresh_token": ref, "grant_type": "refresh_token"})
+    tok.raise_for_status()
+    hdr = {"Authorization": f"Bearer {tok.json()['access_token']}"}
+    content = _download(item)
+    title = (item.get("title") or item["id"])[:100]
+    meta = {"snippet": {"title": title, "description": item.get("caption", "")[:4900], "categoryId": "27"},
+            "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False}}
+    init = requests.post("https://www.googleapis.com/upload/youtube/v3/videos",
+                         params={"uploadType": "resumable", "part": "snippet,status"}, timeout=60,
+                         headers={**hdr, "X-Upload-Content-Type": "video/mp4",
+                                  "X-Upload-Content-Length": str(len(content))}, json=meta)
+    if not init.ok:
+        raise RuntimeError(f"YouTube {init.status_code}: {init.text[:300]}")
+    up = requests.put(init.headers["Location"], data=content, timeout=600,
+                      headers={**hdr, "Content-Type": "video/mp4"})
+    if not up.ok:
+        raise RuntimeError(f"YouTube yuklash {up.status_code}: {up.text[:300]}")
+    return up.json().get("id", "")
+
+
+def _telegram(item: dict) -> str:
+    chat = _env(f"TG_CHANNEL_{item['app'].upper()}")
+    token = _env("INBOX_BOT_TOKEN")
+    if not (chat and token):
+        raise LookupError(f"TG_CHANNEL_{item['app'].upper()} yo'q")
+    chat_id = int(chat) if chat.lstrip("-").isdigit() else chat
+    r = requests.post(f"https://api.telegram.org/bot{token}/sendVideo", timeout=300,
+                      data={"chat_id": chat_id, "caption": item.get("caption", "")[:1024],
+                            "supports_streaming": "true"},
+                      files={"video": (f"{item['id']}.mp4", _download(item), "video/mp4")})
+    data = r.json()
+    if not data.get("ok"):
+        raise RuntimeError(f"Telegram: {data.get('description')}")
+    return str(data["result"]["message_id"])
+
+
+PLATFORMS = {"instagram": _instagram, "youtube": _youtube, "telegram": _telegram}
+
+
+def publish_due(state: dict) -> list[str]:
+    """Vaqti kelgan videolarni joylaydi. Egasiga yuboriladigan qisqa hisobotlar ro'yxatini qaytaradi."""
+    notes: list[str] = []
+    vids = state.setdefault("videos", {})
+    now = store.now()
+    for item in ready_items():
+        if store.parse(item["publish_at"]) > now:
+            continue
+        st = vids.setdefault(item["id"], {})
+        if st.get("cancelled"):
+            continue
+        for plat in item.get("platforms", list(PLATFORMS)):
+            cur = st.get(plat) or {}
+            if cur.get("done") or cur.get("tries", 0) >= MAX_TRIES:
+                continue
+            try:
+                mid = PLATFORMS[plat](item)
+                st[plat] = {"done": True, "id": mid, "at": store.iso()}
+                notes.append(f"📤 {item['app']} · {item['id']} → {plat}: joylandi")
+            except LookupError as e:  # kalit yo'q — xato emas, kutamiz
+                if not cur.get("missing_reported"):
+                    notes.append(f"⏸ {item['id']} → {plat}: {e}. Kalit qo'shilgach o'zi joylanadi.")
+                st[plat] = {**cur, "missing_reported": True}
+            except Exception as e:  # noqa: BLE001
+                tries = cur.get("tries", 0) + 1
+                st[plat] = {**cur, "tries": tries, "error": str(e)[:200]}
+                notes.append(f"⚠️ {item['id']} → {plat}: xato ({tries}/{MAX_TRIES}): {str(e)[:150]}")
+    return notes
+
+
+# ---------------- statistika (3-menejer tahlili uchun) ----------------
+def collect_stats(state: dict) -> None:
+    """Instagram'dagi joylangan videolar statistikasini kuniga bir marta yangilaydi."""
+    last = state.get("stats_at")
+    if last and (store.now() - store.parse(last)).total_seconds() < 20 * 3600:
+        return
+    items = {i["id"]: i for i in ready_items()}
+    for vid, st in state.get("videos", {}).items():
+        ig = st.get("instagram") or {}
+        if not ig.get("done") or not ig.get("id"):
+            continue
+        app = items.get(vid, {}).get("app", "")
+        token = _env(f"IG_TOKEN_{app.upper()}")
+        if not token:
+            continue
+        try:
+            base = requests.get(f"{IG}/{ig['id']}", timeout=30, params={
+                "access_token": token, "fields": "like_count,comments_count"}).json()
+            ins = requests.get(f"{IG}/{ig['id']}/insights", timeout=30, params={
+                "access_token": token, "metric": "views,saved,shares,reach"}).json()
+            vals = {m["name"]: (m.get("values") or [{}])[0].get("value") for m in ins.get("data", [])}
+            ig["stats"] = {"likes": base.get("like_count"), "comments": base.get("comments_count"), **vals}
+        except Exception as e:  # noqa: BLE001
+            log.warning("Statistika olinmadi %s: %s", vid, e)
+    state["stats_at"] = store.iso()
+
+
+def stats_markdown(state: dict) -> str:
+    items = {i["id"]: i for i in ready_items()}
+    rows = ["| video | ilova | g'oya | joylandi | ko'rish | layk | izoh | saqlash | ulashish |", "|---|---|---|---|---|---|---|---|---|"]
+    for vid, st in sorted(state.get("videos", {}).items()):
+        it = items.get(vid, {})
+        s = (st.get("instagram") or {}).get("stats") or {}
+        where = ", ".join(p for p, v in st.items() if isinstance(v, dict) and v.get("done")) or "—"
+        rows.append(f"| {vid} | {it.get('app', '')} | {it.get('idea', '')[:60]} | {where} | {s.get('views', '')} | "
+                    f"{s.get('likes', '')} | {s.get('comments', '')} | {s.get('saved', '')} | {s.get('shares', '')} |")
+    return "\n".join(rows) if len(rows) > 2 else "Hali joylangan video yo'q."
+
+
+if __name__ == "__main__":  # python -m inbox.publish stats  → office/stats.md uchun (commit qilinmaydi)
+    import sys
+    if sys.argv[1:] == ["stats"]:
+        print(stats_markdown(store.load_state()))

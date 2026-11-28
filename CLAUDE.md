@@ -6,3 +6,8 @@ Egasi o'zbekcha yozadi; javoblar o'zbekcha (lotin). Bu repo egasining barcha akk
 - Asosiy ofis va kompaniya xotirasi: `xadjibayev88/status-videos` (CLAUDE.md, `brain/memory.jsonl`, `.claude/agents/`). Kontent ishlari o'sha ofis qoidalari bo'yicha bajariladi.
 - `task.yml` orqali kelgan topshiriqda: ishni bajar, fayllarni `work/` ga qo'y, egasiga javobni `answer.md` ga yoz (u Telegram'ga ketadi va repoga saqlanmaydi). `work/` public, unga shaxsiy ma'lumot qo'yma.
 - Qoidalar: pul sarflanmaydi, fayllar o'chirilmaydi, savdo maslahati berilmaydi, faqat tekshirilgan faktlar, kalitlar hech qachon faylga yozilmaydi.
+
+## Video ofisi
+Tuzilma va qoidalar: `office/ORG.md`. Miya: `brain/memory.md` (Claude memory'dan), `brain/learnings.md` (3-menejer yozadi).
+Ishchilar: `.claude/agents/` (ssenariychi, motion-dizayner, sifat-nazoratchi, analitik). Render: `bash office/build.sh <id> preview|final`.
+Ofis egasidan hech narsa so'ramaydi; noaniq joyda xavfsiz variantni tanlab, hisobotda aytadi.

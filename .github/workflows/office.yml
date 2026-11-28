@@ -1,0 +1,231 @@
+name: Ofis (video bo'limi)
+
+# Har kuni 06:41 (Toshkent): 3-menejer tahlil qiladi → Boshliq kunlik reja tuzadi →
+# har video uchun 1-menejer (kontent) va 2-menejer (video) ishlaydi → tayyor videolar navbatga qo'yiladi.
+# Joylashni 3-menejer (inbox.yml, har 15 daqiqa) bajaradi. Har bir rol egasiga Telegram'da hisobot yozadi.
+on:
+  schedule:
+    - cron: "41 1 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: office
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  id-token: write
+
+env:
+  INBOX_BOT_TOKEN: ${{ secrets.INBOX_BOT_TOKEN }}
+  TELEGRAM_OWNER_ID: ${{ secrets.TELEGRAM_OWNER_ID }}
+  CLAUDE_TOOLS_READ: "Read,Write,Edit,Glob,Grep,Task,Agent"
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    outputs:
+      jobs: ${{ steps.matrix.outputs.jobs }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/checkout@v4
+        with: { repository: xadjibayev88/Salut, path: apps/Salut, fetch-depth: 1 }
+      - uses: actions/checkout@v4
+        with: { repository: xadjibayev88/gotopic, ref: ccr-fc013c7c-skmvcg, path: apps/gotopic, fetch-depth: 1 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q -r requirements.txt
+      - name: Tokenni tozalash
+        env: { RAW: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}" }
+        run: |
+          t=$(printf '%s' "$RAW" | tr -d '[:space:]'); echo "::add-mask::$t"; echo "CLEAN_OAUTH=$t" >> "$GITHUB_ENV"
+      - name: Sana (Toshkent)
+        run: |
+          echo "TODAY=$(TZ=Asia/Tashkent date +%F)" >> "$GITHUB_ENV"
+          echo "NOW_TASHKENT=$(TZ=Asia/Tashkent date '+%F %H:%M')" >> "$GITHUB_ENV"
+      - name: Statistika (shifrlangan holatdan, commit qilinmaydi)
+        env: { BRAIN_KEY: "${{ secrets.BRAIN_KEY }}" }
+        run: python -m inbox.publish stats > office/stats.md
+
+      - name: 📤 3-menejer — tahlil
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ env.CLEAN_OAUTH }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          prompt: |
+            Sen ofisning 3-menejerisan (nashr va tahlil). Egasidan hech narsa so'rama.
+            Avval office/ORG.md va brain/memory.md ni o'qi. Keyin `analitik` ishchisiga (Task) topshir:
+            office/stats.md va eski office/plan.json asosida brain/learnings.md ni yangilasin.
+            Oxirida office/reports/nashr.md ga egasi uchun 3–6 qatorlik o'zbekcha hisobot yoz:
+            nechta video joylandi, eng yaxshi va eng yomon natija, boshliqqa tavsiyang. Statistika yo'q bo'lsa — shuni qisqa ayt.
+          claude_args: "--max-turns 25 --allowedTools ${{ env.CLAUDE_TOOLS_READ }}"
+      - run: python3 office/tools.py say nashr office/reports/nashr.md
+        continue-on-error: true
+
+      - name: 👔 Boshliq — kunlik reja
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ env.CLEAN_OAUTH }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          prompt: |
+            Sen ofis boshlig'isan. Egasidan hech narsa so'rama — o'zing qaror qil.
+            O'qi: office/ORG.md, brain/memory.md, brain/learnings.md, office/stats.md, eski office/plan.json (takrorlamaslik uchun),
+            apps/Salut/brand.md, apps/Salut/MOTION.md, apps/gotopic/brand.md, apps/gotopic/MOTION.md,
+            apps/Salut/media/instagram/INSTAGRAM.md, apps/Salut/media/motion-examples/README.md,
+            apps/gotopic/prompt-library/README.md (jadval qismi).
+            Hozir (Toshkent): ${{ env.NOW_TASHKENT }}. Reja ${{ env.TODAY }} uchun.
+            office/plan.json ga yoz (faqat shu shaklda):
+            {"date": "YYYY-MM-DD", "note": "bugungi strategiya 1 gapda",
+             "jobs": [{"id": "YYYYMMDD-voila-1", "app": "voila", "idea": "qaysi funksiya va qanday ilmoq",
+                       "feature": "ilovaning aniq funksiyasi", "source": "prompt-library: <id> yoki reference: ref-N",
+                       "techniques": ["MOTION.md dan kamida 3 usul"], "duration": 20,
+                       "publish_at": "YYYY-MM-DD HH:MM", "platforms": ["instagram", "youtube", "telegram"]}]}
+            Qoidalar: kuniga 2 ta video (har ilovaga 1 ta) — learnings.md boshqacha tavsiya qilsa, 1–4 oralig'ida o'zgartirishing mumkin.
+            Vaqtlar 12:30 yoki 20:00 (Toshkent), bugun yoki ertaga, hozirdan kamida 2 soat keyin. Oldingi kunlardagi g'oya takrorlanmasin.
+            Oxirida office/reports/boshliq.md ga egasi uchun qisqa hisobot: bugungi reja, nega shunday, kimga qanday topshiriq berildi.
+          claude_args: "--max-turns 30 --allowedTools ${{ env.CLAUDE_TOOLS_READ }}"
+      - name: Rejani tekshirish va saqlash
+        id: matrix
+        run: |
+          python3 office/tools.py check-plan
+          echo "jobs=$(python3 office/tools.py matrix)" >> "$GITHUB_OUTPUT"
+          git config user.name "ofis-boshliq"; git config user.email "inbox-agent@users.noreply.github.com"
+          git add office/plan.json office/reports brain/learnings.md
+          git diff --cached --quiet || git commit -q -m "ofis: kunlik reja [skip ci]"
+          for i in 1 2 3 4; do git pull -q --rebase && git push -q && break; sleep $((i*5)); done
+      - run: python3 office/tools.py say boshliq office/reports/boshliq.md
+      - if: failure()
+        run: |
+          python3 office/tools.py say ofis "Bugungi reja tuzilmadi. Log: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+
+  make:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        id: ${{ fromJson(needs.plan.outputs.jobs) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/checkout@v4
+        with: { repository: xadjibayev88/Salut, path: apps/Salut, fetch-depth: 1 }
+      - uses: actions/checkout@v4
+        with: { repository: xadjibayev88/gotopic, ref: ccr-fc013c7c-skmvcg, path: apps/gotopic, fetch-depth: 1 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "20" }
+      - name: Render vositalari
+        run: |
+          pip install -q -r requirements.txt
+          npm i --no-save --silent playwright@1.49.1 && npx playwright install --with-deps chromium >/dev/null
+          command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+          python3 office/tools.py job "${{ matrix.id }}"
+      - name: Tokenni tozalash
+        env: { RAW: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}" }
+        run: |
+          t=$(printf '%s' "$RAW" | tr -d '[:space:]'); echo "::add-mask::$t"; echo "CLEAN_OAUTH=$t" >> "$GITHUB_ENV"
+
+      - name: ✍️ 1-menejer — ssenariy
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ env.CLEAN_OAUTH }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          prompt: |
+            Sen ofisning 1-menejerisan (kontent). Egasidan hech narsa so'rama.
+            Topshiriq: office/jobs/${{ matrix.id }}/job.json (boshliq yozgan). Ilova repo: apps/Salut (voila) yoki apps/gotopic (gotopic).
+            `ssenariychi` ishchisiga (Task) topshir: brief.md, caption.txt, title.txt ni office/jobs/${{ matrix.id }}/ ga yozsin.
+            Natijani o'zing tekshir: faktlar brand.md / INSTAGRAM.md ga mos, MOTION.md vaqt qoidalari bajarilgan, kamida 3 usul.
+            Kamchilik bo'lsa — tuzattir. Oxirida office/jobs/${{ matrix.id }}/report-kontent.md ga 2–4 qatorlik o'zbekcha hisobot yoz
+            (g'oya, ilmoq, qaysi prompt/namuna olindi).
+          claude_args: "--max-turns 30 --allowedTools ${{ env.CLAUDE_TOOLS_READ }}"
+      - run: python3 office/tools.py say kontent "office/jobs/${{ matrix.id }}/report-kontent.md"
+        continue-on-error: true
+
+      - name: 🎬 2-menejer — video
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ env.CLEAN_OAUTH }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          prompt: |
+            Sen ofisning 2-menejerisan (video ishlab chiqarish). Egasidan hech narsa so'rama.
+            Topshiriq: office/jobs/${{ matrix.id }}/job.json va brief.md. Ilova repo: apps/Salut (voila) yoki apps/gotopic (gotopic).
+            1) `motion-dizayner` ishchisiga (Task) scene.html va cues.json ni qurdir (.claude/agents/motion-dizayner.md dagi talablar).
+            2) `bash office/build.sh ${{ matrix.id }} preview` → office/jobs/${{ matrix.id }}/sheet.jpg.
+            3) `sifat-nazoratchi` ishchisiga sheet.jpg ni tekshirt. Tuzatish bo'lsa — dizaynerga tuzattirib, 2-qadamni qaytar (ko'pi bilan 3 marta).
+            4) `bash office/build.sh ${{ matrix.id }} final` → video.mp4. Xato bo'lsa — tuzatib qayta urin.
+            Oxirida office/jobs/${{ matrix.id }}/report-video.md ga 2–4 qatorlik o'zbekcha hisobot: qanday sahnalar, qaysi usullar, nechta tuzatish bo'ldi.
+          claude_args: "--max-turns 80 --allowedTools ${{ env.CLAUDE_TOOLS_READ }},Bash(bash office/build.sh:*),Bash(node:*),Bash(python3:*),Bash(ls:*),Bash(ffprobe:*)"
+      - name: Natijani yig'ish
+        if: always()
+        run: |
+          d=office/jobs/${{ matrix.id }}
+          python3 office/tools.py say video "$d/report-video.md" || true
+          [ -f "$d/video.mp4" ] || { python3 office/tools.py say ofis "${{ matrix.id }}: video tayyor bo'lmadi. Log: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"; exit 1; }
+          mkdir -p out && cp "$d/video.mp4" "out/${{ matrix.id }}.mp4"
+          git config user.name "ofis-menejer"; git config user.email "inbox-agent@users.noreply.github.com"
+          git add "$d"/*.md "$d"/*.txt "$d"/*.json "$d"/scene.html 2>/dev/null || true
+          git diff --cached --quiet || git commit -q -m "ofis: ${{ matrix.id }} ish fayllari [skip ci]"
+          for i in 1 2 3 4; do git pull -q --rebase && git push -q && break; sleep $((i*7)); done
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: video-${{ matrix.id }}
+          path: out/${{ matrix.id }}.mp4
+          retention-days: 3
+
+  publish-queue:
+    needs: [plan, make]
+    if: always() && needs.plan.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with: { path: new, pattern: video-*, merge-multiple: true }
+        continue-on-error: true
+      - name: Videolarni ochiq havolaga qo'yish (media branch, oxirgi 7 kun)
+        env: { GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: |
+          ls new/*.mp4 >/dev/null 2>&1 || { python3 office/tools.py say ofis "Bugun bitta ham video tayyor bo'lmadi."; exit 0; }
+          repo=${{ github.repository }}
+          rm -rf /tmp/media && mkdir /tmp/media && cd /tmp/media
+          git init -q -b media && git config user.name "ofis-nashr" && git config user.email "inbox-agent@users.noreply.github.com"
+          if git fetch -q --depth 1 "https://x-access-token:$GH_TOKEN@github.com/$repo.git" media 2>/dev/null; then git checkout -q FETCH_HEAD -- . ; fi
+          cutoff=$(date -u -d '7 days ago' +%Y%m%d)
+          for f in *.mp4; do [ -e "$f" ] || continue; d=$(echo "$f" | cut -c1-8); [ "$d" -ge "$cutoff" ] 2>/dev/null || rm -f "$f"; done
+          cp "$GITHUB_WORKSPACE"/new/*.mp4 .
+          git add -A && git commit -q -m "media: oxirgi 7 kun videolari"
+          git push -q -f "https://x-access-token:$GH_TOKEN@github.com/$repo.git" HEAD:media
+          sha=$(git rev-parse HEAD)
+          cd "$GITHUB_WORKSPACE"
+          for f in new/*.mp4; do
+            id=$(basename "$f" .mp4)
+            python3 office/tools.py ready "$id" "https://cdn.jsdelivr.net/gh/$repo@$sha/$id.mp4" \
+              "https://raw.githubusercontent.com/$repo/media/$id.mp4"
+          done
+          git config user.name "ofis-nashr"; git config user.email "inbox-agent@users.noreply.github.com"
+          git add office/ready
+          git commit -q -m "ofis: tayyor videolar navbatga [skip ci]"
+          for i in 1 2 3 4; do git pull -q --rebase && git push -q && break; sleep $((i*5)); done
+      - name: Egasiga oldindan ko'rish
+        run: |
+          for f in new/*.mp4; do
+            [ -e "$f" ] || continue
+            id=$(basename "$f" .mp4)
+            when=$(python3 -c "import json;print(json.load(open('office/plan.json'))['jobs'][[j['id'] for j in json.load(open('office/plan.json'))['jobs']].index('$id')]['publish_at'])")
+            python3 office/tools.py video "$f" "🎬 $id tayyor. Joylanadi: $when (Toshkent) — Instagram, YouTube, Telegram. To'xtatish: /ofisochir $id"
+          done

@@ -17,7 +17,7 @@ permissions:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -51,6 +51,17 @@ jobs:
           IG_TOKEN_H6YOTIY: ${{ secrets.IG_TOKEN_H6YOTIY }}
           IG_TOKEN_APEXWEALTHS: ${{ secrets.IG_TOKEN_APEXWEALTHS }}
           IG_TOKEN_APEXTRADER: ${{ secrets.IG_TOKEN_APEXTRADER }}
+          # Ofis videolari (har ilova uchun alohida akkaunt)
+          IG_TOKEN_VOILA: ${{ secrets.IG_TOKEN_VOILA }}
+          IG_TOKEN_GOTOPIC: ${{ secrets.IG_TOKEN_GOTOPIC }}
+          YT_CLIENT_ID_VOILA: ${{ secrets.YT_CLIENT_ID_VOILA }}
+          YT_CLIENT_SECRET_VOILA: ${{ secrets.YT_CLIENT_SECRET_VOILA }}
+          YT_REFRESH_TOKEN_VOILA: ${{ secrets.YT_REFRESH_TOKEN_VOILA }}
+          YT_CLIENT_ID_GOTOPIC: ${{ secrets.YT_CLIENT_ID_GOTOPIC }}
+          YT_CLIENT_SECRET_GOTOPIC: ${{ secrets.YT_CLIENT_SECRET_GOTOPIC }}
+          YT_REFRESH_TOKEN_GOTOPIC: ${{ secrets.YT_REFRESH_TOKEN_GOTOPIC }}
+          TG_CHANNEL_VOILA: ${{ secrets.TG_CHANNEL_VOILA }}
+          TG_CHANNEL_GOTOPIC: ${{ secrets.TG_CHANNEL_GOTOPIC }}
       - name: Holat va jurnalni saqlash
         if: always()
         run: |

@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+# bash office/build.sh <id> preview|final
+# preview: 12 kadrlik kontakt varaq (sheet.jpg). final: video.mp4 (30 fps, ovoz bilan, ≤ 18 MB).
+set -euo pipefail
+id=$1; mode=${2:-final}
+job=office/jobs/$id
+app=$(python3 -c "import json;print(json.load(open('$job/job.json'))['app'])")
+repo=apps/$([ "$app" = voila ] && echo Salut || echo gotopic)
+dur=$(python3 -c "import json;print(json.load(open('$job/cues.json'))['duration'])")
+if [ "$mode" = preview ]; then
+  rm -rf "$job/preview"
+  node office/render.cjs "$job/scene.html" "$job/preview" "$dur" 30 12
+  ffmpeg -hide_banner -v error -y -framerate 1 -i "$job/preview/%05d.jpg" \
+    -vf "scale=360:-1,tile=6x2:padding=8:color=white" -frames:v 1 "$job/sheet.jpg"
+  echo "Kontakt varaq: $job/sheet.jpg"
+  exit 0
+fi
+tmp=$(mktemp -d)
+node office/render.cjs "$job/scene.html" "$tmp/frames" "$dur" 30
+python3 office/mix.py "$job/cues.json" "$repo/media/sfx" "$tmp/audio.wav"
+ffmpeg -hide_banner -v error -y -framerate 30 -i "$tmp/frames/%05d.jpg" -i "$tmp/audio.wav" \
+  -c:v libx264 -preset medium -crf 20 -pix_fmt yuv420p -profile:v high -r 30 \
+  -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv \
+  -c:a aac -b:a 192k -ar 48000 -movflags +faststart -t "$dur" "$job/video.mp4"
+size=$(stat -c %s "$job/video.mp4")
+if [ "$size" -gt 18000000 ]; then  # jsDelivr va Telegram URL chegarasi
+  kbps=$(( 18000000 * 8 / 1000 * 9 / 10 / ${dur%.*} - 192 ))
+  ffmpeg -hide_banner -v error -y -i "$job/video.mp4" -c:v libx264 -b:v ${kbps}k -maxrate ${kbps}k \
+    -bufsize $((kbps*2))k -pix_fmt yuv420p -c:a copy -movflags +faststart "$tmp/small.mp4"
+  mv "$tmp/small.mp4" "$job/video.mp4"
+fi
+rm -rf "$tmp"
+ffprobe -v error -show_entries format=duration,size -of default=nw=1 "$job/video.mp4"
