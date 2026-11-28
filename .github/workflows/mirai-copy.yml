@@ -1,0 +1,31 @@
+name: Bir martalik - MIRAI_API_KEY ni boshqa repolarga ko'chirish
+on:
+  push:
+    branches: [ccr-fc013c7c-skmvcg]
+    paths: [.github/workflows/mirai-copy.yml]
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    steps:
+      - run: pip install -q pynacl requests
+      - env:
+          VAL: ${{ secrets.MIRAI_API_KEY }}
+          PAT: ${{ secrets.REPOS_PAT }}
+        run: |
+          python - <<'PY'
+          import base64, os, requests
+          from nacl import encoding, public
+          val = os.environ["VAL"].strip(); pat = os.environ["PAT"].strip()
+          assert val and pat, "kalit yoki REPOS_PAT yo'q"
+          h = {"Authorization": f"Bearer {pat}", "Accept": "application/vnd.github+json"}
+          for repo in ["Apex_Agent_Gemini", "shorts-agent", "status-agent", "status-videos"]:
+              u = f"https://api.github.com/repos/xadjibayev88/{repo}/actions/secrets"
+              k = requests.get(f"{u}/public-key", headers=h, timeout=30)
+              if k.status_code != 200:
+                  print(repo, "public-key", k.status_code); continue
+              k = k.json()
+              box = public.SealedBox(public.PublicKey(k["key"].encode(), encoding.Base64Encoder()))
+              enc = base64.b64encode(box.encrypt(val.encode())).decode()
+              r = requests.put(f"{u}/MIRAI_API_KEY", headers=h, timeout=30, json={"encrypted_value": enc, "key_id": k["key_id"]})
+              print(repo, r.status_code)
+          PY
