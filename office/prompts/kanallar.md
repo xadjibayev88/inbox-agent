@@ -10,6 +10,7 @@ O'qi: `office/ORG.md`, `brain/memory.md`, `brain/learnings.md`, `brain/trends.md
    Hook'ni `brain/hooks.md` «Faktlar» bo'limidan, formatni `brain/trends.md` dan tanla.
 2. **apex_wealths** (`repos/shorts-agent/queue_apex/`): 4 tadan kam bo'lsa — 4 taga yetguncha (ko'pi bilan 2 ta), `config_apex.yaml` uslubida, «Motivatsiya/biznes» hook'lari bilan.
 3. Har hikoyani `fakt-tekshiruvchi` tekshirsin; O'TMADI — tuzat yoki `rejected/` ga o'tkaz. Fayl raqamlari takrorlanmasin (`queue`, `done`, `rejected` dagi eng katta raqamdan keyingisi).
+3a. **Ovoz**: `talaffuz-muharriri` barcha navbatdagi hikoyalarga (`queue`, `queue_apex`, `ovoz_apex/kutmoqda`) `say` maydonini qo'shsin — ovoz-tanlovchi shu matnni o'qiydi.
 4. **@h6yotiy** (`repos/status-agent/matnlar.json`): `git -C repos/status-agent log -1 --format=%cs -- matnlar.json` 7 kundan eski bo'lsa —
    `iqtibos-muharriri` 5 ta muallifi tasdiqlangan yangi iqtibos qo'shsin.
 5. Trading kanaliga (`repos/Apex_Agent_Gemini`) kontent yozma.
