@@ -26,9 +26,17 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
+      - name: Tokenni tozalash (telefonda nusxalaganda qo'shilgan bo'sh joy/qatorlarni olib tashlash)
+        env:
+          RAW: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          t=$(printf '%s' "$RAW" | tr -d '[:space:]')
+          [ -n "$t" ] || { echo "CLAUDE_CODE_OAUTH_TOKEN secret yo'q"; exit 0; }
+          echo "::add-mask::$t"
+          echo "CLEAN_OAUTH=$t" >> "$GITHUB_ENV"
       - uses: anthropics/claude-code-action@v1
         with:
-          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          claude_code_oauth_token: ${{ env.CLEAN_OAUTH }}
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           github_token: ${{ secrets.GITHUB_TOKEN }}
           # inbox.yml (github-actions bot) ishga tushiradi; topshiriq faqat egasining Telegram ID'sidan qabul qilinadi
