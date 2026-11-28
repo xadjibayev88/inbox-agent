@@ -1,0 +1,17 @@
+{
+ "id": "20261128-s2206-gotopic-1",
+ "app": "gotopic",
+ "idea": "Karaoke-o'qish: «Birga o'qing» — koreyscha gap ekranda, har bo'g'in ketma-ket yonadi (pop), ostida romanizatsiya va o'zbekcha tarjima; kursor gaplar ro'yxatidan keyingisini tanlaydi, XP; oxirida Hori logoga morf (gap kurs ma'lumotidan: 만나서 반갑습니다)",
+ "feature": "Kurs: Hangul + romanizatsiya + o'zbekcha tarjimali koreyscha gaplar (88 dars, 264 gap)",
+ "source": "trend: C.13 karaoke-uslubidagi subtitr + hook: Go Topic #6 «Birga o'qing» | reference: ref-7 (kinetik qo'shiq matni, porlovchi so'zlar) | prompt: U3 kinetik tipografiya (brain/prompts.md)",
+ "techniques": [
+  "Niqobli va kinetik matn",
+  "Kursor bilan UI",
+  "Faol nuqtali ro'yxat",
+  "Shisha pill va nur",
+  "Logo morfi"
+ ],
+ "duration": 15,
+ "publish_at": "2026-11-30 20:00",
+ "platforms": ["instagram", "youtube", "telegram"]
+}

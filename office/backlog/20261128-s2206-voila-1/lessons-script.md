@@ -1,0 +1,2 @@
+- Voilà! narxi README.md (49 000) va brand.md (69 000) da zid: tavsifga narx yozilmaydi, brand.md/egasi tasdiqlamaguncha.
+- Ilovada yo'q harakatni (masalan «buyurtma») skit hazili sifatida ishlatsang, brief'da «hazil» deb belgila — funksiya va'dasi bo'lib qolmasin.

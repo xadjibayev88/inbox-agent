@@ -1,0 +1,17 @@
+{
+ "id": "20261128-s2206-voila-1",
+ "app": "voila",
+ "idea": "Skit: «POV: Parijda menyuni o'qiy olmaysiz» — kafe menyusi fransuzcha, tomoshabin qotib qoladi; Vivi AI «Parij kafesi» suhbatiga o'tadi: shisha mikrofon shar yonadi, chat pufaklari zarb bilan chiqadi, fransuzcha ibora bosilsa talaffuz qilinadi; oxirida buyurtma tayyor va Vivi logoga morf",
+ "feature": "Vivi AI jonli ovozli suhbat (Parij kafesi stsenariysi, mikrofon, talaffuz)",
+ "source": "trend: A.6 stsenariy-skit (relatable muammo → ilova yechimi) + hook: Voilà #2 POV menyu | reference: ref-5 (shisha shar, chat UI) + ref-12 (shisha so'rov qatori) | prompt: U1 + U3 (brain/prompts.md)",
+ "techniques": [
+  "Kursor bilan UI",
+  "Niqobli va kinetik matn",
+  "Shisha pill va nur",
+  "3D perspektivadagi suzuvchi ekranlar",
+  "Logo morfi"
+ ],
+ "duration": 22,
+ "publish_at": "2026-11-30 12:30",
+ "platforms": ["instagram", "youtube", "telegram"]
+}

@@ -1,0 +1,2 @@
+- Koreyscha gap, romanizatsiya va tarjima har doim kurs ma'lumotidan (`scripts/korean-course-data.py`) olinadi va manba qatori brief'ga yoziladi.
+- Hook va'dasini job.json dagi g'oyadan qat'iy emas, ilovaning haqiqiy funksiyasiga moslab (README) tekshir: tasdiqlanmagan funksiya (masalan «Hori talaffuzi») olib tashlanadi.
