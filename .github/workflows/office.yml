@@ -109,6 +109,7 @@ jobs:
 
       - name: 👔 Boshliq — kunlik reja
         if: ${{ !inputs.reuse_plan && !inputs.only_channels }}
+        continue-on-error: true  # qadam chegarasida to'xtasa ham reja yozilgan bo'lishi mumkin — keyingi qadam tekshiradi
         uses: anthropics/claude-code-action@v1
         with:
           anthropic_api_key: ${{ env.MIRAI_KEY }}
@@ -133,11 +134,15 @@ jobs:
             Qoidalar: kuniga 2 ta video (har ilovaga 1 ta) — learnings.md boshqacha tavsiya qilsa, 1–4 oralig'ida o'zgartirishing mumkin.
             Vaqtlar 12:30 yoki 20:00 (Toshkent), bugun yoki ertaga, hozirdan kamida 2 soat keyin. Oldingi kunlardagi g'oya takrorlanmasin.
             Oxirida office/reports/boshliq.md ga egasi uchun qisqa hisobot: bugungi reja, nega shunday, kimga qanday topshiriq berildi.
-          claude_args: "--model sonnet --max-turns 30 --allowedTools ${{ env.CLAUDE_TOOLS_READ }}"
+          claude_args: "--model sonnet --max-turns 50 --allowedTools ${{ env.CLAUDE_TOOLS_READ }}"
       - name: Rejani tekshirish va saqlash
         id: matrix
         run: |
           python3 office/tools.py check-plan
+          if [ "${{ inputs.reuse_plan }}" != "true" ]; then  # boshliq bugungi rejani yozmagan bo'lsa eski reja qayta ishlanmasin
+            today=$(TZ=Asia/Tashkent date +%F)
+            python3 -c "import json,sys; d=json.load(open('office/plan.json'))['date']; sys.exit(0 if d=='$today' else f'Reja eski: {d}, bugun $today')"
+          fi
           echo "jobs=$(python3 office/tools.py matrix)" >> "$GITHUB_OUTPUT"
           git config user.name "ofis-boshliq"; git config user.email "inbox-agent@users.noreply.github.com"
           git add office/plan.json office/reports brain/learnings.md
