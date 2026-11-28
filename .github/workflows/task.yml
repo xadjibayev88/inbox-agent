@@ -1,0 +1,61 @@
+name: Vazifa (Claude agenti)
+
+# Egasi botga topshiriq yozganda inbox.yml shu workflow'ni ishga tushiradi.
+# Claude ishni shu repoda bajaradi, natijani answer.md ga yozadi va u Telegram'ga yuboriladi.
+on:
+  workflow_dispatch:
+    inputs:
+      task:
+        description: "Topshiriq matni"
+        required: true
+      chat_id:
+        description: "Natija yuboriladigan Telegram chat"
+        required: true
+
+concurrency:
+  group: task
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  id-token: write
+
+jobs:
+  task:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          prompt: |
+            Sen egasining "chief of staff" agentisan. Avval CLAUDE.md va brain/rules.md ni o'qi.
+            Egasining topshirig'i (Telegram orqali keldi):
+            ---
+            ${{ inputs.task }}
+            ---
+            Ishni bajar. Tayyorlagan fayllarni work/ papkasiga qo'y.
+            Oxirida egasiga o'zbekcha (lotin), qisqa va aniq javobni answer.md fayliga yoz:
+            nima qilinding, natija qayerda, nima qolgan. Bajarib bo'lmasa, sababini yoz.
+          claude_args: "--max-turns 40 --allowedTools Read,Write,Edit,Glob,Grep,WebSearch,WebFetch,Bash(ls:*),Bash(cat:*),Bash(python3:*),Bash(git status),Bash(git diff:*)"
+      - name: Natijani Telegram'ga yuborish
+        if: always()
+        run: |
+          pip install -q requests
+          [ -f answer.md ] || echo "Vazifa bajarilmadi (workflow xatosi). GitHub Actions logini ko'ring: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" > answer.md
+          python -m inbox.send "$CHAT_ID" answer.md
+        env:
+          CHAT_ID: ${{ inputs.chat_id }}
+          INBOX_BOT_TOKEN: ${{ secrets.INBOX_BOT_TOKEN }}
+      - name: Natija fayllarini saqlash
+        if: always()
+        run: |
+          git config user.name "inbox-agent"
+          git config user.email "inbox-agent@users.noreply.github.com"
+          mkdir -p work && [ -f answer.md ] && mv answer.md "work/answer-${{ github.run_id }}.md"
+          git add work/ brain/rules.md
+          git diff --cached --quiet && exit 0
+          git commit -q -m "vazifa: natija ${{ github.run_id }} [skip ci]"
+          for i in 1 2 3 4; do git pull -q --rebase && git push -q && exit 0; sleep $((i*5)); done

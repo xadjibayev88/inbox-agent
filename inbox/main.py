@@ -1,0 +1,209 @@
+"""Bir marta ishga tushadi: barcha manbalardan yangi xabarlarni yig'adi, javob beradi, jurnalga yozadi.
+
+GitHub Actions har 15 daqiqada ishga tushiradi (.github/workflows/inbox.yml).
+"""
+from __future__ import annotations
+
+import json
+import logging
+import os
+import sys
+from collections import Counter
+from datetime import timedelta
+from pathlib import Path
+
+import requests
+
+from . import brain, digest, store
+from .instagram import Instagram
+from .telegram import Telegram
+from .youtube import YouTube
+
+log = logging.getLogger("inbox")
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def load_config() -> dict:
+    return json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
+
+
+def dispatch_task(task: str, chat_id) -> str:
+    """task.yml workflow'ini ishga tushiradi (Claude Code agenti ishni bajaradi va natijani Telegram'ga yuboradi)."""
+    repo, token = os.environ.get("GITHUB_REPOSITORY"), os.environ.get("GITHUB_TOKEN")
+    if not (repo and token):
+        return "GitHub muhiti yo'q — vazifa ishga tushirilmadi."
+    r = requests.post(f"https://api.github.com/repos/{repo}/actions/workflows/task.yml/dispatches",
+                      headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"},
+                      json={"ref": os.environ.get("GITHUB_REF_NAME", "main"),
+                            "inputs": {"task": task[:6000], "chat_id": str(chat_id)}}, timeout=30)
+    if r.status_code >= 300:
+        return f"Vazifani ishga tushirib bo'lmadi: HTTP {r.status_code} {r.text[:200]}"
+    return "Qabul qilindi. Claude agenti ishni boshladi, natijani shu yerga yuboraman."
+
+
+def handle_owner(tg: Telegram, m: dict, state: dict) -> dict:
+    text = m["text"].strip()
+    low = text.lower()
+    entry = {"category": "egasi", "reply": "", "notify": False, "note": "", "blocked": ""}
+    if low.startswith("/qoida"):
+        rule = text[len("/qoida"):].strip()
+        if rule:
+            brain.add_rule(rule)
+            entry["reply"] = f"Qoida saqlandi: {rule}"
+        else:
+            entry["reply"] = "Yozing: /qoida <yangi qoida>"
+    elif low.startswith("/holat"):
+        entry["reply"] = digest.status_text(state)
+    elif low.startswith("/xulosa"):
+        entry["reply"] = digest.build(hours=24)
+    elif low.startswith("/vazifa"):
+        entry["reply"] = dispatch_task(text[len("/vazifa"):].strip(), m["ref"]["chat_id"])
+        entry["category"] = "vazifa"
+    elif low.startswith("/start") or low.startswith("/yordam"):
+        entry["reply"] = ("Buyruqlar:\n/vazifa <ish> — Claude agentiga topshiriq\n/qoida <matn> — miyaga yangi qoida\n"
+                          "/holat — tizim holati\n/xulosa — oxirgi 24 soat xulosasi\n"
+                          "Oddiy yozsangiz ham bo'ladi: o'zim ish yoki savolligini ajrataman.")
+    else:
+        d = brain.owner_decide(text)
+        if d.get("task"):
+            entry["reply"] = dispatch_task(d.get("task_text") or text, m["ref"]["chat_id"])
+            entry["category"] = "vazifa"
+        else:
+            entry["reply"] = str(d.get("reply") or "Tushundim.")[:3500]
+    tg.reply(m, entry["reply"])
+    return entry
+
+
+def collect(sources: list, state: dict, problems: list) -> list[dict]:
+    msgs = []
+    for name, src in sources:
+        try:
+            got = src.collect(state)
+            log.info("%s: %d ta yangi xabar", name, len(got))
+            msgs += [(src, m) for m in got]
+        except Exception as e:  # noqa: BLE001
+            log.error("%s: %s", name, e)
+            problems.append(f"{name}: {e}"[:300])
+    return msgs
+
+
+def run() -> int:
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+    cfg = load_config()
+    lim = cfg["limits"]
+    state = store.load_state()
+    problems: list[str] = []
+
+    tg = Telegram(cfg["telegram"])
+    sources = [("telegram", tg)] if tg.enabled else []
+    for acc in cfg["youtube"]:
+        yt = YouTube(acc)
+        if yt.enabled:
+            sources.append((f"youtube/{acc['name']}", yt))
+    for acc in cfg["instagram"]:
+        ig = Instagram(acc, lim["media_to_scan"])
+        if ig.enabled:
+            sources.append((f"instagram/{acc['name']}", ig))
+    if not sources:
+        log.error("Hech bir manbaning kaliti yo'q (README: Secrets).")
+        return 1
+
+    collected = collect(sources, state, problems)
+    src_by = {name.split("/")[0] + "/" + getattr(src, "acc", getattr(src, "cfg", {})).get("name", ""): src
+              for name, src in sources}
+    keys = {m["key"] for _, m in collected}
+    for m in state.pop("pending", []):  # oldin modellar ishlamagani uchun qolib ketgan Telegram xabarlari
+        src = src_by.get(f"telegram/{m['account']}")
+        if src and m["key"] not in keys:
+            collected.append((src, m))
+    pairs = [(s, m) for s, m in collected if not store.seen(state, m["key"])]
+    log_entries = []
+
+    for src, m in [(s, m) for s, m in pairs if m.get("is_owner")]:
+        try:
+            res = handle_owner(tg, m, state)
+        except Exception as e:  # noqa: BLE001
+            res = {"category": "egasi", "reply": "", "notify": False, "note": f"xato: {e}"[:200], "blocked": ""}
+            problems.append(f"egasi buyrug'i: {e}"[:300])
+            try:
+                tg.reply(m, "Hozir javob bera olmadim (modellar band). Birozdan keyin qayta yozing.")
+            except Exception:  # noqa: BLE001
+                pass
+        store.mark_seen(state, m["key"])
+        log_entries.append(_log(m, res, sent=bool(res["reply"])))
+
+    others = [(s, m) for s, m in pairs if not m.get("is_owner")]
+    day_ago = store.now() - timedelta(days=1)
+    per_author = Counter(e.get("author_id") for e in store.read_log(day_ago) if e.get("sent"))
+    sent_total, to_notify = 0, []
+
+    for i in range(0, len(others), lim["batch_size"]):
+        batch = others[i:i + lim["batch_size"]]
+        try:
+            decisions = brain.decide([m for _, m in batch])
+        except Exception as e:  # noqa: BLE001
+            problems.append(f"modellar javob bermadi: {e}"[:300])
+            # YouTube/Instagram xabarlari keyingi safar qayta o'qiladi; Telegram'nikini saqlab qo'yamiz
+            pend = state.setdefault("pending", [])
+            pend += [m for _, m in batch if m["source"] == "telegram"]
+            state["pending"] = pend[-200:]
+            continue
+        for src, m in batch:
+            res = brain.guard(m, decisions.get(m["key"], {}))
+            sent = False
+            if res["reply"]:
+                if sent_total >= lim["max_replies_per_run"]:
+                    res["blocked"] = "bu ishga tushishdagi javob limiti"
+                elif per_author[m["author_id"]] >= lim["max_replies_per_author_per_day"]:
+                    res["blocked"] = "bu odamga bugungi javob limiti"
+                else:
+                    try:
+                        src.reply(m, res["reply"])
+                        sent = True
+                        sent_total += 1
+                        per_author[m["author_id"]] += 1
+                    except Exception as e:  # noqa: BLE001
+                        res["blocked"] = f"yuborilmadi: {e}"[:200]
+                        problems.append(f"{m['source']}/{m['account']} javob: {e}"[:300])
+            if res["notify"]:
+                to_notify.append((m, res))
+            store.mark_seen(state, m["key"])
+            log_entries.append(_log(m, res, sent))
+
+    if to_notify and tg.enabled:
+        lines = ["Ko'rib chiqing:"]
+        for m, res in to_notify[:20]:
+            lines.append(f"\n• [{m['source']}/{m['account']}] {m['author']}: {m['text'][:300]}\n  → {res['note'] or res['category']}"
+                         + (f" (javob berildi: {res['reply'][:150]})" if res["reply"] and not res["blocked"] else ""))
+        _safe_notify(tg, "\n".join(lines))
+
+    new_problems = sorted(set(problems))
+    if new_problems and new_problems != state.get("last_problems") and tg.enabled:
+        _safe_notify(tg, "Inbox agentida muammo:\n" + "\n".join(f"• {p}" for p in new_problems))
+    state["last_problems"] = new_problems
+    state["last_run"] = store.iso()
+
+    store.append_log(log_entries)
+    store.prune_log(lim["log_keep_days"])
+    store.prune_seen(state, lim["log_keep_days"])
+    store.save_state(state)
+    log.info("Tayyor: %d xabar, %d javob, %d egasiga", len(pairs), sent_total, len(to_notify))
+    return 0
+
+
+def _log(m: dict, res: dict, sent: bool) -> dict:
+    return {"ts": store.iso(), "source": m["source"], "account": m["account"], "author": m["author"],
+            "author_id": m["author_id"], "text": m["text"][:500], "category": res["category"],
+            "reply": res["reply"], "sent": sent, "notify": res["notify"], "note": res["note"],
+            "blocked": res["blocked"]}
+
+
+def _safe_notify(tg: Telegram, text: str) -> None:
+    try:
+        tg.notify_owner(text)
+    except Exception as e:  # noqa: BLE001
+        log.error("Egasiga xabar yuborilmadi: %s", e)
+
+
+if __name__ == "__main__":
+    sys.exit(run())

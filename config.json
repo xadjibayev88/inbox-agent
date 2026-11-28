@@ -1,0 +1,30 @@
+{
+  "_izoh": "Akkauntlar ro'yxati. Kalit (token) GitHub Secrets'da, bu yerda faqat o'zgaruvchi nomi. 'trading': true bo'lsa moliyaviy maslahat qat'iy taqiqlanadi.",
+  "telegram": {
+    "token_env": "INBOX_BOT_TOKEN",
+    "owner_env": "TELEGRAM_OWNER_ID",
+    "name": "Telegram bot",
+    "trading": false,
+    "reply_in_groups": "only_when_relevant"
+  },
+  "youtube": [
+    {"name": "Bilarmidingiz", "topic": "qiziqarli faktlar", "trading": false,
+     "client_id_env": "YT_CLIENT_ID", "client_secret_env": "YT_CLIENT_SECRET", "refresh_env": "YT_REFRESH_TOKEN",
+     "channel_id": ""},
+    {"name": "apex_wealths", "topic": "motivatsiya, biznes, tarix", "trading": false,
+     "client_id_env": "YT_CLIENT_ID_APEX", "client_secret_env": "YT_CLIENT_SECRET_APEX", "refresh_env": "YT_REFRESH_TOKEN_APEX",
+     "channel_id": ""}
+  ],
+  "instagram": [
+    {"name": "h6yotiy", "topic": "hikmatli so'zlar statuslari", "trading": false, "token_env": "IG_TOKEN_H6YOTIY"},
+    {"name": "apex_wealths", "topic": "motivatsiya, biznes, tarix", "trading": false, "token_env": "IG_TOKEN_APEXWEALTHS"},
+    {"name": "apextrader_uz", "topic": "trading yangiliklari, Forex maktabi", "trading": true, "token_env": "IG_TOKEN_APEXTRADER"}
+  ],
+  "limits": {
+    "max_replies_per_run": 40,
+    "max_replies_per_author_per_day": 3,
+    "batch_size": 20,
+    "log_keep_days": 30,
+    "media_to_scan": 8
+  }
+}

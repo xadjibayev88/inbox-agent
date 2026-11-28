@@ -1,0 +1,58 @@
+name: Inbox (xabarlar)
+
+# Har 15 daqiqada: Telegram, YouTube va Instagram'dagi yangi xabarlarni o'qiydi va javob beradi.
+on:
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: inbox
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  actions: write   # egasining /vazifa buyrug'i task.yml ni ishga tushiradi
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q -r requirements.txt
+      - name: Xabarlarni qayta ishlash
+        run: python -m inbox.main
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          INBOX_BOT_TOKEN: ${{ secrets.INBOX_BOT_TOKEN }}
+          TELEGRAM_OWNER_ID: ${{ secrets.TELEGRAM_OWNER_ID }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          CEREBRAS_API_KEY: ${{ secrets.CEREBRAS_API_KEY }}
+          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          SAMBANOVA_API_KEY: ${{ secrets.SAMBANOVA_API_KEY }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          YT_CLIENT_ID_APEX: ${{ secrets.YT_CLIENT_ID_APEX }}
+          YT_CLIENT_SECRET_APEX: ${{ secrets.YT_CLIENT_SECRET_APEX }}
+          YT_REFRESH_TOKEN_APEX: ${{ secrets.YT_REFRESH_TOKEN_APEX }}
+          IG_TOKEN_H6YOTIY: ${{ secrets.IG_TOKEN_H6YOTIY }}
+          IG_TOKEN_APEXWEALTHS: ${{ secrets.IG_TOKEN_APEXWEALTHS }}
+          IG_TOKEN_APEXTRADER: ${{ secrets.IG_TOKEN_APEXTRADER }}
+      - name: Holat va jurnalni saqlash
+        if: always()
+        run: |
+          git config user.name "inbox-agent"
+          git config user.email "inbox-agent@users.noreply.github.com"
+          git add brain/
+          git diff --cached --quiet && exit 0
+          git commit -q -m "inbox: holat [skip ci]"
+          for i in 1 2 3 4; do git pull -q --rebase && git push -q && exit 0; sleep $((i*5)); done
+          exit 1

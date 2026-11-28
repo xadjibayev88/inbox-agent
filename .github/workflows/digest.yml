@@ -1,0 +1,25 @@
+name: Kunlik xulosa
+
+# Har kuni 21:13 (Toshkent) egasiga Telegram'da oxirgi 24 soat xulosasi.
+on:
+  schedule:
+    - cron: "13 16 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q -r requirements.txt
+      - run: python -m inbox.digest
+        env:
+          INBOX_BOT_TOKEN: ${{ secrets.INBOX_BOT_TOKEN }}
+          TELEGRAM_OWNER_ID: ${{ secrets.TELEGRAM_OWNER_ID }}
