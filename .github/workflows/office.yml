@@ -191,6 +191,7 @@ jobs:
         continue-on-error: true
 
       - name: 🎬 2-menejer — video
+        continue-on-error: true
         uses: anthropics/claude-code-action@v1
         with:
           claude_code_oauth_token: ${{ env.CLEAN_OAUTH }}
@@ -259,6 +260,7 @@ jobs:
 
       - name: ✍️ 1-menejer — kanallar navbati
         if: env.HAS_PAT == 'true'
+        continue-on-error: true
         uses: anthropics/claude-code-action@v1
         with:
           claude_code_oauth_token: ${{ env.CLEAN_OAUTH }}
@@ -275,6 +277,7 @@ jobs:
           claude_args: "--max-turns 60 --allowedTools ${{ env.CLAUDE_TOOLS_READ }},WebSearch,WebFetch,Bash(date:*),Bash(ls:*),Bash(python3:*)"
 
       - name: 📤 3-menejer — texnik nazorat
+        continue-on-error: true  # yiqilsa ham kanallar ishi saqlanadi
         uses: anthropics/claude-code-action@v1
         with:
           claude_code_oauth_token: ${{ env.CLEAN_OAUTH }}
@@ -288,7 +291,7 @@ jobs:
           claude_args: "--max-turns 40 --allowedTools ${{ env.CLAUDE_TOOLS_READ }},Bash(ls:*),Bash(cat:*),Bash(python3:*),WebFetch"
 
       - name: O'zgarishlarni repolarga yozish
-        if: env.HAS_PAT == 'true'
+        if: always() && env.HAS_PAT == 'true'
         run: |
           for r in shorts-agent status-agent Apex_Agent_Gemini; do
             cd "repos/$r"
