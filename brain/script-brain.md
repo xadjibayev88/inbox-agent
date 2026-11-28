@@ -25,3 +25,4 @@ Har ssenariydan oldin o'qiladi. Har ssenariy tugagach «Darslar» bo'limiga 1–
 - 20261128: Ilovada yo'q harakatni (masalan «buyurtma») skit hazili sifatida ishlatsang, brief'da «hazil» deb belgila — funksiya va'dasi bo'lib qolmasin.
 - 20261129: 20261129: job.json g'oyasidagi koreyscha so'z ham kurs ma'lumotida bormi — boshliq bosqichida tekshirilsin (bu safar «그래» yo'q edi, almashtirildi).
 - 20261129: 20261129: Super-only funksiya (Hori suhbati) ko'rsatilganda ekranda «Super» belgisi turishi shart — bepul deb tushunilmasin.
+- 20261129: 20261129: «N bosqich» formatida har bosqichni 2.5 s dan oshirma — 5 bosqich + hook + logo 20 s ga sig'ishi uchun kulminatsiya alohida qisqa sahna bo'lsin.
