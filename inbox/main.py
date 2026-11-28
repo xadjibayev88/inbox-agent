@@ -196,6 +196,8 @@ def run() -> int:
             log_entries.append(_log(m, res, sent))
 
     post_notes = posts.send_due(state, posts.Channel(cfg.get("posts", {})))
+    for n in post_notes:
+        log.info("post: %s", n.split(":")[0])  # faqat holat, matnsiz (public log)
     if post_notes and tg.enabled:
         _safe_notify(tg, "\n".join(post_notes))
 
