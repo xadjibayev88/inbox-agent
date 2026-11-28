@@ -63,7 +63,7 @@ jobs:
           # MIRAI_API_KEY bo'lsa Claude obuna limiti emas, Mirai kvotasi ishlatiladi
           m=$(printf '%s' "$MIRAI" | tr -d '[:space:]')
           if [ -n "$m" ]; then echo "::add-mask::$m"; { echo "MIRAI_KEY=$m"; echo "ANTHROPIC_BASE_URL=https://api.miraiapi.com"
-            for v in OPUS SONNET HAIKU; do echo "ANTHROPIC_DEFAULT_${v}_MODEL=claude-sonnet-5.5"; done; } >> "$GITHUB_ENV"; fi
+            for v in OPUS SONNET HAIKU; do echo "ANTHROPIC_DEFAULT_${v}_MODEL=claude-opus-5.5"; done; } >> "$GITHUB_ENV"; fi
       - name: 🔧 Tuzatuvchi
         if: steps.limit.outputs.count < 2
         continue-on-error: true
@@ -71,6 +71,8 @@ jobs:
         with:
           claude_code_oauth_token: ${{ env.MIRAI_KEY == '' && env.CLEAN_OAUTH || '' }}
           anthropic_api_key: ${{ env.MIRAI_KEY }}
+          plugin_marketplaces: https://github.com/DietrichGebert/ponytail.git
+          plugins: ponytail@ponytail
           github_token: ${{ secrets.GITHUB_TOKEN }}
           allowed_bots: "github-actions,github-actions[bot]"
           prompt: |

@@ -36,7 +36,7 @@ jobs:
         run: |
           m=$(printf '%s' "$MIRAI" | tr -d '[:space:]')
           if [ -n "$m" ]; then echo "::add-mask::$m"; { echo "MIRAI_KEY=$m"; echo "ANTHROPIC_BASE_URL=https://api.miraiapi.com"
-            for v in OPUS SONNET HAIKU; do echo "ANTHROPIC_DEFAULT_${v}_MODEL=claude-sonnet-5.5"; done; } >> "$GITHUB_ENV"; fi
+            for v in OPUS SONNET HAIKU; do echo "ANTHROPIC_DEFAULT_${v}_MODEL=claude-opus-5.5"; done; } >> "$GITHUB_ENV"; fi
           t=$(printf '%s' "$RAW" | tr -d '[:space:]')
           [ -n "$t" ] || { echo "CLAUDE_CODE_OAUTH_TOKEN secret yo'q"; exit 0; }
           echo "::add-mask::$t"
@@ -45,6 +45,8 @@ jobs:
         with:
           claude_code_oauth_token: ${{ env.MIRAI_KEY == '' && env.CLEAN_OAUTH || '' }}
           anthropic_api_key: ${{ env.MIRAI_KEY }}
+          plugin_marketplaces: https://github.com/DietrichGebert/ponytail.git
+          plugins: ponytail@ponytail
           github_token: ${{ secrets.GITHUB_TOKEN }}
           # inbox.yml (github-actions bot) ishga tushiradi; topshiriq faqat egasining Telegram ID'sidan qabul qilinadi
           allowed_bots: "github-actions,github-actions[bot]"

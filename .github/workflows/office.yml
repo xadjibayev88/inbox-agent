@@ -62,7 +62,7 @@ jobs:
           # MIRAI_API_KEY bo'lsa Claude obuna limiti emas, Mirai kvotasi ishlatiladi
           m=$(printf '%s' "$MIRAI" | tr -d '[:space:]')
           if [ -n "$m" ]; then echo "::add-mask::$m"; { echo "MIRAI_KEY=$m"; echo "ANTHROPIC_BASE_URL=https://api.miraiapi.com"
-            for v in OPUS SONNET HAIKU; do echo "ANTHROPIC_DEFAULT_${v}_MODEL=claude-sonnet-5.5"; done; } >> "$GITHUB_ENV"; fi
+            for v in OPUS SONNET HAIKU; do echo "ANTHROPIC_DEFAULT_${v}_MODEL=claude-opus-5.5"; done; } >> "$GITHUB_ENV"; fi
       - name: Sana (Toshkent)
         run: |
           echo "TODAY=$(TZ=Asia/Tashkent date +%F)" >> "$GITHUB_ENV"
@@ -93,6 +93,8 @@ jobs:
         with:
           claude_code_oauth_token: ${{ env.MIRAI_KEY == '' && env.CLEAN_OAUTH || '' }}
           anthropic_api_key: ${{ env.MIRAI_KEY }}
+          plugin_marketplaces: https://github.com/DietrichGebert/ponytail.git
+          plugins: ponytail@ponytail
           github_token: ${{ secrets.GITHUB_TOKEN }}
           prompt: |
             Sen ofisning 3-menejerisan (nashr va tahlil). Egasidan hech narsa so'rama.
@@ -112,6 +114,8 @@ jobs:
         with:
           claude_code_oauth_token: ${{ env.MIRAI_KEY == '' && env.CLEAN_OAUTH || '' }}
           anthropic_api_key: ${{ env.MIRAI_KEY }}
+          plugin_marketplaces: https://github.com/DietrichGebert/ponytail.git
+          plugins: ponytail@ponytail
           github_token: ${{ secrets.GITHUB_TOKEN }}
           prompt: |
             Sen ofis boshlig'isan. Egasidan hech narsa so'rama — o'zing qaror qil.
@@ -182,13 +186,15 @@ jobs:
           # MIRAI_API_KEY bo'lsa Claude obuna limiti emas, Mirai kvotasi ishlatiladi
           m=$(printf '%s' "$MIRAI" | tr -d '[:space:]')
           if [ -n "$m" ]; then echo "::add-mask::$m"; { echo "MIRAI_KEY=$m"; echo "ANTHROPIC_BASE_URL=https://api.miraiapi.com"
-            for v in OPUS SONNET HAIKU; do echo "ANTHROPIC_DEFAULT_${v}_MODEL=claude-sonnet-5.5"; done; } >> "$GITHUB_ENV"; fi
+            for v in OPUS SONNET HAIKU; do echo "ANTHROPIC_DEFAULT_${v}_MODEL=claude-opus-5.5"; done; } >> "$GITHUB_ENV"; fi
 
       - name: ✍️ 1-menejer — ssenariy
         uses: anthropics/claude-code-action@v1
         with:
           claude_code_oauth_token: ${{ env.MIRAI_KEY == '' && env.CLEAN_OAUTH || '' }}
           anthropic_api_key: ${{ env.MIRAI_KEY }}
+          plugin_marketplaces: https://github.com/DietrichGebert/ponytail.git
+          plugins: ponytail@ponytail
           github_token: ${{ secrets.GITHUB_TOKEN }}
           prompt: |
             Sen ofisning 1-menejerisan (kontent). office/prompts/kontent.md dagi tartibni bajar: <JOB> = office/jobs/${{ matrix.id }}, <ID> = ${{ matrix.id }}.
@@ -203,6 +209,8 @@ jobs:
         with:
           claude_code_oauth_token: ${{ env.MIRAI_KEY == '' && env.CLEAN_OAUTH || '' }}
           anthropic_api_key: ${{ env.MIRAI_KEY }}
+          plugin_marketplaces: https://github.com/DietrichGebert/ponytail.git
+          plugins: ponytail@ponytail
           github_token: ${{ secrets.GITHUB_TOKEN }}
           prompt: |
             Sen ofisning 2-menejerisan (video). office/prompts/video.md dagi tartibni bajar: <JOB> = office/jobs/${{ matrix.id }}, <ID> = ${{ matrix.id }}.
@@ -261,7 +269,7 @@ jobs:
           # MIRAI_API_KEY bo'lsa Claude obuna limiti emas, Mirai kvotasi ishlatiladi
           m=$(printf '%s' "$MIRAI" | tr -d '[:space:]')
           if [ -n "$m" ]; then echo "::add-mask::$m"; { echo "MIRAI_KEY=$m"; echo "ANTHROPIC_BASE_URL=https://api.miraiapi.com"
-            for v in OPUS SONNET HAIKU; do echo "ANTHROPIC_DEFAULT_${v}_MODEL=claude-sonnet-5.5"; done; } >> "$GITHUB_ENV"; fi
+            for v in OPUS SONNET HAIKU; do echo "ANTHROPIC_DEFAULT_${v}_MODEL=claude-opus-5.5"; done; } >> "$GITHUB_ENV"; fi
 
       - name: ✍️ 1-menejer — kanallar navbati
         if: env.HAS_PAT == 'true'
@@ -270,6 +278,8 @@ jobs:
         with:
           claude_code_oauth_token: ${{ env.MIRAI_KEY == '' && env.CLEAN_OAUTH || '' }}
           anthropic_api_key: ${{ env.MIRAI_KEY }}
+          plugin_marketplaces: https://github.com/DietrichGebert/ponytail.git
+          plugins: ponytail@ponytail
           github_token: ${{ secrets.GITHUB_TOKEN }}
           prompt: |
             Sen ofisning 1-menejerisan (kontent). office/prompts/kanallar.md dagi tartibni bajar.
@@ -281,6 +291,8 @@ jobs:
         with:
           claude_code_oauth_token: ${{ env.MIRAI_KEY == '' && env.CLEAN_OAUTH || '' }}
           anthropic_api_key: ${{ env.MIRAI_KEY }}
+          plugin_marketplaces: https://github.com/DietrichGebert/ponytail.git
+          plugins: ponytail@ponytail
           github_token: ${{ secrets.GITHUB_TOKEN }}
           prompt: |
             Sen ofisning 3-menejerisan. Egasidan hech narsa so'rama.
