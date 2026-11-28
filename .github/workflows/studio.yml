@@ -1,0 +1,152 @@
+name: Studiya (ssenariy va video)
+
+# Doimiy ishlaydi: ssenariy xonasi zaxirada 6 ta tayyor ssenariy saqlaydi, video xonasi navbatdagisini
+# videoga aylantirib egasiga yuboradi (kuniga ko'pi bilan 4 ta studiya videosi). Ishga tushadi:
+# kuniga 4 marta (alohida qatorlar, :00 dan uzoq), har tadqiqotdan keyin va qo'lda.
+on:
+  schedule:
+    - cron: "17 4 * * *"
+    - cron: "43 7 * * *"
+    - cron: "29 10 * * *"
+    - cron: "51 13 * * *"
+  workflow_run:
+    workflows: ["Tadqiqot bo'limi"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      only_scripts:
+        description: "Faqat ssenariy xonasi (video yasamaslik)"
+        type: boolean
+        default: false
+
+concurrency:
+  group: studio
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  id-token: write
+
+env:
+  INBOX_BOT_TOKEN: ${{ secrets.INBOX_BOT_TOKEN }}
+  TELEGRAM_OWNER_ID: ${{ secrets.TELEGRAM_OWNER_ID }}
+  CLAUDE_CODE_DISABLE_BACKGROUND_TASKS: "1"
+  CLAUDE_TOOLS: "Read,Write,Edit,Glob,Grep,Task,Agent"
+  BACKLOG_TARGET: "6"
+  DAILY_VIDEO_LIMIT: "4"
+
+jobs:
+  studio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - uses: actions/checkout@v4
+        with: { repository: xadjibayev88/Salut, path: apps/Salut, fetch-depth: 1 }
+      - uses: actions/checkout@v4
+        with: { repository: xadjibayev88/gotopic, ref: ccr-fc013c7c-skmvcg, path: apps/gotopic, fetch-depth: 1 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "20" }
+      - name: Holat
+        id: st
+        run: |
+          pip install -q -r requirements.txt
+          echo "backlog=$(ls -d office/backlog/*/ 2>/dev/null | wc -l)" >> "$GITHUB_OUTPUT"
+          echo "today=$(ls office/ready/$(TZ=Asia/Tashkent date +%Y%m%d)-s*.json 2>/dev/null | wc -l)" >> "$GITHUB_OUTPUT"
+          echo "NOW_TASHKENT=$(TZ=Asia/Tashkent date '+%F %H:%M')" >> "$GITHUB_ENV"
+          echo "STAMP=$(TZ=Asia/Tashkent date +%Y%m%d)-s$(TZ=Asia/Tashkent date +%H%M)" >> "$GITHUB_ENV"
+      - name: Tokenni tozalash
+        env: { RAW: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}" }
+        run: |
+          t=$(printf '%s' "$RAW" | tr -d '[:space:]'); echo "::add-mask::$t"; echo "CLEAN_OAUTH=$t" >> "$GITHUB_ENV"
+
+      - name: ✍️ Ssenariy xonasi — zaxirani to'ldirish
+        if: steps.st.outputs.backlog < 6
+        continue-on-error: true
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ env.CLEAN_OAUTH }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          allowed_bots: "github-actions,github-actions[bot]"
+          prompt: |
+            Sen ofisning 1-menejerisan — bugun ssenariy xonasini boshqarasan. Egasidan hech narsa so'rama.
+            Hozir (Toshkent): ${{ env.NOW_TASHKENT }}. Zaxirada ${{ steps.st.outputs.backlog }} ta ssenariy bor, maqsad ${{ env.BACKLOG_TARGET }} ta.
+            O'qi: office/ORG.md, brain/memory.md, brain/learnings.md, brain/trends.md, brain/hooks.md, brain/prompts.md, brain/script-brain.md,
+            office/plan.json va office/backlog/*/job.json, office/jobs/*/job.json (takrorlamaslik uchun), apps/*/brand.md.
+            Ko'pi bilan 2 ta yangi ssenariy yarat (ilovalar navbatma-navbat: Voilà va Go Topic, har biri boshqa funksiya va boshqa format).
+            Har biri uchun papka office/backlog/${{ env.STAMP }}-<app>-<n>/ (app: voila yoki gotopic, n: 1 yoki 2) va unda job.json:
+            {"id": "<papka nomi>", "app": "voila|gotopic", "idea": "...", "feature": "...", "source": "trend: ... | prompt: ... | reference: ref-N",
+             "techniques": ["MOTION.md dan ≥3"], "duration": 15–25, "publish_at": "YYYY-MM-DD HH:MM (keyingi bo'sh 12:30 yoki 20:00)", "platforms": []}
+            Keyin har biri uchun office/prompts/kontent.md tartibini bajar (<JOB> = o'sha papka).
+          claude_args: "--max-turns 70 --allowedTools ${{ env.CLAUDE_TOOLS }},Bash(ls:*),Bash(date:*)"
+      - name: Ssenariylarni saqlash
+        if: always()
+        run: |
+          git config user.name "ofis-studiya"; git config user.email "inbox-agent@users.noreply.github.com"
+          python3 - <<'PY'
+          import json, glob, os, shutil
+          for d in glob.glob("office/backlog/*/"):
+              ok = all(os.path.exists(d + f) for f in ("job.json", "brief.md", "caption.txt"))
+              if not ok:
+                  print("to'liq emas, olib tashlandi:", d); shutil.rmtree(d)
+          PY
+          git add -A office/backlog
+          git diff --cached --quiet || git commit -q -m "studiya: yangi ssenariylar [skip ci]"
+          for i in 1 2 3 4; do git pull -q --rebase && git push -q && break; sleep $((i*5)); done
+          n=$(ls -d office/backlog/*/ 2>/dev/null | wc -l)
+          echo "BACKLOG_NOW=$n" >> "$GITHUB_ENV"
+          next=$(ls -d office/backlog/*/ 2>/dev/null | head -1 | xargs -r basename)
+          echo "NEXT_ID=$next" >> "$GITHUB_ENV"
+
+      - name: Video navbatini olish
+        id: take
+        if: ${{ !inputs.only_scripts && env.NEXT_ID != '' && steps.st.outputs.today < 4 }}
+        run: |
+          git mv "office/backlog/$NEXT_ID" "office/jobs/$NEXT_ID"
+          git commit -q -m "studiya: $NEXT_ID video xonasiga [skip ci]"
+          for i in 1 2 3 4; do git pull -q --rebase && git push -q && break; sleep $((i*5)); done
+          npm i --no-save --silent playwright@1.49.1 && npx playwright install --with-deps chromium >/dev/null
+          command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+          echo "id=$NEXT_ID" >> "$GITHUB_OUTPUT"
+          python3 office/tools.py say video "Studiya: «$(python3 -c "import json;print(json.load(open('office/jobs/$NEXT_ID/job.json'))['idea'][:160])")» videosini boshladim."
+      - name: 🎬 Video xonasi
+        if: steps.take.outputs.id != ''
+        continue-on-error: true
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ env.CLEAN_OAUTH }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          allowed_bots: "github-actions,github-actions[bot]"
+          prompt: |
+            Sen ofisning 2-menejerisan (video). office/prompts/video.md dagi tartibni bajar:
+            <JOB> = office/jobs/${{ steps.take.outputs.id }}, <ID> = ${{ steps.take.outputs.id }}.
+          claude_args: "--max-turns 100 --allowedTools ${{ env.CLAUDE_TOOLS }},Bash(bash office/build.sh:*),Bash(node:*),Bash(python3:*),Bash(ls:*),Bash(ffprobe:*)"
+      - name: Videoni joylash va egasiga yuborish
+        if: steps.take.outputs.id != ''
+        env: { GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: |
+          id=${{ steps.take.outputs.id }}; d=office/jobs/$id
+          python3 office/tools.py say video "$d/report-video.md" || true
+          git config user.name "ofis-studiya"; git config user.email "inbox-agent@users.noreply.github.com"
+          git add "$d"/*.md "$d"/*.txt "$d"/*.json "$d"/scene.html "$d"/sheet.jpg 2>/dev/null || true
+          git diff --cached --quiet || git commit -q -m "studiya: $id ish fayllari [skip ci]"
+          for i in 1 2 3 4; do git pull -q --rebase && git push -q && break; sleep $((i*5)); done
+          if [ ! -f "$d/video.mp4" ]; then
+            python3 office/tools.py say ofis "Studiya: $id videosi tayyor bo'lmadi, tuzatuvchi ko'rib chiqadi."
+            exit 1
+          fi
+          mkdir -p out && cp "$d/video.mp4" "out/$id.mp4"
+          bash office/media_publish.sh out
+      - name: Darslarni miyaga qo'shish
+        if: always()
+        run: |
+          git pull -q --rebase || true
+          python3 office/lessons.py
+          git config user.name "ofis-miya"; git config user.email "inbox-agent@users.noreply.github.com"
+          git add -A brain office/jobs
+          git diff --cached --quiet || git commit -q -m "miya: yangi darslar [skip ci]"
+          for i in 1 2 3 4; do git pull -q --rebase && git push -q && break; sleep $((i*5)); done

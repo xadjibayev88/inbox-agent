@@ -9,5 +9,6 @@ Egasi o'zbekcha yozadi; javoblar o'zbekcha (lotin). Bu repo egasining barcha akk
 
 ## Video ofisi
 Tuzilma va qoidalar: `office/ORG.md`. Miya: `brain/memory.md` (Claude memory'dan), `brain/learnings.md` (3-menejer yozadi).
-Ishchilar: `.claude/agents/` (ssenariychi, motion-dizayner, sifat-nazoratchi, analitik). Render: `bash office/build.sh <id> preview|final`.
+Ishchilar: `.claude/agents/` (20 ta). Miyalar: `brain/script-brain.md`, `brain/video-brain.md`, `brain/hooks.md`, `brain/trends.md`, `brain/prompts.md`.
+Tartiblar: `office/prompts/*.md`. Motion vositalari: `office/lib/motion.js`. Render: `bash office/build.sh <id> preview|final`.
 Ofis egasidan hech narsa so'ramaydi; noaniq joyda xavfsiz variantni tanlab, hisobotda aytadi.

@@ -6,6 +6,7 @@ python3 office/tools.py check-plan              — plan.json to'g'riligini teks
 python3 office/tools.py say <rol> <fayl|matn>   — egasiga Telegram hisobot (rol belgisi bilan)
 python3 office/tools.py video <fayl> <izoh>     — egasiga videoni yuboradi (oldindan ko'rish)
 python3 office/tools.py ready <id> <url> [zaxira_url] — office/ready/<id>.json (3-menejer navbati)
+python3 office/tools.py when <id>               — tavsiya qilingan joylash vaqti
 """
 import json
 import os
@@ -30,6 +31,9 @@ def plan() -> dict:
 
 
 def job_of(jid: str) -> dict:
+    jf = OFFICE / "jobs" / jid / "job.json"
+    if jf.exists():  # studiya joblari rejada yo'q — o'z job.json idan
+        return json.loads(jf.read_text(encoding="utf-8"))
     for j in plan()["jobs"]:
         if j["id"] == jid:
             return j
@@ -89,7 +93,13 @@ def video(path: str, caption: str) -> None:
 def ready(jid: str, url: str, url_alt: str = "") -> None:
     j = job_of(jid)
     d = OFFICE / "jobs" / jid
-    local = datetime.strptime(j["publish_at"], "%Y-%m-%d %H:%M").replace(tzinfo=TZ)
+    try:
+        local = datetime.strptime(str(j.get("publish_at", ""))[:16], "%Y-%m-%d %H:%M").replace(tzinfo=TZ)
+    except ValueError:  # noto'g'ri shakl — eng yaqin 20:00 (Toshkent)
+        now = datetime.now(TZ)
+        local = now.replace(hour=20, minute=0, second=0, microsecond=0)
+        if local <= now:
+            local += timedelta(days=1)
     item = {"id": jid, "app": j["app"], "idea": j["idea"], "url": url, "url_alt": url_alt,
             "caption": (d / "caption.txt").read_text(encoding="utf-8").strip() if (d / "caption.txt").exists() else "",
             "title": (d / "title.txt").read_text(encoding="utf-8").strip() if (d / "title.txt").exists() else j["idea"],
@@ -114,6 +124,8 @@ def main() -> None:
         say(a[0], a[1])
     elif cmd == "video":
         video(a[0], a[1])
+    elif cmd == "when":
+        print(job_of(a[0]).get("publish_at", "—"))
     elif cmd == "ready":
         ready(*a[:3])
     else:

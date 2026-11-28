@@ -179,14 +179,8 @@ jobs:
           claude_code_oauth_token: ${{ env.CLEAN_OAUTH }}
           github_token: ${{ secrets.GITHUB_TOKEN }}
           prompt: |
-            Sen ofisning 1-menejerisan (kontent). Egasidan hech narsa so'rama.
-            MUHIM: ishchini (Agent/Task) har doim run_in_background: false bilan chaqir va natijasini kutib ol. Turn'ni ishchi tugamaguncha va kerakli fayllar diskda paydo bo'lmaguncha tugatma. Ishchi natija bermasa yoki fayl yozmasa — uning .claude/agents/<nom>.md dagi ko'rsatmasi bo'yicha ishni o'zing bajar.
-            Topshiriq: office/jobs/${{ matrix.id }}/job.json (boshliq yozgan). Ilova repo: apps/Salut (voila) yoki apps/gotopic (gotopic).
-            `ssenariychi` ishchisiga (Task) topshir: brief.md, caption.txt, title.txt ni office/jobs/${{ matrix.id }}/ ga yozsin.
-            Natijani o'zing tekshir: faktlar brand.md / INSTAGRAM.md ga mos, MOTION.md vaqt qoidalari bajarilgan, kamida 3 usul.
-            Kamchilik bo'lsa — tuzattir. Oxirida office/jobs/${{ matrix.id }}/report-kontent.md ga 2–4 qatorlik o'zbekcha hisobot yoz
-            (g'oya, ilmoq, qaysi prompt/namuna olindi).
-          claude_args: "--max-turns 30 --allowedTools ${{ env.CLAUDE_TOOLS_READ }}"
+            Sen ofisning 1-menejerisan (kontent). office/prompts/kontent.md dagi tartibni bajar: <JOB> = office/jobs/${{ matrix.id }}, <ID> = ${{ matrix.id }}.
+          claude_args: "--max-turns 45 --allowedTools ${{ env.CLAUDE_TOOLS_READ }}"
           show_full_output: ${{ inputs.debug == true }}
       - run: python3 office/tools.py say kontent "office/jobs/${{ matrix.id }}/report-kontent.md"
         continue-on-error: true
@@ -198,15 +192,8 @@ jobs:
           claude_code_oauth_token: ${{ env.CLEAN_OAUTH }}
           github_token: ${{ secrets.GITHUB_TOKEN }}
           prompt: |
-            Sen ofisning 2-menejerisan (video ishlab chiqarish). Egasidan hech narsa so'rama.
-            MUHIM: ishchini (Agent/Task) har doim run_in_background: false bilan chaqir va natijasini kutib ol. Turn'ni ishchi tugamaguncha va kerakli fayllar diskda paydo bo'lmaguncha tugatma. Ishchi natija bermasa yoki fayl yozmasa — uning .claude/agents/<nom>.md dagi ko'rsatmasi bo'yicha ishni o'zing bajar.
-            Topshiriq: office/jobs/${{ matrix.id }}/job.json va brief.md. Ilova repo: apps/Salut (voila) yoki apps/gotopic (gotopic).
-            1) `motion-dizayner` ishchisiga (Task) scene.html va cues.json ni qurdir (.claude/agents/motion-dizayner.md dagi talablar).
-            2) `bash office/build.sh ${{ matrix.id }} preview` → office/jobs/${{ matrix.id }}/sheet.jpg.
-            3) `sifat-nazoratchi` ishchisiga sheet.jpg ni tekshirt. Tuzatish bo'lsa — dizaynerga tuzattirib, 2-qadamni qaytar (ko'pi bilan 3 marta).
-            4) `bash office/build.sh ${{ matrix.id }} final` → video.mp4. Xato bo'lsa — tuzatib qayta urin.
-            Oxirida office/jobs/${{ matrix.id }}/report-video.md ga 2–4 qatorlik o'zbekcha hisobot: qanday sahnalar, qaysi usullar, nechta tuzatish bo'ldi.
-          claude_args: "--max-turns 80 --allowedTools ${{ env.CLAUDE_TOOLS_READ }},Bash(bash office/build.sh:*),Bash(node:*),Bash(python3:*),Bash(ls:*),Bash(ffprobe:*)"
+            Sen ofisning 2-menejerisan (video). office/prompts/video.md dagi tartibni bajar: <JOB> = office/jobs/${{ matrix.id }}, <ID> = ${{ matrix.id }}.
+          claude_args: "--max-turns 100 --allowedTools ${{ env.CLAUDE_TOOLS_READ }},Bash(bash office/build.sh:*),Bash(node:*),Bash(python3:*),Bash(ls:*),Bash(ffprobe:*)"
           show_full_output: ${{ inputs.debug == true }}
       - name: Natijani yig'ish
         if: always()
@@ -216,7 +203,7 @@ jobs:
           [ -f "$d/video.mp4" ] || { python3 office/tools.py say ofis "${{ matrix.id }}: video tayyor bo'lmadi. Log: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"; exit 1; }
           mkdir -p out && cp "$d/video.mp4" "out/${{ matrix.id }}.mp4"
           git config user.name "ofis-menejer"; git config user.email "inbox-agent@users.noreply.github.com"
-          git add "$d"/*.md "$d"/*.txt "$d"/*.json "$d"/scene.html 2>/dev/null || true
+          git add "$d"/*.md "$d"/*.txt "$d"/*.json "$d"/scene.html "$d"/sheet.jpg 2>/dev/null || true
           git diff --cached --quiet || git commit -q -m "ofis: ${{ matrix.id }} ish fayllari [skip ci]"
           for i in 1 2 3 4; do git pull -q --rebase && git push -q && break; sleep $((i*7)); done
       - uses: actions/upload-artifact@v4
@@ -331,36 +318,17 @@ jobs:
       - uses: actions/download-artifact@v4
         with: { path: new, pattern: video-*, merge-multiple: true }
         continue-on-error: true
-      - name: Videolarni ochiq havolaga qo'yish (media branch, oxirgi 7 kun)
+      - name: Videolarni joylash, navbatga qo'yish va egasiga yuborish
         env: { GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
         run: |
-          ls new/*.mp4 >/dev/null 2>&1 || { python3 office/tools.py say ofis "Bugun bitta ham video tayyor bo'lmadi."; exit 0; }
-          repo=${{ github.repository }}
-          rm -rf /tmp/media && mkdir /tmp/media && cd /tmp/media
-          git init -q -b media && git config user.name "ofis-nashr" && git config user.email "inbox-agent@users.noreply.github.com"
-          if git fetch -q --depth 1 "https://x-access-token:$GH_TOKEN@github.com/$repo.git" media 2>/dev/null; then git checkout -q FETCH_HEAD -- . ; fi
-          cutoff=$(date -u -d '7 days ago' +%Y%m%d)
-          for f in *.mp4; do [ -e "$f" ] || continue; d=$(echo "$f" | cut -c1-8); [ "$d" -ge "$cutoff" ] 2>/dev/null || rm -f "$f"; done
-          cp "$GITHUB_WORKSPACE"/new/*.mp4 .
-          git add -A && git commit -q -m "media: oxirgi 7 kun videolari"
-          git push -q -f "https://x-access-token:$GH_TOKEN@github.com/$repo.git" HEAD:media
-          sha=$(git rev-parse HEAD)
-          cd "$GITHUB_WORKSPACE"
-          for f in new/*.mp4; do
-            id=$(basename "$f" .mp4)
-            python3 office/tools.py ready "$id" "https://cdn.jsdelivr.net/gh/$repo@$sha/$id.mp4" \
-              "https://raw.githubusercontent.com/$repo/media/$id.mp4"
-          done
-          git config user.name "ofis-nashr"; git config user.email "inbox-agent@users.noreply.github.com"
-          git add office/ready
-          git commit -q -m "ofis: tayyor videolar navbatga [skip ci]"
-          for i in 1 2 3 4; do git pull -q --rebase && git push -q && break; sleep $((i*5)); done
-      - name: Egasiga oldindan ko'rish
+          ls new/*.mp4 >/dev/null 2>&1 || { python3 office/tools.py say ofis "Bugun bitta ham video tayyor bo'lmadi."; }
+          bash office/media_publish.sh new
+      - name: Darslarni miyaga qo'shish
+        if: always()
         run: |
-          for f in new/*.mp4; do
-            [ -e "$f" ] || continue
-            id=$(basename "$f" .mp4)
-            when=$(python3 -c "import json;print(json.load(open('office/plan.json'))['jobs'][[j['id'] for j in json.load(open('office/plan.json'))['jobs']].index('$id')]['publish_at'])")
-            python3 office/tools.py video "$f" "🎬 $id tayyor. Tavsiya qilingan vaqt: $when (Toshkent). Tavsif keyingi xabarda — nusxalab joylang."
-            python3 office/tools.py say ofis "office/jobs/$id/caption.txt" || true
-          done
+          git pull -q --rebase || true
+          python3 office/lessons.py
+          git config user.name "ofis-miya"; git config user.email "inbox-agent@users.noreply.github.com"
+          git add -A brain office/jobs
+          git diff --cached --quiet || git commit -q -m "miya: yangi darslar [skip ci]"
+          for i in 1 2 3 4; do git pull -q --rebase && git push -q && break; sleep $((i*5)); done

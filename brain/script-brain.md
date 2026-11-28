@@ -1,0 +1,21 @@
+# Ssenariy miyasi (1-menejer jamoasi o'qiydi va to'ldiradi)
+
+Har ssenariydan oldin o'qiladi. Har ssenariy tugagach «Darslar» bo'limiga 1–2 dars qo'shiladi. ≤ 120 qator.
+
+## Tuzilma (ilova reklama videosi, 15–25 s)
+1. **Ilmoq (0–1 s):** katta so'z, bildirishnoma yoki kursor bosishi — tomoshabin «bu menga» deb o'ylasin. Hook bankidan (`brain/hooks.md`) tanla.
+2. **Muammo yoki istak (1–3 s):** bitta qisqa jumla.
+3. **Ilova ichida (3–14 s):** 3–5 sahna, har biri BITTA funksiya, haqiqiy ekran va harakat bilan.
+4. **Isbot (bir sahna):** raqam yoki natija (365 kun seriya, 30 000 so'z, A1→C2) — faqat brand.md dagi haqiqiy raqam.
+5. **Yakun (oxirgi 1–1.5 s):** logo + bitta qator + havola.
+
+## Til
+- Sof o'zbekcha lotin; o' va g' uchun oddiy apostrof. Fransuz/koreys so'zlari urg'u bilan ajratiladi.
+- Sarlavhada undov ketma-ketligi, KATTA harfli so'zlar, raqib nomlari yo'q.
+- Ekrandagi matn ≤ 4 so'z; ovozsiz tushunilsin (Reels ko'pincha ovozsiz ko'riladi).
+
+## Tavsif (Instagram)
+- 1-qator ilmoq (≤ 8 so'z) → 2–4 qator foyda (✅) → chaqiruv «havola profilda» → 6–10 xeshteg (#fransuztili / #koreystili, #tilorganish, #uzbekistan ...).
+
+## Darslar
+- 2026-11-28: egasi eng ko'p ref-14 uslubini (bitta funksiya, 15 s, kuchli ovoz) yoqtirgan — haftada kamida bir marta shu formatda.

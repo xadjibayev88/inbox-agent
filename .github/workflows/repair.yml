@@ -5,7 +5,7 @@ name: Tuzatuvchi (avtomatik ta'mir)
 # vaqtinchalik xato bo'lsa — shunchaki qayta urinadi. Har workflow uchun kuniga ko'pi bilan 2 ta ta'mir.
 on:
   workflow_run:
-    workflows: ["Ofis (video bo'limi)", "Inbox (xabarlar)", "Kunlik xulosa", "Tadqiqot bo'limi"]
+    workflows: ["Ofis (video bo'limi)", "Inbox (xabarlar)", "Kunlik xulosa", "Tadqiqot bo'limi", "Studiya (ssenariy va video)"]
     types: [completed]
 
 concurrency:

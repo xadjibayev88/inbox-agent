@@ -77,3 +77,38 @@ class PlanCheckTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class StudioToolsTest(unittest.TestCase):
+    def test_ready_reads_job_json_and_survives_bad_time(self):
+        tmp = Path(tempfile.mkdtemp())
+        try:
+            (tmp / "jobs" / "20261129-s1017-voila-1").mkdir(parents=True)
+            (tmp / "jobs" / "20261129-s1017-voila-1" / "job.json").write_text(json.dumps(
+                {"id": "20261129-s1017-voila-1", "app": "voila", "idea": "x", "publish_at": "ertaga kechqurun"}))
+            (tmp / "jobs" / "20261129-s1017-voila-1" / "caption.txt").write_text("Tavsif")
+            with mock.patch.object(tools, "OFFICE", tmp):
+                tools.ready("20261129-s1017-voila-1", "https://u")
+            item = json.loads((tmp / "ready" / "20261129-s1017-voila-1.json").read_text())
+            self.assertEqual(item["caption"], "Tavsif")
+            self.assertTrue(item["publish_at"].endswith("15:00:00Z"))  # 20:00 Toshkent
+        finally:
+            shutil.rmtree(tmp)
+
+
+class LessonsTest(unittest.TestCase):
+    def test_merge_dedupes_and_marks(self):
+        import os
+        sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "office"))
+        import lessons
+        tmp = Path(tempfile.mkdtemp()); cwd = os.getcwd()
+        try:
+            (tmp / "brain").mkdir(); (tmp / "office" / "jobs" / "20261129-a").mkdir(parents=True)
+            (tmp / "brain" / "video-brain.md").write_text("# V\n\n## Darslar\n- 2026-11-28: eski dars\n")
+            (tmp / "office" / "jobs" / "20261129-a" / "lessons-video.md").write_text("- yangi dars bitta\n- yangi dars bitta\n")
+            os.chdir(tmp)
+            self.assertEqual(lessons.merge("lessons-video.md", "brain/video-brain.md"), 1)
+            self.assertTrue((tmp / "office" / "jobs" / "20261129-a" / "lessons-video.merged.md").exists())
+            self.assertIn("eski dars", (tmp / "brain" / "video-brain.md").read_text())
+        finally:
+            os.chdir(cwd); shutil.rmtree(tmp)
