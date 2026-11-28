@@ -33,9 +33,11 @@ OPENAI_PROVIDERS = {
                   [r"deepseek-v\d", r"llama.*70b", r"qwen"]),
     # Kimi (Moonshot) pullik — oxirgi zaxira, faqat bepullarning hammasi ishlamasa ishlatiladi
     "kimi": ("KIMI_API_KEY", os.environ.get("KIMI_BASE_URL") or "https://api.moonshot.ai/v1",
-             [r"kimi-k2.*turbo", r"kimi-k2", r"kimi-latest", r"moonshot"]),
+             [r"kimi-k\d.*turbo", r"kimi-k[\d.]+$", r"kimi-latest", r"moonshot"]),
 }
 SKIP_MODELS = re.compile(r"guard|whisper|tts|embed|audio|image|vision|moderation|ocr|rerank|code|math|\bvl\b|-vl", re.I)
+# 7B dan kichik modellar obunachilarga javob yozish uchun juda kuchsiz (masalan "lfm-3-1.7b")
+SMALL_MODELS = re.compile(r"(?<![\d.])(0?\.\d+|[1-6](\.\d+)?)b\b", re.I)
 
 
 def _env(name: str) -> str:
@@ -80,7 +82,10 @@ def _call_gemini(model: str, prompt: str) -> str:
 def _pick_models(base: str, key: str, prefs: list[str], limit: int = 2) -> list[str]:
     r = requests.get(f"{base}/models", headers={"Authorization": f"Bearer {key}"}, timeout=20)
     r.raise_for_status()
-    ids = [m["id"] for m in r.json().get("data", []) if not SKIP_MODELS.search(m["id"])]
+    ids = [m["id"] for m in r.json().get("data", [])
+           if not SKIP_MODELS.search(m["id"]) and not SMALL_MODELS.search(m["id"])]
+    if "openrouter" in base:
+        ids = [i for i in ids if i.endswith(":free")]  # pullik modellarga hech qachon tushmaslik
     chosen: list[str] = []
     for pat in prefs:
         chosen += [i for i in ids if i not in chosen and re.search(pat, i, re.I)]
