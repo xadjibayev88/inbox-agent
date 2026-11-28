@@ -7,3 +7,7 @@ brain/state.json
 brain/log.jsonl
 apps/
 office/jobs/*/preview/
+office/stats.md
+office/health.md
+office/queues.md
+repos/

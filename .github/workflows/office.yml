@@ -58,9 +58,25 @@ jobs:
         run: |
           echo "TODAY=$(TZ=Asia/Tashkent date +%F)" >> "$GITHUB_ENV"
           echo "NOW_TASHKENT=$(TZ=Asia/Tashkent date '+%F %H:%M')" >> "$GITHUB_ENV"
-      - name: Statistika (shifrlangan holatdan, commit qilinmaydi)
-        env: { BRAIN_KEY: "${{ secrets.BRAIN_KEY }}" }
-        run: python -m inbox.publish stats > office/stats.md
+      - uses: actions/checkout@v4
+        with: { repository: xadjibayev88/shorts-agent, path: repos/shorts-agent, fetch-depth: 1, sparse-checkout: data }
+      - name: Statistika va avtomatlar holati (commit qilinmaydi)
+        env: { BRAIN_KEY: "${{ secrets.BRAIN_KEY }}", GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: |
+          {
+            echo "## Ofis videolari (Instagram)"; python -m inbox.publish stats
+            echo; echo "## YouTube kanallari (shorts-agent/data/stats, oxirgi kun)"
+            f=$(ls repos/shorts-agent/data/stats/*.json 2>/dev/null | tail -1); [ -n "$f" ] && python3 -c "
+          import json,sys
+          d=json.load(open('$f'))
+          for ch,v in d.get('channels',{}).items():
+              print(f\"- {ch}: {v.get('subscribers')} obunachi, {v.get('views')} ko'rish, {v.get('videos')} video\")
+              for r in (v.get('recent') or [])[:8]:
+                  print(f\"  - {r.get('published','')[:10]} {r.get('views')} ko'rish, {r.get('likes')} layk — {r.get('title','')[:70]}\")
+          "
+            echo; python3 office/health.py
+          } > office/stats.md
+          python3 office/health.py > office/health.md
 
       - name: 📤 3-menejer — tahlil
         if: ${{ !inputs.reuse_plan }}
@@ -88,7 +104,7 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           prompt: |
             Sen ofis boshlig'isan. Egasidan hech narsa so'rama — o'zing qaror qil.
-            O'qi: office/ORG.md, brain/memory.md, brain/learnings.md, office/stats.md, eski office/plan.json (takrorlamaslik uchun),
+            O'qi: office/ORG.md, brain/memory.md, brain/learnings.md, office/stats.md, office/health.md, eski office/plan.json (takrorlamaslik uchun),
             apps/Salut/brand.md, apps/Salut/MOTION.md, apps/gotopic/brand.md, apps/gotopic/MOTION.md,
             apps/Salut/media/instagram/INSTAGRAM.md, apps/Salut/media/motion-examples/README.md,
             apps/gotopic/prompt-library/README.md (jadval qismi).
@@ -201,6 +217,93 @@ jobs:
           name: video-${{ matrix.id }}
           path: out/${{ matrix.id }}.mp4
           retention-days: 3
+
+  channels:
+    needs: plan
+    if: ${{ !inputs.reuse_plan }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      HAS_PAT: ${{ secrets.REPOS_PAT != '' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/checkout@v4
+        with: { repository: xadjibayev88/shorts-agent, path: repos/shorts-agent, token: "${{ secrets.REPOS_PAT || github.token }}" }
+      - uses: actions/checkout@v4
+        with: { repository: xadjibayev88/status-agent, path: repos/status-agent, token: "${{ secrets.REPOS_PAT || github.token }}" }
+      - uses: actions/checkout@v4
+        with: { repository: xadjibayev88/Apex_Agent_Gemini, path: repos/Apex_Agent_Gemini, token: "${{ secrets.REPOS_PAT || github.token }}" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q -r requirements.txt
+      - name: Holat
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: |
+          python3 office/health.py > office/health.md
+          echo "Bilarmidingiz navbati: $(ls repos/shorts-agent/queue/*.json 2>/dev/null | wc -l)" > office/queues.md
+          echo "apex_wealths navbati: $(ls repos/shorts-agent/queue_apex/*.json 2>/dev/null | wc -l)" >> office/queues.md
+          echo "@h6yotiy matnlar: $(python3 -c "import json;print(len(json.load(open('repos/status-agent/matnlar.json'))))")" >> office/queues.md
+          cat office/queues.md
+      - name: Tokenni tozalash
+        env: { RAW: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}" }
+        run: |
+          t=$(printf '%s' "$RAW" | tr -d '[:space:]'); echo "::add-mask::$t"; echo "CLEAN_OAUTH=$t" >> "$GITHUB_ENV"
+
+      - name: ✍️ 1-menejer — kanallar navbati
+        if: env.HAS_PAT == 'true'
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ env.CLEAN_OAUTH }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          prompt: |
+            Sen ofisning 1-menejerisan (kontent) — bugun boshqa kanallarning navbatlari bilan ishlaysan. Egasidan hech narsa so'rama.
+            MUHIM: ishchini (Agent/Task) har doim run_in_background: false bilan chaqir va natijasini kutib ol; ishchi natija bermasa — uning .claude/agents/<nom>.md ko'rsatmasi bo'yicha o'zing bajar.
+            O'qi: office/ORG.md, brain/memory.md, brain/learnings.md, office/queues.md.
+            - Bilarmidingiz navbati (repos/shorts-agent/queue/) 4 tadan kam bo'lsa — `kanal-muharriri` bilan 4 taga yetguncha (ko'pi bilan 3 ta) yangi hikoya yozdir.
+            - apex_wealths navbati (repos/shorts-agent/queue_apex/) 3 tadan kam bo'lsa — 3 taga yetguncha (ko'pi bilan 2 ta) yozdir (config_apex.yaml uslubida).
+            - Har hikoyani `fakt-tekshiruvchi` tekshirsin; O'TMADI bo'lsa — tuzat yoki tashla.
+            - Haftada bir marta (bugun dushanba bo'lsa, `date +%u` = 1): `iqtibos-muharriri` @h6yotiy uchun 5 ta yangi iqtibos qo'shsin.
+            Faqat shu papkalardagi fayllarni yoz/o'zgartir. Oxirida office/reports/kanallar.md ga 3–6 qatorlik o'zbekcha hisobot yoz.
+          claude_args: "--max-turns 60 --allowedTools ${{ env.CLAUDE_TOOLS_READ }},WebSearch,WebFetch,Bash(date:*),Bash(ls:*),Bash(python3:*)"
+
+      - name: 📤 3-menejer — texnik nazorat
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ env.CLEAN_OAUTH }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          prompt: |
+            Sen ofisning 3-menejerisan. Egasidan hech narsa so'rama.
+            MUHIM: ishchini (Agent/Task) run_in_background: false bilan chaqir va natijasini kut; natija bermasa — o'zing bajar.
+            `texnik-nazoratchi` ishchisiga office/health.md dagi muammolarni tahlil qildir. Yozish huquqi: ${{ env.HAS_PAT }}
+            (false bo'lsa — repos/ ichida hech narsani o'zgartirma, faqat sabab va yechimni yoz).
+            Natija: office/reports/texnik.md (o'zbekcha, qisqa). Muammo bo'lmasa — "Hammasi ishlayapti" va 1 qatorlik xulosa.
+          claude_args: "--max-turns 40 --allowedTools ${{ env.CLAUDE_TOOLS_READ }},Bash(ls:*),Bash(cat:*),Bash(python3:*),WebFetch"
+
+      - name: O'zgarishlarni repolarga yozish
+        if: env.HAS_PAT == 'true'
+        run: |
+          for r in shorts-agent status-agent Apex_Agent_Gemini; do
+            cd "repos/$r"
+            if [ -n "$(git status --porcelain)" ]; then
+              git config user.name "ofis-menejer"; git config user.email "inbox-agent@users.noreply.github.com"
+              git add -A && git commit -q -m "ofis: navbat va tuzatishlar ($(date -u +%F))"
+              for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep $((i*5)); done
+              echo "$r: yozildi"
+            fi
+            cd "$GITHUB_WORKSPACE"
+          done
+      - name: Hisobotlar
+        if: always()
+        run: |
+          [ -f office/reports/kanallar.md ] && python3 office/tools.py say kontent office/reports/kanallar.md
+          [ "$HAS_PAT" = "true" ] || python3 office/tools.py say ofis "Kanallar navbatini to'ldirish uchun REPOS_PAT kerak (bir marta). Hozircha faqat tekshiryapman."
+          [ -f office/reports/texnik.md ] && python3 office/tools.py say nashr office/reports/texnik.md
+          git config user.name "ofis-menejer"; git config user.email "inbox-agent@users.noreply.github.com"
+          git add office/reports || true
+          git diff --cached --quiet || git commit -q -m "ofis: kanallar va texnik hisobot [skip ci]"
+          for i in 1 2 3 4; do git pull -q --rebase && git push -q && break; sleep $((i*5)); done
 
   publish-queue:
     needs: [plan, make]
