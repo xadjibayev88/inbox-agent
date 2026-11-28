@@ -58,7 +58,7 @@ jobs:
             Ishni bajar. Tayyorlagan fayllarni work/ papkasiga qo'y.
             Oxirida egasiga o'zbekcha (lotin), qisqa va aniq javobni answer.md fayliga yoz:
             nima qilinding, natija qayerda, nima qolgan. Bajarib bo'lmasa, sababini yoz.
-          claude_args: "--model sonnet --max-turns 24 --allowedTools Read,Write,Edit,Glob,Grep,WebSearch,WebFetch,Bash(ls:*),Bash(cat:*),Bash(python3:*)"
+          claude_args: "--model sonnet --max-turns 40 --allowedTools Read,Write,Edit,Glob,Grep,WebSearch,WebFetch,Bash(ls:*),Bash(cat:*),Bash(python3:*)"
       - name: Natijani Telegram'ga yuborish
         if: always()
         run: |

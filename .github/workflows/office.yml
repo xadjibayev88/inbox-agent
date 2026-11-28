@@ -102,7 +102,7 @@ jobs:
             office/stats.md va eski office/plan.json asosida brain/learnings.md ni yangilasin.
             Oxirida office/reports/nashr.md ga egasi uchun 3–6 qatorlik o'zbekcha hisobot yoz:
             nechta video joylandi, eng yaxshi va eng yomon natija, boshliqqa tavsiyang. Statistika yo'q bo'lsa — shuni qisqa ayt.
-          claude_args: "--model sonnet --max-turns 15 --allowedTools ${{ env.CLAUDE_TOOLS_READ }}"
+          claude_args: "--model sonnet --max-turns 25 --allowedTools ${{ env.CLAUDE_TOOLS_READ }}"
       - run: python3 office/tools.py say nashr office/reports/nashr.md
         if: ${{ !inputs.reuse_plan && !inputs.only_channels }}
         continue-on-error: true
@@ -133,7 +133,7 @@ jobs:
             Qoidalar: kuniga 2 ta video (har ilovaga 1 ta) — learnings.md boshqacha tavsiya qilsa, 1–4 oralig'ida o'zgartirishing mumkin.
             Vaqtlar 12:30 yoki 20:00 (Toshkent), bugun yoki ertaga, hozirdan kamida 2 soat keyin. Oldingi kunlardagi g'oya takrorlanmasin.
             Oxirida office/reports/boshliq.md ga egasi uchun qisqa hisobot: bugungi reja, nega shunday, kimga qanday topshiriq berildi.
-          claude_args: "--model sonnet --max-turns 18 --allowedTools ${{ env.CLAUDE_TOOLS_READ }}"
+          claude_args: "--model sonnet --max-turns 30 --allowedTools ${{ env.CLAUDE_TOOLS_READ }}"
       - name: Rejani tekshirish va saqlash
         id: matrix
         run: |
@@ -195,7 +195,7 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           prompt: |
             Sen ofisning 1-menejerisan (kontent). office/prompts/kontent.md dagi tartibni bajar: <JOB> = office/jobs/${{ matrix.id }}, <ID> = ${{ matrix.id }}.
-          claude_args: "--model sonnet --max-turns 27 --allowedTools ${{ env.CLAUDE_TOOLS_READ }}"
+          claude_args: "--model sonnet --max-turns 45 --allowedTools ${{ env.CLAUDE_TOOLS_READ }}"
           show_full_output: ${{ inputs.debug == true }}
       - run: python3 office/tools.py say kontent "office/jobs/${{ matrix.id }}/report-kontent.md"
         continue-on-error: true
@@ -210,7 +210,7 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           prompt: |
             Sen ofisning 2-menejerisan (video). office/prompts/video.md dagi tartibni bajar: <JOB> = office/jobs/${{ matrix.id }}, <ID> = ${{ matrix.id }}.
-          claude_args: "--model claude-fable-5.1 --fallback-model claude-opus-5.5 --max-turns 60 --allowedTools ${{ env.CLAUDE_TOOLS_READ }},Bash(bash office/build.sh:*),Bash(node:*),Bash(python3:*),Bash(ls:*),Bash(ffprobe:*)"
+          claude_args: "--model claude-fable-5.1 --fallback-model claude-opus-5.5 --max-turns 100 --allowedTools ${{ env.CLAUDE_TOOLS_READ }},Bash(bash office/build.sh:*),Bash(node:*),Bash(python3:*),Bash(ls:*),Bash(ffprobe:*)"
           show_full_output: ${{ inputs.debug == true }}
       - name: Natijani yig'ish
         if: always()
@@ -278,7 +278,7 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           prompt: |
             Sen ofisning 1-menejerisan (kontent). office/prompts/kanallar.md dagi tartibni bajar.
-          claude_args: "--model sonnet --max-turns 36 --allowedTools ${{ env.CLAUDE_TOOLS_READ }},WebSearch,WebFetch,Bash(date:*),Bash(ls:*),Bash(python3:*)"
+          claude_args: "--model sonnet --max-turns 60 --allowedTools ${{ env.CLAUDE_TOOLS_READ }},WebSearch,WebFetch,Bash(date:*),Bash(ls:*),Bash(python3:*)"
 
       - name: 📤 3-menejer — texnik nazorat
         continue-on-error: true  # yiqilsa ham kanallar ishi saqlanadi
@@ -294,7 +294,7 @@ jobs:
             `texnik-nazoratchi` ishchisiga office/health.md dagi muammolarni tahlil qildir. Yozish huquqi: ${{ env.HAS_PAT }}
             (false bo'lsa — repos/ ichida hech narsani o'zgartirma, faqat sabab va yechimni yoz).
             Natija: office/reports/texnik.md (o'zbekcha, qisqa). Muammo bo'lmasa — "Hammasi ishlayapti" va 1 qatorlik xulosa.
-          claude_args: "--model sonnet --max-turns 24 --allowedTools ${{ env.CLAUDE_TOOLS_READ }},Bash(ls:*),Bash(cat:*),Bash(python3:*),WebFetch"
+          claude_args: "--model sonnet --max-turns 40 --allowedTools ${{ env.CLAUDE_TOOLS_READ }},Bash(ls:*),Bash(cat:*),Bash(python3:*),WebFetch"
 
       - name: O'zgarishlarni repolarga yozish
         if: always() && env.HAS_PAT == 'true'

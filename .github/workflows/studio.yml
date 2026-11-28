@@ -89,7 +89,7 @@ jobs:
             {"id": "<papka nomi>", "app": "voila|gotopic", "idea": "...", "feature": "...", "source": "trend: ... | prompt: ... | reference: ref-N",
              "techniques": ["MOTION.md dan ≥3"], "duration": 15–25, "publish_at": "YYYY-MM-DD HH:MM (keyingi bo'sh 12:30 yoki 20:00)", "platforms": ["instagram", "youtube", "telegram"]}
             Keyin har biri uchun office/prompts/kontent.md tartibini bajar (<JOB> = o'sha papka).
-          claude_args: "--model sonnet --max-turns 42 --allowedTools ${{ env.CLAUDE_TOOLS }},Bash(ls:*),Bash(date:*)"
+          claude_args: "--model sonnet --max-turns 70 --allowedTools ${{ env.CLAUDE_TOOLS }},Bash(ls:*),Bash(date:*)"
       - name: Ssenariylarni saqlash
         if: always()
         run: |
@@ -130,7 +130,7 @@ jobs:
           allowed_bots: "github-actions,github-actions[bot]"
           prompt: |
             Sen ofisning 1-menejerisan (kontent). office/prompts/kanallar.md dagi tartibni bajar.
-          claude_args: "--model sonnet --max-turns 36 --allowedTools ${{ env.CLAUDE_TOOLS }},WebSearch,WebFetch,Bash(date:*),Bash(ls:*),Bash(git -C repos/status-agent log:*),Bash(python3:*)"
+          claude_args: "--model sonnet --max-turns 60 --allowedTools ${{ env.CLAUDE_TOOLS }},WebSearch,WebFetch,Bash(date:*),Bash(ls:*),Bash(git -C repos/status-agent log:*),Bash(python3:*)"
       - name: Kanallar o'zgarishlarini repolarga yozish
         if: always() && env.HAS_PAT == 'true'
         run: |
@@ -169,7 +169,7 @@ jobs:
           prompt: |
             Sen ofisning 2-menejerisan (video). office/prompts/video.md dagi tartibni bajar:
             <JOB> = office/jobs/${{ steps.take.outputs.id }}, <ID> = ${{ steps.take.outputs.id }}.
-          claude_args: "--model claude-fable-5.1 --fallback-model claude-opus-5.5 --max-turns 60 --allowedTools ${{ env.CLAUDE_TOOLS }},Bash(bash office/build.sh:*),Bash(node:*),Bash(python3:*),Bash(ls:*),Bash(ffprobe:*)"
+          claude_args: "--model claude-fable-5.1 --fallback-model claude-opus-5.5 --max-turns 100 --allowedTools ${{ env.CLAUDE_TOOLS }},Bash(bash office/build.sh:*),Bash(node:*),Bash(python3:*),Bash(ls:*),Bash(ffprobe:*)"
       - name: Videoni joylash va egasiga yuborish
         if: steps.take.outputs.id != ''
         env: { GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }

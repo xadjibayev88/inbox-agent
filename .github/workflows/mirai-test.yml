@@ -25,4 +25,4 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           show_full_output: true
           prompt: "Faqat bitta so'z bilan javob ber: ISHLAYAPTI"
-          claude_args: "--model sonnet --max-turns 2"
+          claude_args: "--model sonnet --max-turns 3"

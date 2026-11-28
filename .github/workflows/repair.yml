@@ -79,7 +79,7 @@ jobs:
             «${{ env.RUN_NAME }}» workflow'i yiqildi. .claude/agents/tuzatuvchi.md dagi ko'rsatma bo'yicha ishla:
             office/repair/log.txt va office/repair/run.json ni o'qi, sababni top, kerak bo'lsa tuzat, natijani office/repair/result.json ga yoz.
             Repo tuzilmasi: office/ORG.md, CLAUDE.md. Workflow fayli: ${{ env.RUN_PATH }}.
-          claude_args: "--model sonnet --max-turns 24 --allowedTools Read,Write,Edit,Glob,Grep,Bash(python3:*),Bash(ls:*),Bash(cat:*),Bash(git diff:*),Bash(git status)"
+          claude_args: "--model sonnet --max-turns 40 --allowedTools Read,Write,Edit,Glob,Grep,Bash(python3:*),Bash(ls:*),Bash(cat:*),Bash(git diff:*),Bash(git status)"
       - name: Natijani saqlash va qayta ishga tushirish
         if: steps.limit.outputs.count < 2
         run: |

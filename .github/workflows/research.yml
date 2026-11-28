@@ -63,7 +63,7 @@ jobs:
             2) `prompt-ovchi` → brain/prompts.md (office/prompts_new.json dagi yangi promptlar ham)
             3) `hook-ovchi` → brain/hooks.md
             Oxirida office/reports/tadqiqot.md ga egasi uchun 4–6 qatorlik o'zbekcha hisobot: eng muhim 3 topilma va qaysi kanalga qanday qo'llash.
-          claude_args: "--model sonnet --max-turns 36 --allowedTools Read,Write,Edit,Glob,Grep,Task,Agent,WebSearch,WebFetch,Bash(ls:*),Bash(python3:*)"
+          claude_args: "--model sonnet --max-turns 60 --allowedTools Read,Write,Edit,Glob,Grep,Task,Agent,WebSearch,WebFetch,Bash(ls:*),Bash(python3:*)"
       - name: Saqlash va hisobot
         if: always()
         run: |
