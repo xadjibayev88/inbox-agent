@@ -43,7 +43,6 @@ jobs:
           echo "CLEAN_OAUTH=$t" >> "$GITHUB_ENV"
       - uses: anthropics/claude-code-action@v1
         with:
-          claude_code_oauth_token: ${{ env.MIRAI_KEY == '' && env.CLEAN_OAUTH || '' }}
           anthropic_api_key: ${{ env.MIRAI_KEY }}
           plugin_marketplaces: https://github.com/DietrichGebert/ponytail.git
           plugins: ponytail@ponytail
