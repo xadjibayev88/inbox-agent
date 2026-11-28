@@ -56,9 +56,13 @@ jobs:
         with: { python-version: "3.12" }
       - run: pip install -q -r requirements.txt
       - name: Tokenni tozalash
-        env: { RAW: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}" }
+        env: { RAW: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}", MIRAI: "${{ secrets.MIRAI_API_KEY }}" }
         run: |
           t=$(printf '%s' "$RAW" | tr -d '[:space:]'); echo "::add-mask::$t"; echo "CLEAN_OAUTH=$t" >> "$GITHUB_ENV"
+          # MIRAI_API_KEY bo'lsa Claude obuna limiti emas, Mirai kvotasi ishlatiladi
+          m=$(printf '%s' "$MIRAI" | tr -d '[:space:]')
+          if [ -n "$m" ]; then echo "::add-mask::$m"; { echo "MIRAI_KEY=$m"; echo "ANTHROPIC_BASE_URL=https://api.miraiapi.com"
+            for v in OPUS SONNET HAIKU; do echo "ANTHROPIC_DEFAULT_${v}_MODEL=claude-sonnet-5.5"; done; } >> "$GITHUB_ENV"; fi
       - name: Sana (Toshkent)
         run: |
           echo "TODAY=$(TZ=Asia/Tashkent date +%F)" >> "$GITHUB_ENV"
@@ -87,7 +91,8 @@ jobs:
         if: ${{ !inputs.reuse_plan && !inputs.only_channels }}
         uses: anthropics/claude-code-action@v1
         with:
-          claude_code_oauth_token: ${{ env.CLEAN_OAUTH }}
+          claude_code_oauth_token: ${{ env.MIRAI_KEY == '' && env.CLEAN_OAUTH || '' }}
+          anthropic_api_key: ${{ env.MIRAI_KEY }}
           github_token: ${{ secrets.GITHUB_TOKEN }}
           prompt: |
             Sen ofisning 3-menejerisan (nashr va tahlil). Egasidan hech narsa so'rama.
@@ -96,7 +101,7 @@ jobs:
             office/stats.md va eski office/plan.json asosida brain/learnings.md ni yangilasin.
             Oxirida office/reports/nashr.md ga egasi uchun 3–6 qatorlik o'zbekcha hisobot yoz:
             nechta video joylandi, eng yaxshi va eng yomon natija, boshliqqa tavsiyang. Statistika yo'q bo'lsa — shuni qisqa ayt.
-          claude_args: "--max-turns 25 --allowedTools ${{ env.CLAUDE_TOOLS_READ }}"
+          claude_args: "--model sonnet --max-turns 15 --allowedTools ${{ env.CLAUDE_TOOLS_READ }}"
       - run: python3 office/tools.py say nashr office/reports/nashr.md
         if: ${{ !inputs.reuse_plan && !inputs.only_channels }}
         continue-on-error: true
@@ -105,7 +110,8 @@ jobs:
         if: ${{ !inputs.reuse_plan && !inputs.only_channels }}
         uses: anthropics/claude-code-action@v1
         with:
-          claude_code_oauth_token: ${{ env.CLEAN_OAUTH }}
+          claude_code_oauth_token: ${{ env.MIRAI_KEY == '' && env.CLEAN_OAUTH || '' }}
+          anthropic_api_key: ${{ env.MIRAI_KEY }}
           github_token: ${{ secrets.GITHUB_TOKEN }}
           prompt: |
             Sen ofis boshlig'isan. Egasidan hech narsa so'rama — o'zing qaror qil.
@@ -125,7 +131,7 @@ jobs:
             Qoidalar: kuniga 2 ta video (har ilovaga 1 ta) — learnings.md boshqacha tavsiya qilsa, 1–4 oralig'ida o'zgartirishing mumkin.
             Vaqtlar 12:30 yoki 20:00 (Toshkent), bugun yoki ertaga, hozirdan kamida 2 soat keyin. Oldingi kunlardagi g'oya takrorlanmasin.
             Oxirida office/reports/boshliq.md ga egasi uchun qisqa hisobot: bugungi reja, nega shunday, kimga qanday topshiriq berildi.
-          claude_args: "--max-turns 30 --allowedTools ${{ env.CLAUDE_TOOLS_READ }}"
+          claude_args: "--model sonnet --max-turns 18 --allowedTools ${{ env.CLAUDE_TOOLS_READ }}"
       - name: Rejani tekshirish va saqlash
         id: matrix
         run: |
@@ -170,18 +176,23 @@ jobs:
           command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
           python3 office/tools.py job "${{ matrix.id }}"
       - name: Tokenni tozalash
-        env: { RAW: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}" }
+        env: { RAW: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}", MIRAI: "${{ secrets.MIRAI_API_KEY }}" }
         run: |
           t=$(printf '%s' "$RAW" | tr -d '[:space:]'); echo "::add-mask::$t"; echo "CLEAN_OAUTH=$t" >> "$GITHUB_ENV"
+          # MIRAI_API_KEY bo'lsa Claude obuna limiti emas, Mirai kvotasi ishlatiladi
+          m=$(printf '%s' "$MIRAI" | tr -d '[:space:]')
+          if [ -n "$m" ]; then echo "::add-mask::$m"; { echo "MIRAI_KEY=$m"; echo "ANTHROPIC_BASE_URL=https://api.miraiapi.com"
+            for v in OPUS SONNET HAIKU; do echo "ANTHROPIC_DEFAULT_${v}_MODEL=claude-sonnet-5.5"; done; } >> "$GITHUB_ENV"; fi
 
       - name: ✍️ 1-menejer — ssenariy
         uses: anthropics/claude-code-action@v1
         with:
-          claude_code_oauth_token: ${{ env.CLEAN_OAUTH }}
+          claude_code_oauth_token: ${{ env.MIRAI_KEY == '' && env.CLEAN_OAUTH || '' }}
+          anthropic_api_key: ${{ env.MIRAI_KEY }}
           github_token: ${{ secrets.GITHUB_TOKEN }}
           prompt: |
             Sen ofisning 1-menejerisan (kontent). office/prompts/kontent.md dagi tartibni bajar: <JOB> = office/jobs/${{ matrix.id }}, <ID> = ${{ matrix.id }}.
-          claude_args: "--max-turns 45 --allowedTools ${{ env.CLAUDE_TOOLS_READ }}"
+          claude_args: "--model sonnet --max-turns 27 --allowedTools ${{ env.CLAUDE_TOOLS_READ }}"
           show_full_output: ${{ inputs.debug == true }}
       - run: python3 office/tools.py say kontent "office/jobs/${{ matrix.id }}/report-kontent.md"
         continue-on-error: true
@@ -190,11 +201,12 @@ jobs:
         continue-on-error: true
         uses: anthropics/claude-code-action@v1
         with:
-          claude_code_oauth_token: ${{ env.CLEAN_OAUTH }}
+          claude_code_oauth_token: ${{ env.MIRAI_KEY == '' && env.CLEAN_OAUTH || '' }}
+          anthropic_api_key: ${{ env.MIRAI_KEY }}
           github_token: ${{ secrets.GITHUB_TOKEN }}
           prompt: |
             Sen ofisning 2-menejerisan (video). office/prompts/video.md dagi tartibni bajar: <JOB> = office/jobs/${{ matrix.id }}, <ID> = ${{ matrix.id }}.
-          claude_args: "--max-turns 100 --allowedTools ${{ env.CLAUDE_TOOLS_READ }},Bash(bash office/build.sh:*),Bash(node:*),Bash(python3:*),Bash(ls:*),Bash(ffprobe:*)"
+          claude_args: "--model sonnet --max-turns 60 --allowedTools ${{ env.CLAUDE_TOOLS_READ }},Bash(bash office/build.sh:*),Bash(node:*),Bash(python3:*),Bash(ls:*),Bash(ffprobe:*)"
           show_full_output: ${{ inputs.debug == true }}
       - name: Natijani yig'ish
         if: always()
@@ -243,26 +255,32 @@ jobs:
           echo "@h6yotiy matnlar: $(python3 -c "import json;print(len(json.load(open('repos/status-agent/matnlar.json'))))")" >> office/queues.md
           cat office/queues.md
       - name: Tokenni tozalash
-        env: { RAW: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}" }
+        env: { RAW: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}", MIRAI: "${{ secrets.MIRAI_API_KEY }}" }
         run: |
           t=$(printf '%s' "$RAW" | tr -d '[:space:]'); echo "::add-mask::$t"; echo "CLEAN_OAUTH=$t" >> "$GITHUB_ENV"
+          # MIRAI_API_KEY bo'lsa Claude obuna limiti emas, Mirai kvotasi ishlatiladi
+          m=$(printf '%s' "$MIRAI" | tr -d '[:space:]')
+          if [ -n "$m" ]; then echo "::add-mask::$m"; { echo "MIRAI_KEY=$m"; echo "ANTHROPIC_BASE_URL=https://api.miraiapi.com"
+            for v in OPUS SONNET HAIKU; do echo "ANTHROPIC_DEFAULT_${v}_MODEL=claude-sonnet-5.5"; done; } >> "$GITHUB_ENV"; fi
 
       - name: ✍️ 1-menejer — kanallar navbati
         if: env.HAS_PAT == 'true'
         continue-on-error: true
         uses: anthropics/claude-code-action@v1
         with:
-          claude_code_oauth_token: ${{ env.CLEAN_OAUTH }}
+          claude_code_oauth_token: ${{ env.MIRAI_KEY == '' && env.CLEAN_OAUTH || '' }}
+          anthropic_api_key: ${{ env.MIRAI_KEY }}
           github_token: ${{ secrets.GITHUB_TOKEN }}
           prompt: |
             Sen ofisning 1-menejerisan (kontent). office/prompts/kanallar.md dagi tartibni bajar.
-          claude_args: "--max-turns 60 --allowedTools ${{ env.CLAUDE_TOOLS_READ }},WebSearch,WebFetch,Bash(date:*),Bash(ls:*),Bash(python3:*)"
+          claude_args: "--model sonnet --max-turns 36 --allowedTools ${{ env.CLAUDE_TOOLS_READ }},WebSearch,WebFetch,Bash(date:*),Bash(ls:*),Bash(python3:*)"
 
       - name: 📤 3-menejer — texnik nazorat
         continue-on-error: true  # yiqilsa ham kanallar ishi saqlanadi
         uses: anthropics/claude-code-action@v1
         with:
-          claude_code_oauth_token: ${{ env.CLEAN_OAUTH }}
+          claude_code_oauth_token: ${{ env.MIRAI_KEY == '' && env.CLEAN_OAUTH || '' }}
+          anthropic_api_key: ${{ env.MIRAI_KEY }}
           github_token: ${{ secrets.GITHUB_TOKEN }}
           prompt: |
             Sen ofisning 3-menejerisan. Egasidan hech narsa so'rama.
@@ -270,7 +288,7 @@ jobs:
             `texnik-nazoratchi` ishchisiga office/health.md dagi muammolarni tahlil qildir. Yozish huquqi: ${{ env.HAS_PAT }}
             (false bo'lsa — repos/ ichida hech narsani o'zgartirma, faqat sabab va yechimni yoz).
             Natija: office/reports/texnik.md (o'zbekcha, qisqa). Muammo bo'lmasa — "Hammasi ishlayapti" va 1 qatorlik xulosa.
-          claude_args: "--max-turns 40 --allowedTools ${{ env.CLAUDE_TOOLS_READ }},Bash(ls:*),Bash(cat:*),Bash(python3:*),WebFetch"
+          claude_args: "--model sonnet --max-turns 24 --allowedTools ${{ env.CLAUDE_TOOLS_READ }},Bash(ls:*),Bash(cat:*),Bash(python3:*),WebFetch"
 
       - name: O'zgarishlarni repolarga yozish
         if: always() && env.HAS_PAT == 'true'

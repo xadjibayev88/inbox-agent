@@ -13,8 +13,8 @@ OWNER = "xadjibayev88"
 RULES = [
     ("inbox-agent", "inbox.yml", 40, None, "ccr-fc013c7c-skmvcg"),
     ("inbox-agent", "office.yml", "daily@02:15", None, "ccr-fc013c7c-skmvcg"),
-    ("inbox-agent", "research.yml", 8 * 60, None, "ccr-fc013c7c-skmvcg"),
-    ("inbox-agent", "studio.yml", 4 * 60, (3, 17), "ccr-fc013c7c-skmvcg"),
+    ("inbox-agent", "research.yml", 26 * 60, None, "ccr-fc013c7c-skmvcg"),
+    ("inbox-agent", "studio.yml", 26 * 60, (3, 17), "ccr-fc013c7c-skmvcg"),
     ("Apex_Agent_Gemini", "main.yml", 3 * 60, (4, 16), "main"),
     ("Xm-Forex", "telegram-bot.yml", 2 * 60, None, "main"),
 ]

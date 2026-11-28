@@ -1,11 +1,8 @@
 name: Tadqiqot bo'limi
 
 # Viral videolar, yangi motion promptlar va hook'larni topadi → brain/trends.md, brain/prompts.md, brain/hooks.md.
-# Kuniga 2 marta (har biri alohida qator, :00 dan uzoq) + ofis ishidan keyin + qo'lda.
+# Limitni tejash (egasi 2026-11-28): kuniga 1 marta, ofis ishidan keyin + qo'lda.
 on:
-  schedule:
-    - cron: "23 3 * * *"
-    - cron: "37 11 * * *"
   workflow_run:
     workflows: ["Ofis (video bo'limi)"]
     types: [completed]
@@ -42,14 +39,19 @@ jobs:
         continue-on-error: true
         run: python3 office/prompt_scan.py apps/gotopic/prompt-library/prompts.json office/prompts_new.json 15
       - name: Tokenni tozalash
-        env: { RAW: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}" }
+        env: { RAW: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}", MIRAI: "${{ secrets.MIRAI_API_KEY }}" }
         run: |
           t=$(printf '%s' "$RAW" | tr -d '[:space:]'); echo "::add-mask::$t"; echo "CLEAN_OAUTH=$t" >> "$GITHUB_ENV"
+          # MIRAI_API_KEY bo'lsa Claude obuna limiti emas, Mirai kvotasi ishlatiladi
+          m=$(printf '%s' "$MIRAI" | tr -d '[:space:]')
+          if [ -n "$m" ]; then echo "::add-mask::$m"; { echo "MIRAI_KEY=$m"; echo "ANTHROPIC_BASE_URL=https://api.miraiapi.com"
+            for v in OPUS SONNET HAIKU; do echo "ANTHROPIC_DEFAULT_${v}_MODEL=claude-sonnet-5.5"; done; } >> "$GITHUB_ENV"; fi
       - name: 🔎 Tadqiqot (viral, prompt, hook ovchilari)
         continue-on-error: true
         uses: anthropics/claude-code-action@v1
         with:
-          claude_code_oauth_token: ${{ env.CLEAN_OAUTH }}
+          claude_code_oauth_token: ${{ env.MIRAI_KEY == '' && env.CLEAN_OAUTH || '' }}
+          anthropic_api_key: ${{ env.MIRAI_KEY }}
           github_token: ${{ secrets.GITHUB_TOKEN }}
           allowed_bots: "github-actions,github-actions[bot]"
           prompt: |
@@ -60,7 +62,7 @@ jobs:
             2) `prompt-ovchi` → brain/prompts.md (office/prompts_new.json dagi yangi promptlar ham)
             3) `hook-ovchi` → brain/hooks.md
             Oxirida office/reports/tadqiqot.md ga egasi uchun 4–6 qatorlik o'zbekcha hisobot: eng muhim 3 topilma va qaysi kanalga qanday qo'llash.
-          claude_args: "--max-turns 60 --allowedTools Read,Write,Edit,Glob,Grep,Task,Agent,WebSearch,WebFetch,Bash(ls:*),Bash(python3:*)"
+          claude_args: "--model sonnet --max-turns 36 --allowedTools Read,Write,Edit,Glob,Grep,Task,Agent,WebSearch,WebFetch,Bash(ls:*),Bash(python3:*)"
       - name: Saqlash va hisobot
         if: always()
         run: |

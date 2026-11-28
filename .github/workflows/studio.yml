@@ -2,13 +2,8 @@ name: Studiya (ssenariy va video)
 
 # Doimiy ishlaydi: ssenariy xonasi zaxirada 6 ta tayyor ssenariy saqlaydi, video xonasi navbatdagisini
 # videoga aylantirib egasiga yuboradi (kuniga ko'pi bilan 4 ta studiya videosi). Ishga tushadi:
-# kuniga 4 marta (alohida qatorlar, :00 dan uzoq), har tadqiqotdan keyin va qo'lda.
+# limitni tejash (egasi 2026-11-28): kuniga 1 marta, tadqiqotdan keyin (ofis → tadqiqot → studiya) va qo'lda.
 on:
-  schedule:
-    - cron: "17 4 * * *"
-    - cron: "43 7 * * *"
-    - cron: "29 10 * * *"
-    - cron: "51 13 * * *"
   workflow_run:
     workflows: ["Tadqiqot bo'limi"]
     types: [completed]
@@ -66,16 +61,21 @@ jobs:
           echo "NOW_TASHKENT=$(TZ=Asia/Tashkent date '+%F %H:%M')" >> "$GITHUB_ENV"
           echo "STAMP=$(TZ=Asia/Tashkent date +%Y%m%d)-s$(TZ=Asia/Tashkent date +%H%M)" >> "$GITHUB_ENV"
       - name: Tokenni tozalash
-        env: { RAW: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}" }
+        env: { RAW: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}", MIRAI: "${{ secrets.MIRAI_API_KEY }}" }
         run: |
           t=$(printf '%s' "$RAW" | tr -d '[:space:]'); echo "::add-mask::$t"; echo "CLEAN_OAUTH=$t" >> "$GITHUB_ENV"
+          # MIRAI_API_KEY bo'lsa Claude obuna limiti emas, Mirai kvotasi ishlatiladi
+          m=$(printf '%s' "$MIRAI" | tr -d '[:space:]')
+          if [ -n "$m" ]; then echo "::add-mask::$m"; { echo "MIRAI_KEY=$m"; echo "ANTHROPIC_BASE_URL=https://api.miraiapi.com"
+            for v in OPUS SONNET HAIKU; do echo "ANTHROPIC_DEFAULT_${v}_MODEL=claude-sonnet-5.5"; done; } >> "$GITHUB_ENV"; fi
 
       - name: ✍️ Ssenariy xonasi — zaxirani to'ldirish
         if: steps.st.outputs.backlog < 6
         continue-on-error: true
         uses: anthropics/claude-code-action@v1
         with:
-          claude_code_oauth_token: ${{ env.CLEAN_OAUTH }}
+          claude_code_oauth_token: ${{ env.MIRAI_KEY == '' && env.CLEAN_OAUTH || '' }}
+          anthropic_api_key: ${{ env.MIRAI_KEY }}
           github_token: ${{ secrets.GITHUB_TOKEN }}
           allowed_bots: "github-actions,github-actions[bot]"
           prompt: |
@@ -88,7 +88,7 @@ jobs:
             {"id": "<papka nomi>", "app": "voila|gotopic", "idea": "...", "feature": "...", "source": "trend: ... | prompt: ... | reference: ref-N",
              "techniques": ["MOTION.md dan ≥3"], "duration": 15–25, "publish_at": "YYYY-MM-DD HH:MM (keyingi bo'sh 12:30 yoki 20:00)", "platforms": ["instagram", "youtube", "telegram"]}
             Keyin har biri uchun office/prompts/kontent.md tartibini bajar (<JOB> = o'sha papka).
-          claude_args: "--max-turns 70 --allowedTools ${{ env.CLAUDE_TOOLS }},Bash(ls:*),Bash(date:*)"
+          claude_args: "--model sonnet --max-turns 42 --allowedTools ${{ env.CLAUDE_TOOLS }},Bash(ls:*),Bash(date:*)"
       - name: Ssenariylarni saqlash
         if: always()
         run: |
@@ -122,12 +122,13 @@ jobs:
         continue-on-error: true
         uses: anthropics/claude-code-action@v1
         with:
-          claude_code_oauth_token: ${{ env.CLEAN_OAUTH }}
+          claude_code_oauth_token: ${{ env.MIRAI_KEY == '' && env.CLEAN_OAUTH || '' }}
+          anthropic_api_key: ${{ env.MIRAI_KEY }}
           github_token: ${{ secrets.GITHUB_TOKEN }}
           allowed_bots: "github-actions,github-actions[bot]"
           prompt: |
             Sen ofisning 1-menejerisan (kontent). office/prompts/kanallar.md dagi tartibni bajar.
-          claude_args: "--max-turns 60 --allowedTools ${{ env.CLAUDE_TOOLS }},WebSearch,WebFetch,Bash(date:*),Bash(ls:*),Bash(git -C repos/status-agent log:*),Bash(python3:*)"
+          claude_args: "--model sonnet --max-turns 36 --allowedTools ${{ env.CLAUDE_TOOLS }},WebSearch,WebFetch,Bash(date:*),Bash(ls:*),Bash(git -C repos/status-agent log:*),Bash(python3:*)"
       - name: Kanallar o'zgarishlarini repolarga yozish
         if: always() && env.HAS_PAT == 'true'
         run: |
@@ -158,13 +159,14 @@ jobs:
         continue-on-error: true
         uses: anthropics/claude-code-action@v1
         with:
-          claude_code_oauth_token: ${{ env.CLEAN_OAUTH }}
+          claude_code_oauth_token: ${{ env.MIRAI_KEY == '' && env.CLEAN_OAUTH || '' }}
+          anthropic_api_key: ${{ env.MIRAI_KEY }}
           github_token: ${{ secrets.GITHUB_TOKEN }}
           allowed_bots: "github-actions,github-actions[bot]"
           prompt: |
             Sen ofisning 2-menejerisan (video). office/prompts/video.md dagi tartibni bajar:
             <JOB> = office/jobs/${{ steps.take.outputs.id }}, <ID> = ${{ steps.take.outputs.id }}.
-          claude_args: "--max-turns 100 --allowedTools ${{ env.CLAUDE_TOOLS }},Bash(bash office/build.sh:*),Bash(node:*),Bash(python3:*),Bash(ls:*),Bash(ffprobe:*)"
+          claude_args: "--model sonnet --max-turns 60 --allowedTools ${{ env.CLAUDE_TOOLS }},Bash(bash office/build.sh:*),Bash(node:*),Bash(python3:*),Bash(ls:*),Bash(ffprobe:*)"
       - name: Videoni joylash va egasiga yuborish
         if: steps.take.outputs.id != ''
         env: { GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
