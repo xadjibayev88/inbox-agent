@@ -33,7 +33,6 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           # inbox.yml (github-actions bot) ishga tushiradi; topshiriq faqat egasining Telegram ID'sidan qabul qilinadi
           allowed_bots: "github-actions,github-actions[bot]"
-          show_full_output: true  # VAQTINCHALIK: xatoni ko'rish uchun
           prompt: |
             Sen egasining "chief of staff" agentisan. Avval CLAUDE.md va brain/rules.md ni o'qi.
             Egasining topshirig'i (Telegram orqali keldi):
