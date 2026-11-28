@@ -12,6 +12,10 @@ on:
         description: "Mavjud plan.json bilan (boshliqsiz) faqat videolarni yasash"
         type: boolean
         default: false
+      only_channels:
+        description: "Faqat kanallar va texnik nazorat (reja va videolarsiz)"
+        type: boolean
+        default: false
       debug:
         description: "Menejerlarning to'liq chiqishini logda ko'rsatish"
         type: boolean
@@ -79,7 +83,7 @@ jobs:
           python3 office/health.py > office/health.md
 
       - name: 📤 3-menejer — tahlil
-        if: ${{ !inputs.reuse_plan }}
+        if: ${{ !inputs.reuse_plan && !inputs.only_channels }}
         uses: anthropics/claude-code-action@v1
         with:
           claude_code_oauth_token: ${{ env.CLEAN_OAUTH }}
@@ -93,11 +97,11 @@ jobs:
             nechta video joylandi, eng yaxshi va eng yomon natija, boshliqqa tavsiyang. Statistika yo'q bo'lsa — shuni qisqa ayt.
           claude_args: "--max-turns 25 --allowedTools ${{ env.CLAUDE_TOOLS_READ }}"
       - run: python3 office/tools.py say nashr office/reports/nashr.md
-        if: ${{ !inputs.reuse_plan }}
+        if: ${{ !inputs.reuse_plan && !inputs.only_channels }}
         continue-on-error: true
 
       - name: 👔 Boshliq — kunlik reja
-        if: ${{ !inputs.reuse_plan }}
+        if: ${{ !inputs.reuse_plan && !inputs.only_channels }}
         uses: anthropics/claude-code-action@v1
         with:
           claude_code_oauth_token: ${{ env.CLEAN_OAUTH }}
@@ -130,13 +134,14 @@ jobs:
           git diff --cached --quiet || git commit -q -m "ofis: kunlik reja [skip ci]"
           for i in 1 2 3 4; do git pull -q --rebase && git push -q && break; sleep $((i*5)); done
       - run: python3 office/tools.py say boshliq office/reports/boshliq.md
-        if: ${{ !inputs.reuse_plan }}
+        if: ${{ !inputs.reuse_plan && !inputs.only_channels }}
       - if: failure()
         run: |
           python3 office/tools.py say ofis "Bugungi reja tuzilmadi. Log: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
 
   make:
     needs: plan
+    if: ${{ !inputs.only_channels }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
     strategy:
@@ -308,7 +313,7 @@ jobs:
 
   publish-queue:
     needs: [plan, make]
-    if: always() && needs.plan.result == 'success'
+    if: always() && needs.plan.result == 'success' && !inputs.only_channels
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
