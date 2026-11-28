@@ -25,6 +25,8 @@ Kanallar: Voilà! va Go Topic (ilova reklama videolari — ofis yasaydi va egasi
 | 🎬 2-menejer: video | Claude (`motion-dizayner`, `sifat-nazoratchi`) | 1-menejerdan keyin | Motion sahnani HTML'da quradi, renderlaydi, kadrlarni MOTION.md bo'yicha tekshiradi, xatoni tuzatib qayta renderlaydi | `office/ready/<id>.json` + video |
 | 📤 3-menejer: nashr | Kod (`inbox/publish.py`) | Har 30 daqiqa | Vaqti kelgan videoni Instagram, YouTube, Telegram'ga joylaydi, statistikani yig'adi | shifrlangan holat |
 | ✍️ 1-menejer: kanallar | Claude (`kanal-muharriri`, `iqtibos-muharriri`, `fakt-tekshiruvchi`) | Har kuni, rejadan keyin | Bilarmidingiz navbati < 4 yoki apex_wealths < 3 bo'lsa — fakt-tekshirilgan hikoyalar; dushanba — @h6yotiy uchun 5 iqtibos | `shorts-agent/queue*`, `status-agent/matnlar.json` (REPOS_PAT bilan) |
+| 🔎 Tadqiqot | Claude (`viral-ovchi`, `prompt-ovchi`, `hook-ovchi`) | Kuniga 2 marta + ofis ishidan keyin (`research.yml`) | Viral qisqa video formatlari, yangi motion promptlar (prompt-motion.com yangilari ham), ijtimoiy tarmoqlardagi hook'lar | `brain/trends.md`, `brain/prompts.md`, `brain/hooks.md` |
+| 🔧 Tuzatuvchi | Claude (`tuzatuvchi`) | Ofis avtomati yiqilishi bilan (`repair.yml`, GitHub voqeasi) | Logni o'qiydi, kod xatosini tuzatadi (testlar o'tsa), qayta ishga tushiradi; vaqtinchalik xatoda qayta uradi; kuniga har workflow uchun ≤ 2 ta'mir | commit + egasiga hisobot |
 | 📤 3-menejer: texnik | Claude (`texnik-nazoratchi`) + `office/health.py` | Har kuni | Barcha repolardagi avtomatlarni tekshiradi, sababini topadi, kichik xatoni tuzatadi | `office/reports/texnik.md` |
 
 ## Qoidalar (hamma uchun)

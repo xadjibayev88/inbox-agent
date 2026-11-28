@@ -1,0 +1,70 @@
+name: Tadqiqot bo'limi
+
+# Viral videolar, yangi motion promptlar va hook'larni topadi → brain/trends.md, brain/prompts.md, brain/hooks.md.
+# Kuniga 2 marta (har biri alohida qator, :00 dan uzoq) + ofis ishidan keyin + qo'lda.
+on:
+  schedule:
+    - cron: "23 3 * * *"
+    - cron: "37 11 * * *"
+  workflow_run:
+    workflows: ["Ofis (video bo'limi)"]
+    types: [completed]
+  workflow_dispatch:
+
+concurrency:
+  group: research
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  id-token: write
+
+env:
+  INBOX_BOT_TOKEN: ${{ secrets.INBOX_BOT_TOKEN }}
+  TELEGRAM_OWNER_ID: ${{ secrets.TELEGRAM_OWNER_ID }}
+  CLAUDE_CODE_DISABLE_BACKGROUND_TASKS: "1"
+
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - uses: actions/checkout@v4
+        with: { repository: xadjibayev88/gotopic, ref: ccr-fc013c7c-skmvcg, path: apps/gotopic, fetch-depth: 1, sparse-checkout: prompt-library }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q -r requirements.txt
+      - name: prompt-motion.com dagi yangi promptlar
+        continue-on-error: true
+        run: python3 office/prompt_scan.py apps/gotopic/prompt-library/prompts.json office/prompts_new.json 15
+      - name: Tokenni tozalash
+        env: { RAW: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}" }
+        run: |
+          t=$(printf '%s' "$RAW" | tr -d '[:space:]'); echo "::add-mask::$t"; echo "CLEAN_OAUTH=$t" >> "$GITHUB_ENV"
+      - name: 🔎 Tadqiqot (viral, prompt, hook ovchilari)
+        continue-on-error: true
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ env.CLEAN_OAUTH }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          allowed_bots: "github-actions,github-actions[bot]"
+          prompt: |
+            Sen ofisning tadqiqot bo'limisan (1-menejer jamoasi). Egasidan hech narsa so'rama.
+            MUHIM: ishchini (Agent/Task) har doim run_in_background: false bilan chaqir va natijasini kutib ol; ishchi natija bermasa — uning .claude/agents/<nom>.md ko'rsatmasi bo'yicha o'zing bajar.
+            O'qi: office/ORG.md, brain/memory.md, brain/learnings.md. Keyin ketma-ket:
+            1) `viral-ovchi` → brain/trends.md
+            2) `prompt-ovchi` → brain/prompts.md (office/prompts_new.json dagi yangi promptlar ham)
+            3) `hook-ovchi` → brain/hooks.md
+            Oxirida office/reports/tadqiqot.md ga egasi uchun 4–6 qatorlik o'zbekcha hisobot: eng muhim 3 topilma va qaysi kanalga qanday qo'llash.
+          claude_args: "--max-turns 60 --allowedTools Read,Write,Edit,Glob,Grep,Task,Agent,WebSearch,WebFetch,Bash(ls:*),Bash(python3:*)"
+      - name: Saqlash va hisobot
+        if: always()
+        run: |
+          git config user.name "ofis-tadqiqot"; git config user.email "inbox-agent@users.noreply.github.com"
+          git add brain/trends.md brain/prompts.md brain/hooks.md office/prompts_new.json office/reports/tadqiqot.md 2>/dev/null || true
+          git diff --cached --quiet || git commit -q -m "tadqiqot: trendlar, promptlar, hook'lar [skip ci]"
+          for i in 1 2 3 4; do git pull -q --rebase && git push -q && break; sleep $((i*5)); done
+          [ -f office/reports/tadqiqot.md ] && python3 office/tools.py say tadqiqot office/reports/tadqiqot.md || true

@@ -1,0 +1,105 @@
+name: Tuzatuvchi (avtomatik ta'mir)
+
+# Ofisdagi avtomat yiqilishi bilan ishga tushadi (jadvalga bog'liq emas — GitHub voqeasi).
+# Tuzatuvchi logni o'qiydi, kod xatosi bo'lsa tuzatadi va qayta ishga tushiradi,
+# vaqtinchalik xato bo'lsa — shunchaki qayta urinadi. Har workflow uchun kuniga ko'pi bilan 2 ta ta'mir.
+on:
+  workflow_run:
+    workflows: ["Ofis (video bo'limi)", "Inbox (xabarlar)", "Kunlik xulosa", "Tadqiqot bo'limi"]
+    types: [completed]
+
+concurrency:
+  group: repair
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  actions: write
+  id-token: write
+
+env:
+  INBOX_BOT_TOKEN: ${{ secrets.INBOX_BOT_TOKEN }}
+  TELEGRAM_OWNER_ID: ${{ secrets.TELEGRAM_OWNER_ID }}
+  CLAUDE_CODE_DISABLE_BACKGROUND_TASKS: "1"
+  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  RUN_ID: ${{ github.event.workflow_run.id }}
+  RUN_NAME: ${{ github.event.workflow_run.name }}
+  RUN_PATH: ${{ github.event.workflow_run.path }}
+  RUN_URL: ${{ github.event.workflow_run.html_url }}
+
+jobs:
+  repair:
+    if: github.event.workflow_run.conclusion == 'failure' && github.event.workflow_run.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 50
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q -r requirements.txt
+      - name: Kunlik chegara (aylanib qolmaslik uchun)
+        id: limit
+        run: |
+          n=$(git log --since="$(date -u +%F)T00:00:00Z" --grep="tuzatuvchi: $RUN_NAME" --oneline | wc -l)
+          echo "count=$n" >> "$GITHUB_OUTPUT"
+          if [ "$n" -ge 2 ]; then
+            python3 office/tools.py say nashr "🔧 Tuzatuvchi: «$RUN_NAME» bugun 2 marta ta'mirlandi, yana yiqildi. Qayta urinmayman — logni ko'ring: $RUN_URL"
+          fi
+      - name: Yiqilgan qadam logi
+        if: steps.limit.outputs.count < 2
+        run: |
+          mkdir -p office/repair
+          gh run view "$RUN_ID" --log-failed 2>/dev/null | cut -c1-400 | tail -n 250 > office/repair/log.txt || true
+          gh run view "$RUN_ID" --json name,jobs,headSha,url > office/repair/run.json || true
+          wc -l office/repair/log.txt
+      - name: Tokenni tozalash
+        if: steps.limit.outputs.count < 2
+        env: { RAW: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}" }
+        run: |
+          t=$(printf '%s' "$RAW" | tr -d '[:space:]'); echo "::add-mask::$t"; echo "CLEAN_OAUTH=$t" >> "$GITHUB_ENV"
+      - name: 🔧 Tuzatuvchi
+        if: steps.limit.outputs.count < 2
+        continue-on-error: true
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ env.CLEAN_OAUTH }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          allowed_bots: "github-actions,github-actions[bot]"
+          prompt: |
+            Sen ofisning tuzatuvchisisan (3-menejer jamoasi). Egasidan hech narsa so'rama.
+            «${{ env.RUN_NAME }}» workflow'i yiqildi. .claude/agents/tuzatuvchi.md dagi ko'rsatma bo'yicha ishla:
+            office/repair/log.txt va office/repair/run.json ni o'qi, sababni top, kerak bo'lsa tuzat, natijani office/repair/result.json ga yoz.
+            Repo tuzilmasi: office/ORG.md, CLAUDE.md. Workflow fayli: ${{ env.RUN_PATH }}.
+          claude_args: "--max-turns 40 --allowedTools Read,Write,Edit,Glob,Grep,Bash(python3:*),Bash(ls:*),Bash(cat:*),Bash(git diff:*),Bash(git status)"
+      - name: Natijani saqlash va qayta ishga tushirish
+        if: steps.limit.outputs.count < 2
+        run: |
+          f=office/repair/result.json
+          [ -f "$f" ] || echo '{"sabab":"tuzatuvchi natija yozmadi","turi":"boshqa","tuzatildi":false,"retry":true,"egasiga":"Tuzatuvchi ishlamadi, faqat qayta urinaman."}' > "$f"
+          fixed=$(python3 -c "import json;print(str(json.load(open('$f')).get('tuzatildi')).lower())")
+          retry=$(python3 -c "import json;print(str(json.load(open('$f')).get('retry')).lower())")
+          msg=$(python3 -c "import json;print(json.load(open('$f')).get('egasiga',''))")
+          git config user.name "ofis-tuzatuvchi"; git config user.email "inbox-agent@users.noreply.github.com"
+          changed=$(git status --porcelain -- . ':!office/repair' | wc -l)
+          if [ "$fixed" = "true" ] && [ "$changed" -gt 0 ]; then
+            python3 -m unittest discover -s tests -t . >/tmp/t.log 2>&1 || { git checkout -- . ; git clean -fdq -e office/repair; fixed=false; msg="$msg (tuzatish testlardan o'tmadi — qaytarildi)"; }
+          fi
+          if [ "$fixed" = "true" ] && [ "$(git status --porcelain -- . ':!office/repair' | wc -l)" -gt 0 ]; then
+            git add -A -- . ':!office/repair'
+            git commit -q -m "tuzatuvchi: $RUN_NAME — avtomatik ta'mir [skip ci]"
+            for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep $((i*5)); done
+            # tuzatilgan kod bilan yangi ishga tushirish (rerun eski commit'da ishlaydi)
+            gh workflow run "$(basename "$RUN_PATH")" --ref "${{ github.event.repository.default_branch }}" 2>/dev/null || gh run rerun "$RUN_ID" --failed || true
+            act="tuzatdim va qayta ishga tushirdim"
+          elif [ "$retry" = "true" ]; then
+            gh run rerun "$RUN_ID" --failed || true
+            act="qayta ishga tushirdim"
+          else
+            act="o'zgartirmadim"
+          fi
+          python3 office/tools.py say nashr "🔧 Tuzatuvchi — «$RUN_NAME» yiqilgan edi: $act.
+          $msg
+          Log: $RUN_URL"

@@ -108,7 +108,8 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           prompt: |
             Sen ofis boshlig'isan. Egasidan hech narsa so'rama — o'zing qaror qil.
-            O'qi: office/ORG.md, brain/memory.md, brain/learnings.md, office/stats.md, office/health.md, eski office/plan.json (takrorlamaslik uchun),
+            O'qi: office/ORG.md, brain/memory.md, brain/learnings.md, brain/trends.md, brain/hooks.md, brain/prompts.md (tadqiqot bo'limi topilmalari — imkon bo'lsa bugungi g'oyalardan birini shulardan ol va "source" da ko'rsat),
+            office/stats.md, office/health.md, eski office/plan.json (takrorlamaslik uchun),
             apps/Salut/brand.md, apps/Salut/MOTION.md, apps/gotopic/brand.md, apps/gotopic/MOTION.md,
             apps/Salut/media/instagram/INSTAGRAM.md, apps/Salut/media/motion-examples/README.md,
             apps/gotopic/prompt-library/README.md (jadval qismi).

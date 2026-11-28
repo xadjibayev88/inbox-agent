@@ -19,7 +19,8 @@ ROOT = Path(__file__).resolve().parent.parent
 OFFICE = ROOT / "office"
 TZ = timezone(timedelta(hours=5))
 ROLES = {"boshliq": "👔 Boshliq", "kontent": "✍️ 1-menejer (kontent)", "video": "🎬 2-menejer (video)",
-         "nashr": "📤 3-menejer (nashr va tahlil)", "ofis": "🏢 Ofis"}
+         "nashr": "📤 3-menejer (nashr va tahlil)", "ofis": "🏢 Ofis", "tadqiqot": "🔎 Tadqiqot bo'limi",
+         "tuzatuvchi": "🔧 Tuzatuvchi"}
 APPS = {"voila", "gotopic"}
 PLATFORMS = {"instagram", "youtube", "telegram"}
 
