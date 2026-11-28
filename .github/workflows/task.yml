@@ -31,6 +31,8 @@ jobs:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           github_token: ${{ secrets.GITHUB_TOKEN }}
+          # inbox.yml (github-actions bot) ishga tushiradi; topshiriq faqat egasining Telegram ID'sidan qabul qilinadi
+          allowed_bots: "github-actions,github-actions[bot]"
           prompt: |
             Sen egasining "chief of staff" agentisan. Avval CLAUDE.md va brain/rules.md ni o'qi.
             Egasining topshirig'i (Telegram orqali keldi):
@@ -56,7 +58,8 @@ jobs:
           git config user.name "inbox-agent"
           git config user.email "inbox-agent@users.noreply.github.com"
           rm -f answer.md  # egasiga yozilgan javob Telegram'ga ketdi; public repoga saqlanmaydi
-          git add work/ brain/rules.md
+          mkdir -p work
+          git add -A work brain/rules.md
           git diff --cached --quiet && exit 0
           git commit -q -m "vazifa: natija ${{ github.run_id }} [skip ci]"
           for i in 1 2 3 4; do git pull -q --rebase && git push -q && exit 0; sleep $((i*5)); done
