@@ -1,0 +1,392 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800;900&family=Onest:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>*{margin:0;padding:0}html,body{background:#0B0D24;overflow:hidden}canvas{display:block}</style>
+</head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../office/lib/motion.js"></script>
+<script>
+/* Voilà! «POV: Parijda menyu fransuzcha» — 22 s, 12 sahna. Hamma narsa faqat seek(t) dan hisoblanadi. */
+const W=1080,H=1920,MAIN=document.getElementById('c').getContext('2d');
+let ctx=MAIN;
+const DK='#0B0D24',DK2='#12153A',VL='#B49CFF',VD='#7B5CF0',PK='#FF8FD0',PD='#E0479E',WH='#EEF0FF';
+const FD="'Unbounded',sans-serif",FB="'Onest',sans-serif";
+const M=window.M,cl=M.clamp,lerp=M.lerp,prog=M.prog,spring=M.spring,press=M.press,cursorAt=M.cursorAt,typeText=M.typeText;
+const io=M.inOut;
+const ex=(t,a,d)=>prog(t,a,d),spr=(t,a,w=10)=>spring(t,a,w);
+const ICON=new Image();ICON.src='../../../apps/Salut/public/icon-512.png';
+const BUF=document.createElement('canvas');BUF.width=W;BUF.height=H;const BC=BUF.getContext('2d');
+
+/* ---------- chizish yordamchilari ---------- */
+function rr(x,y,w,h,r){r=Math.max(0,Math.min(r,w/2,h/2));ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+function txt(s,x,y,size,font,col,al='center',wt=800){ctx.font=`${wt} ${size}px ${font}`;ctx.fillStyle=col;ctx.textAlign=al;ctx.textBaseline='alphabetic';ctx.fillText(s,x,y)}
+function txtM(s,x,y,size,font,col,p,al='center',wt=800){ // niqobli chiqish: chiziq ortidan
+  if(p<.02)return;
+  ctx.save();ctx.beginPath();ctx.rect(0,y-size*1.02,W,size*1.36);ctx.clip();
+  ctx.translate(0,(1-p)*size*1.12);ctx.globalAlpha*=cl(p*3);txt(s,x,y,size,font,col,al,wt);ctx.restore()}
+function rgbOf(c){return [parseInt(c.substr(1,2),16),parseInt(c.substr(3,2),16),parseInt(c.substr(5,2),16)]}
+function glow(x,y,r,c,a){if(a<=0||r<=0)return;const q=rgbOf(c),g=ctx.createRadialGradient(x,y,0,x,y,r);
+  g.addColorStop(0,c);g.addColorStop(1,`rgba(${q[0]},${q[1]},${q[2]},0)`);
+  ctx.save();ctx.globalAlpha=cl(a);ctx.fillStyle=g;ctx.fillRect(x-r,y-r,2*r,2*r);ctx.restore()}
+function bg(t){ctx.fillStyle=DK;ctx.fillRect(0,0,W,H);
+  glow(540+300*Math.sin(t*.5),520+200*Math.cos(t*.4),820,VD,.26);
+  glow(540+320*Math.cos(t*.45),1460+160*Math.sin(t*.6),780,PD,.16)}
+function glass(x,y,w,h,r,a=1){ctx.save();ctx.globalAlpha*=a;rr(x,y,w,h,r);
+  ctx.shadowColor='rgba(0,0,0,.45)';ctx.shadowBlur=50;ctx.shadowOffsetY=16;
+  ctx.fillStyle='rgba(24,28,74,.80)';ctx.fill();ctx.shadowColor='transparent';
+  const g=ctx.createLinearGradient(x,y,x,y+h);g.addColorStop(0,'rgba(255,255,255,.15)');g.addColorStop(1,'rgba(255,255,255,.03)');
+  ctx.fillStyle=g;ctx.fill();ctx.strokeStyle='rgba(255,255,255,.30)';ctx.lineWidth=2;ctx.stroke();ctx.restore()}
+function cursor(x,y,sc=1,rot=0){ctx.save();ctx.translate(x,y);ctx.rotate(rot);ctx.scale(sc,sc);glow(0,0,80,PK,.5);
+  ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,62);ctx.lineTo(15,48);ctx.lineTo(27,74);ctx.lineTo(39,68);ctx.lineTo(27,43);ctx.lineTo(48,42);ctx.closePath();
+  ctx.fillStyle='#fff';ctx.shadowColor='rgba(0,0,0,.5)';ctx.shadowBlur=16;ctx.fill();ctx.shadowBlur=0;ctx.strokeStyle=DK;ctx.lineWidth=4;ctx.stroke();ctx.restore()}
+function orb(x,y,d,glowK=1,withIcon=false){ // Vivi shari
+  const r=d/2;glow(x,y,d*1.9,PK,.34*glowK);glow(x,y,d*1.35,VL,.30*glowK);
+  const g=ctx.createRadialGradient(x-r*.34,y-r*.38,r*.08,x,y,r);
+  g.addColorStop(0,'#FFFFFF');g.addColorStop(.30,PK);g.addColorStop(.62,VL);g.addColorStop(1,VD);
+  ctx.save();ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.shadowColor='rgba(224,71,158,.55)';ctx.shadowBlur=46;ctx.fillStyle=g;ctx.fill();ctx.restore();
+  if(withIcon&&ICON.complete){ctx.save();ctx.beginPath();ctx.arc(x,y,r*.78,0,7);ctx.clip();ctx.globalAlpha=.92;ctx.drawImage(ICON,x-r*.78,y-r*.78,r*1.56,r*1.56);ctx.restore()}
+  else{ctx.beginPath();ctx.arc(x-r*.32,y-r*.40,r*.22,0,7);ctx.fillStyle='rgba(255,255,255,.8)';ctx.fill()}}
+function mic(x,y,d){const r=d/2;
+  glow(x,y,d*2.0,PK,.34);glow(x,y,d*1.4,VL,.26);
+  const g=ctx.createRadialGradient(x-r*.3,y-r*.35,r*.1,x,y,r);
+  g.addColorStop(0,'#FFFFFF');g.addColorStop(.32,PK);g.addColorStop(.66,VL);g.addColorStop(1,VD);
+  ctx.save();ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fillStyle=g;ctx.fill();ctx.restore();
+  ctx.save();ctx.translate(x,y);ctx.scale(d/150,d/150);
+  ctx.strokeStyle='rgba(11,13,36,.8)';ctx.lineWidth=8;ctx.lineCap='round';
+  rr(-16,-34,32,40,16);ctx.stroke();
+  ctx.beginPath();ctx.arc(0,8,24,0,Math.PI);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(0,32);ctx.lineTo(0,44);ctx.moveTo(-16,44);ctx.lineTo(16,44);ctx.stroke();ctx.restore()}
+function ring(x,y,r,al,col=PK,lw=4){if(r<=0||al<=0)return;ctx.save();ctx.globalAlpha=cl(al);ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.strokeStyle=col;ctx.lineWidth=lw;ctx.stroke();ctx.restore()}
+function menuCard(a,cx,cy,s,blur,hotY){ // fransuzcha kafe menyusi
+  ctx.save();ctx.globalAlpha=cl(a);ctx.translate(cx,cy);ctx.scale(s,s);ctx.translate(-540,-960);
+  if(blur>0)ctx.filter=`blur(${blur}px)`;
+  glass(80,540,920,1040,48);
+  txt('CAFÉ DE PARIS',540,650,44,FD,hotY===-1?WH:WH,'center',800);
+  ctx.fillStyle=PK;rr(430,684,220,5,3);ctx.fill();
+  const rows=[['Croque madame',824],['Soupe à l’oignon',924],['Coq au vin',1024],['Tarte Tatin',1124],['Crème brûlée',1224]];
+  rows.forEach((r,i)=>{const hot=r[1]===hotY;ctx.globalAlpha=cl(a)*(hot?1:.5);
+    txt(r[0],170,r[1],40,FB,hot?WH:WH,'left',700);
+    ctx.fillStyle=hot?PK:'rgba(238,240,255,.25)';rr(170,r[1]+18,hot?760:520,hot?6:3,3);ctx.fill()});
+  ctx.globalAlpha=cl(a)*.6;txt('— le menu du jour —',540,1520,30,FB,VL,'center',500);
+  ctx.restore()}
+function chatWin(x,y,w,h,a,header){ // shisha chat oynasi
+  glass(x,y,w,h,52,a);
+  ctx.save();ctx.globalAlpha*=a;
+  ctx.beginPath();ctx.arc(x+56,y+66,14,0,7);ctx.fillStyle=VL;ctx.fill();
+  txt(header||'Vivi AI',x+84,y+78,28,FB,WH,'left',700);
+  ctx.fillStyle='rgba(255,255,255,.10)';rr(x+24,y+110,w-48,2,1);ctx.fill();
+  ctx.restore()}
+function bubble(x,y,w,h,a,col=PK){glass(x-w/2,y-h/2,w,h,Math.min(h/2,46),a);
+  ctx.save();ctx.globalAlpha*=a;ctx.strokeStyle=col;ctx.lineWidth=2;ctx.beginPath();rr(x-w/2,y-h/2,w,h,Math.min(h/2,46));ctx.stroke();ctx.restore()}
+function dots3(x,y,p,col=WH){for(let i=0;i<3;i++){const k=cl(p*3-i);ctx.save();ctx.globalAlpha=.25+.75*k*(.5+.5*Math.sin(p*12+i));ctx.beginPath();ctx.arc(x-34+i*34,y,9,0,7);ctx.fillStyle=col;ctx.fill();ctx.restore()}}
+
+/* ---------- SAHNALAR ---------- */
+function S1(t){ // 0–1.5 menyu kartasi, sarlavha, kursor
+  bg(0);push=1+.030*t;
+  ctx.save();ctx.translate(540,960);ctx.scale(push,push);ctx.translate(-540,-960);
+  txtM('POV:',540,240,64,FD,WH,ex(t,.06,.45),'center',800);
+  txtM('Parijda menyu',540,340,66,FD,WH,ex(t,.18,.45),'center',800);
+  txtM('fransuzcha',540,448,74,FD,PK,ex(t,.32,.45),'center',800);
+  const u=ex(t,.5,.4);ctx.fillStyle=PK;rr(540-300*u,476,600*u,7,4);ctx.fill();
+  const mp=ex(t,.12,.65);
+  ctx.save();ctx.globalAlpha=cl(mp*1.4);ctx.translate(0,(1-mp)*120);
+  menuCard(1,540,960,lerp(.94,1,mp),0,924);ctx.restore();
+  const cp=cursorAt([[1060,1820],[760,1560],[840,930]],ex(t,.4,.85));
+  cursor(cp.x,cp.y,1,ex(t,.4,.8)*.18);
+  ctx.restore()}
+
+function S2(t){ // 1.5–3.0 menyu to'ladi, xiralashadi, shisha pill «Nima bu?»
+  const l=t-1.5;bg(0);push=1+.04*l;
+  ctx.save();ctx.translate(540,960);ctx.scale(push,push);ctx.translate(-540,-960);
+  menuCard(1-io(l,.2,.8)*.55,540,960,1.22,4+10*ex(l,0,.5),924);
+  ctx.restore();
+  // shisha pill + nur halqasi
+  const pe=spr(l,.15,12);
+  const pp=ex(l,.15,.7);ring(540,760,150+pp*260,(1-pp)*.5,PK,4);
+  ctx.save();ctx.translate(540,760);ctx.scale(lerp(.7,1,pe),lerp(.7,1,pe));ctx.globalAlpha=cl(pe);
+  glass(-250,-86,500,172,86);
+  txt('?',0,36,86,FD,PK,'center',900);
+  txt('Nima bu?',0,108,32,FB,WH,'center',700);
+  ctx.restore();
+  const cp=cursorAt([[980,1780],[640,940],[686,800]],ex(l,.1,.6));
+  cursor(cp.x,cp.y,press(t,2.85))}
+
+function S3(t){ // 3.0–4.5 telefon 3D + Vivi shar + tugma
+  const l=t-3;bg(0);
+  glow(540,940,760,VD,.26);
+  const fe=spr(l,0,11),fl=Math.sin(t*2.2)*14;
+  // telefon ekrani
+  ctx.save();ctx.translate(540,930+fl);ctx.rotate(-.20);ctx.scale(lerp(.7,1,fe)*.86,lerp(.7,1,fe));
+  glass(-210,-410,420,820,52,cl(fe));
+  ctx.save();ctx.globalAlpha*=cl(fe);
+  ctx.beginPath();ctx.arc(540-210+46,930+fl-410+48,13,0,7);ctx.fillStyle=VL;ctx.fill();
+  txt('Vivi AI',-140,-340,26,FB,WH,'left',700);
+  ctx.fillStyle='rgba(255,255,255,.10)';rr(-186,-312,372,2,1);ctx.fill();
+  glass(-170,-260,300,110,40,.9);txt('Bonjour !',-20,-195,32,FB,PK,'center',700);
+  glass(-170,-120,240,90,38,.7);dots3(-50,-74,1.2,VL);
+  ctx.fillStyle='rgba(255,255,255,.08)';rr(-186,60,372,120,32);ctx.fill();
+  txt('Parij kafesi',-140,120,26,FB,VL,'left',600);
+  ctx.restore();ctx.restore();
+  // Vivi shar ekran ustida
+  const oe=spr(l,.35,12);orb(540,lerp(1250,560,oe),lerp(70,180,oe),cl(oe),true);
+  // shisha tugma
+  const be=ex(l,.5,.45),bp=press(t,4.0);
+  ctx.save();ctx.translate(540,1330);ctx.scale(be*bp,be*bp);ctx.globalAlpha=cl(be);
+  glass(-170,-60,340,120,60);txt('Vivi AI',0,20,36,FB,WH,'center',800);ctx.restore();
+  const cp=cursorAt([[1000,1800],[700,1330]],ex(l,.45,.5));
+  cursor(cp.x,cp.y,press(t,4.0))}
+
+function S4(t){ // 4.5–6.5 stsenariy ro'yxati -> chat
+  const l=t-4.5;bg(0);
+  glow(540,940,720,VD,.22);
+  const rows=[['Erkin suhbat',720],['Parij kafesi',880],['Tanishuv',1040]];
+  const grow=ex(l,.85,.7);
+  ctx.save();ctx.translate(540,960);ctx.scale(1+.05*l,1+.05*l);ctx.translate(-540,-960);
+  rows.forEach((r,i)=>{const act=i===1;
+    const e=ex(l,.1+i*.1,.55),y=r[1]+(1-e)*40;
+    let h=act?lerp(120,600,grow):120, a=cl(e)*(act?1:1-grow);
+    ctx.save();ctx.globalAlpha=a;
+    glass(200,y-h/2,680,h,act?lerp(60,44,grow):60);
+    ctx.beginPath();ctx.arc(258,y,act?13:9,0,7);ctx.fillStyle=act?PK:'rgba(238,240,255,.35)';if(act){ctx.shadowColor=PK;ctx.shadowBlur=16}ctx.fill();ctx.shadowBlur=0;
+    txt(r[0],300,y+11,34,FB,act?WH:'rgba(238,240,255,.55)','left',act?800:600);
+    ctx.restore()});
+  // faol qator chat oynasiga aylanadi
+  if(grow>.25){ctx.save();ctx.globalAlpha=cl((grow-.25)/.5);
+    ctx.beginPath();ctx.arc(258,880-232,13,0,7);ctx.fillStyle=VL;ctx.fill();ctx.restore()}
+  ctx.restore();
+  // kursor faol qatorga
+  const cp=cursorAt([[1040,1800],[760,880]],ex(l,.4,.6));
+  cursor(cp.x,cp.y)};
+
+function S5(t){ // 6.5–8.5 bo'sh chat + mikrofon shar
+  const l=t-6.5;bg(0);
+  glow(540,900,720,VL,.22);
+  ctx.save();ctx.translate(540,940);ctx.scale(1+.02*l,1+.02*l);ctx.translate(-540,-940);
+  chatWin(150,420,780,960,1);
+  txt('Mikrofonni bosing',540,760,34,FB,'rgba(238,240,255,.65)','center',600);
+  dots3(540,850,.6+Math.sin(t*3)*.2,VL);
+  ctx.restore();
+  const me=spr(l,.4,11),pulse=.5+.5*Math.sin(t*4);
+  const md=lerp(60,170,cl(me));
+  glow(540,1290,200+40*pulse,PK,.35*cl(me));
+  mic(540,1290,md);
+  const pp=ex(l,.5,.9);ring(540,1290,110+pp*220,(1-pp)*.55,PK,4);
+  const cp=cursorAt([[1040,1800],[700,1270]],ex(l,.75,.5));
+  cursor(cp.x,cp.y,press(t,7.9));
+  const rp=ex(t,7.9,.6);ring(540,1290,120+rp*520,(1-rp)*.6,PK,6)}
+
+function S6(t){ // 8.5–10.5 Vivi pufagi zarb bilan
+  const l=t-8.5;bg(0);
+  glow(540,820,760,PK,.20);
+  const pz=1+.05*ex(l,0,2);
+  ctx.save();ctx.translate(540,900);ctx.scale(pz,pz);ctx.translate(-540,-900);
+  chatWin(150,300,780,1000,1);
+  const b=spr(l,.15,13);
+  ctx.save();ctx.globalAlpha=cl(b);ctx.translate(540,660);ctx.scale(lerp(.75,1,b),lerp(.75,1,b));
+  bubble(0,0,620,190,1,PK);
+  txt(typeText('Bonjour !',ex(l,.5,.55),false),0,-2,48,FB,PK,'center',800);
+  txt('Salom',0,66,32,FB,VL,'center',600);
+  ctx.restore();
+  // ikkinchi pufak to'planadi
+  const b2=ex(l,1.0,.6);
+  if(b2>0){ctx.save();ctx.globalAlpha=b2*.85;ctx.translate(540,1010);ctx.scale(lerp(.8,1,b2),lerp(.8,1,b2));
+    glass(-250,-60,500,120,48);dots3(0,0,.9,WH);ctx.restore()}
+  ctx.restore();
+  const cp=cursorAt([[980,1800],[540,660]],ex(l,.3,.6));
+  cursor(cp.x,cp.y)}
+
+function S7(t){ // 10.5–12.5 iborani bosib eshitish
+  const l=t-10.5;bg(0);
+  glow(540,820,760,PK,.18);
+  ctx.save();ctx.translate(540,900);ctx.scale(1+.045*l,1+.045*l);ctx.translate(-540,-900);
+  chatWin(150,300,780,1000,1);
+  const b=spr(l,0,13);
+  ctx.save();ctx.translate(540,620);ctx.scale(lerp(.9,1,b),lerp(.9,1,b));
+  bubble(0,0,560,150,1,PK);
+  txt('Bonjour !',0,16,46,FB,PK,'center',800);
+  ctx.restore();
+  // pushti belgilash chizig'i
+  const hl=ex(l,.45,.4);ctx.fillStyle=PK;ctx.globalAlpha=cl(hl);rr(540-230*hl,676,460*hl,7,4);ctx.fill();ctx.globalAlpha=1;
+  // ovoz to'lqini: 3 qovuz
+  for(let i=0;i<3;i++){const w=ex(l,.5,.9)*520-i*120;ring(540,600,w,cl(1-w/520)*.5*hl,PK,5-i)}
+  txtM('Bosing, eshiting',540,880,36,FB,WH,ex(l,.55,.5),'center',800);
+  ctx.restore();
+  const cp=cursorAt([[1040,1820],[720,900],[660,640]],ex(l,.15,.6));
+  cursor(cp.x,cp.y,press(t,11.2));
+  const rp=ex(t,11.2,.6);ring(540,620,100+rp*420,(1-rp)*.5,PK,5)}
+
+function S8(t){ // 12.5–14.5 foydalanuvchi pufagi kinetik
+  const l=t-12.5;bg(0);
+  glow(540,860,780,VL,.24);
+  const pz=1+.045*l;
+  ctx.save();ctx.translate(540,900);ctx.scale(pz,pz);ctx.translate(-540,-900);
+  chatWin(150,300,780,1000,1);
+  ctx.save();ctx.globalAlpha=.55;bubble(540,600,520,120,.55,PK);
+  txt('Bonjour !',540,614,36,FB,PK,'center',700);ctx.restore();
+  // foydalanuvchi pufagi (o'ngga tekislangan)
+  const pe=spr(l,.15,12);
+  ctx.save();ctx.globalAlpha=cl(pe);ctx.translate(560,820);ctx.scale(lerp(.8,1,pe),lerp(.8,1,pe));
+  glass(-300,-80,600,160,52);ctx.strokeStyle='rgba(180,156,255,.8)';ctx.lineWidth=2;rr(-300,-80,600,160,52);ctx.stroke();
+  const tp=ex(l,.35,1.05);
+  txt(typeText('Un café, merci',tp,false),0,-2,44,FB,WH,'center',700);
+  ctx.restore();
+  ctx.restore();
+  // mikrofon shar pastda yonadi
+  const pu=.5+.5*Math.sin(t*5);
+  const md=150+14*pu;
+  mic(540,1380,md);
+  const pp=((t*1.4)%1);ring(540,1380,120+pp*180,(1-pp)*.5,PK,4);
+  const cp=cursorAt([[1040,1800],[700,1500]],ex(l,.35,.5));
+  cursor(cp.x,cp.y)}
+
+function S9(t){ // 14.5–16.5 3 suzuvchi karta
+  const l=t-14.5;bg(0);
+  glow(540,960,760,VD,.22);
+  const cards=[[250,800,-.16,'Erkin suhbat',0],[540,940,0,'Parij kafesi',1],[830,1080,.16,'Tanishuv',0]];
+  txtM('5 stsenariy',540,330,60,FD,WH,ex(l,.15,.5),'center',900);
+  const ul=ex(l,.35,.4);ctx.fillStyle=PK;rr(540-180*ul,368,360*ul,6,3);ctx.fill();
+  cards.forEach((c,i)=>{const act=c[4]===1;const e=spr(l,.1+i*.12,11);if(e<=0.01)return;
+    const yy=c[1]+Math.sin(t*2+i)*12;
+    ctx.save();ctx.globalAlpha=cl(e);ctx.translate(c[0],yy);ctx.rotate(c[2]*(1-ex(l,1.2,.6)));
+    ctx.scale(lerp(.55,1,e)*lerp(.9,1.12,act?ex(l,.6,.6):0),lerp(.55,1,e)*lerp(.9,1.12,act?ex(l,.6,.6):0));
+    glass(-150,-110,300,220,act?56:44);
+    if(act){ctx.save();ctx.beginPath();rr(-150,-110,300,220,56);ctx.clip();ctx.globalAlpha*=.95;ctx.drawImage(ICON,-70,-78,140,140);ctx.restore();
+      txt(c[3],0,66,28,FB,WH,'center',800);ctx.fillStyle=PK;rr(-66,86,132,5,3);ctx.fill()}
+    else{ // faqat ikonka
+      ctx.strokeStyle='rgba(238,240,255,.55)';ctx.lineWidth=9;ctx.lineCap='round';
+      if(i===0){rr(-34,-26,68,52,16);ctx.stroke();ctx.beginPath();ctx.moveTo(-14,26);ctx.lineTo(-22,44);ctx.lineTo(6,26);ctx.stroke()}
+      else{ctx.beginPath();ctx.arc(-16,-6,15,0,7);ctx.stroke();ctx.beginPath();ctx.arc(18,16,15,0,7);ctx.stroke()}}
+    ctx.restore()});
+  // faol nuqta biridan boshqasiga sakraydi
+  const j=Math.floor(ex(l,.5,.9)*2.999);
+  const jx=[250,540,830][j],jy=[700,830,970][j];
+  ctx.save();ctx.beginPath();ctx.arc(jx,jy,11,0,7);ctx.fillStyle=PK;ctx.shadowColor=PK;ctx.shadowBlur=18;ctx.fill();ctx.restore();
+  const cp=cursorAt([[1040,1820],[620,930]],ex(l,.2,.7));
+  cursor(cp.x,cp.y)}
+
+function S10(t){ // 16.5–18.5 «Voilà !» + buyurtma kartasi
+  const l=t-16.5;bg(0);
+  glow(540,900,760,VL,.24);
+  const b=spr(l,.05,13);
+  ctx.save();ctx.globalAlpha=cl(b);ctx.translate(540,470);ctx.scale(lerp(.7,1,b),lerp(.7,1,b));
+  bubble(0,0,440,150,1,PK);
+  txt('Voilà !',0,22,60,FD,PK,'center',900);ctx.restore();
+  const ke=spr(l,.35,11),gl=ex(t,17.4,.5),bp=press(t,17.6);
+  glow(540,1000,420+gl*260,PK,.30+.35*gl);
+  glow(540,1000,660,VL,.20);
+  ctx.save();ctx.translate(540,1000+Math.sin(t*2)*7);ctx.scale(ke*bp,ke*bp);
+  glass(-260,-170,520,340,56);
+  // kofe chashka
+  ctx.save();ctx.translate(0,-58);ctx.strokeStyle=PD;ctx.fillStyle='rgba(224,71,158,.22)';ctx.lineWidth=8;ctx.lineJoin='round';ctx.lineCap='round';
+  ctx.beginPath();ctx.moveTo(-40,-40);ctx.lineTo(40,-40);ctx.lineTo(32,10);ctx.quadraticCurveTo(0,38,-32,10);ctx.closePath();ctx.fill();ctx.stroke();
+  ctx.beginPath();ctx.moveTo(0,32);ctx.lineTo(0,52);ctx.moveTo(-30,58);ctx.lineTo(30,58);ctx.stroke();
+  ctx.strokeStyle='rgba(238,240,255,.5)';ctx.lineWidth=5;
+  ctx.beginPath();ctx.moveTo(-14,-62);ctx.quadraticCurveTo(-24,-78,-12,-92);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(12,-62);ctx.quadraticCurveTo(2,-78,14,-92);ctx.stroke();
+  ctx.restore();
+  txt('Buyurtma tayyor!',0,110,34,FB,WH,'center',800);
+  ctx.restore();
+  const cp=cursorAt([[1040,1820],[700,1010]],ex(l,.45,.5));
+  cursor(cp.x,cp.y,press(t,17.6))}
+
+function S11(t){ // 18.5–20.7 kinetik sarlavha + bo'lim paneli
+  const l=t-18.5;bg(0);
+  const mo=ex(l,1.55,.5); // logoga morf boshlanishi
+  ctx.save();ctx.globalAlpha=1-mo*.85;
+  glow(540,700,760,VD,.24);glow(540,700,520,PK,.20);
+  const oe=spr(l,.05,11);
+  const oy=lerp(1180,300,cl(oe)),od=lerp(70,150,oe)*(1-mo*.4);
+  orb(540,oy,od,cl(oe));
+  // kinetik sarlavha
+  function letters(s,y,size,col,t0){ctx.font=`900 ${size}px ${FD}`;ctx.textAlign='left';ctx.textBaseline='alphabetic';
+    const tw=ctx.measureText(s).width;let x=540-tw/2;
+    for(let i=0;i<s.length;i++){const ch=s[i],w=ctx.measureText(ch).width,p=ex(l,t0+i*.045,.5);
+      if(p>.02){ctx.save();ctx.beginPath();ctx.rect(0,y-size*1.04,W,size*1.38);ctx.clip();
+        ctx.translate(0,(1-p)*size*1.15);ctx.globalAlpha=cl(p*3);txt(ch,x,y,size,FD,col,'left',900);ctx.restore()}
+      x+=w}}
+  letters('Fransuzcha',500,80,WH,.25);
+  letters('gapiring',610,80,PK,.5);
+  const ul=ex(l,.75,.45);ctx.fillStyle=PK;rr(540-250*ul,646,500*ul,7,4);ctx.fill();
+  // bo'lim paneli: 4 nuqta, yozuv faqat faolida
+  const pe=ex(l,.9,.5);
+  ctx.save();ctx.globalAlpha*=cl(pe);
+  glass(160,1400,760,190,56);
+  const xs=[290,440,590,760];
+  xs.forEach((x,i)=>{const act=i===3;
+    ctx.beginPath();ctx.arc(x,1470,act?20:10,0,7);
+    ctx.fillStyle=act?PK:'rgba(238,240,255,.28)';if(act){ctx.shadowColor=PK;ctx.shadowBlur=20}ctx.fill();ctx.shadowBlur=0;
+    if(act)txt('Boshlash',x,1540,30,FB,WH,'center',800)});
+  ctx.restore();
+  ctx.restore();
+  // morf: Vivi shar logoga aylanadi
+  if(mo>0){const s=lerp(300,620,mo);
+    ctx.save();ctx.globalAlpha=cl(mo*1.2);ctx.translate(540,700);ctx.scale(s/160,s/160);
+    rr(-80,-80,160,160,40);ctx.shadowColor='rgba(123,92,240,.6)';ctx.shadowBlur=70;ctx.fillStyle=VD;ctx.fill();ctx.shadowBlur=0;
+    ctx.save();rr(-80,-80,160,160,40);ctx.clip();ctx.drawImage(ICON,-80,-80,160,160);ctx.restore();ctx.restore()}
+  const cp=cursorAt([[1040,1820],[860,1470]],ex(l,.7,.5));
+  cursor(cp.x,cp.y)}
+
+function S12(t){ // 20.7–22.0 toza logo kartasi
+  bg(0);
+  const l=t-20.7,m=ex(l,0,.45),fl=Math.sin(t*2.4)*8*m;
+  glow(540,760,620,VD,.16);
+  const s=lerp(560,340,m);
+  ctx.save();ctx.translate(540,760+fl);ctx.scale(s/160,s/160);
+  rr(-80,-80,160,160,40);ctx.shadowColor='rgba(123,92,240,.6)';ctx.shadowBlur=80;ctx.fillStyle=VD;ctx.fill();ctx.shadowBlur=0;
+  ctx.save();rr(-80,-80,160,160,40);ctx.clip();ctx.drawImage(ICON,-80,-80,160,160);ctx.restore();ctx.restore();
+  txtM('Voilà!',540,1080,84,FD,WH,ex(l,.1,.4),'center',900);
+  txtM('voila-fr.up.railway.app',540,1170,42,FB,VL,ex(l,.25,.4),'center',600)}
+
+/* ---------- o'tishlar: morf/niqob/kamera (crossfade yo'q) ---------- */
+const SC=[[0,S1],[1.5,S2],[3,S3],[4.5,S4],[6.5,S5],[8.5,S6],[10.5,S7],[12.5,S8],[14.5,S9],[16.5,S10],[18.5,S11],[20.7,S12]];
+const CUT=[
+  {d:.34,type:'circle',c:[540,860]},   // 1→2
+  {d:.32,type:'bars'},                 // 2→3
+  {d:.30,type:'circle',c:[540,1330]},  // 3→4 tugmadan
+  {d:.36,type:'wipe'},                 // 4→5 qator o'sishi
+  {d:.30,type:'circle',c:[540,1290]},  // 5→6 mikrofondan
+  {d:.32,type:'slide'},                // 6→7 kamera o'tishi
+  {d:.30,type:'circle',c:[540,620]},   // 7→8 to'lqindan
+  {d:.32,type:'bars'},                 // 8→9 kartalar parchalanishi
+  {d:.30,type:'circle',c:[540,1000]},  // 9→10 kartadan
+  {d:.36,type:'wipe'},                 // 10→11
+  {d:.36,type:'circle',c:[540,700]}    // 11→12 logo morf
+];
+function maskPath(p,tr){
+  if(tr.type==='circle'){ctx.beginPath();ctx.arc(tr.c[0],tr.c[1],p*1750,0,7)}
+  else if(tr.type==='bars'){const bh=H/3;ctx.beginPath();
+    for(let i=0;i<3;i++){const q=cl((p-i*.13)/.74),w=W*M.ease.outExpo(q);
+      ctx.rect(i%2?W-w:0,i*bh,w,bh+1)}}
+  else{const h=H*M.ease.outExpo(p);ctx.beginPath();ctx.rect(0,H-h,W,h)}
+}
+function drawScene(i,t){ctx.save();SC[i][1](t);ctx.restore()}
+function seekFrame(t){
+  t=cl(t,0,21.999);
+  let i=0;for(let k=0;k<SC.length;k++)if(t>=SC[k][0])i=k;
+  ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,W,H);
+  const b=i+1<SC.length?SC[i+1][0]:1e9,tr=i<CUT.length?CUT[i]:null;
+  if(tr&&t>=b-tr.d){
+    const p=M.ease.inOutExpo(cl((t-(b-tr.d))/tr.d));
+    BC.setTransform(1,0,0,1,0,0);BC.clearRect(0,0,W,H);
+    const keep=ctx;ctx=BC;ctx.save();ctx.setTransform(1,0,0,1,0,0);SC[i+1][1](t);ctx.restore();ctx=keep;
+    if(tr.type==='slide'){
+      ctx.save();ctx.translate(-W*p,0);drawScene(i,t);ctx.restore();
+      ctx.drawImage(BUF,W*(1-p),0);
+    }else{
+      drawScene(i,t);
+      ctx.save();maskPath(p,tr);ctx.clip();ctx.drawImage(BUF,0,0);ctx.restore();
+    }
+    return;
+  }
+  drawScene(i,t);
+}
+window.seek=seekFrame;
+window.ready=(async()=>{
+  try{
+    for(const f of['900 40px Unbounded','800 40px Unbounded','600 40px Unbounded','700 40px Onest','600 40px Onest','500 40px Onest'])
+      await document.fonts.load(f,"AaÀà'’!?—0123456789 café");
+    await document.fonts.ready;
+  }catch(e){}
+  if(!ICON.complete)await new Promise(r=>{ICON.onload=r;ICON.onerror=r});
+})();
+</script></body></html>

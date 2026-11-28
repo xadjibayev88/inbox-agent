@@ -21,3 +21,5 @@ Har ssenariydan oldin o'qiladi. Har ssenariy tugagach «Darslar» bo'limiga 1–
 - 2026-11-28: egasi eng ko'p ref-14 uslubini (bitta funksiya, 15 s, kuchli ovoz) yoqtirgan — haftada kamida bir marta shu formatda.
 - 20261128: Koreyscha gap, romanizatsiya va tarjima har doim kurs ma'lumotidan (`scripts/korean-course-data.py`) olinadi va manba qatori brief'ga yoziladi.
 - 20261128: Hook va'dasini job.json dagi g'oyadan qat'iy emas, ilovaning haqiqiy funksiyasiga moslab (README) tekshir: tasdiqlanmagan funksiya (masalan «Hori talaffuzi») olib tashlanadi.
+- 20261128: Voilà! narxi README.md (49 000) va brand.md (69 000) da zid: tavsifga narx yozilmaydi, brand.md/egasi tasdiqlamaguncha.
+- 20261128: Ilovada yo'q harakatni (masalan «buyurtma») skit hazili sifatida ishlatsang, brief'da «hazil» deb belgila — funksiya va'dasi bo'lib qolmasin.
