@@ -1,0 +1,1 @@
+- 20261129: «N bosqich» formatida har bosqichni 2.5 s dan oshirma — 5 bosqich + hook + logo 20 s ga sig'ishi uchun kulminatsiya alohida qisqa sahna bo'lsin.

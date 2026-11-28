@@ -1,0 +1,4 @@
+- G'oya: skit «POV: K-dramani subtitrsiz tushundingiz» — drama gapi bosiladi, lug'at kartasi ochiladi, Hori AI bilan suhbat (Super belgisi bilan), 30 000 so'z hisoblagichi, Hori logo morfi (22 s, 12 sahna).
+- Hook: «Bu so'z nima degani?» (hooks.md, 19/20 ball).
+- Manba: trend A.6 stsenariy-skit + C.14 + hook Go Topic #2; namuna ref-5, ref-12; prompt U1 haqiqiy ekran + sahna rejasi. Usullar: 7 ta MOTION.md usuli.
+- Tekshiruv: job.json'dagi «그래» kursda yo'q — `네, 괜찮아요.` (korean-course-data.py) bilan almashtirildi; talaffuz va'dasi yo'q; Hori suhbati Super ekani ko'rsatilgan; SFX fayllari mavjud. Joylash: 2026-12-01 20:00.

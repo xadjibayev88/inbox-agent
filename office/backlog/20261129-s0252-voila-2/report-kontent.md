@@ -1,0 +1,4 @@
+- G'oya: «Fransuzcha gapirishning 5 bosqichi» — qoqilib yozishdan Vivi bilan erkin ovozli suhbatgacha, faol nuqta 1→5 sakraydi, logo morfi bilan tugaydi (20 s, 9 sahna).
+- Hook: «Fransuzcha: 5 bosqich» (hooks.md, 5 variantdan 18/20 ball).
+- Manba: trend A.1 «5 Stages of Being» + hook Voilà #5; namuna ref-1 (nuqta), ref-2 (halqa); prompt U3 kinetik tipografiya. Usullar: 6 ta MOTION.md usuli.
+- Tekshiruv: funksiyalar README, «kuniga 5 daqiqa» va «darslar bepul» INSTAGRAM.md/brand.md dan; to'qilgan «+10 XP» olib tashlandi; barcha SFX fayllari mavjud. Joylash: 2026-12-01 12:30.

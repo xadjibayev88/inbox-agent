@@ -1,0 +1,17 @@
+{
+ "id": "20261129-s0252-gotopic-2",
+ "app": "gotopic",
+ "idea": "Skit: «POV: K-dramani subtitrsiz tushundingiz» — qorong'i ekran, drama titr chizig'i yo'qoladi, qahramon gapirgan so'z «그래» ekranda yonadi; kursor so'zni bosadi — lug'at kartasi (+XP), so'ng Hori AI suhbat: shisha mikrofon, chat pufaklari zarb bilan, romanizatsiya karaoke; oxirida 30 000 so'z hisoblagichi va Hori logoga morf",
+ "feature": "Hori AI ustoz bilan suhbat va 30 000 so'zlik lug'at (brand.md raqamlari)",
+ "source": "trend: A.6 stsenariy-skit + C.14 oqibat hikoyasi + hook: Go Topic #2 «K-dramani subtitrsiz tushundingiz» | reference: ref-5 (shisha shar, chat UI), ref-12 (shisha qator) | prompt: U1 haqiqiy ekran + sahna rejasi (brain/prompts.md)",
+ "techniques": [
+  "Kursor bilan UI",
+  "Niqobli va kinetik matn",
+  "3D perspektivadagi suzuvchi ekranlar",
+  "Shisha pill va nur",
+  "Logo morfi"
+ ],
+ "duration": 22,
+ "publish_at": "2026-12-01 20:00",
+ "platforms": ["instagram", "youtube", "telegram"]
+}

@@ -1,0 +1,2 @@
+- 20261129: job.json g'oyasidagi koreyscha so'z ham kurs ma'lumotida bormi — boshliq bosqichida tekshirilsin (bu safar «그래» yo'q edi, almashtirildi).
+- 20261129: Super-only funksiya (Hori suhbati) ko'rsatilganda ekranda «Super» belgisi turishi shart — bepul deb tushunilmasin.

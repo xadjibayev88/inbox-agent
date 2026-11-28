@@ -1,0 +1,18 @@
+{
+ "id": "20261129-s0252-voila-2",
+ "app": "voila",
+ "idea": "«Fransuzcha gapirishning 5 bosqichi» — 5 ta raqamlangan 2–3 s sahna: 1) «Bonjour» ni qoqa yozish, 2) Vivi oldida qotib jimlik, 3) so'z plitalari bilan mashq, 4) mikrofon shar bilan birinchi to'liq jumla, 5) «Voilà!» — erkin suhbat; har bosqichda Vivi reaksiyasi, nuqta 1→5 sakraydi; oxirida logo morf",
+ "feature": "A1→C2 dars yo'li va Vivi AI ustoz bilan bosqichma-bosqich o'sish",
+ "source": "trend: A.1 «5 Stages of Being» (New Engen) + hook: Voilà #5 «5 bosqichi» + C.14 oqibat hikoyasi | reference: ref-1 (nuqta sakraydi), ref-2 (halqa) | prompt: U3 kinetik tipografiya (brain/prompts.md)",
+ "techniques": [
+  "Faol nuqtali ro'yxat",
+  "Kursor bilan UI",
+  "Niqobli va kinetik matn",
+  "Sarlavha atrofidagi halqa",
+  "Shisha pill va nur",
+  "Logo morfi"
+ ],
+ "duration": 20,
+ "publish_at": "2026-12-01 12:30",
+ "platforms": ["instagram", "youtube", "telegram"]
+}
