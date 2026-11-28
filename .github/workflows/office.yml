@@ -29,6 +29,9 @@ env:
   INBOX_BOT_TOKEN: ${{ secrets.INBOX_BOT_TOKEN }}
   TELEGRAM_OWNER_ID: ${{ secrets.TELEGRAM_OWNER_ID }}
   CLAUDE_TOOLS_READ: "Read,Write,Edit,Glob,Grep,Task,Agent"
+  # Ishchilar (subagentlar) fonda emas, menejer kutib turgan holda ishlasin — aks holda sessiya
+  # tugaganda ular ham to'xtaydi (2026-11-28 dagi birinchi ishga tushishda shunday bo'lgan).
+  CLAUDE_CODE_DISABLE_BACKGROUND_TASKS: "1"
 
 jobs:
   plan:
@@ -67,6 +70,7 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           prompt: |
             Sen ofisning 3-menejerisan (nashr va tahlil). Egasidan hech narsa so'rama.
+            MUHIM: ishchini (Agent/Task) har doim run_in_background: false bilan chaqir va natijasini kutib ol. Turn'ni ishchi tugamaguncha va kerakli fayllar diskda paydo bo'lmaguncha tugatma. Ishchi natija bermasa yoki fayl yozmasa — uning .claude/agents/<nom>.md dagi ko'rsatmasi bo'yicha ishni o'zing bajar.
             Avval office/ORG.md va brain/memory.md ni o'qi. Keyin `analitik` ishchisiga (Task) topshir:
             office/stats.md va eski office/plan.json asosida brain/learnings.md ni yangilasin.
             Oxirida office/reports/nashr.md ga egasi uchun 3–6 qatorlik o'zbekcha hisobot yoz:
@@ -153,6 +157,7 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           prompt: |
             Sen ofisning 1-menejerisan (kontent). Egasidan hech narsa so'rama.
+            MUHIM: ishchini (Agent/Task) har doim run_in_background: false bilan chaqir va natijasini kutib ol. Turn'ni ishchi tugamaguncha va kerakli fayllar diskda paydo bo'lmaguncha tugatma. Ishchi natija bermasa yoki fayl yozmasa — uning .claude/agents/<nom>.md dagi ko'rsatmasi bo'yicha ishni o'zing bajar.
             Topshiriq: office/jobs/${{ matrix.id }}/job.json (boshliq yozgan). Ilova repo: apps/Salut (voila) yoki apps/gotopic (gotopic).
             `ssenariychi` ishchisiga (Task) topshir: brief.md, caption.txt, title.txt ni office/jobs/${{ matrix.id }}/ ga yozsin.
             Natijani o'zing tekshir: faktlar brand.md / INSTAGRAM.md ga mos, MOTION.md vaqt qoidalari bajarilgan, kamida 3 usul.
@@ -170,6 +175,7 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           prompt: |
             Sen ofisning 2-menejerisan (video ishlab chiqarish). Egasidan hech narsa so'rama.
+            MUHIM: ishchini (Agent/Task) har doim run_in_background: false bilan chaqir va natijasini kutib ol. Turn'ni ishchi tugamaguncha va kerakli fayllar diskda paydo bo'lmaguncha tugatma. Ishchi natija bermasa yoki fayl yozmasa — uning .claude/agents/<nom>.md dagi ko'rsatmasi bo'yicha ishni o'zing bajar.
             Topshiriq: office/jobs/${{ matrix.id }}/job.json va brief.md. Ilova repo: apps/Salut (voila) yoki apps/gotopic (gotopic).
             1) `motion-dizayner` ishchisiga (Task) scene.html va cues.json ni qurdir (.claude/agents/motion-dizayner.md dagi talablar).
             2) `bash office/build.sh ${{ matrix.id }} preview` → office/jobs/${{ matrix.id }}/sheet.jpg.
