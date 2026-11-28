@@ -42,6 +42,7 @@ Settings → Secrets and variables → Actions:
 | `INBOX_BOT_TOKEN` | 1-qadam |
 | `TELEGRAM_OWNER_ID` | 2-qadam |
 | `GEMINI_API_KEY`, `GROQ_API_KEY`, `CEREBRAS_API_KEY`, `MISTRAL_API_KEY`, `OPENROUTER_API_KEY`, `NVIDIA_API_KEY`, `SAMBANOVA_API_KEY` | shorts-agent'dagi bilan bir xil (bittasi ham yetadi, qancha ko'p bo'lsa shuncha ishonchli) |
+| `KIMI_API_KEY` | platform.moonshot.ai (ixtiyoriy, pullik — faqat bepullar ishlamasa ishlatiladi) |
 | `CLAUDE_CODE_OAUTH_TOKEN` | `/vazifa` uchun (`claude setup-token`) |
 | `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN` (+ `_APEX`) | 4-qadam |
 | `IG_TOKEN_H6YOTIY`, `IG_TOKEN_APEXWEALTHS`, `IG_TOKEN_APEXTRADER` | Instagram tokenlari (5-qadam) |

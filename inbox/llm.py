@@ -1,4 +1,4 @@
-"""Bepul LLM zanjiri: Gemini -> Groq -> Cerebras -> Mistral -> OpenRouter -> NVIDIA -> SambaNova.
+"""LLM zanjiri: Gemini -> Groq -> Cerebras -> Mistral -> OpenRouter -> NVIDIA -> SambaNova -> Kimi (pullik zaxira).
 
 shorts-agent/agent/story.py dagi zanjirdan olingan. Bittasi limitga yetsa yoki xato bersa,
 keyingisi sinab ko'riladi. Kalitsiz provayderlar (pollinations, kilo, ovh) ataylab yo'q:
@@ -31,6 +31,9 @@ OPENAI_PROVIDERS = {
                [r"deepseek-v\d", r"llama.*70b-instruct", r"qwen.*instruct"]),
     "sambanova": ("SAMBANOVA_API_KEY", "https://api.sambanova.ai/v1",
                   [r"deepseek-v\d", r"llama.*70b", r"qwen"]),
+    # Kimi (Moonshot) pullik — oxirgi zaxira, faqat bepullarning hammasi ishlamasa ishlatiladi
+    "kimi": ("KIMI_API_KEY", os.environ.get("KIMI_BASE_URL") or "https://api.moonshot.ai/v1",
+             [r"kimi-k2.*turbo", r"kimi-k2", r"kimi-latest", r"moonshot"]),
 }
 SKIP_MODELS = re.compile(r"guard|whisper|tts|embed|audio|image|vision|moderation|ocr|rerank|code|math|\bvl\b|-vl", re.I)
 
