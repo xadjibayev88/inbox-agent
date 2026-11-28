@@ -1,0 +1,30 @@
+name: Yurak urishi
+
+# Kechikkan avtomatlarni ishga tushiradi. Tashqi taymer (claude.ai, har soat) shu workflow'ni chaqiradi;
+# GitHub jadvali ham qo'shimcha sifatida bor. Claude ishlatilmaydi.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "13 */2 * * *"
+
+concurrency:
+  group: heartbeat
+  cancel-in-progress: true
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  beat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q requests
+      - run: python3 office/heartbeat.py
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPOS_PAT: ${{ secrets.REPOS_PAT }}
