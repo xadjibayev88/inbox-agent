@@ -7,6 +7,15 @@ on:
   schedule:
     - cron: "41 1 * * *"
   workflow_dispatch:
+    inputs:
+      reuse_plan:
+        description: "Mavjud plan.json bilan (boshliqsiz) faqat videolarni yasash"
+        type: boolean
+        default: false
+      debug:
+        description: "Menejerlarning to'liq chiqishini logda ko'rsatish"
+        type: boolean
+        default: false
 
 concurrency:
   group: office
@@ -51,6 +60,7 @@ jobs:
         run: python -m inbox.publish stats > office/stats.md
 
       - name: 📤 3-menejer — tahlil
+        if: ${{ !inputs.reuse_plan }}
         uses: anthropics/claude-code-action@v1
         with:
           claude_code_oauth_token: ${{ env.CLEAN_OAUTH }}
@@ -63,9 +73,11 @@ jobs:
             nechta video joylandi, eng yaxshi va eng yomon natija, boshliqqa tavsiyang. Statistika yo'q bo'lsa — shuni qisqa ayt.
           claude_args: "--max-turns 25 --allowedTools ${{ env.CLAUDE_TOOLS_READ }}"
       - run: python3 office/tools.py say nashr office/reports/nashr.md
+        if: ${{ !inputs.reuse_plan }}
         continue-on-error: true
 
       - name: 👔 Boshliq — kunlik reja
+        if: ${{ !inputs.reuse_plan }}
         uses: anthropics/claude-code-action@v1
         with:
           claude_code_oauth_token: ${{ env.CLEAN_OAUTH }}
@@ -97,6 +109,7 @@ jobs:
           git diff --cached --quiet || git commit -q -m "ofis: kunlik reja [skip ci]"
           for i in 1 2 3 4; do git pull -q --rebase && git push -q && break; sleep $((i*5)); done
       - run: python3 office/tools.py say boshliq office/reports/boshliq.md
+        if: ${{ !inputs.reuse_plan }}
       - if: failure()
         run: |
           python3 office/tools.py say ofis "Bugungi reja tuzilmadi. Log: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
@@ -146,6 +159,7 @@ jobs:
             Kamchilik bo'lsa — tuzattir. Oxirida office/jobs/${{ matrix.id }}/report-kontent.md ga 2–4 qatorlik o'zbekcha hisobot yoz
             (g'oya, ilmoq, qaysi prompt/namuna olindi).
           claude_args: "--max-turns 30 --allowedTools ${{ env.CLAUDE_TOOLS_READ }}"
+          show_full_output: ${{ inputs.debug == true }}
       - run: python3 office/tools.py say kontent "office/jobs/${{ matrix.id }}/report-kontent.md"
         continue-on-error: true
 
@@ -163,6 +177,7 @@ jobs:
             4) `bash office/build.sh ${{ matrix.id }} final` → video.mp4. Xato bo'lsa — tuzatib qayta urin.
             Oxirida office/jobs/${{ matrix.id }}/report-video.md ga 2–4 qatorlik o'zbekcha hisobot: qanday sahnalar, qaysi usullar, nechta tuzatish bo'ldi.
           claude_args: "--max-turns 80 --allowedTools ${{ env.CLAUDE_TOOLS_READ }},Bash(bash office/build.sh:*),Bash(node:*),Bash(python3:*),Bash(ls:*),Bash(ffprobe:*)"
+          show_full_output: ${{ inputs.debug == true }}
       - name: Natijani yig'ish
         if: always()
         run: |
