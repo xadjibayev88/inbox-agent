@@ -1,9 +1,9 @@
 name: Inbox (xabarlar)
 
-# Har 30 daqiqada (private repo: oyiga 2000 bepul daqiqa limitidan oshmaslik uchun): Telegram, YouTube va Instagram'dagi yangi xabarlarni o'qiydi va javob beradi.
+# Har 15 daqiqada (repo public bo'lishi kerak — private repolarda bepul daqiqalar tugagan): Telegram, YouTube va Instagram'dagi yangi xabarlarni o'qiydi va javob beradi.
 on:
   schedule:
-    - cron: "7,37 * * * *"
+    - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
 
 concurrency:
@@ -28,6 +28,7 @@ jobs:
         run: python -m inbox.main
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BRAIN_KEY: ${{ secrets.BRAIN_KEY }}
           INBOX_BOT_TOKEN: ${{ secrets.INBOX_BOT_TOKEN }}
           TELEGRAM_OWNER_ID: ${{ secrets.TELEGRAM_OWNER_ID }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}

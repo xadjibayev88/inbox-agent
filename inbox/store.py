@@ -1,7 +1,15 @@
-"""Holat (state.json) va xabarlar jurnali (brain/log.jsonl). Ikkalasi ham repoga commit qilinadi."""
+"""Holat (state.json) va xabarlar jurnali (brain/log.jsonl). Ikkalasi ham repoga commit qilinadi.
+
+BRAIN_KEY (istalgan uzun parol) berilgan bo'lsa, fayllar shifrlangan holda saqlanadi:
+brain/state.json.enc va brain/log.jsonl.enc. Repo public bo'lsa ham obunachilarning xabarlarini
+hech kim o'qiy olmaydi. GitHub Actions'da kalitsiz ochiq fayl yozish taqiqlangan.
+"""
 from __future__ import annotations
 
+import base64
+import hashlib
 import json
+import os
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -22,31 +30,53 @@ def parse(ts: str) -> datetime:
     return datetime.fromisoformat(ts.replace("Z", "+00:00"))
 
 
+def _fernet():
+    secret = os.environ.get("BRAIN_KEY", "").strip()
+    if not secret:
+        if os.environ.get("GITHUB_ACTIONS") == "true":
+            raise RuntimeError("BRAIN_KEY secret yo'q — xabarlar ochiq holda saqlanmaydi (README: Secrets)")
+        return None
+    from cryptography.fernet import Fernet
+    return Fernet(base64.urlsafe_b64encode(hashlib.sha256(secret.encode()).digest()))
+
+
+def _path(p: Path) -> Path:
+    return p.with_name(p.name + ".enc") if os.environ.get("BRAIN_KEY", "").strip() else p
+
+
+def _read(p: Path) -> str:
+    f, path = _fernet(), _path(p)
+    if not path.exists():
+        return ""
+    data = path.read_bytes()
+    return (f.decrypt(data) if f else data).decode("utf-8")
+
+
+def _write(p: Path, text: str) -> None:
+    f, path = _fernet(), _path(p)
+    path.parent.mkdir(exist_ok=True)
+    data = text.encode("utf-8")
+    path.write_bytes(f.encrypt(data) if f else data)
+
+
 def load_state() -> dict:
-    if STATE.exists():
-        return json.loads(STATE.read_text(encoding="utf-8"))
-    return {}
+    text = _read(STATE)
+    return json.loads(text) if text else {}
 
 
 def save_state(state: dict) -> None:
-    STATE.parent.mkdir(exist_ok=True)
-    STATE.write_text(json.dumps(state, ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8")
+    _write(STATE, json.dumps(state, ensure_ascii=False, indent=1, sort_keys=True))
 
 
 def append_log(entries: list[dict]) -> None:
     if not entries:
         return
-    LOG.parent.mkdir(exist_ok=True)
-    with LOG.open("a", encoding="utf-8") as f:
-        for e in entries:
-            f.write(json.dumps(e, ensure_ascii=False) + "\n")
+    _write(LOG, _read(LOG) + "".join(json.dumps(e, ensure_ascii=False) + "\n" for e in entries))
 
 
 def read_log(since: datetime | None = None) -> list[dict]:
-    if not LOG.exists():
-        return []
     out = []
-    for line in LOG.read_text(encoding="utf-8").splitlines():
+    for line in _read(LOG).splitlines():
         try:
             e = json.loads(line)
         except ValueError:
@@ -58,8 +88,8 @@ def read_log(since: datetime | None = None) -> list[dict]:
 
 def prune_log(keep_days: int) -> None:
     keep = read_log(now() - timedelta(days=keep_days))
-    if LOG.exists():
-        LOG.write_text("".join(json.dumps(e, ensure_ascii=False) + "\n" for e in keep), encoding="utf-8")
+    if _path(LOG).exists():
+        _write(LOG, "".join(json.dumps(e, ensure_ascii=False) + "\n" for e in keep))
 
 
 def seen(state: dict, key: str) -> bool:

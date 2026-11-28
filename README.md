@@ -1,6 +1,6 @@
 # inbox-agent
 
-Barcha akkauntlarga kelgan xabarlarni bitta agent boshqaradi. U GitHub Actions'da har 30 daqiqada bepul ishlaydi (private repo uchun oyiga 2000 daqiqa limitiga sig'adi).
+Barcha akkauntlarga kelgan xabarlarni bitta agent boshqaradi. U GitHub Actions'da har 15 daqiqada bepul ishlaydi. Repo **public** bo'lishi kerak (private repolarda bepul daqiqalar cheklangan). Obunachilarning xabarlari va holat fayllari `BRAIN_KEY` bilan shifrlanib saqlanadi, shuning uchun ularni hech kim o'qiy olmaydi.
 
 | Manba | Nima qiladi |
 |---|---|
@@ -18,7 +18,7 @@ Har bir xabarni bepul modellar zanjiri saralaydi: Gemini → Groq → Cerebras �
 
 Birinchi ishga tushishda eski xabarlarga javob berilmaydi, faqat shundan keyin kelganlariga beriladi.
 
-**Miya:** `brain/rules.md` da qoidalar turadi, egasi botga `/qoida ...` deb yozib yangisini qo'shadi. `brain/log.jsonl` barcha xabar va javoblarning 30 kunlik jurnali.
+**Miya:** `brain/rules.md` da qoidalar turadi, egasi botga `/qoida ...` deb yozib yangisini qo'shadi. `brain/log.jsonl.enc` barcha xabar va javoblarning 30 kunlik shifrlangan jurnali.
 
 **Topshiriqlar:** egasi botga ish yozsa, `task.yml` Claude Code agentini ishga tushiradi va natija Telegram'ga keladi. Faqat shu qism Claude obunasi limitidan sarflaydi.
 
@@ -39,6 +39,7 @@ Settings → Secrets and variables → Actions:
 
 | Secret | Qayerdan |
 |---|---|
+| `BRAIN_KEY` | **Majburiy.** O'zingiz o'ylab topgan uzun parol (kamida 30 belgi). Jurnal va holat shu parol bilan shifrlanadi. Yo'qotsangiz, eski jurnal o'qilmay qoladi, lekin agent ishlashda davom etadi |
 | `INBOX_BOT_TOKEN` | 1-qadam |
 | `TELEGRAM_OWNER_ID` | 2-qadam |
 | `GEMINI_API_KEY`, `GROQ_API_KEY`, `CEREBRAS_API_KEY`, `MISTRAL_API_KEY`, `OPENROUTER_API_KEY`, `NVIDIA_API_KEY`, `SAMBANOVA_API_KEY` | shorts-agent'dagi bilan bir xil (bittasi ham yetadi, qancha ko'p bo'lsa shuncha ishonchli) |
@@ -64,7 +65,7 @@ Token quyidagi ruxsatlar bilan olingan bo'lishi kerak:
 Direct ruxsati bo'lmasa, faqat izohlar ishlaydi. Agent bu holatda yiqilmaydi, faqat sizga xabar beradi.
 
 ### 6. Ishga tushirish
-Actions → "Inbox (xabarlar)" → Run workflow. Shundan keyin u har 30 daqiqada o'zi ishlaydi.
+Actions → "Inbox (xabarlar)" → Run workflow. Shundan keyin u har 15 daqiqada o'zi ishlaydi.
 
 ## Test
 ```

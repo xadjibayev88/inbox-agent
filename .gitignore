@@ -2,3 +2,6 @@ __pycache__/
 *.pyc
 .env
 client_secret*.json
+# ochiq (shifrlanmagan) holat va jurnal hech qachon commit qilinmaydi
+brain/state.json
+brain/log.jsonl

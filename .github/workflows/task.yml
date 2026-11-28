@@ -55,7 +55,7 @@ jobs:
         run: |
           git config user.name "inbox-agent"
           git config user.email "inbox-agent@users.noreply.github.com"
-          mkdir -p work && [ -f answer.md ] && mv answer.md "work/answer-${{ github.run_id }}.md"
+          rm -f answer.md  # egasiga yozilgan javob Telegram'ga ketdi; public repoga saqlanmaydi
           git add work/ brain/rules.md
           git diff --cached --quiet && exit 0
           git commit -q -m "vazifa: natija ${{ github.run_id }} [skip ci]"

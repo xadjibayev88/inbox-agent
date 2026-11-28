@@ -21,5 +21,6 @@ jobs:
       - run: pip install -q -r requirements.txt
       - run: python -m inbox.digest
         env:
+          BRAIN_KEY: ${{ secrets.BRAIN_KEY }}
           INBOX_BOT_TOKEN: ${{ secrets.INBOX_BOT_TOKEN }}
           TELEGRAM_OWNER_ID: ${{ secrets.TELEGRAM_OWNER_ID }}
