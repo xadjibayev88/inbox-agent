@@ -1,0 +1,147 @@
+{
+ "duration": 20,
+ "music": "music/nightfall-future-bass-music-228100.mp3",
+ "music_gain": 0.35,
+ "cues": [
+  {
+   "t": 0.1,
+   "sfx": "typing/keyboard-typing-fast-371229.mp3",
+   "gain": 0.6
+  },
+  {
+   "t": 1.0,
+   "sfx": "click/mouse-click-290204.mp3",
+   "gain": 0.9
+  },
+  {
+   "t": 1.5,
+   "sfx": "whoosh/swoosh-015-383769.mp3",
+   "gain": 0.9
+  },
+  {
+   "t": 2.5,
+   "sfx": "pop/pop-402324.mp3",
+   "gain": 0.9
+  },
+  {
+   "t": 3.5,
+   "sfx": "scifi/shine-6-268910.mp3",
+   "gain": 0.9
+  },
+  {
+   "t": 5.3,
+   "sfx": "whoosh/simple-whoosh-382724.mp3",
+   "gain": 0.9
+  },
+  {
+   "t": 5.5,
+   "sfx": "pop/marimba-bloop-2-188149.mp3",
+   "gain": 0.9
+  },
+  {
+   "t": 6.0,
+   "sfx": "pop/marimba-bloop-2-188149.mp3",
+   "gain": 0.9
+  },
+  {
+   "t": 6.5,
+   "sfx": "pop/marimba-bloop-2-188149.mp3",
+   "gain": 0.9
+  },
+  {
+   "t": 7.3,
+   "sfx": "whoosh/swoosh-014-383768.mp3",
+   "gain": 0.9
+  },
+  {
+   "t": 8.0,
+   "sfx": "click/ui-sound-374228.mp3",
+   "gain": 0.9
+  },
+  {
+   "t": 8.8,
+   "sfx": "whoosh/woosh-230554.mp3",
+   "gain": 0.9
+  },
+  {
+   "t": 9.3,
+   "sfx": "click/confirm-tap-394001.mp3",
+   "gain": 0.9
+  },
+  {
+   "t": 10.0,
+   "sfx": "notify/happy-message-ping-351298.mp3",
+   "gain": 0.9
+  },
+  {
+   "t": 11.0,
+   "sfx": "whoosh/whoosh-velocity-383019.mp3",
+   "gain": 0.9
+  },
+  {
+   "t": 12.0,
+   "sfx": "scifi/sci-fi-sfx-1-350830.mp3",
+   "gain": 0.9
+  },
+  {
+   "t": 12.5,
+   "sfx": "pop/pop-331049.mp3",
+   "gain": 0.9
+  },
+  {
+   "t": 13.0,
+   "sfx": "pop/pop-331049.mp3",
+   "gain": 0.9
+  },
+  {
+   "t": 13.5,
+   "sfx": "pop/pop-331049.mp3",
+   "gain": 0.9
+  },
+  {
+   "t": 14.0,
+   "sfx": "pop/pop-331049.mp3",
+   "gain": 0.9
+  },
+  {
+   "t": 14.0,
+   "sfx": "success/success-340660.mp3",
+   "gain": 0.9
+  },
+  {
+   "t": 14.5,
+   "sfx": "whoosh/swoosh-2-359826.mp3",
+   "gain": 0.9
+  },
+  {
+   "t": 15.2,
+   "sfx": "click/ui-sound-270349.mp3",
+   "gain": 0.9
+  },
+  {
+   "t": 16.5,
+   "sfx": "pop/bubble-pops-272427.mp3",
+   "gain": 0.9
+  },
+  {
+   "t": 17.0,
+   "sfx": "notify/bright-notification-352449.mp3",
+   "gain": 0.9
+  },
+  {
+   "t": 18.2,
+   "sfx": "scifi/shine-6-268910.mp3",
+   "gain": 0.9
+  },
+  {
+   "t": 18.6,
+   "sfx": "pop/soft-pop-sfx-433612.mp3",
+   "gain": 0.9
+  },
+  {
+   "t": 19.75,
+   "sfx": "whoosh/whoosh-end-384629.mp3",
+   "gain": 0.9
+  }
+ ]
+}

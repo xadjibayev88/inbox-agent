@@ -1,0 +1,22 @@
+{
+ "id": "20261128-gotopic-1",
+ "app": "gotopic",
+ "idea": "Ilmoq: kursor «안녕하세요» yozadi — Hangul harflari ㅇ ㅁ ㅅ shaklga bo'linib sarlavha atrofida halqa bo'ladi, 3D ustunlar TOPIK 1→6 ga o'sadi, so'z bosiladi va lug'at kartasi ochiladi (+10 XP), 30 000 so'z hisoblagichi, Hori logoga morf",
+ "feature": "Hangul'dan TOPIK 6 gacha yo'l va 30 000 so'zlik lug'at",
+ "source": "prompt-library: demonugc-4c5753 (Morphing UI states loop) + reference: ref-11 (zarbma-zarb so'zlar, hisoblagich)",
+ "techniques": [
+  "Kursor bilan UI",
+  "Sarlavha atrofidagi halqa",
+  "Niqobli va kinetik matn",
+  "3D perspektivadagi suzuvchi ekranlar",
+  "Bo'lim paneli",
+  "Logo morfi"
+ ],
+ "duration": 20,
+ "publish_at": "2026-11-29 20:00",
+ "platforms": [
+  "instagram",
+  "youtube",
+  "telegram"
+ ]
+}
