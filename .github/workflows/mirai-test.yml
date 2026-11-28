@@ -1,0 +1,32 @@
+name: Mirai sinovi (Claude + Ponytail)
+on:
+  push:
+    branches: [ccr-fc013c7c-skmvcg]
+    paths: [.github/workflows/mirai-test.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tokenni tozalash
+        env: { RAW: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}", MIRAI: "${{ secrets.MIRAI_API_KEY }}" }
+        run: |
+          t=$(printf '%s' "$RAW" | tr -d '[:space:]'); echo "::add-mask::$t"; echo "CLEAN_OAUTH=$t" >> "$GITHUB_ENV"
+          m=$(printf '%s' "$MIRAI" | tr -d '[:space:]')
+          if [ -n "$m" ]; then echo "::add-mask::$m"; { echo "MIRAI_KEY=$m"; echo "ANTHROPIC_BASE_URL=https://api.miraiapi.com"
+            for v in OPUS SONNET HAIKU; do echo "ANTHROPIC_DEFAULT_${v}_MODEL=claude-opus-5.5"; done; } >> "$GITHUB_ENV"; echo "Mirai kaliti bor"; else echo "Mirai kaliti YO'Q"; fi
+      - uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ env.MIRAI_KEY == '' && env.CLEAN_OAUTH || '' }}
+          anthropic_api_key: ${{ env.MIRAI_KEY }}
+          plugin_marketplaces: https://github.com/DietrichGebert/ponytail.git
+          plugins: ponytail@ponytail
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          show_full_output: true
+          prompt: "Faqat bitta so'z bilan javob ber: ISHLAYAPTI"
+          claude_args: "--model sonnet --max-turns 2"
