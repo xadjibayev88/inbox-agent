@@ -1,0 +1,17 @@
+{"duration":18,"music":"music/nightfall-future-bass-music-228100.mp3","music_gain":0.35,"cues":[
+{"t":0.3,"sfx":"notify/new-notification-012-363675.mp3","gain":0.9},
+{"t":1.1,"sfx":"whoosh/whoosh-velocity-383019.mp3","gain":0.8},
+{"t":2.55,"sfx":"whoosh/whoosh-velocity-383019.mp3","gain":0.5},
+{"t":4.0,"sfx":"click/ui-sounds-pack-2-sound-1-358893.mp3","gain":0.9},
+{"t":5.35,"sfx":"pop/soft-ui-pop-light-minimal-click-451232.mp3","gain":0.8},
+{"t":6.35,"sfx":"pop/soft-ui-pop-light-minimal-click-451232.mp3","gain":0.8},
+{"t":6.4,"sfx":"success/success-340660.mp3","gain":0.7},
+{"t":7.2,"sfx":"scifi/shine-6-268910.mp3","gain":0.7},
+{"t":8.7,"sfx":"pop/marimba-bloop-2-188149.mp3","gain":0.6},
+{"t":9.0,"sfx":"whoosh/swoosh-2-359826.mp3","gain":0.8},
+{"t":9.6,"sfx":"pop/marimba-bloop-2-188149.mp3","gain":0.6},
+{"t":10.2,"sfx":"pop/marimba-bloop-2-188149.mp3","gain":0.6},
+{"t":11.3,"sfx":"whoosh/victorabdo-spin-232536.mp3","gain":0.8},
+{"t":14.5,"sfx":"click/confirm-tap-394001.mp3","gain":0.9},
+{"t":15.1,"sfx":"scifi/benkirb-shine-1-268902.mp3","gain":0.7},
+{"t":16.5,"sfx":"success/game-start-317318.mp3","gain":0.8}]}

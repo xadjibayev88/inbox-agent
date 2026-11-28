@@ -1,0 +1,4 @@
+G'oya: «Seriyang o'chmoqda!» bildirishnomasi → ikonka ekranni to'ldiradi → dars → olov 364→365 → A1→C2 yo'li → «Seriyani saqla!» → Vivi logoga morf (18 s, 10 kadr, oxirgi 1.5 s logo kartasi).
+Ilmoq: 0–1 s da bildirishnoma tushadi, birinchi kadrdayoq o'qiladi (notify ovozi 0.3 s da).
+Namuna: ref-14 (tuzilma memory.md tavsifidan; ref-14.jpg repoda yo'q) + ref-6 (olov nuqtaga torayib, yo'l tuguniga aylanadi). Prompt-kutubxona ishlatilmadi. 8 xil usul: kursor UI, 3D ekranlar, sarlavha halqasi, kinetik matn, shisha pill, faol nuqta, bo'lim paneli, logo morfi.
+Tekshiruv: sfx fayllari diskda bor, narx faqat tavsifda (69 000 so'm/oy, brand.md ga mos), har kadrda ≤ 4 so'z, sahnalar 1.2–2.5 s. Eslatma: 364→365 raqami topshiriqdagi g'oyadan, ilovada haqiqiy seriya ekrani bo'lsa, motion-dizayner uni ishlatadi.
