@@ -23,7 +23,9 @@ REPOS = {
     "Apex_Agent_Gemini": ("ApexTrader Telegram + Instagram", {"Signal va chorlov Reels (Instagram)": 30, "Forex maktabi (kunlik dars + viktorina)": 30,
                                                               "Post to Telegram": None}),
     "inbox-agent": ("Inbox + video ofisi", {"Inbox (xabarlar)": 2, "Kunlik xulosa": 30}),
-    "Xm-Forex": ("XM Forex Telegram bot", {"Telegram bot (buyruqlar, har soat)": 3}),
+    "Xm-Forex": ("XM Forex Telegram bot", {"Telegram bot (buyruqlar, har soat)": 3,
+                                           # 2026-11-10 dan ataylab to'xtatilgan (ishi Apex_Agent_Gemini'ga ko'chgan)
+                                           "Kunlik Reels (video yaratish va joylash)": None, "Telegram kunlik post": None}),
     "status-videos": ("AI ofis (eski)", {}),
     "multfilm-studio": ("Multfilm ovozlari", {}),
 }
