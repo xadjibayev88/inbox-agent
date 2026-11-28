@@ -31,6 +31,8 @@ jobs:
           BRAIN_KEY: ${{ secrets.BRAIN_KEY }}
           INBOX_BOT_TOKEN: ${{ secrets.INBOX_BOT_TOKEN }}
           TELEGRAM_OWNER_ID: ${{ secrets.TELEGRAM_OWNER_ID }}
+          POST_CHAT_ID: ${{ secrets.POST_CHAT_ID }}
+          POST_BOT_TOKEN: ${{ secrets.POST_BOT_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           CEREBRAS_API_KEY: ${{ secrets.CEREBRAS_API_KEY }}

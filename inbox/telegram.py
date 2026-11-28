@@ -68,6 +68,7 @@ class Telegram:
                 "group": chat.get("title", ""),
                 "addressed": addressed,
                 "ref": {"chat_id": chat.get("id"), "message_id": m.get("message_id")},
+                "photo": (m.get("photo") or [{}])[-1].get("file_id"),
             })
         return msgs
 

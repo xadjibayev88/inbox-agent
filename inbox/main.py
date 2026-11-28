@@ -14,7 +14,7 @@ from pathlib import Path
 
 import requests
 
-from . import brain, digest, store
+from . import brain, digest, posts, store
 from .instagram import Instagram
 from .telegram import Telegram
 from .youtube import YouTube
@@ -59,9 +59,25 @@ def handle_owner(tg: Telegram, m: dict, state: dict) -> dict:
     elif low.startswith("/vazifa"):
         entry["reply"] = dispatch_task(text[len("/vazifa"):].strip(), m["ref"]["chat_id"])
         entry["category"] = "vazifa"
+    elif low.startswith("/postlar"):
+        entry["reply"] = posts.listing(state)
+    elif low.startswith("/postochir"):
+        num = text[len("/postochir"):].strip()
+        ok = num.isdigit() and posts.cancel(state, int(num))
+        entry["reply"] = f"Post {num} bekor qilindi." if ok else "Bunday navbatdagi post yo'q. /postlar bilan ko'ring."
+    elif low.startswith("/post"):
+        try:
+            when, body = posts.parse(text)
+            p = posts.add(state, when, body, m.get("photo"))
+            entry["reply"] = (f"Post {p['id']} navbatga qo'yildi: {posts.local(p['at'])} (Toshkent)"
+                              + (" + rasm" if p.get("photo") else "") + f"\n\n{body[:300]}")
+        except ValueError as e:
+            entry["reply"] = str(e)
+        entry["category"] = "post"
     elif low.startswith("/start") or low.startswith("/yordam"):
         entry["reply"] = ("Buyruqlar:\n/vazifa <ish> — Claude agentiga topshiriq\n/qoida <matn> — miyaga yangi qoida\n"
                           "/holat — tizim holati\n/xulosa — oxirgi 24 soat xulosasi\n"
+                          "/post <sana vaqt> <matn> — kanalga rejalashtirilgan post (/postlar, /postochir)\n"
                           "Oddiy yozsangiz ham bo'ladi: o'zim ish yoki savolligini ajrataman.")
     else:
         d = brain.owner_decide(text)
@@ -178,6 +194,10 @@ def run() -> int:
                 to_notify.append((m, res))
             store.mark_seen(state, m["key"])
             log_entries.append(_log(m, res, sent))
+
+    post_notes = posts.send_due(state, posts.Channel(cfg.get("posts", {})))
+    if post_notes and tg.enabled:
+        _safe_notify(tg, "\n".join(post_notes))
 
     if to_notify and tg.enabled:
         lines = ["Ko'rib chiqing:"]

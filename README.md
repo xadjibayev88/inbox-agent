@@ -24,6 +24,23 @@ Birinchi ishga tushishda eski xabarlarga javob berilmaydi, faqat shundan keyin k
 
 **Kunlik xulosa:** har kuni 21:13 da (Toshkent vaqti) Telegram'ga keladi.
 
+## Kanalga rejalashtirilgan postlar
+
+Bu bo'lim avvalgi `TELEGRAM_POST` reposining o'rnini bosadi. Botga quyidagicha yozasiz:
+
+| Buyruq | Nima qiladi |
+|---|---|
+| `/post 2026-11-30 18:00 matn` | Shu vaqtda (Toshkent) kanalga yuboradi |
+| `/post 18:00 matn` | Bugun, vaqt o'tib ketgan bo'lsa ertaga |
+| `/post hozir matn` | Keyingi ishga tushishda (15 daqiqagacha) |
+| rasm + izohida `/post ...` | Rasmli post |
+| `/postlar` | Navbatdagi postlar |
+| `/postochir 3` | 3-postni bekor qiladi |
+
+Matn bir necha qatordan iborat bo'lishi mumkin. Har postga disclaimer qo'shiladi (`config.json` → `posts.disclaimer`). "Bu yerga ... yozing" kabi andoza matnlar rad etiladi. Bot 24 soatdan ko'p kechikkan postni yubormaydi.
+
+Sozlash: inbox botini kanalga **admin** qilib qo'shing (post yozish huquqi bilan). Keyin `POST_CHAT_ID` secret'iga kanalning `@username` ini yoki `-100...` ID sini yozing. Boshqa bot orqali yubormoqchi bo'lsangiz, uning tokenini `POST_BOT_TOKEN` ga qo'ying.
+
 ## O'rnatish
 
 ### 1. Yangi bot

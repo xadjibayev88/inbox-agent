@@ -122,5 +122,29 @@ class FlowTest(unittest.TestCase):
         self.assertEqual(set(self.replies()), {"tg:6:6", "tg:7:7"})
 
 
+class PostFlowTest(FlowTest):
+    def test_owner_post_now_is_sent_to_channel(self):
+        from inbox import posts
+        sent = []
+
+        class Ch:
+            enabled = True
+
+            def __init__(self, cfg):
+                pass
+
+            def send(self, p):
+                sent.append(p["text"])
+
+        FakeTG.inbox = [tg_msg("tg:9:9", "/post hozir Kanalga sinov posti", owner=True, author_id="1")]
+        with mock.patch.object(posts, "Channel", Ch), mock.patch.object(brain, "decide", decide_ok):
+            main.run()
+            main.run()
+        self.assertEqual(sent, ["Kanalga sinov posti"])
+        replies = "\n".join(t for _, t in FakeTG.sent)
+        self.assertIn("navbatga qo'yildi", replies)
+        self.assertIn("kanalga yuborildi", replies)
+
+
 if __name__ == "__main__":
     unittest.main()
