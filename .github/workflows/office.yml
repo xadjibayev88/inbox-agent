@@ -120,8 +120,8 @@ jobs:
              "jobs": [{"id": "YYYYMMDD-voila-1", "app": "voila", "idea": "qaysi funksiya va qanday ilmoq",
                        "feature": "ilovaning aniq funksiyasi", "source": "prompt-library: <id> yoki reference: ref-N",
                        "techniques": ["MOTION.md dan kamida 3 usul"], "duration": 20,
-                       "publish_at": "YYYY-MM-DD HH:MM", "platforms": []}]}
-            Voilà va Go Topic videolarini egasi o'zi joylaydi: "platforms" doim [] bo'lsin, publish_at — egasiga tavsiya qilinadigan vaqt.
+                       "publish_at": "YYYY-MM-DD HH:MM", "platforms": ["instagram", "youtube", "telegram"]}]}
+            Videolar egasidan so'ramasdan avtomatik joylanadi (egasining qarori, 2026-11-28): "platforms" doim ["instagram", "youtube", "telegram"].
             Qoidalar: kuniga 2 ta video (har ilovaga 1 ta) — learnings.md boshqacha tavsiya qilsa, 1–4 oralig'ida o'zgartirishing mumkin.
             Vaqtlar 12:30 yoki 20:00 (Toshkent), bugun yoki ertaga, hozirdan kamida 2 soat keyin. Oldingi kunlardagi g'oya takrorlanmasin.
             Oxirida office/reports/boshliq.md ga egasi uchun qisqa hisobot: bugungi reja, nega shunday, kimga qanday topshiriq berildi.
@@ -255,14 +255,7 @@ jobs:
           claude_code_oauth_token: ${{ env.CLEAN_OAUTH }}
           github_token: ${{ secrets.GITHUB_TOKEN }}
           prompt: |
-            Sen ofisning 1-menejerisan (kontent) — bugun boshqa kanallarning navbatlari bilan ishlaysan. Egasidan hech narsa so'rama.
-            MUHIM: ishchini (Agent/Task) har doim run_in_background: false bilan chaqir va natijasini kutib ol; ishchi natija bermasa — uning .claude/agents/<nom>.md ko'rsatmasi bo'yicha o'zing bajar.
-            O'qi: office/ORG.md, brain/memory.md, brain/learnings.md, office/queues.md.
-            - Bilarmidingiz navbati (repos/shorts-agent/queue/) 4 tadan kam bo'lsa — `kanal-muharriri` bilan 4 taga yetguncha (ko'pi bilan 3 ta) yangi hikoya yozdir.
-            - apex_wealths navbati (repos/shorts-agent/queue_apex/) 3 tadan kam bo'lsa — 3 taga yetguncha (ko'pi bilan 2 ta) yozdir (config_apex.yaml uslubida).
-            - Har hikoyani `fakt-tekshiruvchi` tekshirsin; O'TMADI bo'lsa — tuzat yoki tashla.
-            - Haftada bir marta (bugun dushanba bo'lsa, `date +%u` = 1): `iqtibos-muharriri` @h6yotiy uchun 5 ta yangi iqtibos qo'shsin.
-            Faqat shu papkalardagi fayllarni yoz/o'zgartir. Oxirida office/reports/kanallar.md ga 3–6 qatorlik o'zbekcha hisobot yoz.
+            Sen ofisning 1-menejerisan (kontent). office/prompts/kanallar.md dagi tartibni bajar.
           claude_args: "--max-turns 60 --allowedTools ${{ env.CLAUDE_TOOLS_READ }},WebSearch,WebFetch,Bash(date:*),Bash(ls:*),Bash(python3:*)"
 
       - name: 📤 3-menejer — texnik nazorat

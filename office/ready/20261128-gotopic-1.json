@@ -7,6 +7,10 @@
  "caption": "안녕하세요 — koreys tilini shu so'z bilan boshlang!\nHangul'dan TOPIK 6 gacha yo'l, 30 000 so'zlik lug'at va Hori AI ustoz — hammasi o'zbek tilida.\nDarslar bepul, Super obuna 69 000 so'm/oy.\nHar so'zni bosing, kartani oching, +10 XP oling.\nHavola profilda: @gotopic.uz\n\n#gotopic #koreystili #topik #hangul #koreyscha #korea #uzbekistan #kpop",
  "title": "안녕하세요 dan TOPIK 6 gacha: koreys tili, bepul darslar #shorts",
  "publish_at": "2026-11-29T15:00:00Z",
- "platforms": [],
+ "platforms": [
+  "instagram",
+  "youtube",
+  "telegram"
+ ],
  "source": "prompt-library: demonugc-4c5753 (Morphing UI states loop) + reference: ref-11 (zarbma-zarb so'zlar, hisoblagich)"
 }

@@ -34,6 +34,7 @@ env:
   CLAUDE_CODE_DISABLE_BACKGROUND_TASKS: "1"
   CLAUDE_TOOLS: "Read,Write,Edit,Glob,Grep,Task,Agent"
   BACKLOG_TARGET: "6"
+  HAS_PAT: ${{ secrets.REPOS_PAT != '' }}
   DAILY_VIDEO_LIMIT: "4"
 
 jobs:
@@ -48,6 +49,10 @@ jobs:
         with: { repository: xadjibayev88/Salut, path: apps/Salut, fetch-depth: 1 }
       - uses: actions/checkout@v4
         with: { repository: xadjibayev88/gotopic, ref: ccr-fc013c7c-skmvcg, path: apps/gotopic, fetch-depth: 1 }
+      - uses: actions/checkout@v4
+        with: { repository: xadjibayev88/shorts-agent, path: repos/shorts-agent, token: "${{ secrets.REPOS_PAT || github.token }}" }
+      - uses: actions/checkout@v4
+        with: { repository: xadjibayev88/status-agent, path: repos/status-agent, token: "${{ secrets.REPOS_PAT || github.token }}" }
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - uses: actions/setup-node@v4
@@ -81,7 +86,7 @@ jobs:
             Ko'pi bilan 2 ta yangi ssenariy yarat (ilovalar navbatma-navbat: Voilà va Go Topic, har biri boshqa funksiya va boshqa format).
             Har biri uchun papka office/backlog/${{ env.STAMP }}-<app>-<n>/ (app: voila yoki gotopic, n: 1 yoki 2) va unda job.json:
             {"id": "<papka nomi>", "app": "voila|gotopic", "idea": "...", "feature": "...", "source": "trend: ... | prompt: ... | reference: ref-N",
-             "techniques": ["MOTION.md dan ≥3"], "duration": 15–25, "publish_at": "YYYY-MM-DD HH:MM (keyingi bo'sh 12:30 yoki 20:00)", "platforms": []}
+             "techniques": ["MOTION.md dan ≥3"], "duration": 15–25, "publish_at": "YYYY-MM-DD HH:MM (keyingi bo'sh 12:30 yoki 20:00)", "platforms": ["instagram", "youtube", "telegram"]}
             Keyin har biri uchun office/prompts/kontent.md tartibini bajar (<JOB> = o'sha papka).
           claude_args: "--max-turns 70 --allowedTools ${{ env.CLAUDE_TOOLS }},Bash(ls:*),Bash(date:*)"
       - name: Ssenariylarni saqlash
@@ -103,6 +108,40 @@ jobs:
           next=$(ls -d office/backlog/*/ 2>/dev/null | head -1 | xargs -r basename)
           echo "NEXT_ID=$next" >> "$GITHUB_ENV"
 
+      - name: Kanallar navbati holati
+        id: q
+        run: |
+          b=$(ls repos/shorts-agent/queue/*.json 2>/dev/null | wc -l); a=$(ls repos/shorts-agent/queue_apex/*.json 2>/dev/null | wc -l)
+          q=$(git -C repos/status-agent log -1 --format=%cs -- matnlar.json)
+          { echo "Bilarmidingiz navbati: $b (maqsad 6)"; echo "apex_wealths navbati: $a (maqsad 4)"; echo "@h6yotiy matnlar.json oxirgi o'zgarish: $q"; } > office/queues.md
+          old=$(( ( $(date +%s) - $(date -d "$q" +%s) ) / 86400 ))
+          need=$([ "$b" -lt 6 ] || [ "$a" -lt 4 ] || [ "$old" -ge 7 ] && echo yes || echo no)
+          echo "need=$need" >> "$GITHUB_OUTPUT"; cat office/queues.md
+      - name: ✍️ Kanallar navbati (Bilarmidingiz, apex_wealths, @h6yotiy)
+        if: steps.q.outputs.need == 'yes' && env.HAS_PAT == 'true'
+        continue-on-error: true
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ env.CLEAN_OAUTH }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          allowed_bots: "github-actions,github-actions[bot]"
+          prompt: |
+            Sen ofisning 1-menejerisan (kontent). office/prompts/kanallar.md dagi tartibni bajar.
+          claude_args: "--max-turns 60 --allowedTools ${{ env.CLAUDE_TOOLS }},WebSearch,WebFetch,Bash(date:*),Bash(ls:*),Bash(git -C repos/status-agent log:*),Bash(python3:*)"
+      - name: Kanallar o'zgarishlarini repolarga yozish
+        if: always() && env.HAS_PAT == 'true'
+        run: |
+          for r in shorts-agent status-agent; do
+            [ -d "repos/$r" ] || continue
+            ( cd "repos/$r"
+              if [ -n "$(git status --porcelain)" ]; then
+                git config user.name "ofis-studiya"; git config user.email "inbox-agent@users.noreply.github.com"
+                git add -A && git commit -q -m "ofis studiyasi: navbat ($(date -u +%F))"
+                for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep $((i*5)); done
+                echo "$r: yozildi"
+              fi )
+          done
+          [ -f office/reports/kanallar.md ] && python3 office/tools.py say kontent office/reports/kanallar.md || true
       - name: Video navbatini olish
         id: take
         if: ${{ !inputs.only_scripts && env.NEXT_ID != '' && steps.st.outputs.today < 4 }}
