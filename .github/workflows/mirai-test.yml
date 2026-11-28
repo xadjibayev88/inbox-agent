@@ -1,8 +1,5 @@
 name: Mirai sinovi (Claude + Ponytail)
 on:
-  push:
-    branches: [ccr-fc013c7c-skmvcg]
-    paths: [.github/workflows/mirai-test.yml]
   workflow_dispatch:
 permissions:
   contents: read
