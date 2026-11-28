@@ -19,3 +19,5 @@ Har ssenariydan oldin o'qiladi. Har ssenariy tugagach «Darslar» bo'limiga 1–
 
 ## Darslar
 - 2026-11-28: egasi eng ko'p ref-14 uslubini (bitta funksiya, 15 s, kuchli ovoz) yoqtirgan — haftada kamida bir marta shu formatda.
+- 20261128: Koreyscha gap, romanizatsiya va tarjima har doim kurs ma'lumotidan (`scripts/korean-course-data.py`) olinadi va manba qatori brief'ga yoziladi.
+- 20261128: Hook va'dasini job.json dagi g'oyadan qat'iy emas, ilovaning haqiqiy funksiyasiga moslab (README) tekshir: tasdiqlanmagan funksiya (masalan «Hori talaffuzi») olib tashlanadi.
