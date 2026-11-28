@@ -196,7 +196,9 @@ def run() -> int:
     store.prune_log(lim["log_keep_days"])
     store.prune_seen(state, lim["log_keep_days"])
     store.save_state(state)
-    log.info("Tayyor: %d xabar, %d javob, %d egasiga", len(pairs), sent_total, len(to_notify))
+    owner_n = sum(1 for _, m in pairs if m.get("is_owner"))
+    log.info("Tayyor: %d xabar (egasidan %d), begonalarga %d javob, %d tasi egasiga yuborildi",
+             len(pairs), owner_n, sent_total, len(to_notify))
     return 0
 
 
