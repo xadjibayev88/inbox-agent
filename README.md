@@ -22,7 +22,7 @@ Birinchi ishga tushishda eski xabarlarga javob berilmaydi, faqat shundan keyin k
 
 **Topshiriqlar:** egasi botga ish yozsa, `task.yml` Claude Code agentini ishga tushiradi va natija Telegram'ga keladi. Faqat shu qism Claude obunasi limitidan sarflaydi.
 
-**Kunlik xulosa:** har kuni 21:13 da (Toshkent vaqti) Telegram'ga keladi.
+**Kunlik xulosa:** har kuni 21:11 da (Toshkent vaqti) Telegram'ga keladi.
 
 ## Kanalga rejalashtirilgan postlar
 

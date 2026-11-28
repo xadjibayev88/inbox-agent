@@ -1,9 +1,9 @@
 name: Kunlik xulosa
 
-# Har kuni 21:13 (Toshkent) egasiga Telegram'da oxirgi 24 soat xulosasi.
+# Har kuni 21:11 (Toshkent) egasiga Telegram'da oxirgi 24 soat xulosasi.
 on:
   schedule:
-    - cron: "13 16 * * *"
+    - cron: "11 16 * * *"
   workflow_dispatch:
 
 permissions:
