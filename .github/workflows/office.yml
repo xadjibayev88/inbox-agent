@@ -114,7 +114,8 @@ jobs:
              "jobs": [{"id": "YYYYMMDD-voila-1", "app": "voila", "idea": "qaysi funksiya va qanday ilmoq",
                        "feature": "ilovaning aniq funksiyasi", "source": "prompt-library: <id> yoki reference: ref-N",
                        "techniques": ["MOTION.md dan kamida 3 usul"], "duration": 20,
-                       "publish_at": "YYYY-MM-DD HH:MM", "platforms": ["instagram", "youtube", "telegram"]}]}
+                       "publish_at": "YYYY-MM-DD HH:MM", "platforms": []}]}
+            Voilà va Go Topic videolarini egasi o'zi joylaydi: "platforms" doim [] bo'lsin, publish_at — egasiga tavsiya qilinadigan vaqt.
             Qoidalar: kuniga 2 ta video (har ilovaga 1 ta) — learnings.md boshqacha tavsiya qilsa, 1–4 oralig'ida o'zgartirishing mumkin.
             Vaqtlar 12:30 yoki 20:00 (Toshkent), bugun yoki ertaga, hozirdan kamida 2 soat keyin. Oldingi kunlardagi g'oya takrorlanmasin.
             Oxirida office/reports/boshliq.md ga egasi uchun qisqa hisobot: bugungi reja, nega shunday, kimga qanday topshiriq berildi.
@@ -351,5 +352,6 @@ jobs:
             [ -e "$f" ] || continue
             id=$(basename "$f" .mp4)
             when=$(python3 -c "import json;print(json.load(open('office/plan.json'))['jobs'][[j['id'] for j in json.load(open('office/plan.json'))['jobs']].index('$id')]['publish_at'])")
-            python3 office/tools.py video "$f" "🎬 $id tayyor. Joylanadi: $when (Toshkent) — Instagram, YouTube, Telegram. To'xtatish: /ofisochir $id"
+            python3 office/tools.py video "$f" "🎬 $id tayyor. Tavsiya qilingan vaqt: $when (Toshkent). Tavsif keyingi xabarda — nusxalab joylang."
+            python3 office/tools.py say ofis "office/jobs/$id/caption.txt" || true
           done

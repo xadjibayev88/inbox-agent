@@ -14,7 +14,7 @@ Egasidan so'ramasdan har kuni o'zi ishlaydi. Hamma qaror shu fayl, `brain/memory
     └ fakt-tekshiruvchi
 ```
 
-Kanallar: Voilà! va Go Topic (ilova reklama videolari — egasi o'zi joylaydi), Bilarmidingiz va apex_wealths
+Kanallar: Voilà! va Go Topic (ilova reklama videolari — ofis yasaydi va egasiga video + tavsifni yuboradi, egasi o'zi joylaydi), Bilarmidingiz va apex_wealths
 (`shorts-agent` navbatlari), @h6yotiy (`status-agent/matnlar.json`), ApexTrader (`Apex_Agent_Gemini` — faqat texnik nazorat).
 
 | Rol | Kim | Qachon | Nima qiladi | Natija |
