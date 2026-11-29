@@ -1,0 +1,2 @@
+- 20261129: «Talaffuz» g'oyasida Vivi ovozli suhbati faqat «gapiring → Vivi javob beradi» deb ko'rsatiladi; «r» ni baholash/tuzatish README da yo'q, shuning uchun va'da qilinmaydi.
+- 20261129: Misol so'zlar (la rue, rouge) kurs ma'lumotidan (course.ts, course-ext.ts) olinadi va brief'ga manba bilan yoziladi.

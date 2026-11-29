@@ -1,0 +1,257 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800;900&family=Onest:wght@500;600;700&display=swap" rel="stylesheet">
+<style>*{margin:0;padding:0}html,body{background:#0B0D24;overflow:hidden}canvas{display:block}</style>
+</head><body><canvas id="c" width="1080" height="1920"></canvas>
+<img id="ico" src="../../../apps/Salut/public/icon-512.png" style="display:none">
+<script src="../../lib/motion.js"></script>
+<script>
+/* Voilà! «r» nega qiyin? -> Vivi bilan ovozli suhbat — 18 s, 100 BPM (zarb 0.6 s), bitta take, loop. Hamma narsa faqat seek(t) dan. */
+const {clamp:cl,lerp,ease,prog,typeText,cursorAt,press}=M;
+const W=1080,H=1920,DUR=18,cv=document.getElementById('c'),ctx=cv.getContext('2d'),ICON=document.getElementById('ico');
+const DK='#0B0D24',DK2='#12153A',VL='#B49CFF',VD='#7B5CF0',PK='#FF8FD0',WH='#EEF0FF',BUB='#23275C';
+const FD="'Unbounded',sans-serif",FB="'Onest',sans-serif";
+const pe=(t,a,d)=>prog(t,a,d),pio=(t,a,d)=>prog(t,a,d,ease.inOutExpo),pin=(t,a,d)=>prog(t,a,d,ease.inCubic),pl=(t,a,d)=>prog(t,a,d,ease.linear);
+const L=(a,b,k)=>a.map((v,i)=>lerp(v,b[i],k));
+
+function rr(x,y,w,h,r){r=Math.max(0,Math.min(r,w/2,h/2));ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+function font(size,f,wt){ctx.font=`${wt} ${size}px ${f}`}
+function txt(s,x,y,size,f,col,al='center',wt=800){font(size,f,wt);ctx.fillStyle=col;ctx.textAlign=al;ctx.textBaseline='alphabetic';ctx.fillText(s,x,y)}
+function tw(s,size,f,wt){font(size,f,wt);return ctx.measureText(s).width}
+// rangli bo'laklardan so'z: segs [[matn,rang],...], markaz x
+function segs(sg,x,y,size,f,wt){const tot=sg.reduce((a,[s])=>a+tw(s,size,f,wt),0);let cx=x-tot/2;for(const [s,c] of sg){txt(s,cx,y,size,f,c,'left',wt);cx+=tw(s,size,f,wt)}}
+// niqobli chiqish: p kirish (pastdan), q chiqish (yuqoriga)
+function mask(y,size,p,q,fn){if(p<.01||q>.99)return;ctx.save();ctx.beginPath();ctx.rect(0,y-size*1.08,W,size*1.4);ctx.clip();ctx.translate(0,(1-p)*size*1.25-q*size*1.45);fn();ctx.restore()}
+function hex(c){return [1,3,5].map(i=>parseInt(c.substr(i,2),16))}
+function glow(x,y,r,c,a){if(a<=0||r<=0)return;const q=hex(c),g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(${q},1)`);g.addColorStop(1,`rgba(${q},0)`);
+  ctx.save();ctx.globalAlpha*=Math.min(1,a);ctx.fillStyle=g;ctx.fillRect(x-r,y-r,2*r,2*r);ctx.restore()}
+function grad(x0,y0,x1,y1){const g=ctx.createLinearGradient(x0,y0,x1,y1);g.addColorStop(0,VL);g.addColorStop(1,PK);return g}
+// shisha panel (M.glass uslubi, canvas'da): soyasiz, ichki halo bilan
+function glassP(x,y,w,h,r,a=1){if(a<=0)return;ctx.save();ctx.globalAlpha*=a;rr(x,y,w,h,r);ctx.fillStyle='rgba(30,34,92,.82)';ctx.fill();
+  const g=ctx.createLinearGradient(x,y,x,y+h);g.addColorStop(0,'rgba(255,255,255,.14)');g.addColorStop(1,'rgba(255,255,255,.03)');ctx.fillStyle=g;ctx.fill();
+  ctx.strokeStyle='rgba(255,255,255,.26)';ctx.lineWidth=2;ctx.stroke();ctx.restore()}
+function bg(t){const ph=2*Math.PI*t/DUR;ctx.fillStyle=DK;ctx.fillRect(0,0,W,H);
+  glow(540+300*Math.sin(ph),620+200*Math.cos(ph),900,VD,.32);glow(540+300*Math.cos(ph),1450+160*Math.sin(ph),820,'#E0479E',.18)}
+function orb(x,y,r,a=1){if(r<=0||a<=0)return;ctx.save();ctx.globalAlpha*=a;glow(x,y,r*2.2,VD,.45);const g=ctx.createRadialGradient(x-r*.35,y-r*.4,r*.1,x,y,r);
+  g.addColorStop(0,'#FFE3F4');g.addColorStop(.45,PK);g.addColorStop(1,VD);ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();ctx.restore()}
+function mic(x,y,s,a=1){if(s<=0||a<=0)return;ctx.save();ctx.globalAlpha*=a;ctx.translate(x,y);ctx.scale(s,s);ctx.fillStyle='#fff';rr(-12,-34,24,44,12);ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=5;ctx.lineCap='round';
+  ctx.beginPath();ctx.arc(0,-4,22,.15,Math.PI-.15);ctx.stroke();ctx.beginPath();ctx.moveTo(0,18);ctx.lineTo(0,32);ctx.stroke();ctx.restore()}
+function cursor(x,y,sc=1){ctx.save();ctx.translate(x,y);ctx.scale(sc,sc);glow(0,0,90,PK,.55);
+  ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,64);ctx.lineTo(16,50);ctx.lineTo(28,76);ctx.lineTo(40,70);ctx.lineTo(28,45);ctx.lineTo(50,44);ctx.closePath();
+  ctx.fillStyle='#fff';ctx.fill();ctx.strokeStyle=DK;ctx.lineWidth=4;ctx.stroke();ctx.restore()}
+function cam(s,cx=540,cy=960){ctx.translate(cx,cy);ctx.scale(s,s);ctx.translate(-cx,-cy)}
+function ring(x,y,t,t0,dur,rMax,col=VL,lw=6,cut=[]){const p=pl(t,t0,dur);if(t<t0||p>=1)return;ctx.save();
+  // cut: halqa matn/pill ustidan o'tmasin — shu to'rtburchaklar evenodd bilan kesiladi
+  if(cut.length){ctx.beginPath();ctx.rect(-2000,-2000,5080,5920);cut.forEach(c=>ctx.rect(...c));ctx.clip('evenodd')}ctx.globalAlpha*=(1-p);ctx.strokeStyle=col;ctx.lineWidth=lw*(1-p)+1;
+  ctx.beginPath();ctx.arc(x,y,lerp(20,rMax,ease.outCubic(p)),0,7);ctx.stroke();ctx.restore()}
+function icon(cx,cy,s,r){ctx.save();rr(cx-s/2,cy-s/2,s,s,r);ctx.clip();ctx.drawImage(ICON,cx-s/2,cy-s/2,s,s);ctx.restore()}
+function face(cx,cy,r){ctx.save();ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.clip();ctx.drawImage(ICON,cx-r,cy-r,2*r,2*r);ctx.restore()}
+// tovush ustunlari (deterministik: faqat t)
+function bars(cx,cy,n,gap,bw,hMax,t,amp=1){for(let i=0;i<n;i++){const k=.35+.65*Math.abs(Math.sin(t*9.3+i*1.7)*Math.cos(t*4.1+i*.9)),h=Math.max(bw,hMax*k*amp);
+  rr(cx+(i-(n-1)/2)*gap-bw/2,cy-h/2,bw,h,bw/2);ctx.fillStyle=grad(0,cy-hMax/2,0,cy+hMax/2);ctx.fill()}}
+function check(cx,cy,s,p,lw=22){if(p<=0)return;const P=[[-.42,0],[-.12,.3],[.45,-.32]].map(([a,b])=>[cx+a*s,cy+b*s]);
+  const l1=Math.hypot(P[1][0]-P[0][0],P[1][1]-P[0][1]),l2=Math.hypot(P[2][0]-P[1][0],P[2][1]-P[1][1]);
+  ctx.save();ctx.strokeStyle='#fff';ctx.lineWidth=lw;ctx.lineCap='round';ctx.lineJoin='round';ctx.setLineDash([l1+l2,l1+l2]);ctx.lineDashOffset=(l1+l2)*(1-p);
+  ctx.beginPath();ctx.moveTo(...P[0]);ctx.lineTo(...P[1]);ctx.lineTo(...P[2]);ctx.stroke();ctx.restore()}
+// Vivi chat pufagi: ikonka + izohli matn + «gapirmoqda» to'lqini
+function bubble(x,y,w,h,label,t,a=1,tp=1){if(a<=0)return;ctx.save();ctx.globalAlpha*=a;rr(x,y,w,h,44);ctx.fillStyle=BUB;ctx.fill();ctx.strokeStyle='rgba(255,255,255,.18)';ctx.lineWidth=2;ctx.stroke();
+  face(x+36+36,y+h/2,36);txt(typeText(label,tp,false),x+136,y+h/2-2,40,FB,WH,'left',600);txt(tp<1?'Vivi gapirmoqda…':'Vivi · ovozli javob',x+136,y+h/2+40,28,FB,VL,'left',500);
+  bars(x+w-90,y+h/2,5,22,10,60,t);ctx.restore()}
+// so'z plitasi (shisha) + niqobli so'z
+function plate(R,sg,p,a=1){glassP(R[0],R[1],R[2],R[3],40,a);if(a<=0)return;const y=R[1]+R[3]/2+38;ctx.save();ctx.globalAlpha*=a;
+  ctx.beginPath();rr(R[0],R[1],R[2],R[3],40);ctx.clip();mask(y,104,p,0,()=>segs(sg,R[0]+R[2]/2,y,104,FD,900));ctx.restore()}
+
+/* ---------- S0: qidiruv maydoni (t=0 va t=18 — bitta funksiya) ---------- */
+const FIELD=[60,755,960,180,40],FC=845,S0={a:1,ph:1,chips:1,head:1,ico:[148,FC,96,22],caret:1};
+const CHIPS=['la rue','rouge','bonjour'];
+function drawSearch(st,t){
+  header(t,st.head);
+  glassP(...(st.box||FIELD),st.a);
+  ctx.save();ctx.globalAlpha*=st.a;
+  const ic=st.ico;icon(ic[0],ic[1],ic[2],ic[3]);
+  if(st.ph>0){ctx.save();ctx.globalAlpha*=st.ph;txt("Vivi'dan so'rang…",224,FC+14,40,FB,'rgba(238,240,255,.45)','left',500);ctx.restore()}
+  if(st.caret&&((t%0.6)+0.6)%0.6<0.3){ctx.fillStyle=PK;ctx.fillRect(218,FC-30,4,60)}
+  ctx.restore();
+  if(st.chips>0){ctx.save();ctx.globalAlpha*=st.chips;font(32,FB,600);const ws=CHIPS.map(s=>ctx.measureText(s).width+56),tot=ws.reduce((a,b)=>a+b,0)+32;let x=540-tot/2;
+    CHIPS.forEach((s,i)=>{rr(x,995,ws[i],80,40);ctx.fillStyle='rgba(180,156,255,.10)';ctx.fill();ctx.strokeStyle='rgba(180,156,255,.35)';ctx.lineWidth=2;ctx.stroke();
+      txt(s,x+ws[i]/2,1046,32,FB,'rgba(238,240,255,.55)','center',600);x+=ws[i]+16});ctx.restore()}}
+
+/* ---------- 1. Kursor savolni yozadi (0–1.8) ---------- */
+const QA='Fransuzcha «',QR='r',QB='» nega qiyin?',Q=QA+QR+QB,QS=44,QX=224,QY=FC+15;
+function rSmall(){return {x:QX+tw(QA,QS,FB,700)+tw('r',QS,FB,700)/2,size:QS}}
+// c: maydon yig'ilishi (2-sahnada 1.8 dan), withR: pushti «r» qatorda
+function field1(t,c,withR){const ps=press(t,1.2);
+  ctx.save();ctx.translate(540,FC+260*c);ctx.scale(ps*(1-.35*c),ps*(1-.6*c));ctx.translate(-540,-FC);
+  drawSearch({...S0,ph:1-pl(t,.25,.08),a:1-c,chips:1-c,head:1-c,caret:t<.3?1:0},t);
+  if(t>=.3){const n=[...typeText(Q,pl(t,.3,.9),false)].length;ctx.save();ctx.globalAlpha*=1-c;let x=QX;
+    [[QA,WH],[QR,PK],[QB,WH]].forEach(([s,col],k)=>{const sh=[...s].slice(0,Math.max(0,n-(k===0?0:k===1?QA.length:QA.length+1))).join('');
+      if(sh&&(k!==1||withR))txt(sh,x,QY,QS,FB,col,'left',700);x+=tw(sh,QS,FB,700)});
+    if(t<1.2&&Math.floor(t/.3)%2===0){ctx.fillStyle=PK;ctx.fillRect(x+4,FC-30,4,60)}ctx.restore()}
+  ctx.restore()}
+const CUR1=[975,868];
+function cursor1(t,c){if(t<=.3)return;const p=t<.9?cursorAt([[1060,1900],[640,880]],pe(t,.3,.35),ease.outExpo):cursorAt([[640,880],CUR1],pio(t,.9,.25));
+  cursor(p.x+420*c,p.y+520*c,press(t,1.2))}
+function S1(t){ctx.save();cam(1+.03*pl(t,0,1.8));field1(t,0,true);cursor1(t,0);ctx.restore()}
+
+/* ---------- 2. Katta «r» tebranadi (1.8–4.2) ---------- */
+const RB={size:1500,cx:540,cy:930};
+function rBig(t){const e=pe(t,1.8,.6),sm=rSmall(),s0=1.03;
+  // 1-kadr kamerasi oxiridagi kichik r pozitsiyasi
+  const sx=540+(sm.x-540)*s0,sy=960+(QY-QS*.26-960)*s0;
+  const size=lerp(QS*s0,RB.size,e),cx=lerp(sx,RB.cx,e),cy=lerp(sy,RB.cy,e);
+  let wob=0;[[2.4,1],[3.0,.7],[3.6,.5]].concat([[1.8,.6]]).forEach(([tb,a])=>{if(t>=tb)wob+=14*a*Math.exp(-6*(t-tb))*Math.sin(2*Math.PI*7*(t-tb))});
+  return {size,cx:cx+wob,cy}}
+function drawR(t,sy=1,sx=1){const r=rBig(t);font(r.size,FD,900);const m=ctx.measureText('r'),h=m.actualBoundingBoxAscent,w=m.width;
+  ctx.save();ctx.translate(r.cx,r.cy);ctx.scale(sx,sy);glow(0,0,r.size*.45,VD,.35);
+  ctx.fillStyle=grad(-w/2,-h/2,w/2,h/2);ctx.textAlign='center';ctx.textBaseline='alphabetic';ctx.fillText('r',0,h/2);ctx.restore();return {...r,h,w}}
+function S2(t){const sq=pin(t,3.9,.3),push=1+.08*pl(t,1.8,2.4),fc=pe(t,1.8,.4);
+  if(fc<1){ctx.save();cam(1.03);field1(t,fc,false);cursor1(t,fc);ctx.restore()}
+  ctx.save();cam(push);
+  const r=rBig(t);font(r.size,FD,900);const h=ctx.measureText('r').actualBoundingBoxAscent;
+  [1.8,2.4,3.0,3.6].forEach(tb=>{ring(540,r.cy+h/2,t,tb,.6,1150,VL,8);ring(540,r.cy+h/2,t,tb+.12,.6,900,PK,4)});
+  // asos chizig'i (tovush tomoqdan chiqadi)
+  const lw=pe(t,1.9,.5);rr(540-430*lw,r.cy+h/2+40,860*lw,6,3);ctx.fillStyle=grad(110,0,970,0);ctx.fill();
+  txt('Fransuzcha «r»',540,r.cy+h/2+130,40,FB,`rgba(238,240,255,${.7*pe(t,2.2,.4)*(1-sq)})`,'center',600);
+  // siqilish: «r» pillga yassilanadi
+  ctx.translate(0,0);drawR(t,1-.82*sq,1+.15*sq);ctx.restore()}
+
+/* ---------- 3. Shisha pill + mikrofon (4.2–6.0) ---------- */
+const PILL=[110,790,860,240,120],ORB=[240,910],BARY=1170;
+function header(t,a){if(a<=0)return;ctx.save();ctx.globalAlpha*=a;glassP(60,190,960,130,65);face(132,255,40);txt('Vivi AI',196,247,40,FB,WH,'left',700);
+  ctx.fillStyle='#7CF0B0';ctx.beginPath();ctx.arc(204,282,7,0,7);ctx.fill();txt('onlayn · ovozli suhbat',222,292,28,FB,VL,'left',500);bars(930,255,4,18,8,44,t);ctx.restore()}
+function pillContent(x,y,orbR,a,t,label,live){orb(x,y,orbR,a);mic(x,y+2,orbR/80,a);if(a<=0)return;ctx.save();ctx.globalAlpha*=a;txt(label,x+120,y+16,48,FB,WH,'left',700);ctx.restore()}
+function S3(t){const e=pe(t,4.2,.6),c=pin(t,5.7,.3),push=1+.04*pl(t,4.2,1.8);
+  ctx.save();cam(push);
+  header(t,pe(t,4.4,.5));
+  // «r» siqilgan bloki -> pill
+  const rb=[540-430,910-50,860,100,50],R=L(L(rb,PILL,e),[80,BARY-30,920,60,30],c);
+  const oy=lerp(910,BARY,c),ox=lerp(lerp(540,ORB[0],e),540,c),ps=press(t,4.8);
+  {const k=[[R[0]-10,R[1]-10,R[2]+20,R[3]+20],[300,BARY+100,480,80]];ring(ox,oy,t,4.8,.6,700,VL,8,k);ring(ox,oy,t,5.4,.6,700,PK,6,k)}
+  if(e<1){ctx.save();ctx.globalAlpha=1-e;rr(...R);ctx.fillStyle=grad(R[0],0,R[0]+R[2],0);ctx.fill();ctx.restore()}
+  glassP(R[0],R[1],R[2],R[3],R[4],e*(1-c));
+  ctx.save();ctx.translate(ox,oy);ctx.scale(ps,ps);ctx.translate(-ox,-oy);
+  orb(ox,oy,lerp(40,80,e)*(1-c),1);mic(ox,oy+2,e*(1-c));ctx.restore();
+  ctx.save();ctx.globalAlpha=cl(e*2-.6)*(1-c);ctx.beginPath();rr(R[0],R[1],R[2],R[3],R[4]);ctx.clip();txt('Bosing, gapiring',ox+120,ORB[1]+16,48,FB,WH,'left',700);ctx.restore();
+  // jonli to'lqin (bosishdan keyin), chiqishda 920 px ga yoyiladi
+  const live=pe(t,4.8,.3);if(live>0){ctx.save();ctx.globalAlpha*=live;bars(540,BARY,9,lerp(60,104,c),lerp(28,90,c),lerp(140,200,c),t,1);ctx.restore();
+    txt('Tinglayapman…',540,BARY+150,32,FB,`rgba(238,240,255,${.7*live*(1-c)})`,'center',500)}
+  ctx.restore();
+  if(t>4.2&&t<6){const p=t<4.65?cursorAt([[1000,1900],[ORB[0]+30,ORB[1]+20]],pe(t,4.2,.45),ease.outExpo):{x:ORB[0]+30,y:ORB[1]+20};
+    cursor(p.x+700*pin(t,5.5,.4),p.y+700*pin(t,5.5,.4),press(t,4.8))}}
+
+/* ---------- 4. «la rue» + Vivi pufagi (6.0–8.4) ---------- */
+const PL4=[160,560,760,220],BB4=[90,1180,900,180],LARUE=[['la ',WH],['r',PK],['ue',WH]];
+function S4(t){const e=pe(t,6.0,.6),c=pin(t,8.1,.3),push=1+.05*pl(t,6,2.4);ctx.save();cam(push);
+  header(t,1);
+  // to'lqin ustunlari -> plita bo'laklari
+  if(e<1){const n=9;for(let i=0;i<n;i++){const k=.35+.65*Math.abs(Math.sin(6*9.3+i*1.7)*Math.cos(6*4.1+i*.9)),h0=200*k,
+      A=[540+(i-4)*104-45,BARY-h0/2,90,h0,45],B=[PL4[0]+i*PL4[2]/n,PL4[1],PL4[2]/n+1,PL4[3],i===0||i===n-1?40:0],Rr=L(A,B,e);
+    ctx.save();ctx.globalAlpha=1-e*e;rr(...Rr);ctx.fillStyle=grad(0,Rr[1],0,Rr[1]+Rr[3]);ctx.fill();ctx.restore()}}
+  const pa=cl(e*1.6-.4);
+  // plita pufakka sirpanadi
+  const R=[lerp(PL4[0],BB4[0]+200,c),lerp(PL4[1],BB4[1],c),lerp(PL4[2],500,c),lerp(PL4[3],BB4[3],c)];
+  ctx.save();ctx.globalAlpha=1-c*c;txt('Siz aytdingiz:',540,PL4[1]-36,32,FB,`rgba(238,240,255,${.6*pa})`,'center',600);
+  plate(R,LARUE,pe(t,6.25,.5),pa);ctx.restore();
+  // foydalanuvchi ovozi izi
+  ctx.save();ctx.globalAlpha=.5*pa*(1-c);bars(540,960,15,40,12,70*(1-pl(t,6.6,1.2)*.6),t);ctx.restore();
+  // Vivi pufagi (7.2)
+  const b=pe(t,6.2,.45);if(b>0){ctx.save();ctx.translate(540,BB4[1]+BB4[3]/2);const s=lerp(.9,1,b);ctx.scale(s,s);ctx.translate(-540,-(BB4[1]+BB4[3]/2));
+    bubble(...BB4,"La rue — ko'cha",t,b,pl(t,7.2,.4));ctx.restore()}
+  ctx.restore()}
+
+/* ---------- 5. Galochka + nur (8.4–10.8) ---------- */
+const CIR=[540,880,130];
+function S5(t){const e=pe(t,8.4,.6),x=pin(t,10.5,.3),push=1+.05*pl(t,8.4,2.4);ctx.save();cam(push);
+  header(t,1);
+  // pufak -> doira
+  const B=L([...BB4,44],[CIR[0]-CIR[2],CIR[1]-CIR[2],2*CIR[2],2*CIR[2],CIR[2]],e);
+  glow(CIR[0],CIR[1],lerp(200,520,e),VL,.55*e*(1-x));
+  ring(CIR[0],CIR[1],t,8.4,.6,800,VL,8);ring(CIR[0],CIR[1],t,9.6,.6,800,PK,6);
+  if(x<1){rr(...B);ctx.fillStyle=e<1?`rgba(${hex(BUB)},${1-e})`:'rgba(0,0,0,0)';ctx.fill();glassP(B[0],B[1],B[2],B[3],B[4],e);
+    if(e<.4){ctx.save();ctx.globalAlpha=1-e*2.5;face(B[0]+72,B[1]+B[3]/2,36);txt("La rue — ko'cha",B[0]+136,B[1]+B[3]/2+12,40,FB,WH,'left',600);ctx.restore()}
+    check(CIR[0],CIR[1],200*(1-x),pl(t,8.5,.5)*(t<10.5?1:1),26*(1-x)+2)}
+  // sarlavha so'zma-so'z
+  const w1=tw('Vivi ',76,FD,800),w2=tw('javob',76,FD,800),x0=540-(w1+w2)/2;
+  mask(430,76,pe(t,8.6,.45),x,()=>txt('Vivi',x0,430,76,FD,WH,'left',800));
+  mask(430,76,pe(t,8.9,.45),x,()=>txt('javob',x0+w1,430,76,FD,WH,'left',800));
+  mask(540,76,pe(t,9.2,.45),x,()=>txt('beradi',540,540,76,FD,VL,'center',800));
+  // pufak qaytadi (9.6)
+  const b=pe(t,9.6,.45);if(b>0)bubble(BB4[0],lerp(BB4[1]+60*(1-b),HIST[1],x),BB4[2],lerp(BB4[3],HIST[3],x),"La rue — ko'cha",t,b);
+  ctx.restore()}
+
+/* ---------- 6. «rouge» (10.8–13.2) ---------- */
+const HIST=[90,350,900,170],PILL6=[110,840,860,240,120],ORB6=[240,960],PL6=[190,620,700,190],BB6=[90,1260,900,180],ROUGE=[['r',PK],['ouge',WH]],LINEY=1010;
+function S6(t){const e=pe(t,10.8,.6),push=1+.05*pl(t,10.8,2.4);ctx.save();cam(push);
+  header(t,1);
+  const C=[CIR[0]-CIR[2],CIR[1]-CIR[2],2*CIR[2],2*CIR[2],CIR[2]],R=L(C,PILL6,e);glassP(...R,1);
+  const ox=lerp(CIR[0],ORB6[0],e),oy=lerp(CIR[1],ORB6[1],e),ps=press(t,11.4);
+  ctx.save();ctx.translate(ox,oy);ctx.scale(ps,ps);ctx.translate(-ox,-oy);orb(ox,oy,lerp(110,80,e),e);mic(ox,oy+2,e);ctx.restore();
+  ring(ox,oy,t,11.4,.6,700,VL,8,[[R[0]-10,R[1]-10,R[2]+20,R[3]+20],[HIST[0]-10,HIST[1]-10,HIST[2]+20,HIST[3]+20],[PL6[0]-10,PL6[1]-90,PL6[2]+20,PL6[3]+100]]);
+  ctx.save();ctx.globalAlpha=cl(e*2-.8);ctx.beginPath();rr(...R);ctx.clip();
+  // 6) Vivi javob bergach (12.6) yozuv qaytadi, ustunlar to'xtaydi
+  if(t<11.5||t>=12.6)txt('Bosing, gapiring',ox+120,ORB6[1]+16,48,FB,WH,'left',700);else{txt('Tinglayapman',ORB6[0]+120,ORB6[1]+16,48,FB,WH,'left',700);bars(870,ORB6[1],4,22,10,70,t)}
+  ctx.restore();
+  bubble(...HIST,"La rue — ko'cha",10.8,1);
+  const lv=Math.min(pe(t,11.4,.3),1-pin(t,12.4,.2));if(lv>0){ctx.save();ctx.globalAlpha*=lv;bars(540,1170,9,60,28,120,t);ctx.restore()}
+  plate(PL6,ROUGE,pe(t,12.1,.5),pe(t,12.0,.3));
+  if(t>=12.0)txt('Siz aytdingiz:',540,PL6[1]-36,32,FB,`rgba(238,240,255,${.6*pe(t,12,.3)})`,'center',600);
+  const b=pe(t,12.6,.45);if(b>0){ctx.save();ctx.translate(540,BB6[1]+BB6[3]/2);const s=lerp(.9,1,b);ctx.scale(s,s);ctx.translate(-540,-(BB6[1]+BB6[3]/2));bubble(...BB6,'Rouge — qizil',t,b);ctx.restore()}
+  ctx.restore();
+  if(t>10.8&&t<12.2){const p=t<11.25?cursorAt([[1060,1900],[ORB6[0]+30,ORB6[1]+20]],pe(t,10.8,.45),ease.outExpo):{x:ORB6[0]+30,y:ORB6[1]+20};
+    cursor(p.x+800*pin(t,11.8,.4),p.y+800*pin(t,11.8,.4),press(t,11.4))}}
+
+/* ---------- 7. Chiziq ortidan «Vivi bilan ovozli suhbat» (13.2–15.0) ---------- */
+const LINE7=1110,C7=[540,900];
+function S7(t){const e=pe(t,13.2,.6),z=pin(t,14.7,.3);
+  ctx.save();cam(lerp(1.05,1,e)*(1+.06*pl(t,13.2,1.8)),540,LINE7);
+  // tarix, plita, pufak, pill chiziqqa siqiladi
+  if(e<1){const sq=(R,draw)=>{ctx.save();const cy=R[1]+R[3]/2;ctx.translate(540,lerp(cy,LINE7,e));ctx.scale(1+.1*e,lerp(1,.02,e));ctx.translate(-540,-cy);ctx.globalAlpha=1-e*e;draw();ctx.restore()};
+    sq(PILL6,()=>{glassP(...PILL6,1);orb(ORB6[0],ORB6[1],80);mic(ORB6[0],ORB6[1]+2,1);txt('Bosing, gapiring',ORB6[0]+120,ORB6[1]+16,48,FB,WH,'left',700)});
+    sq(PL6,()=>plate(PL6,ROUGE,1,1));sq(BB6,()=>bubble(...BB6,'Rouge — qizil',t,1));sq(HIST,()=>bubble(...HIST,"La rue — ko'cha",10.8,1));
+    sq([60,190,960,130],()=>header(t,1))}
+  ctx.save();ctx.translate(...C7);ctx.scale(1-z,1-.5*z);ctx.translate(-C7[0],-C7[1]);
+  glow(C7[0],C7[1],lerp(300,620,e),VD,.5*e);glow(C7[0],C7[1],380,PK,.14*e);
+  // matn: chiziq ortidan, so'zma-so'z (3 qator, kenglik <= 980)
+  const sz=Math.min(140,980/tw('Vivi bilan',140,FD,900)*140),Y=[LINE7-320,LINE7-170,LINE7-22];
+  ctx.save();ctx.beginPath();ctx.rect(0,0,W,LINE7-4);ctx.clip();
+  const a1=tw('Vivi ',sz,FD,900),a2=tw('bilan',sz,FD,900);
+  const word=(s,x,y,t0,col,al='left')=>{const p=pe(t,t0,.5);if(p<=0)return;ctx.save();ctx.beginPath();ctx.rect(0,y-sz*1.05,W,sz*1.3);ctx.clip();txt(s,x,y+(1-p)*sz*1.3,sz,FD,col,al,900);ctx.restore()};
+  word('Vivi',540-(a1+a2)/2,Y[0],13.3,WH);word('bilan',540-(a1+a2)/2+a1,Y[0],13.5,WH);
+  const ow=tw('ovozli',sz,FD,900);word('ovozli',540,Y[1],13.8,grad(540-ow/2,0,540+ow/2,0),'center');word('suhbat',540,Y[2],14.1,WH,'center');
+  ctx.restore();ctx.restore();
+  const lw=lerp(lerp(860,900,e),0,z);rr(540-lw/2,LINE7,lw,5,3);ctx.fillStyle=grad(540-lw/2,0,540+lw/2,0);ctx.fill();
+  if(z>0)glow(C7[0],C7[1],200*z,PK,z);
+  ctx.restore()}
+
+/* ---------- 8. Galochka -> Vivi yuzi (15.0–16.2) ---------- */
+const C8=[540,880],VY0=1270;
+function S8(t){const e=pe(t,15.0,.45),m=pe(t,15.6,.6),push=1+.04*pl(t,15,1.2);ctx.save();cam(push);
+  const r=lerp(10,150,e);glow(C8[0],C8[1],lerp(200,620,m),VL,.6*e);
+  ring(C8[0],C8[1],t,15.6,.6,900,VL,8);
+  const cy=lerp(C7[1],C8[1],e);ctx.save();ctx.globalAlpha=e;glassP(C8[0]-r,cy-r,2*r,2*r,r,1);ctx.restore();
+  check(C8[0],cy,lerp(60,220,e),pl(t,15.0,.3)*(1-m),24);
+  if(m>0){const R=lerp(0,240,m);face(C8[0],cy,R);ctx.save();ctx.strokeStyle=`rgba(255,255,255,${.35*m})`;ctx.lineWidth=3;ctx.beginPath();ctx.arc(C8[0],cy,R,0,7);ctx.stroke();ctx.restore()}
+  mask(VY0,120,pe(t,15.75,.45),0,()=>txt('Voilà!',540,VY0,120,FD,WH,'center',900));
+  ctx.restore()}
+
+/* ---------- 9. Logo kartasi -> qidiruv maydoni (16.2–18.0) ---------- */
+function S9(t){const e=pe(t,16.2,.6),w=pe(t,17.4,.6),s=(1+.03*pl(t,16.2,1.2))*(1-w)+w*1;
+  bg(t);ctx.save();cam(s);
+  // Vivi yuzi -> ilova ikonkasi -> maydon uyasi
+  const big=[C8[0],C8[1],480,240],card=[540,700,260,58],I=L(L(big,card,e),S0.ico,w);
+  glow(I[0],I[1],lerp(620,0,w),VL,.5*(1-w));
+  // matnlar maydonga yig'iladi
+  const ty=k=>lerp(k,FC,w),sy=1-w;
+  if(w<1){ctx.save();ctx.translate(540,FC);ctx.scale(1-.2*w,Math.max(.01,sy));ctx.translate(-540,-FC);ctx.globalAlpha=1-w;
+    {const vy=lerp(VY0,1010,e);mask(vy,120,1,0,()=>txt('Voilà!',540,vy,120,FD,WH,'center',900))}
+    mask(1100,44,pe(t,16.5,.45),0,()=>txt("Gapirib o'rganing",540,1100,44,FB,WH,'center',600));
+    mask(1170,34,pe(t,16.7,.45),0,()=>txt('voila-fr.up.railway.app',540,1170,34,FB,VL,'center',500));ctx.restore()}
+  if(w>0){const F=L([140,580,800,640,60],FIELD,w);drawSearch({a:w,ph:cl(w*10-9),chips:cl(w*2-1),head:cl(w*2-1),ico:I,caret:w>=1?1:0,box:F},t)}
+  else{icon(I[0],I[1],I[2],lerp(240,58,e))}
+  ctx.restore()}
+
+const SC=[[0,S1],[1.8,S2],[4.2,S3],[6.0,S4],[8.4,S5],[10.8,S6],[13.2,S7],[15.0,S8],[16.2,S9]];
+function render(t){ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;let f=S1;for(const [a,fn] of SC)if(t>=a)f=fn;if(f!==S9)bg(t);f(t)}
+window.ready=M.ready().then(async()=>{for(const f of ['900 40px Unbounded','800 40px Unbounded','500 40px Onest','600 40px Onest','700 40px Onest'])await document.fonts.load(f,"AaÀàr«»—…'’·");});
+window.seek=(t)=>render(((t%DUR)+DUR)%DUR);
+</script></body></html>

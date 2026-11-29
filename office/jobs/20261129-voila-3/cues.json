@@ -1,0 +1,13 @@
+{"duration":18,"music":"music/nightfall-future-bass-music-228100.mp3","music_gain":0.35,"cues":[
+{"t": 0.21, "sfx": "typing/interface-digital-de-texto-text-digital-interface-218128.mp3", "gain": 0.6},
+{"t": 0.57, "sfx": "whoosh/simple-whoosh-02-433006.mp3", "gain": 0.7},
+{"t": 2.97, "sfx": "whoosh/simple-whoosh-02-433006.mp3", "gain": 0.7},
+{"t": 4.75, "sfx": "click/mouse-click-290204.mp3", "gain": 0.85},
+{"t": 7.14, "sfx": "pop/soft-pop-sfx-433612.mp3", "gain": 0.8},
+{"t": 8.05, "sfx": "success/success-340660.mp3", "gain": 0.75},
+{"t": 11.35, "sfx": "click/mouse-click-290204.mp3", "gain": 0.85},
+{"t": 12.34, "sfx": "pop/pop-331049.mp3", "gain": 0.75},
+{"t": 12.73, "sfx": "whoosh/swoosh-010-352856.mp3", "gain": 0.75},
+{"t": 15.4, "sfx": "pop/pop-402324.mp3", "gain": 0.75},
+{"t": 15.91, "sfx": "success/sfx-acceptation-363730.mp3", "gain": 0.8},
+{"t": 17.24, "sfx": "whoosh/simple-whoosh-382724.mp3", "gain": 0.7}]}
