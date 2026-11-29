@@ -1,0 +1,3 @@
+- Preview kadrlari t = 0.15 + i·(dur−0.3)/11 da olinadi (18 s da oxirgisi 17.85, 18.0 emas): nazoratchiga aniq vaqtlarni ber, aks holda loop morfi o'rtasini «yakun kartasi» deb xato topadi.
+- Shaffoflik/scale animatsiyasi bor elementga katta box-shadow qo'yma — qatlam chegarasida to'rtburchak qirra chiqadi; o'rniga element ichida ::before radial-gradient halo ishlat.
+- Musiqa BPM ni kadr-rejissyoridan OLDIN o'lcha (bu trek nightfall-future-bass = 100 BPM, zarb 0.6 s); taxminiy 120 BPM to'ri kesishlarni musiqadan ajratib qo'ydi.

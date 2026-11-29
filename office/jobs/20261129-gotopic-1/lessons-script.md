@@ -1,0 +1,1 @@
+- 20261129: job.json «talaffuz» desa ham Hori faqat imlo/kelishik/hurmatni tekshiradi — hook va ekran matnida faqat «xato/imlo» deb yoz; «24/7» kabi tasdiqlanmagan so'zlarni ekranga qo'yma.

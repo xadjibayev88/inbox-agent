@@ -1,0 +1,4 @@
+- G'oya: «Hori xatomni topdi» — kelishik xatosi (커피가 → 커피를) tuzatiladi, Hori kuladi (hazil), TOPIK mashq kartasi, bo'lim paneli, «Hangul va 35 bo'lim», Hori→logo morfi (18 s, 8 sahna).
+- Hook: «Hori xatomni topdi» (hooks.md, 19/20).
+- Manba: ref-4 bo'lim paneli, prompt anas0ra-e57aea, trend A.3 va U12; usullar: 7 ta.
+- Tekshiruv: «talaffuz» va'dasi olib tashlandi (faqat imlo/kelishik); «24/7» va savollar soni ekranga qo'yilmadi; Super belgisi bor; xatoli gap kursda yo'q (ataylab yasalgan, brief'da belgilandi). Joylash: 2026-11-30 12:30.

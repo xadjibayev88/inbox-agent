@@ -1,0 +1,21 @@
+{
+ "id": "20261129-gotopic-1",
+ "app": "gotopic",
+ "idea": "Ilmoq: «Hori xatoingizni topdi» — talaffuz/imlo xatosi do'stona kinoya bilan tuzatiladi, Hori o'zini tutib turolmay kuladi, TOPIK mashq kartasi ochiladi va to'g'ri javobga bosiladi, bo'lim paneli (Intro / Muammo / Yechim / Boshlash), «Hangul va 35 ta bo'lim» hisoblagichi, Hori logoga morf",
+ "feature": "Hori AI ustoz (24/7) va TOPIK mashqlari",
+ "source": "reference: ref-4 (bo'lim paneli) + prompt-library: anas0ra-e57aea (maskot reklamasi) + brain/trends.md: A.3 «My tutor is roasting me» va U12 (biroz qo'lda qilingan harakat)",
+ "techniques": [
+  "Kursor bilan UI",
+  "Bo'lim paneli",
+  "Niqobli va kinetik matn",
+  "Sarlavha atrofidagi halqa",
+  "Logo morfi"
+ ],
+ "duration": 18,
+ "publish_at": "2026-11-30 12:30",
+ "platforms": [
+  "instagram",
+  "youtube",
+  "telegram"
+ ]
+}

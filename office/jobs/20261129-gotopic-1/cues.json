@@ -1,0 +1,137 @@
+{
+ "duration": 18,
+ "music": "music/nightfall-future-bass-music-228100.mp3",
+ "music_gain": 0.4,
+ "cues": [
+  {
+   "t": 0.29,
+   "sfx": "click/app-click-11.wav",
+   "gain": 0.6
+  },
+  {
+   "t": 0.71,
+   "sfx": "whoosh/swoosh-014-383768.mp3",
+   "gain": 0.6
+  },
+  {
+   "t": 0.8,
+   "sfx": "click/confirm-tap-394001.mp3",
+   "gain": 0.7
+  },
+  {
+   "t": 1.43,
+   "sfx": "notify/happy-message-ping-351298.mp3",
+   "gain": 0.75
+  },
+  {
+   "t": 1.85,
+   "sfx": "error/sfx-erreur-363728.mp3",
+   "gain": 0.6
+  },
+  {
+   "t": 2.45,
+   "sfx": "pop/soft-pop-sfx-433612.mp3",
+   "gain": 0.9
+  },
+  {
+   "t": 2.62,
+   "sfx": "whoosh/swoosh-06-351021.mp3",
+   "gain": 0.6
+  },
+  {
+   "t": 2.96,
+   "sfx": "pop/creatorshome-plop-333525.mp3",
+   "gain": 0.8
+  },
+  {
+   "t": 3.45,
+   "sfx": "pop/ui-pop-sound-316482.mp3",
+   "gain": 0.8
+  },
+  {
+   "t": 3.98,
+   "sfx": "pop/pop-2-269283.mp3",
+   "gain": 0.7
+  },
+  {
+   "t": 4.44,
+   "sfx": "pop/bubble_pop_1-476367.mp3",
+   "gain": 0.7
+  },
+  {
+   "t": 4.53,
+   "sfx": "whoosh/universfield-swoosh-023-454830.mp3",
+   "gain": 0.7
+  },
+  {
+   "t": 6.3,
+   "sfx": "click/ui-sounds-pack-2-sound-1-358893.mp3",
+   "gain": 0.9
+  },
+  {
+   "t": 6.89,
+   "sfx": "success/sfx-acceptation-363730.mp3",
+   "gain": 0.85
+  },
+  {
+   "t": 7.05,
+   "sfx": "whoosh/woosh-230554.mp3",
+   "gain": 0.6
+  },
+  {
+   "t": 7.93,
+   "sfx": "click/app-click-1.wav",
+   "gain": 0.6
+  },
+  {
+   "t": 8.43,
+   "sfx": "click/app-click-1.wav",
+   "gain": 0.6
+  },
+  {
+   "t": 8.93,
+   "sfx": "click/app-click-1.wav",
+   "gain": 0.6
+  },
+  {
+   "t": 9.5,
+   "sfx": "whoosh/swoosh-2-359826.mp3",
+   "gain": 0.7
+  },
+  {
+   "t": 11.9,
+   "sfx": "success/game-start-317318.mp3",
+   "gain": 0.8
+  },
+  {
+   "t": 13.27,
+   "sfx": "whoosh/simple-whoosh-02-433006.mp3",
+   "gain": 0.6
+  },
+  {
+   "t": 14.41,
+   "sfx": "whoosh/swoosh-sound-effect-for-fight-scenes-or-transitions-2-149890.mp3",
+   "gain": 0.85
+  },
+  {
+   "t": 14.89,
+   "sfx": "pop/marimba-bloop-2-188149.mp3",
+   "gain": 0.7
+  },
+  {
+   "t": 15.39,
+   "sfx": "whoosh/simple-whoosh-382724.mp3",
+   "gain": 0.6
+  },
+  {
+   "t": 16.0,
+   "sfx": "whoosh/swoosh-015-383769.mp3",
+   "gain": 0.6
+  },
+  {
+   "t": 16.44,
+   "sfx": "scifi/benkirb-shine-1-268902.mp3",
+   "gain": 0.95
+  }
+ ]
+}
