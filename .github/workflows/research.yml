@@ -39,19 +39,22 @@ jobs:
         continue-on-error: true
         run: python3 office/prompt_scan.py apps/gotopic/prompt-library/prompts.json office/prompts_new.json 15
       - name: Tokenni tozalash
-        env: { RAW: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}", MIRAI: "${{ secrets.MIRAI_API_KEY }}" }
+        env: { RAW: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}", MIRAI: "${{ secrets.MIRAI_API_KEY }}", MWAPI: "${{ secrets.MWAPI_API_KEY }}" }
         run: |
           t=$(printf '%s' "$RAW" | tr -d '[:space:]'); echo "::add-mask::$t"; echo "CLEAN_OAUTH=$t" >> "$GITHUB_ENV"
           # MIRAI_API_KEY bo'lsa Claude obuna limiti emas, Mirai kvotasi ishlatiladi
           m=$(printf '%s' "$MIRAI" | tr -d '[:space:]')
-          if [ -n "$m" ] && [ "${MIRAI_ON:-0}" = 1 ]; then echo "::add-mask::$m"; { echo "MIRAI_KEY=$m"; echo "ANTHROPIC_BASE_URL=https://api.miraiapi.com"
+          if [ -n "$m" ] && [ "${MIRAI_ON:-0}" = 1 ]; then echo "::add-mask::$m"; { echo "PROXY_KEY=$m"; echo "ANTHROPIC_BASE_URL=https://api.miraiapi.com"
             for v in OPUS SONNET HAIKU; do echo "ANTHROPIC_DEFAULT_${v}_MODEL=claude-opus-5.5"; done; } >> "$GITHUB_ENV"; fi
+          # Egasi 2026-11-29: faqat mwapi.dev (o'z obuna limiti ishlatilmaydi)
+          w=$(printf '%s' "$MWAPI" | tr -d '[:space:]')
+          if [ -n "$w" ]; then echo "::add-mask::$w"; { echo "PROXY_KEY=$w"; echo "ANTHROPIC_BASE_URL=https://api.mwapi.dev"; } >> "$GITHUB_ENV"
+          elif ! grep -q '^PROXY_KEY=' "$GITHUB_ENV"; then echo "::error::MWAPI_API_KEY secret yo'q — o'z limitingiz ishlatilmaydi"; exit 1; fi
       - name: 🔎 Tadqiqot (viral, prompt, hook ovchilari)
         continue-on-error: true
         uses: anthropics/claude-code-action@v1
         with:
-          claude_code_oauth_token: ${{ env.MIRAI_KEY == '' && env.CLEAN_OAUTH || '' }}
-          anthropic_api_key: ${{ env.MIRAI_KEY }}
+          anthropic_api_key: ${{ env.PROXY_KEY }}
           plugin_marketplaces: https://github.com/DietrichGebert/ponytail.git
           plugins: ponytail@ponytail
           github_token: ${{ secrets.GITHUB_TOKEN }}
