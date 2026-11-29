@@ -1,20 +1,14 @@
-# Texnik hisobot — 2026-11-28
+# Texnik hisobot — 2026-11-29
 
-Ikkala muammo ham kod xatosi emas. Jadvallar to'g'ri yozilgan, lekin GitHub `schedule` ni o'z vaqtida ishga tushirmayapti. Hech narsa o'zgartirilmadi.
+## 1. Mirai sinovi — 2/3 xato
+- Holat: hal. Xato run 46194164389 `push` hodisasidan ishga tushgan ("Unsupported event type: push"). Hozirgi `mirai-test.yml` faqat `workflow_dispatch`, qo'lda ishga tushirilgan run muvaffaqiyatli.
+- Qilindi: hech narsa (kod xatosi yo'q). Xatolar health oynasidan chiqib ketgach yo'qoladi.
 
-## 1. inbox-agent / Inbox (xabarlar) — 4 soat ishlamagan
-- `inbox.yml` da 48 ta cron qatori bor (har 30 daqiqada), workflow `active`.
-- Sabab: repo bugun 08:29 UTC da yaratilgan. Hozircha faqat qo'lda (`workflow_dispatch`) ishga tushirilgan 8 ta run bor, `schedule` run yo'q. Yangi repoda GitHub jadvalni kechikib yoqadi yoki tashlab yuboradi.
-- Xavf: default branch `ccr-fc013c7c-skmvcg`, `main` yo'q. Schedule faqat default branchdagi workflow'dan ishlaydi. Branch o'chirilsa yoki default almashsa, jadval to'xtaydi.
-- 08:57 UTC dagi bitta xato (run 46128214272) logi o'chib ketgan, sababi noma'lum. Keyingi runlar muvaffaqiyatli.
-- Qo'lda ishga tushirish urinishi ruxsat tizimi tomonidan rad etildi, qayta urinilmadi.
-- Tavsiya: Actions tabida "Inbox (xabarlar)" ni bir marta "Run workflow" bilan ishga tushirish. 1–2 soatda schedule run chiqmasa, `main` branch yaratib, uni default qilish.
+## 2. Ofis (4 xato) va Tuzatuvchi (2 xato)
+- Sabab: `plan` bosqichida Claude `--max-turns` (18/30) limitiga yetgan ("error_max_turns"); biri `channels` da is_error. Tuzatuvchi ham shu runlarni ta'mirlashda yiqilgan.
+- Holat: workflow'da limitlar allaqachon 25/50 ga ko'tarilgan; hozirgi run 46216973754 da `plan` muvaffaqiyatli (2m39s), make/channels davom etmoqda.
+- Qoldi: shu run tugagach natijani tekshirish. Yana error_max_turns chiqsa, limitni oshirish.
 
-## 2. Xm-Forex / Telegram bot — 11 soat ishlamagan
-- `telegram-bot.yml` active, 24 ta cron qatori. Oxirgi runlar hammasi `success`.
-- Sabab: GitHub jadvalni tashlab yuboryapti, real chastota kuniga ~2–3 marta (~8–12 soat). Bu tashqi cheklov, kodda qo'shimcha qiladigan narsa yo'q.
-- `health.md` dagi "har 3 soatda" mezoni haqiqiy chastotadan qattiq.
-- Tavsiya: tezroq javob kerak bo'lsa, tashqi cron (`workflow_dispatch` chaqiradigan) ishlatish, lekin token kerak, shuning uchun qo'shilmadi.
-
-## Eslatma
-Xm-Forex'dagi "Kunlik Reels" va "Telegram kunlik post" 11-10 dan beri to'xtatilgan, oxirgi commit ularni xato hisoblamaydi.
+## 3. Xm-Forex Kunlik Reels va Telegram kunlik post
+- Sabab: 2026-11-10 dan 401 (bot tokeni eskirgan); `telegram-post.yml` jadvali ataylab o'chirilgan, kunlik darslar Apex_Agent_Gemini "Forex maktabi" dan chiqadi. Daily Reels ham o'sha kundan xato bergan.
+- Egasi: bu ikki avtomat kerak bo'lmasa, health.py ro'yxatidan chiqarish; kerak bo'lsa Xm-Forex da TELEGRAM_BOT_TOKEN yangilash.

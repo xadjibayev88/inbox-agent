@@ -1,6 +1,5 @@
-# Kanallar hisoboti — 2026-11-28 (shanba)
-- Bilarmidingiz navbati 1 → 4: `45_ari-bir-umrda-asal`, `46_saturn-suvda-suzadi`, `47_ulugbek-sekstanti-40-metr`.
-- apex_wealths navbati 0 → 2 (3 gacha emas, cheklov ko'pi bilan 2): `94_honda_toyota_rad`, `95_mary_kay_45_yosh`. Navbat 3 taga yetmadi: bitta yetishmaydi, chunki bir yurishda ko'pi bilan 2 ta yoziladi.
-- fakt-tekshiruvchi: hammasi O'TDI. Saturn sarlavhasi MISLEADING edi («suzadi» → «Suvdan yengilroq yagona sayyora qaysi?»), tuzatildi. Asalari «1/12 qoshiq» — taxminiy o'rtacha, ilmiy manba yo'q; matnda «taxminan» saqlangan.
-- Cheklov: Honda/Toyota rad etgani va Mary Kay «chorak asr» faqat bitta manbada tasdiqlandi.
-- Bugun shanba, @h6yotiy iqtiboslari qo'shilmadi (faqat dushanba).
+# Kanallar hisoboti — 2026-11-29 (yakshanba)
+- Bilarmidingiz navbati 6 ta (to'la), apex_wealths navbati 4 ta (to'la) — yangi hikoya yozilmadi.
+- @h6yotiy `matnlar.json` bugun yangilangan (7 kundan eski emas) — iqtibos qo'shilmadi.
+- Ovoz: `talaffuz-muharriri` 13 ta faylga (`queue` 6, `queue_apex` 4, `ovoz_apex/kutmoqda` 3) har sahnaga `say` qo'shdi; JSON yaroqliligi tekshirildi.
+- Eslatma: `kutmoqda/02` dagi «Shunchaki biringni so'rang» iborasi g'alati, ma'no o'zgarmasligi uchun tegilmadi.
