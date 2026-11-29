@@ -1,0 +1,23 @@
+{
+ "duration": 18,
+ "music": "music/nightfall-future-bass-music-228100.mp3",
+ "music_gain": 0.35,
+ "cues": [
+  {"t": 0.38, "sfx": "scifi/sci-fi-sfx-7-350834.mp3", "gain": 0.8},
+  {"t": 0.82, "sfx": "whoosh/swoosh-06-351021.mp3", "gain": 0.75},
+  {"t": 4.15, "sfx": "pop/soft-pop-sfx-433612.mp3", "gain": 0.85},
+  {"t": 5.92, "sfx": "click/ui-sound-374228.mp3", "gain": 0.8},
+  {"t": 6.55, "sfx": "pop/soft-pop-sfx-433612.mp3", "gain": 0.5},
+  {"t": 7.72, "sfx": "click/ui-sound-374228.mp3", "gain": 0.8},
+  {"t": 7.785, "sfx": "success/game-start-317318.mp3", "gain": 0.75},
+  {"t": 9.22, "sfx": "click/ui-sound-374228.mp3", "gain": 0.7},
+  {"t": 9.52, "sfx": "click/ui-sound-374228.mp3", "gain": 0.75},
+  {"t": 10.15, "sfx": "pop/soft-pop-sfx-433612.mp3", "gain": 0.85},
+  {"t": 10.75, "sfx": "pop/soft-pop-sfx-433612.mp3", "gain": 0.5},
+  {"t": 11.11, "sfx": "success/sfx-acceptation-363730.mp3", "gain": 0.75},
+  {"t": 11.71, "sfx": "whoosh/swoosh-014-383768.mp3", "gain": 0.75},
+  {"t": 12.52, "sfx": "click/ui-sound-374228.mp3", "gain": 0.8},
+  {"t": 15.38, "sfx": "scifi/sci-fi-sfx-7-350834.mp3", "gain": 0.8},
+  {"t": 16.2, "sfx": "success/game-start-317318.mp3", "gain": 0.8}
+ ]
+}

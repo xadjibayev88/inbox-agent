@@ -1,0 +1,412 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800;900&family=Onest:wght@600;700&family=Noto+Sans+KR:wght@800;900&display=swap" rel="stylesheet">
+<script src="../../lib/motion.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0B0D24;color:#EEF0FF}
+#stage,#bg{position:absolute;inset:0;overflow:hidden;background:#0B0D24}
+#cam{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.ab{position:absolute;left:0;top:0;white-space:nowrap}
+.ub{font-family:'Unbounded',sans-serif;font-weight:900}
+.on{font-family:'Onest',sans-serif;font-weight:700}
+.kr{font-family:'Noto Sans KR',sans-serif;font-weight:900}
+.pk{color:#FF8FD0}
+.glow{position:absolute;left:0;top:0;border-radius:50%;filter:blur(120px)}
+.deco{font-size:300px;line-height:1;color:#B49CFF}
+.halo{border-radius:50%;background:radial-gradient(circle closest-side,rgba(255,143,208,.55),rgba(180,156,255,.28) 55%,rgba(180,156,255,0) 100%)}
+.ctr{text-align:center}
+.box{width:100px;height:100px;line-height:100px;text-align:center}
+.lt{font-size:72px;font-weight:800}
+.mask{overflow:hidden}
+#num{left:0;width:1080px;top:640px;height:520px;font-size:520px;line-height:520px;text-align:center;transform-origin:540px 260px}
+#ta{left:0;width:1080px;top:1230px;height:170px;text-align:center;font:800 120px/170px 'Unbounded'}
+#ta span{display:inline-block;white-space:pre}
+#title{left:0;width:1080px;top:870px;height:180px;font-size:150px;line-height:180px;text-align:center;transform-origin:540px 90px}
+.cnt{width:480px;text-align:center}
+.cnt .n{font-size:130px;line-height:150px;display:block}
+.cnt .l{font-size:44px;line-height:60px;display:block}
+#panel{left:120px;top:95px;width:840px;height:110px;border-radius:55px;transform-origin:420px 55px}
+.seg{position:absolute;top:0;width:240px;height:110px}
+.seg .lb{position:absolute;left:0;top:14px;width:240px;height:46px;overflow:hidden;text-align:center;font:700 34px/46px 'Onest'}
+.seg .lb span{display:block}
+.seg .tr{position:absolute;left:10px;top:72px;width:220px;height:12px;border-radius:6px;background:rgba(238,240,255,.16);overflow:hidden}
+.seg .tr div{width:100%;height:100%;background:#B49CFF;transform-origin:0 50%;transform:scaleX(0)}
+#deck{left:0;top:0;width:1080px;height:1920px;transform-origin:540px 1150px}
+.cell{border:4px dashed rgba(180,156,255,.5);border-radius:28px;display:flex;align-items:center;justify-content:center}
+.cell span{font-size:170px;line-height:1;color:transparent;-webkit-text-stroke:3px rgba(238,240,255,.35)}
+.btn{width:300px;height:200px;border-radius:32px;background:#12153A;border:2px solid rgba(238,240,255,.22);display:flex;align-items:center;justify-content:center;font-size:96px;font-weight:800}
+.tile{width:240px;height:240px;line-height:240px;text-align:center;font-size:160px}
+.tile .gl{position:absolute;inset:0}
+.tile b{position:relative;font-weight:900}
+#bub{overflow:hidden}
+#bub .solid{position:absolute;inset:0;background:#12153A}
+#btx{left:0;top:0;width:100%;height:170px;line-height:170px;text-align:center;font-size:56px}
+.row{left:60px;width:780px;height:200px;border-radius:28px}
+.row .hl{position:absolute;inset:0;border-radius:28px;background:rgba(180,156,255,.22);border:2px solid rgba(180,156,255,.5)}
+.row .k{position:absolute;left:84px;top:0;line-height:200px;font-size:64px;font-weight:800}
+.row .d{position:absolute;left:300px;top:0;line-height:200px;font:600 40px/200px 'Onest'}
+#dot{width:30px;height:30px;border-radius:50%;background:#FF8FD0}
+#pill{border-radius:160px;overflow:hidden}
+#sph::before{content:'';position:absolute;inset:-75%;border-radius:50%;background:radial-gradient(circle closest-side,rgba(255,143,208,.42),rgba(180,156,255,.22) 50%,rgba(180,156,255,0) 100%)}
+#orb{left:0;top:0;width:300px;height:300px;border-radius:50%;opacity:.6;background:radial-gradient(circle closest-side,#FFD6EE 0,#FF8FD0 30%,rgba(180,156,255,.6) 60%,rgba(180,156,255,0) 100%)}
+#n9{left:0;width:1080px;top:790px;height:220px;font-size:200px;line-height:220px;text-align:center;transform-origin:540px 110px}
+#soz{left:0;width:1080px;top:1090px;height:150px;font:800 110px/150px 'Unbounded';text-align:center}
+.d9{font-size:72px;font-weight:800;color:#EEF0FF}
+#l1{left:0;width:1080px;top:1070px;height:70px;font-size:48px;line-height:70px;text-align:center}
+#l2{left:0;width:1080px;top:1150px;height:56px;font:600 36px/56px 'Onest';color:#B49CFF;text-align:center}
+#l1 div,#l2 div{width:100%}
+</style></head><body>
+<div id="stage">
+<div id="bg">
+ <div class="glow" id="gl1" style="width:840px;height:840px;background:#7B5CF0;opacity:.40"></div>
+ <div class="glow" id="gl2" style="width:760px;height:760px;background:#E0479E;opacity:.28"></div>
+ <div class="ab kr deco" id="dc0">ㅇ</div>
+ <div class="ab kr deco" id="dc1">ㅁ</div>
+ <div class="ab kr deco" id="dc2">ㅅ</div>
+</div>
+<div id="cam">
+ <!-- 1 -->
+ <div class="ab halo" id="nHalo" style="left:90px;top:450px;width:900px;height:900px"></div>
+ <div class="ab ub" id="num">0</div>
+ <div class="ab" id="ta"></div>
+ <!-- 2 -->
+ <div class="ab ub" id="title">Hangul</div>
+ <div id="letters"></div>
+ <!-- 3 -->
+ <div class="ab cnt mask" id="c14" style="left:60px;top:300px;height:220px"><div><span class="n ub">0</span><span class="l on">undosh</span></div></div>
+ <div class="ab cnt mask" id="c10" style="left:540px;top:300px;height:220px"><div><span class="n ub">0</span><span class="l on">unli</span></div></div>
+ <!-- panel -->
+ <div class="ab" id="panel">
+  <div class="seg" style="left:30px"><div class="lb"><span id="lb0">Harf</span></div><div class="tr"><div id="sf0"></div></div></div>
+  <div class="seg" style="left:300px"><div class="lb"><span id="lb1">Bo'g'in</span></div><div class="tr"><div id="sf1"></div></div></div>
+  <div class="seg" style="left:570px"><div class="lb"><span id="lb2"></span></div><div class="tr"><div id="sf2"></div></div></div>
+ </div>
+ <!-- 4-6: karta -->
+ <div class="ab" id="deck">
+  <div class="ab" id="card" style="left:130px;top:700px;width:820px;height:900px"></div>
+  <svg class="ab" style="left:130px;top:700px;overflow:visible" width="820" height="900"><rect id="cardLine" x="1" y="1" width="818" height="898" rx="32" pathLength="1" fill="none" stroke="rgba(238,240,255,.55)" stroke-width="2" stroke-dasharray="1 1"/></svg>
+  <div class="ab cell" id="cA"><span class="kr" id="cAt">ㄴ</span></div>
+  <div class="ab cell" id="cB"><span class="kr" id="cBt">ㅏ</span></div>
+  <div class="ab on" id="plus" style="left:0;width:1080px;top:860px;line-height:100px;text-align:center;font-size:72px">+</div>
+  <div class="ab mask" id="eq" style="left:0;width:1080px;top:1130px;height:90px"><div class="on" style="text-align:center;font-size:56px;line-height:90px"><span class="kr">ㄴ</span> + <span class="kr">ㅏ</span> = <span class="kr pk">나</span></div></div>
+  <div class="ab btn kr" id="bA" style="left:210px;top:1300px">ㄴ</div>
+  <div class="ab btn kr" id="bB" style="left:570px;top:1300px">ㅏ</div>
+  <div class="ab kr box lt" id="fA" style="font-size:96px">ㄴ</div>
+  <div class="ab kr box lt" id="fB" style="font-size:96px">ㅏ</div>
+ </div>
+ <div class="ab halo" id="naHalo" style="width:760px;height:760px"></div>
+ <svg class="ab" id="naSvg" width="1080" height="1920" style="overflow:visible">
+  <defs><linearGradient id="ng" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B49CFF"/><stop offset="1" stop-color="#FF8FD0"/></linearGradient></defs>
+  <text id="naV" x="540" y="910" font-family="Noto Sans KR" font-weight="900" font-size="260" text-anchor="middle" dominant-baseline="central" fill="url(#ng)">나</text>
+ </svg>
+ <!-- 7 -->
+ <div class="ab halo" id="muHalo" style="width:700px;height:700px"></div>
+ <div class="ab tile kr" id="t1"><div class="gl"></div><b>나</b></div>
+ <div class="ab tile kr" id="t2"><div class="gl"></div><b>무</b></div>
+ <div class="ab" id="hori" style="left:190px;top:1090px;width:700px;height:525px;transform-origin:350px 500px"></div>
+ <!-- 7-8: pufak -> lug'at -->
+ <div class="ab" id="bub"><div class="solid" id="bsol"></div>
+  <div class="ab on mask" id="btx"><div>O'qiy <span class="pk">oldingiz!</span></div></div>
+  <div class="ab" id="lug" style="width:900px;height:1000px">
+   <div class="ab ub mask" style="left:60px;top:50px;height:100px;font-weight:800;font-size:64px;line-height:100px"><div id="lh">Lug'at</div></div>
+   <svg class="ab" id="srch" style="left:760px;top:58px" width="84" height="84" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" stroke="#B49CFF" stroke-width="2.6" fill="none"/><path d="M15.5 15.5l5 5" stroke="#B49CFF" stroke-width="2.6" stroke-linecap="round"/></svg>
+   <div class="ab row mask" id="r0" style="top:220px"><div class="hl"></div><span class="k kr">바다</span><span class="d">— dengiz</span></div>
+   <div class="ab row mask" id="r1" style="top:450px"><div class="hl"></div><span class="k kr">나무</span><span class="d">— daraxt</span></div>
+   <div class="ab row mask" id="r2" style="top:680px"><div class="hl"></div><span class="k kr">커피</span><span class="d">— qahva</span></div>
+   <div class="ab" id="dot"></div>
+  </div>
+ </div>
+ <svg class="ab" id="tail" width="60" height="40" viewBox="0 0 60 40"><path d="M0 0h60L30 36z" fill="#12153A"/></svg>
+ <!-- 9 -->
+ <div id="d9"></div>
+ <div class="ab" id="sph"></div>
+ <div class="ab" id="pill"><div class="ab" id="orb"></div></div>
+ <div class="ab ub" id="n9">0</div>
+ <div class="ab mask" id="soz"><div>so'z</div></div>
+ <!-- 10 -->
+ <img class="ab" id="logo" src="../../../apps/gotopic/public/icon.svg" style="left:360px;top:640px;width:360px;height:360px">
+ <div class="ab on mask" id="l1"><div>Hangul bepul darslarda</div></div>
+ <div class="ab mask" id="l2"><div>gotopic.up.railway.app</div></div>
+ <svg class="ab" id="cur" width="72" height="72" viewBox="0 0 24 24" style="overflow:visible;filter:drop-shadow(0 0 14px #FF8FD0)"><path d="M2 1l18 9.5-7.6 1.6L9 20z" fill="#EEF0FF" stroke="#0B0D24" stroke-width="1.4" stroke-linejoin="round"/></svg>
+</div>
+</div>
+<svg width="0" height="0" style="position:absolute"><clipPath id="naClip" clipPathUnits="userSpaceOnUse"><text id="naC" x="540" y="910" font-family="Noto Sans KR" font-weight="900" font-size="260" text-anchor="middle" dominant-baseline="central">나</text></clipPath></svg>
+<script>
+const {prog,spring,inOut,lerp,clamp,ease,tf,cursorAt,press,count,reveal,stagger,glass}=M;
+const $=id=>document.getElementById(id);
+const rect=(el,[x,y,w,h])=>{const s=el.style;s.left=x+'px';s.top=y+'px';s.width=w+'px';s.height=h+'px'};
+const lr=(A,B,p)=>A.map((v,i)=>lerp(v,B[i],p));
+const vis=(el,o)=>{el.style.opacity=clamp(o);el.style.visibility=o>0.002?'visible':'hidden'};
+// 100x100 qutini markazi (x,y) ga qo'yadi
+const at=(el,x,y,s=1,o=1,r=0)=>{tf(el,{x:x-50,y:y-50,s,r});vis(el,o)};
+const col=(a,b,p)=>{const h=c=>[1,3,5].map(i=>parseInt(c.substr(i,2),16));const A=h(a),B=h(b);return `rgb(${A.map((v,i)=>Math.round(lerp(v,B[i],clamp(p)))).join(',')})`};
+const bump=(t,t0,w=10)=>{if(t<t0)return 0;const x=(t-t0)*w;return x*Math.exp(1-x)};
+
+// shisha uslublari
+$('card').style.cssText+=glass(0.12);
+$('panel').style.cssText+=glass(0.12)+'border-radius:55px;';
+for(const id of ['t1','t2'])$(id).firstChild.style.cssText=glass(0.12);
+$('bub').style.cssText+=glass(0.14);
+$('pill').style.cssText+=glass(0.14)+'border-radius:160px;';
+
+// 1: «ta harf» harflari
+const TA=[...'ta harf'];$('ta').innerHTML=TA.map(c=>`<span>${c}</span>`).join('');const TAS=[...$('ta').children];
+
+// 24 harf
+const LET=[...'ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍㅎㅏㅑㅓㅕㅗㅛㅜㅠㅡㅣ'];
+const LE=LET.map(c=>{const d=document.createElement('div');d.className='ab kr box lt';d.textContent=c;$('letters').appendChild(d);return d});
+const ringPos=(i,t)=>{const a=-Math.PI/2+i*Math.PI*2/24+0.785*(t-1.2);
+ const ky=300+80*prog(t,2.4,.5,ease.inOutExpo),c=prog(t,3.3,.3,ease.inOutExpo);
+ const z=Math.sin(a);return {x:540+lerp(470,190,c)*Math.cos(a),y:960+lerp(ky,ky*.45,c)*z,z}};
+const cluster=i=>i<14?{x:150+(i%4)*100,y:800+Math.floor(i/4)*110}:{x:630+((i-14)%4)*100,y:800+Math.floor((i-14)/4)*110};
+
+// 9: xira oqayotgan qatorlar (dekor)
+const W9=['바다','나무','커피','나','무','바다','나무','커피'];
+const D9=W9.map((w,i)=>{const d=document.createElement('div');d.className='ab kr d9';d.textContent=w;$('d9').appendChild(d);return d});
+
+// Hori — inline SVG (gotopic-1 dagi bilan bir xil) + ko'tarilgan qo'llar
+const ARM=s=>`<g class="arm${s}"><path d="M${s<0?52:148} 138 Q${s<0?22:178} 118 ${s<0?20:180} 72" stroke="#3B3760" stroke-width="26" fill="none" stroke-linecap="round"/><path d="M${s<0?52:148} 138 Q${s<0?22:178} 118 ${s<0?20:180} 72" stroke="#FBFAFF" stroke-width="18" fill="none" stroke-linecap="round"/><circle cx="${s<0?20:180}" cy="68" r="15" fill="#FBFAFF" stroke="#3B3760" stroke-width="4"/><path d="M${s<0?12:172} 60 l4 6 M${s<0?20:180} 56 v7 M${s<0?28:188} 60 l-4 6" stroke="#7B5CF0" stroke-width="3" stroke-linecap="round"/></g>`;
+const HB=`${ARM(-1)}${ARM(1)}<path d="M44 66 C30 50 34 20 58 20 C74 20 86 32 90 44 Z" fill="#FBFAFF" stroke="#3B3760" stroke-width="4"/>
+<path d="M52 56 C44 46 46 30 58 30 C67 30 74 37 77 44 Z" fill="#FBCFE8"/><path d="M40 40 C42 28 50 22 58 21 C50 27 46 34 46 42 Z" fill="#2E2A4A"/>
+<path d="M156 66 C170 50 166 20 142 20 C126 20 114 32 110 44 Z" fill="#FBFAFF" stroke="#3B3760" stroke-width="4"/>
+<path d="M148 56 C156 46 154 30 142 30 C133 30 126 37 123 44 Z" fill="#FBCFE8"/><path d="M160 40 C158 28 150 22 142 21 C150 27 154 34 154 42 Z" fill="#2E2A4A"/>
+<ellipse cx="100" cy="92" rx="68" ry="57" fill="#FBFAFF" stroke="#3B3760" stroke-width="4"/>
+<g fill="#7B5CF0"><path d="M84 46 C92 44 108 44 116 46 C110 49 90 49 84 46 Z"/><path d="M86 56 C93 54 107 54 114 56 C108 59 92 59 86 56 Z"/>
+<path d="M88 66 C94 64 106 64 112 66 C106 68.5 94 68.5 88 66 Z"/><path d="M98 44 C99.5 52 99.5 60 98.6 67 L101.4 67 C100.5 60 100.5 52 102 44 Z"/>
+<path d="M34 82 C44 80 52 82 58 87 C50 87 42 88 35 91 Z"/><path d="M33 98 C42 97 49 99 54 103 C47 103 40 104 34 107 Z"/>
+<path d="M166 82 C156 80 148 82 142 87 C150 87 158 88 165 91 Z"/><path d="M167 98 C158 97 151 99 146 103 C153 103 160 104 166 107 Z"/></g>
+<ellipse cx="56" cy="112" rx="10" ry="6" fill="#F9A8D4" opacity=".75"/><ellipse cx="144" cy="112" rx="10" ry="6" fill="#F9A8D4" opacity=".75"/>
+<g fill="none" stroke="#1E3A6E" stroke-width="6" stroke-linecap="round"><path d="M62 96 Q74 80 86 96"/><path d="M114 96 Q126 80 138 96"/></g>
+<ellipse cx="89" cy="116" rx="15" ry="11" fill="#fff"/><ellipse cx="111" cy="116" rx="15" ry="11" fill="#fff"/>
+<path d="M86 121 Q100 150 114 121 Q100 127 86 121 Z" fill="#7A1F4A"/><path d="M93 134 Q100 144 107 134 Q100 130 93 134 Z" fill="#FF8FD0"/>
+<path d="M92 108 Q100 103 108 108 Q100 117 92 108 Z" fill="#F472B6" stroke="#DB2777" stroke-width="1.5"/>`;
+$('hori').innerHTML=`<svg viewBox="0 10 200 150" width="100%" height="100%" style="overflow:visible">${HB}</svg>`;
+const ARML=$('hori').querySelector('.arm-1'),ARMR=$('hori').querySelector('.arm1');
+
+const CARD=[130,700,820,900],BUB=[190,820,700,170],LUG=[90,560,900,1000];
+const NA_O=[606,910]; // 나 ichidagi ㅏ ustuni: kamera/niqob shu nuqtadan o'tadi
+const naT=(el,s)=>el.setAttribute('transform',`translate(${NA_O[0]} ${NA_O[1]}) scale(${s}) translate(${-NA_O[0]} ${-NA_O[1]})`);
+let N9FS=200;
+
+window.seek=function(t){
+ // fon: 18 s da bir to'liq aylana (t=0 va t=18 bir xil)
+ const A=t/18*Math.PI*2;
+ tf($('gl1'),{x:540-420+300*Math.cos(A),y:960-420+520*Math.sin(A)});
+ tf($('gl2'),{x:540-380-300*Math.cos(A),y:960-380-520*Math.sin(A)});
+ for(let k=0;k<3;k++){const a=A+k*Math.PI*2/3;
+  tf($('dc'+k),{x:540-150+380*Math.cos(a),y:960-150+700*Math.sin(a+.6),r:12*Math.sin(a*2),o:.09})}
+
+ // kamera
+ let cs=1,cx=0,cy=0,ox=540,oy=960;
+ if(t<1.2)cs=1+.04*prog(t,0,.6,ease.linear)-.04*spring(t,.6,12)+.02*prog(t,.6,.6,ease.linear);
+ else if(t<3.6)cs=1.02+.04*prog(t,1.2,2.4,ease.linear);
+ else if(t<5.4)cs=1+.03*prog(t,3.6,1.8,ease.linear);
+ else if(t<7.2){oy=1150;cs=1+.05*prog(t,5.4,1.8,ease.linear);cx=-40*prog(t,6.9,.3,ease.inOutExpo)}
+ else if(t<9.0){oy=1150;const c=prog(t,7.4,1.0,ease.inOutExpo);cs=1.05+.03*prog(t,7.2,1.8,ease.linear);cx=-40*(1-c);cy=lerp(0,60,c)}
+ else if(t<10.8)cs=1+.04*prog(t,9,1.8,ease.linear);
+ else if(t<12.0)cs=1+.03*prog(t,10.8,1.2,ease.linear);
+ else if(t<13.8){oy=1060;cs=1+.12*prog(t,12,.6)+.03*prog(t,12.6,1.2,ease.linear)}
+ else if(t<16.2)cs=1+.06*prog(t,13.8,1.8,ease.linear)-.04*spring(t,15.6,10);
+ else cs=1+.03*prog(t,16.2,1.5,ease.linear)*(1-prog(t,17.7,.3,ease.inOutExpo));
+ const cam=$('cam');cam.style.transformOrigin=`${ox}px ${oy}px`;cam.style.transform=`translate(${cx}px,${cy}px) scale(${cs})`;
+
+ // 1: 0 -> 24 raqam (va loopda 17.7–18.0 logodan qaytadi)
+ const num=$('num'),lm=prog(t,17.7,.3,ease.inOutExpo);
+ num.textContent=t<17?count(0,24,prog(t,0,.6,ease.outCubic)):'0';
+ const pk=t<17?prog(t,.6,.12,ease.linear):0;
+ num.style.color=col('#EEF0FF','#FF8FD0',pk);
+ const sq=prog(t,.9,.3,ease.inOutExpo);
+ if(t<17){num.style.transform=`translateY(${-60*sq}px) scale(${1+.06*bump(t,.6,12)},${lerp(1,.2,sq)})`;vis(num,t<1.2?1-prog(t,1.05,.15,ease.linear):0)}
+ else{num.style.transform=`translateY(${lerp(-80,0,lm)}px) scale(${lerp(.8,1,lm)})`;vis(num,prog(t,17.7,.1,ease.linear))}
+ num.style.zIndex=t>=17?5:'auto'; // loop: «0» logoni o'z bo'shlig'iga yutadi
+ const nh=$('nHalo');tf(nh,{s:lerp(.6,1,spring(t,.6,10)),o:t<1.2?pk*(1-sq):0});
+ // «ta harf»
+ const tp=prog(t,.6,.35),tx=prog(t,.9,.3,ease.inCubic);
+ $('ta').style.overflow=t<.9?'hidden':'visible';
+ TAS.forEach((s,i)=>{const dx=(i-3)*140*tx,dy=-260*tx-40*Math.abs(i-3)*tx;
+  s.style.transform=`translate(${dx}px,${(1-tp)*170+dy}px) scale(${1-.5*tx})`;s.style.opacity=t<1.2?1-tx:0});
+
+ // 2: Hangul sarlavhasi
+ const ti=prog(t,.95,.35),to=prog(t,3.3,.3,ease.inOutExpo),title=$('title');
+ const tsx=lerp(1,.1,to),tsy=lerp(lerp(.2,1,ti),.08,to);
+ title.style.transform=`translate(${lerp(0,140+30+120-540,to)}px,${lerp(0,171-960,to)}px) scale(${tsx},${tsy})`;
+ vis(title,t>=.95&&t<3.6?Math.min(1,ti*2)*(1-prog(t,3.5,.1,ease.linear)):0);
+
+ // 2-3: 24 harf halqa -> to'dalar
+ for(let i=0;i<24;i++){const el=LE[i];
+  if(t<1.2||t>=5.85){vis(el,0);continue}
+  const tr=Math.min(t,3.6),rp=ringPos(i,tr),p=prog(t,stagger(i,1.2,.0045),.32);
+  // har harf o'z burchagi bo'ylab markazdan radial uchadi
+  let x=lerp(540+(rp.x-540)*.2,rp.x,p),y=lerp(960+(rp.y-960)*.2,rp.y,p),s=(.85+.3*(rp.z+1)/2)*lerp(.4,1,p),o=(.35+.4*(rp.z+1)/2)*Math.min(1,p*2);
+  el.style.zIndex=rp.z>0?6:2;el.style.color='#EEF0FF';el.style.clipPath='none';
+  if(t>=3.6){const sp=spring(t,3.6,12),c=cluster(i),fl=6*Math.sin((t-3.6)*3+(i<14?0:2));
+   x=lerp(rp.x,c.x,sp);y=lerp(rp.y,c.y,sp)+fl*sp;s=lerp(s,64/72,sp);o=lerp(o,.6,sp);
+   if(i===1){const hp=prog(t,4.8,.15,ease.linear),g=prog(t,5.0,.4,ease.inOutExpo),bt=prog(t,5.4,.4,ease.inOutExpo);
+    el.style.color=col('#EEF0FF','#FF8FD0',hp*(1-bt));el.style.zIndex=9;
+    o=lerp(o,1,hp);s=s*(1+.15*spring(t,4.8,12)*(1-g));
+    x=lerp(lerp(x,540,g),360,bt);y=lerp(lerp(y,1000,g),1400,bt);s=lerp(lerp(s,150/72,g),96/72,bt);
+   }else{const cl=prog(t,5.0,.3,ease.inCubic);el.style.clipPath=reveal(1-cl);y+=60*cl;if(t>=5.3)o=0}}
+  at(el,x,y,s,o)}
+
+ // 3: hisoblagichlar
+ for(const [id,n] of [['c14',14],['c10',10]]){const c=$(id),p=prog(t,3.6,.45),cl=prog(t,5.0,.3,ease.inCubic);
+  c.querySelector('.n').textContent=count(0,n,prog(t,3.6,.6,ease.outCubic));
+  c.firstChild.style.transform=`translateY(${(1-p)*100+cl*100}%)`;vis(c,t>=3.6&&t<5.4?1:0)}
+
+ // bo'lim paneli 3.6–10.8
+ const pn=$('panel'),pi=spring(t,3.5,12),px=prog(t,10.5,.3,ease.inCubic);
+ tf(pn,{y:-220*px,s:lerp(.7,1,pi)});vis(pn,t>=3.5&&t<10.8?Math.min(1,pi*1.5):0);
+ $('sf0').style.transform=`scaleX(${prog(t,3.45,.35)})`;
+ $('sf1').style.transform=`scaleX(${prog(t,7.2,.4)})`;
+ $('lb0').style.transform=`translateY(${t<7?(1-prog(t,5.4,.45))*100:-100*prog(t,7.0,.25,ease.inCubic)}%)`;
+ $('lb1').style.transform=`translateY(${(1-prog(t,7.2,.45))*100}%)`;
+
+ // 4-6: karta (deck)
+ const deck=$('deck'),phase6=t>=9.0;
+ const ci=spring(t,5.4,11),dx=prog(t,10.5,.3,ease.inCubic);
+ deck.style.transform=t<9?`scale(${lerp(.9,1,ci)})`:`translateY(${1300*dx}px)`;
+ const fadeNa=prog(t,8.7,.3,ease.linear);
+ vis(deck,t>=5.4&&t<10.8?Math.min(1,ci*1.5)*(t<9?1-fadeNa:1):0);
+ $('cardLine').style.strokeDashoffset=t<9?1-prog(t,5.45,.55):0;
+ // niqob: 나 shaklining ichidan 6-kadr ochiladi
+ if(t>=9&&t<9.45){naT($('naC'),9*Math.pow(6,prog(t,9,.42,ease.inCubic)));deck.style.clipPath='url(#naClip)'}else deck.style.clipPath='none';
+ $('cAt').textContent=phase6?'ㅁ':'ㄴ';$('cBt').textContent=phase6?'ㅜ':'ㅏ';
+ $('bA').textContent=phase6?'ㅁ':'ㄴ';$('bB').textContent=phase6?'ㅜ':'ㅏ';
+ $('fA').textContent=phase6?'ㅁ':'ㄴ';$('fB').textContent=phase6?'ㅜ':'ㅏ';
+ if(!phase6){rect($('cA'),[250,780,260,260]);rect($('cB'),[570,780,260,260])}
+ else{rect($('cA'),[390,740,300,180]);rect($('cB'),[390,940,300,140])}
+ $('cA').firstChild.style.fontSize=$('cB').firstChild.style.fontSize=phase6?'150px':'170px';
+ const tA=phase6?9.3:6.0,tB=phase6?9.6:7.8,tM=phase6?10.2:8.4;
+ const mg=prog(t,tM,.2,ease.inOutExpo);
+ vis($('cA'),1-mg);vis($('cB'),1-mg);
+ $('cAt').style.opacity=1-prog(t,tA+.05,.15,ease.linear);$('cBt').style.opacity=1-prog(t,tB+.05,.15,ease.linear);
+ // tugmalar
+ const bA=$('bA'),bB=$('bB');
+ tf(bA,{s:press(t,tA)});tf(bB,{s:press(t,tB)});
+ bA.style.color=t<5.8?'transparent':'#EEF0FF';
+ bA.style.opacity=t>=tA?.4:1;bB.style.opacity=t>=tB?.4:1;
+ // uchuvchi harflar
+ const fly=(el,t0,from,to,s1,lift)=>{const p=prog(t,t0,.6);
+  const x=lerp(from[0],to[0],p),y=lerp(from[1],to[1],p)-lift*Math.sin(Math.PI*p),s=lerp(1,s1,p);
+  return {x,y,s,on:t>=t0}};
+ const tgA=phase6?[540,830]:[380,910],tgB=phase6?[540,1010]:[700,910];
+ const FA=fly($('fA'),tA,[360,1400],tgA,phase6?150/96:170/96,phase6?120:220);
+ const FB=fly($('fB'),tB,[720,1400],tgB,phase6?150/96:170/96,phase6?120:220);
+ const cen=phase6?[540,905]:[540,910];
+ for(const [el,F] of [[$('fA'),FA],[$('fB'),FB]])
+  at(el,lerp(F.x,cen[0],mg),lerp(F.y,cen[1],mg),F.s*(1-.3*mg),F.on?1-mg:0);
+ vis($('plus'),!phase6&&t>=8.05?prog(t,8.05,.2)*(1-mg):0);
+ // tenglama qatori
+ const eq=$('eq');eq.firstChild.style.transform=`translateY(${(1-prog(t,8.45,.3))*100}%)`;vis(eq,t>=8.45&&t<9?1:0);
+
+ // 5: 나 (SVG) — birlashadi, kadrni to'ldiradi
+ const naS=spring(t,8.4,12),big=prog(t,8.6,.4,ease.inOutExpo);
+ naT($('naV'),lerp(.6,1,naS)*Math.pow(9,big));
+ vis($('naSvg'),t>=8.4&&t<9?Math.min(1,naS*2):0);
+ tf($('naHalo'),{x:540-380,y:910-380,s:lerp(.5,1,naS)+.5*big,o:t>=8.4&&t<9?naS*(1-prog(t,8.6,.3,ease.linear)):0});
+
+ // 6-7: 무 va plitalar
+ const muS=spring(t,10.2,12),up=prog(t,10.5,.3,ease.inOutExpo),tex=prog(t,11.7,.3,ease.inCubic);
+ const t2=$('t2');
+ tf(t2,{x:lerp(540,670,up)-120,y:lerp(905,420,up)-120-300*tex,s:lerp(lerp(.7,1,muS)*1.625,1,up)});
+ vis(t2,t>=10.2&&t<12?Math.min(1,muS*2):0);t2.firstChild.style.opacity=up;
+ const t1=$('t1'),ns=spring(t,10.8,12);
+ tf(t1,{x:lerp(-300,410,ns)-120,y:420-120-300*tex});vis(t1,t>=10.8&&t<12?1:0);
+ t1.style.clipPath=t2.style.clipPath=t>=11.7?reveal(1-tex):'none';
+ tf($('muHalo'),{x:540-350,y:905-350,s:lerp(.5,1.1,muS),o:t>=10.2&&t<10.8?muS*(1-up):0});
+
+ // 7: Hori
+ const hu=spring(t,10.6,12),hd=prog(t,11.7,.3,ease.inCubic);
+ tf($('hori'),{y:lerp(900,0,hu)+8*Math.sin((t-10.8)*5)+700*hd,r:3*Math.sin((t-10.8)*6)*hu});
+ vis($('hori'),t>=10.55&&t<12?1:0);
+ const arm=lerp(40,0,spring(t,10.9,10))+8*Math.sin((t-10.9)*10)*prog(t,11,.3);
+ ARML.setAttribute('transform',`rotate(${-arm} 52 138)`);ARMR.setAttribute('transform',`rotate(${arm} 148 138)`);
+
+ // 7-8: pufak -> lug'at kartasi -> 9-kadr foni
+ const bub=$('bub'),bi=spring(t,11.4,12),bm=prog(t,11.7,.45,ease.inOutExpo),bg9=prog(t,13.4,.4,ease.inOutExpo);
+ rect(bub,lr(BUB,LUG,bm));bub.style.borderRadius=lerp(40,32,bm)+'px';
+ bub.style.transformOrigin='50% 50%';
+ tf(bub,{s:t<11.7?lerp(.6,1,bi):lerp(1,2.6,bg9)});
+ vis(bub,t>=11.4&&t<16.2?Math.min(1,bi*2)*(1-prog(t,15.9,.3,ease.linear)):0);
+ // backdrop blur opacity bilan so'nmaydi: arvoh qolmasin deb blur ham kirish progressiga ko'paytiriladi
+ bub.style.backdropFilter=bub.style.webkitBackdropFilter=`blur(${24*Math.min(1,bi*2)}px)`;
+ $('bsol').style.opacity=1-bm;
+ $('btx').firstChild.style.transform=`translateY(${(1-prog(t,11.4,.3))*100-100*prog(t,11.7,.2,ease.inCubic)}%)`;
+ const tl=$('tail');tf(tl,{x:510,y:BUB[1]+BUB[3]-2+lerp(0,0,0),s:lerp(.6,1,bi)});vis(tl,t>=11.4&&t<11.75?Math.min(1,bi*2)*(1-prog(t,11.7,.05,ease.linear)):0);
+ // lug'at ichi
+ const lug=$('lug');vis(lug,t>=11.9&&t<13.8?1-prog(t,13.45,.3,ease.linear):0);
+ $('lh').style.transform=`translateY(${(1-prog(t,12.0,.45))*100}%)`;
+ vis($('srch'),prog(t,12.1,.3));
+ const act=prog(t,12.6,.3);
+ for(let i=0;i<3;i++){const r=$('r'+i),p=prog(t,stagger(i,12.1,.06),.45);
+  r.style.clipPath=reveal(p);
+  const a=i===0?1-act:i===1?act:0;
+  r.style.opacity=.3+.7*a;r.querySelector('.hl').style.opacity=i===1?act:0;
+  tf(r,{y:(1-p)*60+(i===1?0:(i-1)*160*bg9),s:i===1?press(t,12.6):1})}
+ tf($('dot'),{x:60+34-15,y:lerp(320,550,act)-15,s:1+.4*bump(t,12.6,10)});vis($('dot'),prog(t,12.25,.3));
+
+ // 9: 30 000 so'z
+ for(let i=0;i<D9.length;i++){const yy=((i*260-(t-13.8)*90)%2080+2080)%2080-80;
+  tf(D9[i],{x:i%2?820:90,y:yy});vis(D9[i],t>=13.8&&t<16.2?.12*prog(t,13.8,.4)*(1-prog(t,15.9,.3)):0)}
+ const pill=$('pill'),pIn=spring(t,13.75,11),pc=prog(t,15.9,.3,ease.inOutExpo),lg=prog(t,16.5,.3,ease.inOutExpo);
+ const PR=[90,740,900,320],SP=[180,330,720,720],LG=[330,610,420,420];
+ let prr=lr(lr([240,800,600,200],PR,pIn),SP,pc);if(t>=16.2)prr=lr(SP,LG,lg);
+ const lgm=lg; // shar -> logo shakli, 16.8 da o'rnashadi
+ const prad=t<15.9?160:t<16.2?lerp(160,360,pc):lerp(360,92,lgm);
+ rect(pill,prr);pill.style.borderRadius=prad+'px';pill.style.clipPath=`inset(0 round ${prad}px)`;
+ vis(pill,t>=13.75&&t<16.8?Math.min(1,pIn*2)*(1-prog(t,16.6,.2,ease.linear)):0);
+ rect($('sph'),prr);vis($('sph'),t>=15.6&&t<16.8?prog(t,15.6,.4)*(1-prog(t,16.55,.25,ease.linear)):0);
+ const orb=$('orb');tf(orb,{x:(prr[2]-300)/2+(1-pc)*(t<16.2?220*Math.sin((t-13.8)*1.6):0),y:(prr[3]-300)/2,s:lerp(1,1.6,pc)});
+ const n9=$('n9'),np=prog(t,13.8,.4);
+ n9.textContent=count(0,30000,prog(t,13.8,1.8,ease.outCubic));
+ n9.style.fontSize=N9FS+'px';
+ n9.style.color=col('#EEF0FF','#FF8FD0',prog(t,15.6,.12,ease.linear));
+ n9.style.clipPath=reveal(np);
+ n9.style.transform=`translateY(${(1-np)*80-0*pc}px) scale(${lerp(1,.1,pc)*(1+.05*bump(t,15.6,12))})`;
+ vis(n9,t>=13.8&&t<16.2?1-prog(t,16.05,.15,ease.linear):0);
+ const sz=$('soz');sz.firstChild.style.transform=`translateY(${(1-prog(t,14.3,.45))*100}%)`;
+ sz.style.overflow=t<15.9?'hidden':'visible';
+ tf(sz,{y:-200*pc,s:lerp(1,.1,pc)});vis(sz,t>=14.3&&t<16.2?1-prog(t,16.05,.15,ease.linear):0);
+
+ // 10: logo va qatorlar
+ const logo=$('logo'),lgIn=prog(t,16.2,.25);
+ rect(logo,t<16.8?prr:LG);logo.style.transformOrigin='50% 50%';
+ // shar ichida doira niqob (radius sharnikidan oshmaydi), 17.7 dan «0» konturiga
+ const cr=t<17.7?lgIn*lerp(30,72,lgm*lgm):lerp(72,52,lm);
+ logo.style.clipPath=`circle(${cr}% at 50% 50%)`;
+ tf(logo,{y:lerp(0,900-820,lm),s:lerp(1,.42,lm)});vis(logo,t>=16.2?1-prog(t,17.8,.17,ease.linear):0);
+ for(const [id,t0] of [['l1',16.2],['l2',16.3]]){const el=$(id),p=prog(t,t0,.45),c=prog(t,17.7,.2,ease.inOutExpo);
+  el.firstChild.style.transform=`translateY(${(1-p)*100+c*100}%)`;vis(el,t>=t0&&t<17.9?1:0)}
+
+ // kursor
+ const cur=$('cur');let cp=null,cS=1;
+ if(t>=5.4&&t<7.2){cp=cursorAt([[1150,1900],[372,1410]],prog(t,5.4,.55,ease.linear));
+  if(t>=6.0){const q=prog(t,6.12,.5);cp={x:lerp(372,690,q),y:lerp(1410,1470,q)}};cS=press(t,6.0)}
+ else if(t>=7.2&&t<8.6){cp=cursorAt([[690,1470],[732,1410]],prog(t,7.35,.42,ease.linear));
+  if(t>=7.8){const q=prog(t,7.92,.5);cp={x:lerp(732,770,q),y:lerp(1410,1460,q)}};cS=press(t,7.8)}
+ else if(t>=9.05&&t<10.5){if(t<9.3)cp=cursorAt([[770,1460],[372,1410]],prog(t,9.05,.24,ease.linear));
+  else if(t<9.6)cp=cursorAt([[372,1410],[732,1410]],prog(t,9.33,.25,ease.linear));
+  else{const q=prog(t,9.7,.5);cp={x:lerp(732,770,q),y:lerp(1410,1450,q)}};cS=Math.min(press(t,9.3),press(t,9.6))}
+ else if(t>=12.0&&t<13.4){cp=cursorAt([[1150,1800],[640,1115]],prog(t,12.0,.58,ease.linear));
+  if(t>=12.6)cp={x:lerp(640,760,prog(t,12.75,.5)),y:lerp(1115,1300,prog(t,12.75,.5))};cS=press(t,12.6)}
+ if(cp){tf(cur,{x:cp.x-6,y:cp.y-3,s:cS});vis(cur,1)}else vis(cur,0);
+};
+
+window.ready=(async()=>{
+ const KR='ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍㅎㅏㅑㅓㅕㅗㅛㅜㅠㅡㅣ나무바다커피';
+ const load=Promise.all([
+  document.fonts.load('900 100px "Noto Sans KR"',KR),document.fonts.load('800 72px "Noto Sans KR"',KR),
+  document.fonts.load('900 100px "Unbounded"','0123456789 Hangul'),document.fonts.load("800 100px \"Unbounded\"","ta harf Lug'at so'z"),
+  document.fonts.load('700 40px "Onest"',"undosh unli Harf Bo'g'in O'qiy oldingiz! Hangul bepul darslarda +="),
+  document.fonts.load('600 36px "Onest"','gotopic.up.railway.app — dengiz daraxt qahva')]);
+ await Promise.race([load,new Promise(r=>setTimeout(r,9000))]);
+ await M.ready();
+ // «30 000» kenglikka sig'sin
+ const n9=$('n9');n9.textContent='30 000';n9.style.visibility='hidden';n9.style.display='inline-block';n9.style.width='auto';
+ const w=n9.getBoundingClientRect().width;n9.style.display='';n9.style.width='1080px';
+ N9FS=Math.min(200,Math.floor(200*820/w));
+ window.seek(0);
+})();
+</script></body></html>

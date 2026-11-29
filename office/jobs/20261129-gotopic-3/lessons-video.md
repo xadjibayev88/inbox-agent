@@ -1,0 +1,3 @@
+- 20261129: Shaffofligi 0 ga tushgan elementning backdrop-filter blur'i so'nmaydi va «arvoh» to'rtburchak qoladi — blur radiusini ham kirish progressiga ko'paytir.
+- 20261129: Preview 12 kadri (qadam ≈1.61 s) yakuniy logo kartasini (16.8–17.7) o'tkazib yuboradi — nazoratdan oldin final renderdan logo kartasi kadrini (masalan 17.15) alohida chiqarib ko'r.
+- 20261129: Shar→logo morfida shar 0.4 s davomida ≥700 px bo'lib tursin va yakun matni morf bilan birga chiqsin, aks holda o'tish kadri >60% bo'sh fon bo'ladi.

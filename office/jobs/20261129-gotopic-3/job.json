@@ -1,0 +1,20 @@
+{
+ "id": "20261129-gotopic-3",
+ "app": "gotopic",
+ "idea": "Ilmoq: «Hangulda atigi 24 ta harf bor» — hisoblagich 0 dan 24 gacha sanaydi, harflar sarlavha atrofida halqa bo'lib aylanadi va yig'iladi, kursor harfni bosadi va bo'g'inga qo'shadi, Hori «o'qiy oldingiz!» deb quvonadi, 30 000 so'zlik lug'at kartasiga zoom, Hori logoga morf",
+ "feature": "Hangul darslari (harfdan bo'g'inga) va 30 000 so'zlik lug'at",
+ "source": "reference: ref-9 (hisoblagichli katta matn) + brain/hooks.md: Go Topic #12 «aniq raqam» + brain/prompts.md: U13 (bitta timeline, kursor vaqtlari)",
+ "techniques": [
+  "Kursor bilan UI",
+  "Sarlavha atrofidagi halqa",
+  "Niqobli va kinetik matn",
+  "Logo morfi"
+ ],
+ "duration": 18,
+ "publish_at": "2026-12-02 12:30",
+ "platforms": [
+  "instagram",
+  "youtube",
+  "telegram"
+ ]
+}

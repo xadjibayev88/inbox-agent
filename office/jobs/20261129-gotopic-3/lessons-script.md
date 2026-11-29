@@ -1,0 +1,2 @@
+- Hook'da to'liq gap 4 so'zdan uzun bo'lsa, ekranga raqam + bitta so'z qo'y («24 ta harf»), to'liq gapni tavsif/sarlavhaga ko'chir.
+- Hangul bo'g'in misollari faqat course.ts dagi tasdiqlangan juftlardan (ㄴ+ㅏ=나, ㅁ+ㅜ=무); o'zing so'z (masalan 나무) qo'shma.
