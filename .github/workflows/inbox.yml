@@ -111,6 +111,7 @@ jobs:
           YT_REFRESH_TOKEN_GOTOPIC: ${{ secrets.YT_REFRESH_TOKEN_GOTOPIC }}
           TG_CHANNEL_VOILA: ${{ secrets.TG_CHANNEL_VOILA }}
           TG_CHANNEL_GOTOPIC: ${{ secrets.TG_CHANNEL_GOTOPIC }}
+          TG_CHANNEL_APEXTRADER: ${{ secrets.TG_CHANNEL_APEXTRADER || '@Apex_Trader_Uz' }}
       - name: Holat va jurnalni saqlash
         if: always()
         run: |
