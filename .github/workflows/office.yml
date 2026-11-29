@@ -61,7 +61,7 @@ jobs:
           t=$(printf '%s' "$RAW" | tr -d '[:space:]'); echo "::add-mask::$t"; echo "CLEAN_OAUTH=$t" >> "$GITHUB_ENV"
           # MIRAI_API_KEY bo'lsa Claude obuna limiti emas, Mirai kvotasi ishlatiladi
           m=$(printf '%s' "$MIRAI" | tr -d '[:space:]')
-          if [ -n "$m" ]; then echo "::add-mask::$m"; { echo "MIRAI_KEY=$m"; echo "ANTHROPIC_BASE_URL=https://api.miraiapi.com"
+          if [ -n "$m" ] && [ "${MIRAI_ON:-0}" = 1 ]; then echo "::add-mask::$m"; { echo "MIRAI_KEY=$m"; echo "ANTHROPIC_BASE_URL=https://api.miraiapi.com"
             for v in OPUS SONNET HAIKU; do echo "ANTHROPIC_DEFAULT_${v}_MODEL=claude-opus-5.5"; done; } >> "$GITHUB_ENV"; fi
       - name: Sana (Toshkent)
         run: |
@@ -91,6 +91,7 @@ jobs:
         if: ${{ !inputs.reuse_plan && !inputs.only_channels }}
         uses: anthropics/claude-code-action@v1
         with:
+          claude_code_oauth_token: ${{ env.MIRAI_KEY == '' && env.CLEAN_OAUTH || '' }}
           anthropic_api_key: ${{ env.MIRAI_KEY }}
           plugin_marketplaces: https://github.com/DietrichGebert/ponytail.git
           plugins: ponytail@ponytail
@@ -112,6 +113,7 @@ jobs:
         continue-on-error: true  # qadam chegarasida to'xtasa ham reja yozilgan bo'lishi mumkin — keyingi qadam tekshiradi
         uses: anthropics/claude-code-action@v1
         with:
+          claude_code_oauth_token: ${{ env.MIRAI_KEY == '' && env.CLEAN_OAUTH || '' }}
           anthropic_api_key: ${{ env.MIRAI_KEY }}
           plugin_marketplaces: https://github.com/DietrichGebert/ponytail.git
           plugins: ponytail@ponytail
@@ -188,12 +190,13 @@ jobs:
           t=$(printf '%s' "$RAW" | tr -d '[:space:]'); echo "::add-mask::$t"; echo "CLEAN_OAUTH=$t" >> "$GITHUB_ENV"
           # MIRAI_API_KEY bo'lsa Claude obuna limiti emas, Mirai kvotasi ishlatiladi
           m=$(printf '%s' "$MIRAI" | tr -d '[:space:]')
-          if [ -n "$m" ]; then echo "::add-mask::$m"; { echo "MIRAI_KEY=$m"; echo "ANTHROPIC_BASE_URL=https://api.miraiapi.com"
+          if [ -n "$m" ] && [ "${MIRAI_ON:-0}" = 1 ]; then echo "::add-mask::$m"; { echo "MIRAI_KEY=$m"; echo "ANTHROPIC_BASE_URL=https://api.miraiapi.com"
             for v in OPUS SONNET HAIKU; do echo "ANTHROPIC_DEFAULT_${v}_MODEL=claude-opus-5.5"; done; } >> "$GITHUB_ENV"; fi
 
       - name: ✍️ 1-menejer — ssenariy
         uses: anthropics/claude-code-action@v1
         with:
+          claude_code_oauth_token: ${{ env.MIRAI_KEY == '' && env.CLEAN_OAUTH || '' }}
           anthropic_api_key: ${{ env.MIRAI_KEY }}
           plugin_marketplaces: https://github.com/DietrichGebert/ponytail.git
           plugins: ponytail@ponytail
@@ -209,13 +212,14 @@ jobs:
         continue-on-error: true
         uses: anthropics/claude-code-action@v1
         with:
+          claude_code_oauth_token: ${{ env.MIRAI_KEY == '' && env.CLEAN_OAUTH || '' }}
           anthropic_api_key: ${{ env.MIRAI_KEY }}
           plugin_marketplaces: https://github.com/DietrichGebert/ponytail.git
           plugins: ponytail@ponytail
           github_token: ${{ secrets.GITHUB_TOKEN }}
           prompt: |
             Sen ofisning 2-menejerisan (video). office/prompts/video.md dagi tartibni bajar: <JOB> = office/jobs/${{ matrix.id }}, <ID> = ${{ matrix.id }}.
-          claude_args: "--model claude-fable-5.1 --fallback-model claude-opus-5.5 --max-turns 100 --allowedTools ${{ env.CLAUDE_TOOLS_READ }},Bash(bash office/build.sh:*),Bash(node:*),Bash(python3:*),Bash(ls:*),Bash(ffprobe:*)"
+          claude_args: "--model opus --fallback-model sonnet --max-turns 100 --allowedTools ${{ env.CLAUDE_TOOLS_READ }},Bash(bash office/build.sh:*),Bash(node:*),Bash(python3:*),Bash(ls:*),Bash(ffprobe:*)"
           show_full_output: ${{ inputs.debug == true }}
       - name: Natijani yig'ish
         if: always()
@@ -269,7 +273,7 @@ jobs:
           t=$(printf '%s' "$RAW" | tr -d '[:space:]'); echo "::add-mask::$t"; echo "CLEAN_OAUTH=$t" >> "$GITHUB_ENV"
           # MIRAI_API_KEY bo'lsa Claude obuna limiti emas, Mirai kvotasi ishlatiladi
           m=$(printf '%s' "$MIRAI" | tr -d '[:space:]')
-          if [ -n "$m" ]; then echo "::add-mask::$m"; { echo "MIRAI_KEY=$m"; echo "ANTHROPIC_BASE_URL=https://api.miraiapi.com"
+          if [ -n "$m" ] && [ "${MIRAI_ON:-0}" = 1 ]; then echo "::add-mask::$m"; { echo "MIRAI_KEY=$m"; echo "ANTHROPIC_BASE_URL=https://api.miraiapi.com"
             for v in OPUS SONNET HAIKU; do echo "ANTHROPIC_DEFAULT_${v}_MODEL=claude-opus-5.5"; done; } >> "$GITHUB_ENV"; fi
 
       - name: ✍️ 1-menejer — kanallar navbati
@@ -277,6 +281,7 @@ jobs:
         continue-on-error: true
         uses: anthropics/claude-code-action@v1
         with:
+          claude_code_oauth_token: ${{ env.MIRAI_KEY == '' && env.CLEAN_OAUTH || '' }}
           anthropic_api_key: ${{ env.MIRAI_KEY }}
           plugin_marketplaces: https://github.com/DietrichGebert/ponytail.git
           plugins: ponytail@ponytail
@@ -289,6 +294,7 @@ jobs:
         continue-on-error: true  # yiqilsa ham kanallar ishi saqlanadi
         uses: anthropics/claude-code-action@v1
         with:
+          claude_code_oauth_token: ${{ env.MIRAI_KEY == '' && env.CLEAN_OAUTH || '' }}
           anthropic_api_key: ${{ env.MIRAI_KEY }}
           plugin_marketplaces: https://github.com/DietrichGebert/ponytail.git
           plugins: ponytail@ponytail
