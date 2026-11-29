@@ -1,0 +1,46 @@
+name: Telegram postini tahrirlash
+
+# Joylangan post izohini fayldagi matnga almashtiradi va tugma qo'shadi (inbox boti kanalda admin).
+on:
+  workflow_dispatch:
+    inputs:
+      chat: { description: "Kanal (@nom)", required: true, default: "@Apex_Trader_Uz" }
+      message_id: { description: "Post raqami", required: true }
+      caption_file: { description: "Yangi izoh fayli", required: true }
+      button_text: { description: "Tugma matni (bo'sh = tugmasiz)", required: false, default: "" }
+      button_url: { description: "Tugma havolasi", required: false, default: "" }
+
+permissions:
+  contents: read
+
+jobs:
+  edit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Izohni yangilash
+        env:
+          TOKEN: ${{ secrets.INBOX_BOT_TOKEN }}
+          CHAT: ${{ inputs.chat }}
+          MSG: ${{ inputs.message_id }}
+          FILE: ${{ inputs.caption_file }}
+          BTN: ${{ inputs.button_text }}
+          URL: ${{ inputs.button_url }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.parse, urllib.request
+          e = os.environ
+          data = {"chat_id": e["CHAT"], "message_id": e["MSG"],
+                  "caption": open(e["FILE"], encoding="utf-8").read().strip()[:1024]}
+          if e.get("BTN") and e.get("URL"):
+              data["reply_markup"] = json.dumps({"inline_keyboard": [[{"text": e["BTN"], "url": e["URL"]}]]})
+          req = urllib.request.Request(f"https://api.telegram.org/bot{e['TOKEN']}/editMessageCaption",
+                                       data=urllib.parse.urlencode(data).encode())
+          try:
+              body = urllib.request.urlopen(req, timeout=60).read()
+          except urllib.error.HTTPError as err:
+              body = err.read()
+          res = json.loads(body)
+          print("ok" if res.get("ok") else f"XATO: {res.get('description')}")
+          raise SystemExit(0 if res.get("ok") else 1)
+          PY
