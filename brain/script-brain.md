@@ -29,3 +29,9 @@ Har ssenariydan oldin o'qiladi. Har ssenariy tugagach «Darslar» bo'limiga 1–
 - 20261129: 20261129: job.json «talaffuz» desa ham Hori faqat imlo/kelishik/hurmatni tekshiradi — hook va ekran matnida faqat «xato/imlo» deb yoz; «24/7» kabi tasdiqlanmagan so'zlarni ekranga qo'yma.
 - 20261129: 20261129: Vivi ovozli suhbat bepulda cheklangan bo'lishi mumkin — «bepul» va'dasini faqat darslarga bog'la, Vivi ostiga qo'yma.
 - 20261129: 20261129: Hook variantida raqam va'dasi («10 soniya», «5 bosqich») videoda isbotlanmasa tanlama — bu safar shuning uchun rad etildi.
+- 20261129: Hook'da to'liq gap 4 so'zdan uzun bo'lsa, ekranga raqam + bitta so'z qo'y («24 ta harf»), to'liq gapni tavsif/sarlavhaga ko'chir.
+- 20261129: Hangul bo'g'in misollari faqat course.ts dagi tasdiqlangan juftlardan (ㄴ+ㅏ=나, ㅁ+ㅜ=무); o'zing so'z (masalan 나무) qo'shma.
+- 20261129: Grammatika savollari: koreyscha q/variant/izoh faqat topik.ts GRAMMAR dan aynan; «rasmiy TOPIK» emas, «TOPIK uslubidagi» deb yoz.
+- 20261129: 1/3 kabi sanagich ham ekran so'zi hisobiga kiradi — mashq videolarida savol + variant + sanagich ≤4 bo'lsin.
+- 20261129: 20261129: «Talaffuz» g'oyasida Vivi ovozli suhbati faqat «gapiring → Vivi javob beradi» deb ko'rsatiladi; «r» ni baholash/tuzatish README da yo'q, shuning uchun va'da qilinmaydi.
+- 20261129: 20261129: Misol so'zlar (la rue, rouge) kurs ma'lumotidan (course.ts, course-ext.ts) olinadi va brief'ga manba bilan yoziladi.

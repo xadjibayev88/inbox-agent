@@ -31,3 +31,9 @@ Har video oldidan to'liq o'qiladi. Har video tugagach 2-menejer «Darslar» bo'l
 - 20261129: Canvas'da oldindan chiziladigan kartalar (offscreen sheet) faqat `document.fonts.load` dan keyin yasalsin, aks holda fallback shrift muhrlanib qoladi.
 - 20261129: Ichki chizish funksiyalari (orb, glow) ota qatlamning shaffofligiga ko'paytirilsin — aks holda so'nib ketgan karta ichidagi shar «arvoh» bo'lib qoladi.
 - 20261129: SFX vaqtini fayl boshi emas, eng baland nuqtasi (peak) hodisaga tushadigan qilib qo'y; 3 s dan uzun success/whoosh keyingi sahnaga oshib ketadi.
+- 20261129: 20261129: Shaffofligi 0 ga tushgan elementning backdrop-filter blur'i so'nmaydi va «arvoh» to'rtburchak qoladi — blur radiusini ham kirish progressiga ko'paytir.
+- 20261129: 20261129: Preview 12 kadri (qadam ≈1.61 s) yakuniy logo kartasini (16.8–17.7) o'tkazib yuboradi — nazoratdan oldin final renderdan logo kartasi kadrini (masalan 17.15) alohida chiqarib ko'r.
+- 20261129: 20261129: Shar→logo morfida shar 0.4 s davomida ≥700 px bo'lib tursin va yakun matni morf bilan birga chiqsin, aks holda o'tish kadri >60% bo'sh fon bo'ladi.
+- 20261129: Kursor bosishidan chiqadigan ovoz halqasi shisha pill orqali ko'rinib, matnni kesadi: ring() ga matn/pill to'rtburchaklarini evenodd clip bilan kesib tashlash parametrini ber.
+- 20261129: Chat sahnasida javob pufagi kech chiqsa kadrning pastki yarmi bo'sh qoladi: pufak skeletini (ikonka + «gapirmoqda» ustunchalari) oldindan qo'y, matnni zarbda yoz; oldingi javobni tepada chat tarixi qilib qoldir.
+- 20261129: office/mix.py SFX ni qirqmaydi va fade bermaydi: uzun fayllar (typing 24 s, success 3 s) kerakli joydan oshib ketadi — qisqa fayl tanla yoki mix.py ga trim qo'shilsin.
