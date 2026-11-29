@@ -1,0 +1,318 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800;900&family=Onest:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>*{margin:0;padding:0}html,body{background:#0B0D24;overflow:hidden}canvas{display:block}</style>
+</head><body><canvas id="c" width="1080" height="1920"></canvas>
+<img id="ico" src="../../../apps/Salut/public/icon-512.png" style="display:none">
+<script src="../../lib/motion.js"></script>
+<script>
+/* Voilà! «Qotib qolish» -> Vivi AI ustoz — 18 s, 100 BPM (zarb 0.6 s). Hamma narsa faqat seek(t) dan. */
+const {clamp:cl,lerp,ease,prog,spring,typeText,cursorAt,press,count,stagger}=M;
+const W=1080,H=1920,cv=document.getElementById('c'),ctx=cv.getContext('2d'),ICON=document.getElementById('ico');
+const DK='#0B0D24',DK2='#12153A',VL='#B49CFF',VD='#7B5CF0',PK='#FF8FD0',GD='#FFD23F',WH='#EEF0FF',TX='#1A1640',BUB='#23275C';
+const FD="'Unbounded',sans-serif",FB="'Onest',sans-serif";
+const pe=(t,a,d)=>prog(t,a,d),pio=(t,a,d)=>prog(t,a,d,ease.inOutExpo),pin=(t,a,d)=>prog(t,a,d,ease.inCubic),pl=(t,a,d)=>prog(t,a,d,ease.linear);
+const L=(a,b,k)=>a.map((v,i)=>lerp(v,b[i],k));
+
+function rr(x,y,w,h,r,c){r=Math.max(0,Math.min(r,w/2,h/2));c=c||ctx;c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+function font(size,f,wt,c){(c||ctx).font=`${wt} ${size}px ${f}`}
+function txt(s,x,y,size,f,col,al='center',wt=800,c){c=c||ctx;font(size,f,wt,c);c.fillStyle=col;c.textAlign=al;c.textBaseline='alphabetic';c.fillText(s,x,y)}
+function tw(s,size,f,wt){font(size,f,wt);return ctx.measureText(s).width}
+// niqobli chiqish: p 0..1 kirish, q 0..1 chiqish (yuqoriga)
+function txtM(s,x,y,size,f,col,p,q=0,al='center',wt=800){if(p<.01||q>.99)return;
+  ctx.save();ctx.beginPath();ctx.rect(0,y-size*1.05,W,size*1.38);ctx.clip();
+  ctx.translate(0,(1-p)*size*1.2-q*size*1.45);txt(s,x,y,size,f,col,al,wt);ctx.restore()}
+function hex(c){return [1,3,5].map(i=>parseInt(c.substr(i,2),16))}
+function glow(x,y,r,c,a){if(a<=0||r<=0)return;const q=hex(c),g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(${q},1)`);g.addColorStop(1,`rgba(${q},0)`);
+  ctx.save();ctx.globalAlpha*=Math.min(1,a);ctx.fillStyle=g;ctx.fillRect(x-r,y-r,2*r,2*r);ctx.restore()}
+function grad(x0,y0,x1,y1){const g=ctx.createLinearGradient(x0,y0,x1,y1);g.addColorStop(0,VL);g.addColorStop(1,PK);return g}
+function glassP(x,y,w,h,r,a=1){if(a<=0)return;ctx.save();ctx.globalAlpha=a;rr(x,y,w,h,r);ctx.shadowColor='rgba(0,0,0,.45)';ctx.shadowBlur=50;ctx.shadowOffsetY=18;ctx.fillStyle='rgba(30,34,92,.78)';ctx.fill();ctx.shadowColor='transparent';
+  const g=ctx.createLinearGradient(x,y,x,y+h);g.addColorStop(0,'rgba(255,255,255,.16)');g.addColorStop(1,'rgba(255,255,255,.03)');ctx.fillStyle=g;ctx.fill();
+  ctx.strokeStyle='rgba(255,255,255,.32)';ctx.lineWidth=2;ctx.stroke();ctx.restore()}
+// fon: davriy nur (faza kadr 539 da 2pi -> loop)
+function bg(t){const ph=2*Math.PI*Math.min(t*30,539)/539;ctx.fillStyle=DK;ctx.fillRect(0,0,W,H);
+  glow(540+300*Math.sin(ph),560+180*Math.cos(ph),850,VD,.30);glow(540+300*Math.cos(ph),1480+160*Math.sin(2*ph),800,'#E0479E',.18)}
+function orb(x,y,r,a=1){if(r<=0)return;ctx.save();ctx.globalAlpha*=a;glow(x,y,r*2.2,VD,.45);const g=ctx.createRadialGradient(x-r*.35,y-r*.4,r*.1,x,y,r);
+  g.addColorStop(0,'#FFE3F4');g.addColorStop(.45,PK);g.addColorStop(1,VD);ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();ctx.restore()}
+function mic(x,y,s,col='#fff'){ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.fillStyle=col;rr(-12,-34,24,44,12);ctx.fill();ctx.strokeStyle=col;ctx.lineWidth=5;ctx.lineCap='round';
+  ctx.beginPath();ctx.arc(0,-4,22,.15,Math.PI-.15);ctx.stroke();ctx.beginPath();ctx.moveTo(0,18);ctx.lineTo(0,32);ctx.stroke();ctx.restore()}
+function cursor(x,y,sc=1,a=1){if(a<=0)return;ctx.save();ctx.globalAlpha=a;ctx.translate(x,y);ctx.scale(sc,sc);glow(0,0,90,PK,.55);
+  ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,64);ctx.lineTo(16,50);ctx.lineTo(28,76);ctx.lineTo(40,70);ctx.lineTo(28,45);ctx.lineTo(50,44);ctx.closePath();
+  ctx.fillStyle='#fff';ctx.shadowColor='rgba(0,0,0,.5)';ctx.shadowBlur=16;ctx.fill();ctx.shadowBlur=0;ctx.strokeStyle=DK;ctx.lineWidth=4;ctx.stroke();ctx.restore()}
+function cam(s,cx=540,cy=960,dx=0,dy=0){ctx.translate(cx+dx,cy+dy);ctx.scale(s,s);ctx.translate(-cx,-cy)}
+function sheet(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return c}
+function persp(src,cx,cy,ang,f=1800){const w=src.width,h=src.height,c=Math.cos(ang),s=Math.sin(ang),st=4;
+  if(Math.abs(ang)<1e-4){ctx.drawImage(src,cx-w/2,cy-h/2);return}
+  for(let u=-w/2;u<w/2;u+=st){const z=u*s,k=f/(f+z),x=cx+u*c*k,dh=h*k;ctx.drawImage(src,u+w/2,0,st,h,x,cy-dh/2,st*c*k+1,dh)}}
+// harflar ro'yxati (alohida harakat uchun)
+function glyphs(s,x,y,size,f,wt){font(size,f,wt);const tot=ctx.measureText(s).width;let cx=x-tot/2,out=[];
+  for(const ch of [...s]){const w=ctx.measureText(ch).width;out.push({ch,x:cx+w/2,y});cx+=w}return out}
+function arrow(x,y,len,col,lw=14){ctx.save();ctx.strokeStyle=col;ctx.lineWidth=lw;ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+len,y);
+  ctx.moveTo(x+len-lw*2.2,y-lw*2.2);ctx.lineTo(x+len,y);ctx.lineTo(x+len-lw*2.2,y+lw*2.2);ctx.stroke();ctx.restore()}
+
+/* ---------- LOGO KARTASI (9-sahna oxiri = 1-sahna boshi) ---------- */
+const LOGO={cx:540,cy:780,s:240,r:54};
+function logoIcon(k=1,cx=LOGO.cx,cy=LOGO.cy){ // k: shar(0) -> ikonka(1)
+  const s=LOGO.s,r=lerp(s/2,LOGO.r,k);
+  ctx.save();glow(cx,cy,420,VD,.35);rr(cx-s/2,cy-s/2,s,s,r);ctx.shadowColor='rgba(123,92,240,.6)';ctx.shadowBlur=60;
+  const g=ctx.createRadialGradient(cx-s*.2,cy-s*.2,s*.05,cx,cy,s*.6);g.addColorStop(0,'#FFE3F4');g.addColorStop(.45,PK);g.addColorStop(1,VD);ctx.fillStyle=g;ctx.fill();
+  ctx.shadowBlur=0;ctx.clip();ctx.globalAlpha=cl(k);ctx.drawImage(ICON,cx-s/2,cy-s/2,s,s);ctx.restore()}
+function logoText(p1=1,p2=1,p3=1,q=0){
+  txtM('Voilà!',540,1080,140,FD,WH,p1,q,'center',900);
+  txtM('Darslar bepul',540,1190,40,FB,WH,p2,q,'center',700);
+  txtM('voila-fr.up.railway.app',540,1262,32,FB,VL,p3,q,'center',600)}
+
+/* ---------- CHAT EKRANI (2-3 sahna, offscreen) ---------- */
+const CH=sheet(800,1040),cg=CH.getContext('2d'),PANEL=[140,600,800,1040];
+const Q1='Fransuzcha gapirishda',Q2='qotib qolasizmi?';
+function ubRect(){font(34,FB,600,cg);const w=Math.max(cg.measureText(Q1).width,cg.measureText(Q2).width)+60;return [800-36-w,176,w,132]}
+function drawChat(st){const g=cg;g.clearRect(0,0,800,1040);
+  rr(0,0,800,1040,40,g);g.fillStyle=DK2;g.fill();g.lineWidth=2+st.bezel*12;g.strokeStyle=st.bezel>0?'#2C3170':'rgba(255,255,255,.14)';g.stroke();
+  // sarlavha
+  const og=g.createRadialGradient(62,58,4,70,70,34);og.addColorStop(0,'#FFE3F4');og.addColorStop(.5,PK);og.addColorStop(1,VD);g.fillStyle=og;g.beginPath();g.arc(72,72,34,0,7);g.fill();
+  txt('Vivi AI ustoz',128,66,34,FB,WH,'left',700,g);g.fillStyle=VL;g.beginPath();g.arc(136,96,8,0,7);g.fill();txt('onlayn',152,106,28,FB,VL,'left',600,g);
+  g.fillStyle='rgba(255,255,255,.1)';g.fillRect(0,140,800,2);
+  // foydalanuvchi pufagi
+  if(st.ub){const b=ubRect();rr(b[0],b[1],b[2],b[3],32,g);g.fillStyle=VL;g.fill();txt(Q1,b[0]+30,b[1]+54,34,FB,TX,'left',600,g);txt(Q2,b[0]+30,b[1]+102,34,FB,TX,'left',600,g)}
+  // Vivi qatori
+  const vg=g.createRadialGradient(68,392,4,76,400,36);vg.addColorStop(0,'#FFE3F4');vg.addColorStop(.5,PK);vg.addColorStop(1,VD);g.fillStyle=vg;g.beginPath();g.arc(76,400,36,0,7);g.fill();
+  const m=st.morph; // 0: caret, 1: pufak
+  if(m<=0){if(st.blink){g.fillStyle=WH;g.fillRect(140,372,6,56)}
+    for(let i=0;i<3;i++){const p=st.dots[i];if(p<=0)continue;g.save();g.beginPath();g.rect(150,360,200,80);g.clip();g.fillStyle=PK;g.beginPath();g.arc(176+i*36,412+(1-p)*40,9,0,7);g.fill();g.restore()}}
+  else{const R=L([140,372,6,56,3],[128,330,540,180,32],m);rr(R[0],R[1],R[2],R[3],R[4],g);g.fillStyle=BUB;g.fill();g.strokeStyle='rgba(255,255,255,.16)';g.lineWidth=2;g.stroke();
+    const v=st.vivi;if(v<1){g.save();g.globalAlpha=(1-v)*cl(m*2-1);for(let i=0;i<3;i++){g.fillStyle=PK;g.beginPath();g.arc(176+i*36,420,9,0,7);g.fill()}g.restore()}
+    if(v>0){g.save();g.beginPath();g.rect(128,330,540,180);g.clip();g.translate(0,(1-v)*60);g.globalAlpha=cl(v*1.5);
+      txt('Bonjour !',160,402,40,FB,WH,'left',700,g);font(40,FB,700,g);const bw=g.measureText('Bonjour').width;g.fillStyle=PK;rr(160,414,bw*cl(v*1.3),7,3,g);g.fill();
+      txt('Keling, birga gapiramiz',160,468,30,FB,'rgba(238,240,255,.78)','left',500,g);g.restore()}}
+  // tezkor javoblar
+  let x=40;for(const s of ['Merci','D’accord','Encore !']){font(30,FB,600,g);const w=g.measureText(s).width+48;rr(x,850,w,64,32,g);g.fillStyle='rgba(180,156,255,.12)';g.fill();g.strokeStyle='rgba(180,156,255,.45)';g.lineWidth=2;g.stroke();txt(s,x+w/2,893,30,FB,VL,'center',600,g);x+=w+16}
+  // kiritish maydoni
+  rr(30,940,740,80,40,g);g.fillStyle='rgba(255,255,255,.07)';g.fill();txt('Xabar yozing…',66,991,30,FB,'rgba(238,240,255,.45)','left',500,g);
+  g.fillStyle=VL;g.beginPath();g.arc(728,980,30,0,7);g.fill();
+  g.save();g.translate(728,982);g.scale(.6,.6);g.fillStyle=TX;rr(-12,-34,24,44,12,g);g.fill();g.strokeStyle=TX;g.lineWidth=5;g.beginPath();g.arc(0,-4,22,.15,Math.PI-.15);g.stroke();g.beginPath();g.moveTo(0,18);g.lineTo(0,32);g.stroke();g.restore()}
+
+/* ---------- 1. HOOK: logo -> qidiruv maydoni, kursor yozadi (0-1.8) ---------- */
+const FIELD=[90,680,900,120,40],SUG=[90,860,900,600,40],SEND=[930,740];
+const TITLE1=[['Fransuzcha',WH,340],['gapirishda',WH,450],['qotib',PK,560,-1],['qolasizmi?',WH,560,1]];
+function S1(t){bg(t);ctx.save();cam(1+.03*pl(t,0,1.8));
+  const m=pe(t,0,.35),e=pio(t,1.5,.3);
+  if(t<.22){logoText(1,1,1,pe(t,0,.22))}
+  // sarlavha: so'zma-so'z niqob
+  const lw=[tw('qotib ',92,FD,900),tw('qolasizmi?',92,FD,900)],x0=540-(lw[0]+lw[1])/2;
+  TITLE1.forEach((w,i)=>{const p=pe(t,stagger(i,.6,.15),.45);let x=540,al='center';
+    if(w[3]===-1){x=x0;al='left'}if(w[3]===1){x=x0+lw[0];al='left'}
+    txtM(w[0],x,w[2],92,FD,w[1],p,pin(t,1.5+i*.03,.25),al,900)});
+  // tavsiya kartasi -> chat paneli
+  const sk=pe(t,.05,.35),sR=L(SUG,[...PANEL,40],e);
+  if(sk>0){ctx.save();ctx.globalAlpha=sk;ctx.translate(0,(1-sk)*90*(1-e));
+    rr(sR[0],sR[1],sR[2],sR[3],sR[4]);ctx.fillStyle=DK2;ctx.fill();ctx.strokeStyle='rgba(255,255,255,.14)';ctx.lineWidth=2;ctx.stroke();
+    ctx.save();ctx.globalAlpha=sk*(1-cl(e*2.5));const y0=SUG[1];
+      orb(150,y0+72,30);txt('Vivi AI ustoz',200,y0+84,34,FB,WH,'left',700);txt('Tez-tez so‘raladi',940,y0+84,28,FB,'rgba(238,240,255,.5)','right',500);
+      ['«Bonjour» qanday aytiladi?','«Merci» nima degani?','Passé composé nima?','«Salut» qachon aytiladi?'].forEach((s,i)=>{const y=y0+150+i*108;
+        rr(120,y,840,88,28);ctx.fillStyle='rgba(255,255,255,.06)';ctx.fill();txt(s,160,y+56,32,FB,'rgba(238,240,255,.82)','left',500);arrow(890,y+44,34,VL,5)});
+    ctx.restore();
+    if(e>0){ctx.save();rr(sR[0],sR[1],sR[2],sR[3],sR[4]);ctx.clip();ctx.globalAlpha=cl(e*1.6-.4);drawChat({ub:0,morph:0,dots:[0,0,0],blink:0,bezel:0,vivi:0});
+      ctx.drawImage(CH,PANEL[0],PANEL[1]);ctx.restore()}
+    ctx.restore()}
+  // ikonka -> maydon morfi; maydon -> kiritish qatori
+  const ic=[LOGO.cx-120,LOGO.cy-120,240,240,54];
+  let R=L(ic,FIELD,m);R=L(R,[170,1540,740,80,40],e);
+  ctx.save();rr(R[0],R[1],R[2],R[3],R[4]);ctx.shadowColor='rgba(0,0,0,.45)';ctx.shadowBlur=40;ctx.fillStyle=m<1?'#2A2F6E':'#252A66';ctx.fill();ctx.shadowBlur=0;
+  ctx.strokeStyle=`rgba(255,255,255,${.3*(1-e)})`;ctx.lineWidth=2;ctx.stroke();ctx.clip();
+  ctx.restore();
+  // ikonka: yumaloq qirqilib 0.3 s ichida kichrayib yo'qoladi (kvadrat fon qolmaydi)
+  const ik=1-prog(t,0,.3,ease.outCubic);if(ik>0){const r=120*ik;ctx.save();ctx.globalAlpha=ik;ctx.beginPath();ctx.arc(LOGO.cx,LOGO.cy,r,0,7);ctx.clip();ctx.drawImage(ICON,LOGO.cx-r,LOGO.cy-r,2*r,2*r);ctx.restore()}
+  if(m<1)glow(LOGO.cx,LOGO.cy,420,VD,.35*(1-m));
+  const fa=cl(m*1.4-.3)*(1-cl(e*3));
+  if(fa>0){ctx.save();ctx.globalAlpha=fa;ctx.strokeStyle=VL;ctx.lineWidth=5;ctx.beginPath();ctx.arc(150,733,17,0,7);ctx.stroke();ctx.beginPath();ctx.moveTo(163,746);ctx.lineTo(176,759);ctx.stroke();
+    if(t<.62)txt('Savol yozing…',196,752,34,FB,'rgba(238,240,255,.45)','left',500);
+    else if(t<1.5)txt(typeText(Q1+' '+Q2,pl(t,.6,.6)),196,752,34,FB,WH,'left',600);
+    const ps=press(t,1.2);ctx.translate(SEND[0],SEND[1]);ctx.scale(ps,ps);ctx.fillStyle=t>1.2?PK:VL;ctx.beginPath();ctx.arc(0,0,40,0,7);ctx.fill();
+    ctx.strokeStyle=TX;ctx.lineWidth=6;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(0,16);ctx.lineTo(0,-16);ctx.moveTo(-12,-4);ctx.lineTo(0,-16);ctx.lineTo(12,-4);ctx.stroke();ctx.restore()}
+  // savol -> foydalanuvchi pufagi
+  if(t>=1.5){const b=ubRect(),bx=PANEL[0]+b[0],by=PANEL[1]+b[1],q1w=tw(Q1+' ',34,FB,600);
+    const B=L([180,694,q1w+tw(Q2,34,FB,600)+30,90,40],[bx,by,b[2],b[3],32],e);ctx.save();ctx.globalAlpha=e;rr(...B);ctx.fillStyle=VL;ctx.fill();ctx.restore();
+    const col=e>.5?TX:WH,p1=L([196,752],[bx+30,by+54],e),p2=[lerp(196+q1w,bx+30,e*e),lerp(752,by+102,Math.sqrt(e))];
+    txt(Q1,p1[0],p1[1],34,FB,col,'left',600);txt(Q2,p2[0],p2[1],34,FB,col,'left',600)}
+  // kursor: 0.3 kirib 0.6 da maydonni, 1.2 da yuborishni bosadi
+  if(t>.3){const c=t<.6?cursorAt([[1060,1900],[640,770]],pe(t,.3,.3),ease.outExpo):t<.9?{x:640,y:770}:cursorAt([[640,770],[935,752]],pio(t,.9,.3));
+    const cx=t<1.5?c.x:c.x+500*pin(t,1.5,.3),cy=t<1.5?c.y:c.y+400*pin(t,1.5,.3);
+    cursor(cx,cy,Math.min(press(t,.6),press(t,1.2)))}
+  ctx.restore()}
+
+/* ---------- 2. «...» qotib qolish (1.8-3.6) ---------- */
+function S2(t){bg(t);const k=spring(t,3.3,12)*(t>=3.3?1:0);
+  ctx.save();cam(1.03+.03*pl(t,1.8,1.8));
+  for(let i=0;i<3;i++){const p=pe(t,2.4+i*.3,.3);ctx.save();ctx.beginPath();ctx.rect(0,300,W,240);ctx.clip();
+    ctx.fillStyle=i==1?PK:WH;const x=540+(i-1)*120,y=470+(1-p)*200-pin(t,3.3,.3)*220;ctx.beginPath();ctx.arc(x,y,30,0,7);ctx.fill();ctx.restore()}
+  drawChat({ub:1,morph:k,dots:[0,1,2].map(i=>pe(t,2.4+i*.3,.3)),blink:Math.floor((t-1.8)/.3)%2===0,bezel:0,vivi:0});
+  ctx.drawImage(CH,PANEL[0],PANEL[1]);
+  // «Vivi o'ylayapti» nuri
+  const bp=pl(t,1.8,1.8);rr(140,1700,800,10,5);ctx.fillStyle='rgba(255,255,255,.08)';ctx.fill();rr(140,1700,800*bp,10,5);ctx.fillStyle=grad(140,0,940,0);ctx.fill();
+  txt("Vivi o'ylayapti",540,1768,30,FB,'rgba(238,240,255,.6)','center',500);
+  ctx.restore()}
+
+/* ---------- 3. 3D telefon: «Bonjour !» (3.6-6.0) ---------- */
+function S3(t){bg(t);const b=spring(t,3.6,10),z=pin(t,5.7,.3);
+  const ang=(lerp(0,20,b)-6*pl(t,3.6,2.4))*(1-z)*Math.PI/180,fl=12*Math.sin(2*Math.PI*(t-3.6)/2.4)*b;
+  const s0=lerp(1.06,1,pe(t,3.6,.45));
+  txtM('Vivi javob',540,370,96,FD,WH,pe(t,4.2,.45),pin(t,5.6,.25),'center',900);
+  txtM('beradi',540,480,96,FD,PK,pe(t,4.32,.45),pin(t,5.62,.25),'center',900);
+  ctx.save();cam(s0*lerp(1,2.6,z),530,1020+fl);
+  drawChat({ub:1,morph:1,dots:[1,1,1],blink:0,bezel:b,vivi:spring(t,4.2,12)*(t>=4.2?1:0)});
+  ctx.save();ctx.shadowColor='rgba(0,0,0,.5)';ctx.shadowBlur=70;ctx.shadowOffsetY=30;persp(CH,540,1120+fl,ang);ctx.restore();
+  ctx.restore();
+  // ilova ikonkasi + nom
+  const ia=pe(t,3.8,.45)*(1-z);if(ia>0){ctx.save();ctx.globalAlpha=ia;rr(380,1742,96,96,22);ctx.save();ctx.clip();ctx.drawImage(ICON,380,1742,96,96);ctx.restore();txt('Voilà!',500,1808,48,FD,WH,'left',900);ctx.restore()}}
+
+/* ---------- 4. So'z banki (6.0-8.4) ---------- */
+const CARD=[60,640,960,1000],SLOT=[[105,800],[410,800],[715,800]],BANK=[[540,1332],[835,1332],[245,1332]],WORDS=['Je','suis','prêt'],TAP=[6.6,6.9,7.2];
+const PILL=[90,840,900,240,120],ORB=[230,960];
+function S4(t){bg(t);const e=pio(t,8.1,.3),en=pe(t,6.0,.45),ok=pe(t,7.8,.4);
+  txtM("To'g'ri",540,380,110,FD,WH,pe(t,7.8,.45),pin(t,8.1,.25),'center',900);
+  txtM('javob',540,500,110,FD,PK,pe(t,7.9,.45),pin(t,8.12,.25),'center',900);
+  ctx.save();cam(lerp(1.3,1,en)*(1+.04*pl(t,6,2.4)),540,1140);
+  const R=L([...CARD,40],PILL,e);ctx.save();if(e>0){}rr(...R);ctx.fillStyle=e>0?`rgba(${hex(BUB)},${1-e*.3})`:BUB;ctx.shadowColor='rgba(0,0,0,.4)';ctx.shadowBlur=50;ctx.fill();ctx.shadowBlur=0;ctx.strokeStyle='rgba(255,255,255,.2)';ctx.lineWidth=2;ctx.stroke();ctx.restore();
+  const ca=1-cl(e*2.2);
+  if(ca>0){ctx.save();ctx.globalAlpha=ca;
+    txt('Gapni tuzing:',110,724,32,FB,WH,'left',600);
+    if(ok>0)txt('+'+count(0,10,ok)+' XP',970,726,40,FB,GD,'right',800);
+    SLOT.forEach(([x,y])=>{ctx.save();ctx.setLineDash([14,10]);rr(x,y,260,120,24);ctx.strokeStyle='rgba(255,143,208,.75)';ctx.lineWidth=3;ctx.stroke();ctx.restore()});
+    txtM('Men tayyorman',540,1010,32,FB,'rgba(238,240,255,.8)',ok,0,'center',500);
+    txt("So'z banki",110,1240,30,FB,'rgba(238,240,255,.55)','left',600);
+    BANK.forEach(([x,y])=>{ctx.save();ctx.setLineDash([10,10]);rr(x-120,y-52,240,104,24);ctx.strokeStyle='rgba(255,255,255,.18)';ctx.lineWidth=2;ctx.stroke();ctx.restore()});
+    // Tekshirish tugmasi
+    const bs=press(t,7.8);ctx.save();ctx.translate(540,1530);ctx.scale(bs,bs);rr(-430,-50,860,100,50);ctx.fillStyle=t>=7.8?grad(-430,0,430,0):VL;ctx.fill();txt('Tekshirish',0,12,34,FB,TX,'center',700);ctx.restore();
+    ctx.restore()}
+  if(ok>0)glow(540,860,520*ok,VL,.35*ok*(1-e));
+  // plitalar
+  WORDS.forEach((w,i)=>{const f=spring(t,TAP[i]+.04,11)*(t>=TAP[i]+.04?1:0),p=L(BANK[i],[SLOT[i][0]+130,SLOT[i][1]+60],f);
+    let x=p[0],y=p[1],sc=press(t,TAP[i]),pw=240,ph=104;
+    if(e>0){const d=L([x,y],ORB,e);x=d[0];y=d[1];pw=lerp(240,24,e);ph=lerp(104,24,e)}
+    ctx.save();ctx.translate(x,y);ctx.scale(sc,sc);if(e>0)glow(0,0,60,PK,e);
+    rr(-pw/2,-ph/2,pw,ph,e>0?lerp(24,12,e):24);ctx.fillStyle=ok>.3&&f>.9?VL:'rgba(40,46,110,.95)';ctx.fill();ctx.strokeStyle='rgba(255,255,255,.7)';ctx.lineWidth=2;ctx.stroke();
+    if(e<.5){ctx.globalAlpha=1-e*2;txt(w,0,16,44,FB,ok>.3&&f>.9?TX:WH,'center',700)}ctx.restore()});
+  // kursor
+  if(t>6.3&&t<8.4){let c;if(t<7.2)c=cursorAt([[1000,1880],[BANK[0][0]+20,1350],[BANK[1][0]+20,1350],[BANK[2][0]+20,1350]],pl(t,6.3,.9));
+    else c=cursorAt([[BANK[2][0]+20,1350],[600,1545]],pio(t,7.5,.3));
+    const ps=Math.min(...TAP.map(a=>press(t,a)),press(t,7.8));cursor(c.x+400*pin(t,8.0,.3),c.y+500*pin(t,8.0,.3),ps)}
+  ctx.restore()}
+
+/* ---------- 5. Shisha pill va nur (8.4-10.2) ---------- */
+function S5core(t){bg(t);const k=spring(t,8.4,10),fl=10*Math.sin(2*Math.PI*(t-8.4)/1.8);
+  txtM('Gapiring —',540,370,96,FD,PK,pe(t,8.5,.45),0,'center',900);
+  txtM('Vivi tinglaydi',540,480,96,FD,WH,pe(t,8.65,.45),0,'center',900);
+  ctx.save();cam(1+.05*pl(t,8.4,1.8));
+  glassP(PILL[0],PILL[1]+fl,PILL[2],PILL[3],PILL[4]);
+  const oy=ORB[1]+fl;orb(ORB[0],oy,lerp(12,90,k));mic(ORB[0],oy+2,k);
+  ctx.save();ctx.globalAlpha=k;txt('Gapiring',370,oy+14,40,FB,WH,'left',700);
+  for(let i=0;i<5;i++){const lt=(t-8.4)%.3,pulse=Math.exp(-lt*9),h=lerp(24,90,pulse*[.6,1,.8,.95,.5][i]*(0.7+0.3*Math.sin(i*2+Math.floor((t-8.4)/.3))));
+    rr(720+i*40-7,oy-h/2,14,h,7);ctx.fillStyle=grad(0,oy-45,0,oy+45);ctx.fill()}ctx.restore();
+  // jonli suhbat pufaklari (zarbda)
+  const b1=spring(t,8.7,12)*(t>=8.7?1:0),b2=spring(t,9.0,12)*(t>=9?1:0),b3=spring(t,9.6,12)*(t>=9.6?1:0);
+  if(b1>0){ctx.save();ctx.globalAlpha=b1;ctx.translate(0,(1-b1)*50);const w=tw('Je suis prêt !',36,FB,600)+64;rr(990-w,1190,w,96,34);ctx.fillStyle=VL;ctx.fill();txt('Je suis prêt !',990-w/2,1250,36,FB,TX,'center',600);ctx.restore()}
+  if(b2>0){ctx.save();ctx.globalAlpha=b2;ctx.translate(0,(1-b2)*50);orb(130,1380,36);const w=tw('Très bien ! Continuons.',36,FB,600)+64;rr(186,1332,w,96,34);ctx.fillStyle=BUB;ctx.fill();
+    ctx.strokeStyle='rgba(255,255,255,.18)';ctx.lineWidth=2;ctx.stroke();txt('Très bien ! Continuons.',186+w/2,1392,36,FB,WH,'center',600);ctx.restore()}
+  if(b3>0){ctx.save();ctx.globalAlpha=b3;ctx.translate(0,(1-b3)*50);const w=tw('Merci, Vivi !',36,FB,600)+64;rr(990-w,1474,w,96,34);ctx.fillStyle=VL;ctx.fill();txt('Merci, Vivi !',990-w/2,1534,36,FB,TX,'center',600);ctx.restore()}
+  txtM('Vivi AI ustoz · jonli suhbat',540,1680,30,FB,'rgba(238,240,255,.7)',pe(t,8.6,.45),0,'center',600);
+  ctx.restore();return {x:540+(ORB[0]-540)*(1+.05*pl(t,8.4,1.8)),y:960+(oy-960)*(1+.05*pl(t,8.4,1.8))}}
+function S5(t){const o=S5core(t);if(t<9.9)return;const r=pin(t,9.9,.3)*2300;
+  ctx.save();ctx.beginPath();ctx.arc(o.x,o.y,r,0,7);ctx.clip();S6core(10.2);ctx.restore();
+  ctx.save();ctx.strokeStyle=VL;ctx.lineWidth=18*(1-pin(t,9.9,.3))+4;ctx.globalAlpha=.9;ctx.beginPath();ctx.arc(o.x,o.y,r,0,7);ctx.stroke();ctx.restore()}
+
+/* ---------- 6. A1 -> C2 dars yo'li (10.2-12.6) ---------- */
+const LV=['A1','A2','B1','B2','C1','C2'],LN=["Boshlang'ich",'Elementar',"O'rta","O'rtadan yuqori","Ilg'or",'Mukammal'];
+const NODE=LV.map((_,i)=>[i%2?680:400,1360-i*190]),JUMP=LV.map((_,i)=>stagger(i,10.8,.3));
+function S6core(t){bg(t);
+  const act=JUMP.reduce((a,j,i)=>t>=j?i:a,-1);
+  // kamera faol tugunni kuzatadi (har sakrashda outExpo)
+  let off=0;for(let i=0;i<6;i++){const p=pe(t,JUMP[i],.3);const prev=i?(885-NODE[i-1][1])*.12:(885-1360)*.12*.5;off=t>=JUMP[i]?lerp(prev,(885-NODE[i][1])*.12,p):off}
+  if(act<0)off=(885-1360)*.06;
+  // panel
+  const pa=pe(t,10.2,.45);glassP(60,150,960,180,36,1);
+  txt("Dars yo'li",100,206,30,FB,WH,'left',700);txt('A1 → C2',980,206,28,FB,'rgba(238,240,255,.55)','right',600);
+  LV.forEach((l,i)=>{const x=90+i*152,on=act>=i?pe(t,JUMP[i],.25):0;rr(x,236,140,64,32);ctx.fillStyle='rgba(255,255,255,.08)';ctx.fill();
+    if(on>0){ctx.save();ctx.globalAlpha=on*(i===act?1:.55);rr(x,236,140,64,32);ctx.fillStyle=VL;ctx.fill();ctx.restore()}txt(l,x+70,280,32,FB,on>.5?TX:WH,'center',700)});
+  ctx.save();ctx.translate(0,off);
+  // yo'l
+  const path=()=>{ctx.beginPath();ctx.moveTo(...NODE[0]);for(let i=1;i<6;i++){const a=NODE[i-1],b=NODE[i];ctx.bezierCurveTo(a[0],a[1]-110,b[0],b[1]+110,b[0],b[1])}};
+  ctx.save();ctx.lineWidth=8;ctx.strokeStyle='rgba(180,156,255,.22)';ctx.setLineDash([2,18]);ctx.lineCap='round';path();ctx.stroke();ctx.restore();
+  if(act>=0){const yTop=NODE[act][1]-(1-pe(t,JUMP[act],.3))*(act?NODE[act][1]-NODE[act-1][1]:0);ctx.save();ctx.beginPath();ctx.rect(0,yTop,W,H);ctx.clip();ctx.lineWidth=8;ctx.strokeStyle=grad(0,1400,0,400);path();ctx.stroke();ctx.restore()}
+  NODE.forEach(([x,y],i)=>{const isA=i===act,on=isA?pe(t,JUMP[i],.3):0,done=i<act;
+    const s=isA?lerp(1.3,1.12,on):1;ctx.save();ctx.globalAlpha=isA||done?1:.35;ctx.translate(x,y);ctx.scale(s,s);
+    if(isA)glow(0,0,150,VL,.6*on);ctx.beginPath();ctx.arc(0,0,48,0,7);ctx.fillStyle=isA?VL:done?'#3B347A':DK2;ctx.fill();ctx.strokeStyle=isA?'#fff':'rgba(180,156,255,.7)';ctx.lineWidth=3;ctx.stroke();
+    txt(LV[i],0,11,32,FB,isA?TX:WH,'center',800);ctx.restore();
+    ctx.save();ctx.globalAlpha=isA?1:.45;i%2?txt(LN[i],752,y+10,30,FB,WH,'left',600):txt(LN[i],328,y+10,30,FB,WH,'right',600);ctx.restore()});
+  ctx.restore();
+  // sarlavha: «A1 → C2»
+  const hp=pe(t,10.3,.45);ctx.save();ctx.beginPath();ctx.rect(0,1500,W,200);ctx.clip();ctx.translate(0,(1-hp)*170);
+  txt('A1',300,1660,130,FD,WH,'center',900);arrow(450,1615,170,VL,16);txt('C2',790,1660,130,FD,PK,'center',900);ctx.restore();
+  return off}
+function S6(t){if(t<12.3){S6core(t);return}
+  const p=pin(t,12.3,.3),s=Math.pow(46,p),c=[NODE[5][0],NODE[5][1]+(885-NODE[5][1])*.12];
+  ctx.save();ctx.translate(c[0],c[1]);ctx.scale(s,s);ctx.translate(-c[0],-c[1]);S6core(t);ctx.restore();
+  if(p>.05){ctx.save();ctx.beginPath();ctx.arc(c[0],c[1],44*s,0,7);ctx.clip();S7core(12.6);ctx.restore()}}
+
+/* ---------- 7. «50 ta bo'lim» 3D ekranlar (12.6-14.4) ---------- */
+let CARDS;const buildCards=()=>CARDS=[['Bo‘lim 1','A1',1],['Bo‘lim 25','B1',.4],['Bo‘lim 50','C2',-1]].map(([n,l,p])=>{const c=sheet(300,460),g=c.getContext('2d');
+  rr(0,0,300,460,32,g);g.fillStyle=DK2;g.fill();g.strokeStyle='rgba(255,255,255,.22)';g.lineWidth=3;g.stroke();
+  txt(n,26,62,32,FB,'rgba(238,240,255,.8)','left',700,g);txt(l,26,180,84,FD,WH,'left',900,g);
+  if(p>=0){rr(26,228,248,16,8,g);g.fillStyle='rgba(255,255,255,.1)';g.fill();rr(26,228,248*p,16,8,g);g.fillStyle=VL;g.fill();txt(Math.round(p*100)+'%',26,296,30,FB,VL,'left',700,g)}
+  else{g.save();g.translate(50,262);g.strokeStyle=VL;g.lineWidth=6;g.beginPath();g.arc(0,-8,16,Math.PI,0);g.stroke();g.fillStyle=VL;rr(-24,-8,48,40,8,g);g.fill();g.restore();txt('Qulf',92,296,30,FB,VL,'left',700,g)}
+  rr(26,370,248,66,33,g);g.fillStyle=p>=0?VL:'rgba(180,156,255,.25)';g.fill();txt('Dars',150,414,32,FB,p>=0?TX:WH,'center',700,g);return c});
+const CPOS=[[215,1260,24],[540,1320,0],[865,1260,-24]];
+function S7core(t){bg(t);const fly=pio(t,12.6,1.8),ex=pin(t,14.1,.3),en=spring(t,12.6,9);
+  // ekranlar (raqam ostida, chetlarda)
+  CPOS.forEach(([x,y,a],i)=>{const sp=lerp(.55,1,en)*(1+.1*fly),dx=(x-540)*(1.2*ex),fl=10*Math.sin(2*Math.PI*(t-12.6)/1.8+i*1.5);
+    ctx.save();ctx.globalAlpha=1-ex;ctx.translate(540+(x-540)*sp+dx,y+fl+700*ex*ex);ctx.scale(sp*(1+.8*ex),sp*(1+.8*ex));ctx.shadowColor='rgba(0,0,0,.5)';ctx.shadowBlur=50;
+    persp(CARDS[i],0,0,(a+6*Math.sin(2*Math.PI*(t-12.6)/1.8+i))*Math.PI/180);ctx.restore()});
+  // raqam va so'z — harflar chiziq ortiga yashirinadi
+  const n=count(0,50,pe(t,12.6,.6)),line=pe(t,14.1,.25),hit=pe(t,13.2,.3);
+  const G=[...glyphs(n,540,620,360,FD,900).map(g=>({...g,s:360,c:'g'})),...glyphs("ta bo'lim",540,780,110,FD,800).map(g=>({...g,s:110,c:WH}))];
+  ctx.save();if(t>=14.1){ctx.beginPath();ctx.rect(0,0,W,820);ctx.clip()}
+  G.forEach((g,i)=>{const p=pin(t,stagger(i,14.1,.012),.17),y=g.y+500*p,s=g.s===360?lerp(.6,1,en)*(1+.04*(1-hit)*(t>13.2?1:0)):1;
+    const ip=g.s===110?pe(t,12.9+i*.02,.4):1;if(ip<=0)return;
+    ctx.save();ctx.translate(g.x,y+(1-ip)*40);ctx.scale(s,s);ctx.globalAlpha=ip;txt(g.ch,0,0,g.s,FD,g.c==='g'?grad(-180,-260,180,0):g.c,'center',g.s===360?900:800);ctx.restore()});
+  ctx.restore();
+  if(line>0){rr(540-380*line,817,760*line,6,3);ctx.fillStyle=VL;ctx.fill()}}
+function S7(t){S7core(t)}
+
+/* ---------- 8. «Vivi — 24/7 ustoz» (14.4-16.8) ---------- */
+const C8=[540,780];
+function S8(t){bg(t);const w=pin(t,16.5,.3);
+  ctx.save();cam(1+.05*pl(t,14.4,2.4)+.04*pin(t,15.6,1.2));
+  const lines=[["Vivi —",560,110,WH,pe(t,15.6,.45),'up'],['24/7',790,220,WH,pe(t,14.4,.45),'line'],['ustoz',960,130,PK,pe(t,15.0,.45),'down']];
+  if(w<=0){lines.forEach(([s,y,sz,c,p,m])=>{ctx.save();ctx.beginPath();
+      if(m==='line'){ctx.rect(0,0,W,817);ctx.clip();ctx.translate(0,(1-p)*240)}
+      else if(m==='down'){ctx.rect(0,823,W,400);ctx.clip();ctx.translate(0,-(1-p)*170)}
+      else{ctx.rect(0,y-sz*1.05,W,sz*1.4);ctx.clip();ctx.translate(0,(1-p)*sz*1.2)}
+      txt(s,540,y,sz,FD,c,'center',900);ctx.restore()})}
+  else{ // harflar Vivi shariga o'raladi
+    let i=0;lines.forEach(([s,y,sz,c])=>glyphs(s,540,y,sz,FD,900).forEach(g=>{const dx=g.x-C8[0],dy=g.y-sz*.35-C8[1],a=w*Math.PI*1.3+i*.05,r=1-w;
+      const x=C8[0]+(dx*Math.cos(a)-dy*Math.sin(a))*r,yy=C8[1]+(dx*Math.sin(a)+dy*Math.cos(a))*r;ctx.save();ctx.globalAlpha=1-w*w;ctx.translate(x,yy);ctx.rotate(a);ctx.scale(1-.7*w,1-.7*w);
+      txt(g.ch,0,sz*.35,sz,FD,c,'center',900);ctx.restore();i++}))}
+  rr(540-380,817,760*(1-w),6,3);ctx.fillStyle=VL;ctx.fill();
+  // UI pill
+  const pk=lerp(.9,1,pe(t,14.4,.45));ctx.save();ctx.globalAlpha=pe(t,14.4,.2);ctx.translate(C8[0],C8[1]);const ps=pk*(1-w);ctx.scale(1,1);ctx.translate(-C8[0],-C8[1]);
+  ctx.save();ctx.translate(540,1270);ctx.scale(ps,ps);ctx.translate(-540,-1270+(C8[1]-1270)*w);
+  glassP(90,1180,900,180,90);orb(185,1270,48);txt('Vivi AI ustoz',258,1258,36,FB,WH,'left',700);ctx.fillStyle=VL;ctx.beginPath();ctx.arc(268,1298,8,0,7);ctx.fill();txt('onlayn',286,1308,28,FB,VL,'left',600);
+  const bs=press(t,16.2);ctx.save();ctx.translate(845,1270);ctx.scale(bs,bs);rr(-115,-48,230,96,48);ctx.fillStyle=grad(-115,0,115,0);ctx.fill();txt('Gapirish',0,11,32,FB,TX,'center',700);ctx.restore();
+  // istalgan vaqt chiplari
+  ['Ertalab','Kunduzi','Tunda'].forEach((s,i)=>{const on=pe(t,15.0+i*.6,.3),x=150+i*270;rr(x,1420,240,80,40);ctx.fillStyle=`rgba(180,156,255,${.08+.25*on})`;ctx.fill();ctx.strokeStyle=`rgba(180,156,255,${.3+.6*on})`;ctx.lineWidth=2;ctx.stroke();
+    txt(s,x+120,1471,30,FB,on>.5?WH:'rgba(238,240,255,.6)','center',600)});
+  ctx.restore();ctx.restore();
+  if(w>0)orb(C8[0],C8[1],120*w);
+  ctx.restore()}
+
+/* ---------- 9. Logo morfi (16.8-18.0) ---------- */
+function S9(t,bt=t){bg(bt);const k=t>=17.7?1:spring(t,16.8,10),s=t>=17.7?1:lerp(.98,1,pe(t,16.8,.9));
+  ctx.save();cam(s);logoIcon(k);
+  logoText(t>=17.7?1:pe(t,16.95,.4),t>=17.7?1:pe(t,17.1,.4),t>=17.7?1:pe(t,17.2,.4));ctx.restore()}
+
+const SC=[[0,S1],[1.8,S2],[3.6,S3],[6.0,S4],[8.4,S5],[10.2,S6],[12.6,S7],[14.4,S8],[16.8,S9]];
+window.ready=M.ready().then(async()=>{for(const f of ['900 40px Unbounded','800 40px Unbounded','500 40px Onest','600 40px Onest','700 40px Onest','800 40px Onest'])await document.fonts.load(f,"AaÀàêè→·'‘’—«»…");buildCards();});
+window.seek=function(t){t=cl(t,0,17.999);let f=SC[0][1];for(const [a,fn] of SC)if(t>=a)f=fn;
+  ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.clearRect(0,0,W,H);
+  // 0-kadr = 539-kadr: S1 boshida logo kartasining yakuniy holati
+  if(t===0){S9(17.9,0);return}f(t)};
+</script></body></html>

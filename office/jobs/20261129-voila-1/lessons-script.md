@@ -1,0 +1,2 @@
+- 20261129: Vivi ovozli suhbat bepulda cheklangan bo'lishi mumkin — «bepul» va'dasini faqat darslarga bog'la, Vivi ostiga qo'yma.
+- 20261129: Hook variantida raqam va'dasi («10 soniya», «5 bosqich») videoda isbotlanmasa tanlama — bu safar shuning uchun rad etildi.

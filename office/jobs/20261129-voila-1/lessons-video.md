@@ -1,0 +1,3 @@
+- Canvas'da oldindan chiziladigan kartalar (offscreen sheet) faqat `document.fonts.load` dan keyin yasalsin, aks holda fallback shrift muhrlanib qoladi.
+- Ichki chizish funksiyalari (orb, glow) ota qatlamning shaffofligiga ko'paytirilsin — aks holda so'nib ketgan karta ichidagi shar «arvoh» bo'lib qoladi.
+- SFX vaqtini fayl boshi emas, eng baland nuqtasi (peak) hodisaga tushadigan qilib qo'y; 3 s dan uzun success/whoosh keyingi sahnaga oshib ketadi.

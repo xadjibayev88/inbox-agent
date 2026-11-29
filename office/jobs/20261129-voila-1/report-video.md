@@ -1,0 +1,3 @@
+9 sahna, 18.0 s (100 BPM, kesishlar zarbda: 1.8/3.6/6.0/8.4/10.2/12.6/14.4/16.8): kursor savol yozadi → «...» qotish → 3D telefonda Vivi «Bonjour !» → so'z banki «Je suis prêt» +10 XP → shisha mikrofon pill → A1→C2 dars yo'li → «50 ta bo'lim» 3D kartalar → «Vivi — 24/7 ustoz» → Voilà! logo (loop: 0-kadr = 539-kadr).
+Usullar: kursor bilan UI, niqobli/kinetik matn, 3D suzuvchi ekranlar, shisha pill va nur, bo'lim paneli + faol nuqta, logo morfi. Ovoz: 34 nuqta, har effekt peak'i hodisaga moslangan; trek 100 BPM ekani o'lchab tasdiqlandi.
+Sifat nazorati 2 marta: 1-chisida 4 tuzatish (logo morfidagi kvadrat qoldiq, panel ortidagi ikkinchi Vivi shari, kartalarda fallback shrift, 24/7 ostidagi mayda pill), 2-chisi OK. video.mp4: 1080x1920, 30 fps, 5.3 MB.

@@ -1,0 +1,21 @@
+{
+ "id": "20261129-voila-1",
+ "app": "voila",
+ "idea": "Ilmoq: «Fransuzcha gapirishda qotib qolasizmi?» — kursor yozadi, javob chiziqchasi miltillab turadi (qotib qolish), Vivi AI ustoz chatda xushmuomala javob beradi, so'z plitalari to'g'ri javobga uchadi, A1→C2 dars yo'li xaritasi ochiladi, «Vivi — 24/7 ustoz» va Vivi logoga morf",
+ "feature": "Vivi AI ustoz (24/7 jonli suhbat) va A1→C2 dars yo'li",
+ "source": "reference: ref-14 (bitta funksiya, haqiqiy ekran) + brain/hooks.md: Voilà #1 problem-first + brain/trends.md: A.2 «AI-ustoz rejadan chiqadi» va U10 hook formulalari",
+ "techniques": [
+  "Kursor bilan UI",
+  "Niqobli va kinetik matn",
+  "3D perspektivadagi suzuvchi ekranlar",
+  "Shisha pill va nur",
+  "Logo morfi"
+ ],
+ "duration": 18,
+ "publish_at": "2026-11-30 20:00",
+ "platforms": [
+  "instagram",
+  "youtube",
+  "telegram"
+ ]
+}
