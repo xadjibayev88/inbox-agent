@@ -113,7 +113,8 @@ def ready(jid: str, url: str, url_alt: str = "") -> None:
 def main() -> None:
     cmd, *a = sys.argv[1:]
     if cmd == "matrix":
-        print(json.dumps([j["id"] for j in plan()["jobs"]]))
+        # Egasi 2026-11-29: o'z limiti — kuniga 1 ta video (MAX_VIDEOS bilan o'zgartiriladi)
+        print(json.dumps([j["id"] for j in plan()["jobs"]][:int(os.environ.get("MAX_VIDEOS", "1"))]))
     elif cmd == "job":
         d = OFFICE / "jobs" / a[0]
         d.mkdir(parents=True, exist_ok=True)

@@ -68,16 +68,16 @@ jobs:
           m=$(printf '%s' "$MIRAI" | tr -d '[:space:]')
           if [ -n "$m" ] && [ "${MIRAI_ON:-0}" = 1 ]; then echo "::add-mask::$m"; { echo "PROXY_KEY=$m"; echo "ANTHROPIC_BASE_URL=https://api.miraiapi.com"
             for v in OPUS SONNET HAIKU; do echo "ANTHROPIC_DEFAULT_${v}_MODEL=claude-opus-5.5"; done; } >> "$GITHUB_ENV"; fi
-          # Egasi 2026-11-29: faqat mwapi.dev (o'z obuna limiti ishlatilmaydi)
+          # Egasi 2026-11-29: mwapi/Mirai tugadi — o'z obuna limiti, tejamkor (hammasi Sonnet, kuniga 1 video). mwapi: MWAPI_ON=1
           w=$(printf '%s' "$MWAPI" | tr -d '[:space:]')
-          if [ -n "$w" ]; then echo "::add-mask::$w"; { echo "PROXY_KEY=$w"; echo "ANTHROPIC_BASE_URL=https://api.mwapi.dev"; } >> "$GITHUB_ENV"
-          elif ! grep -q '^PROXY_KEY=' "$GITHUB_ENV"; then echo "::error::MWAPI_API_KEY secret yo'q — o'z limitingiz ishlatilmaydi"; exit 1; fi
+          if [ -n "$w" ] && [ "${MWAPI_ON:-0}" = 1 ]; then echo "::add-mask::$w"; { echo "PROXY_KEY=$w"; echo "ANTHROPIC_BASE_URL=https://api.mwapi.dev"; } >> "$GITHUB_ENV"; fi
 
       - name: ✍️ Ssenariy xonasi — zaxirani to'ldirish
         if: steps.st.outputs.backlog < 6
         continue-on-error: true
         uses: anthropics/claude-code-action@v1
         with:
+          claude_code_oauth_token: ${{ env.PROXY_KEY == '' && env.CLEAN_OAUTH || '' }}
           anthropic_api_key: ${{ env.PROXY_KEY }}
           plugin_marketplaces: https://github.com/DietrichGebert/ponytail.git
           plugins: ponytail@ponytail
@@ -127,6 +127,7 @@ jobs:
         continue-on-error: true
         uses: anthropics/claude-code-action@v1
         with:
+          claude_code_oauth_token: ${{ env.PROXY_KEY == '' && env.CLEAN_OAUTH || '' }}
           anthropic_api_key: ${{ env.PROXY_KEY }}
           plugin_marketplaces: https://github.com/DietrichGebert/ponytail.git
           plugins: ponytail@ponytail
@@ -151,7 +152,7 @@ jobs:
           [ -f office/reports/kanallar.md ] && python3 office/tools.py say kontent office/reports/kanallar.md || true
       - name: Video navbatini olish
         id: take
-        if: ${{ !inputs.only_scripts && env.NEXT_ID != '' && steps.st.outputs.today < 4 }}
+        if: ${{ !inputs.only_scripts && env.NEXT_ID != '' && steps.st.outputs.today < 4 && vars.STUDIO_VIDEO == '1' }}
         run: |
           git mv "office/backlog/$NEXT_ID" "office/jobs/$NEXT_ID"
           git commit -q -m "studiya: $NEXT_ID video xonasiga [skip ci]"
@@ -165,6 +166,7 @@ jobs:
         continue-on-error: true
         uses: anthropics/claude-code-action@v1
         with:
+          claude_code_oauth_token: ${{ env.PROXY_KEY == '' && env.CLEAN_OAUTH || '' }}
           anthropic_api_key: ${{ env.PROXY_KEY }}
           plugin_marketplaces: https://github.com/DietrichGebert/ponytail.git
           plugins: ponytail@ponytail
@@ -173,7 +175,7 @@ jobs:
           prompt: |
             Sen ofisning 2-menejerisan (video). office/prompts/video.md dagi tartibni bajar:
             <JOB> = office/jobs/${{ steps.take.outputs.id }}, <ID> = ${{ steps.take.outputs.id }}.
-          claude_args: "--model opus --fallback-model sonnet --max-turns 100 --allowedTools ${{ env.CLAUDE_TOOLS }},Bash(bash office/build.sh:*),Bash(node:*),Bash(python3:*),Bash(ls:*),Bash(ffprobe:*)"
+          claude_args: "--model sonnet --max-turns 100 --allowedTools ${{ env.CLAUDE_TOOLS }},Bash(bash office/build.sh:*),Bash(node:*),Bash(python3:*),Bash(ls:*),Bash(ffprobe:*)"
       - name: Videoni joylash va egasiga yuborish
         if: steps.take.outputs.id != ''
         env: { GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
