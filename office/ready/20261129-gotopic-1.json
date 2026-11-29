@@ -1,0 +1,16 @@
+{
+ "id": "20261129-gotopic-1",
+ "app": "gotopic",
+ "idea": "Ilmoq: «Hori xatoingizni topdi» — talaffuz/imlo xatosi do'stona kinoya bilan tuzatiladi, Hori o'zini tutib turolmay kuladi, TOPIK mashq kartasi ochiladi va to'g'ri javobga bosiladi, bo'lim paneli (Intro / Muammo / Yechim / Boshlash), «Hangul va 35 ta bo'lim» hisoblagichi, Hori logoga morf",
+ "url": "https://cdn.jsdelivr.net/gh/xadjibayev88/inbox-agent@ec63dd1ace9f73a39b76b6ad56092668d5cddf70/20261129-gotopic-1.mp4",
+ "url_alt": "https://raw.githubusercontent.com/xadjibayev88/inbox-agent/media/20261129-gotopic-1.mp4",
+ "caption": "Hori xatongizni topdi 😄\n\n✅ Hori (Super) imlo va kelishik xatolarini do'stona tuzatadi\n✅ TOPIK mashqlari: to'g'ri javobni bosing\n✅ Hangul'dan TOPIK 6 gacha 35 bo'lim, darslar bepul\n\nGo Topic: koreys tili o'zbek tilida. Havola profilda.\n\n#koreystili #koreyscha #topik #hangul #hori #tilorganish #uzbekistan #gotopic",
+ "title": "Hori xatomni topdi: kelishik xatosi | Go Topic #shorts",
+ "publish_at": "2026-11-30T07:30:00Z",
+ "platforms": [
+  "instagram",
+  "youtube",
+  "telegram"
+ ],
+ "source": "reference: ref-4 (bo'lim paneli) + prompt-library: anas0ra-e57aea (maskot reklamasi) + brain/trends.md: A.3 «My tutor is roasting me» va U12 (biroz qo'lda qilingan harakat)"
+}
