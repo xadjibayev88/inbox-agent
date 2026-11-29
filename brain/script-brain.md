@@ -35,3 +35,5 @@ Har ssenariydan oldin o'qiladi. Har ssenariy tugagach «Darslar» bo'limiga 1–
 - 20261129: 1/3 kabi sanagich ham ekran so'zi hisobiga kiradi — mashq videolarida savol + variant + sanagich ≤4 bo'lsin.
 - 20261129: 20261129: «Talaffuz» g'oyasida Vivi ovozli suhbati faqat «gapiring → Vivi javob beradi» deb ko'rsatiladi; «r» ni baholash/tuzatish README da yo'q, shuning uchun va'da qilinmaydi.
 - 20261129: 20261129: Misol so'zlar (la rue, rouge) kurs ma'lumotidan (course.ts, course-ext.ts) olinadi va brief'ga manba bilan yoziladi.
+- 20261129: Xeshteg soni: script-brain/memory «6–10» deydi, trends #25 esa ≤5 — tahrirchi 5 tadan 8 taga oshirib yubordi; tavsifda ≤5 qoldir.
+- 20261129: Doimiy yorliq («Turnir») ekrandagi so'z hisobiga kiradi — har sahnada ≤4 so'zni yorliq bilan birga sana.
