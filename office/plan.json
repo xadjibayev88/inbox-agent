@@ -1,16 +1,16 @@
 {"date": "2026-11-29",
- "note": "Navbat 12-02 gacha to'lgan (bo'sh slotlar: bugun 20:00 Voilà, 12-02 12:30 Go Topic), shuning uchun 2 video yangi ilmoqlar bilan: Voilà «r» nega qiyin (shikoyat-ilmoq, ovozli suhbat) va Go Topic «24 ta harf» (aniq raqam-ilmoq, hisoblagich).",
+ "note": "Navbat 12-02 gacha band (bugun 20:00 da har ilovaga bittadan video chiqadi), shuning uchun yangi 2 video bo'sh slotlarga: Go Topic 11-30 12:30 — «How do you say X» so'zma-so'z gap qurish (A.5), Voilà 12-01 12:30 — turnir/XP reytingi (yangi usul: badge unlock prompti), turli ilmoq va usul bilan solishtirish uchun.",
  "jobs": [
-  {"id": "20261129-voila-3", "app": "voila",
-   "idea": "Ilmoq: «Fransuzchada «r» nega bunchalik qiyin?» — kursor savolni yozadi, «r» harfi katta kinetik sarlavhaga aylanadi va tomoqdan chiqqan tovushdek tebranadi, shisha mikrofon shar bosiladi, Vivi AI ovozli suhbatda «r» li so'zga javob beradi (chat pufagi), pufak galochkaga, galochka Vivi logosiga morf bo'ladi; oxirgi kadr birinchisiga ulanadi",
-   "feature": "Vivi AI ustoz bilan ovozli suhbat (talaffuz mashqi)",
-   "source": "reference: ref-10 (har so'z o'z harakati bilan) + brain/hooks.md: Voilà #9 «Why is X hard» + brain/trends.md: A.4 + brain/prompts.md: U14 (bitta uzluksiz kadr, loop)",
+  {"id": "20261129-gotopic-4", "app": "gotopic",
+   "idea": "Ilmoq: «Koreyschada «men talabaman» qanday aytiladi?» — kursor savolni yozadi; 저는 / 학생 / 입니다 plitalari birin-ketin zarb bilan tushadi, har biri o'zbekcha izohli lug'at kartasiga aylanadi, Hori butun gapni ovoz bilan o'qiydi, +10 XP oltin rangda sanaladi, Hori logoga morf; oxirgi kadr birinchisiga ulanadi",
+   "feature": "Lug'at va dars kartalari bilan gap qurish (30 000 so'z, o'zbekcha izoh)",
+   "source": "reference: ref-10 (har so'z o'z harakati bilan) + brain/trends.md: A.5 «How do you say X» so'zma-so'z qurish + brain/hooks.md: Go Topic #1 result-first + brain/prompts.md: U13 (bitta timeline, label'lar)",
    "techniques": ["Kursor bilan UI", "Niqobli va kinetik matn", "Shisha pill va nur", "Logo morfi"],
-   "duration": 18, "publish_at": "2026-11-29 20:00", "platforms": ["instagram", "youtube", "telegram"]},
-  {"id": "20261129-gotopic-3", "app": "gotopic",
-   "idea": "Ilmoq: «Hangulda atigi 24 ta harf bor» — hisoblagich 0 dan 24 gacha sanaydi, harflar sarlavha atrofida halqa bo'lib aylanadi va yig'iladi, kursor harfni bosadi va bo'g'inga qo'shadi, Hori «o'qiy oldingiz!» deb quvonadi, 30 000 so'zlik lug'at kartasiga zoom, Hori logoga morf",
-   "feature": "Hangul darslari (harfdan bo'g'inga) va 30 000 so'zlik lug'at",
-   "source": "reference: ref-9 (hisoblagichli katta matn) + brain/hooks.md: Go Topic #12 «aniq raqam» + brain/prompts.md: U13 (bitta timeline, kursor vaqtlari)",
-   "techniques": ["Kursor bilan UI", "Sarlavha atrofidagi halqa", "Niqobli va kinetik matn", "Logo morfi"],
-   "duration": 18, "publish_at": "2026-12-02 12:30", "platforms": ["instagram", "youtube", "telegram"]}
+   "duration": 22, "publish_at": "2026-11-30 12:30", "platforms": ["instagram", "youtube", "telegram"]},
+  {"id": "20261129-voila-4", "app": "voila",
+   "idea": "Ilmoq: «Kuniga 5 daqiqa — haftada bitta turnir» — kursor «Turnir» kartasini bosadi, reyting qatorlari 3D suzuvchi kartalar bo'lib ochiladi, faol nuqta qatordan qatorga sakraydi, ism pastdan yuqoriga ko'tariladi, XP oltin rangda sanaladi, medal shisha nur bilan porlaydi, Vivi quvonadi, logoga morf",
+   "feature": "Haftalik turnir va XP reytingi (kuniga 5 daqiqalik dars)",
+   "source": "prompt-library: bthreeagency-b9b8d9 (badge unlock screen) + reference: ref-8 (orbit chiziqlar, almashuvchi faol ro'yxat) + brain/hooks.md: Voilà #5 «number + result» + brain/trends.md: A.6 (o'yin kabi ustoz)",
+   "techniques": ["Kursor bilan UI", "3D perspektivdagi suzuvchi ekranlar", "Faol nuqtali ro'yxat", "Shisha pill va nur", "Logo morfi"],
+   "duration": 18, "publish_at": "2026-12-01 12:30", "platforms": ["instagram", "youtube", "telegram"]}
  ]}

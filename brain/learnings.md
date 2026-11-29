@@ -1,5 +1,36 @@
 # Xulosalar (3-menejer yozadi)
 
+## 2026-11-29 (3-menejer)
+Manba: `office/stats.md` (2026-11-29 holati) + `office/plan.json`. Ofis videolarida natija yo'q — ketma-ket 3-kun. Taxminlar "Taxmin" deb belgilangan.
+
+### Ofis videolari (Instagram)
+- Jami 2 ta yozuv: 1 ta joylandi, 1 ta yo'q. Natijasi bor video: 0 ta.
+- 20261129-apextrader-1 (apextrader, Forex promo): instagram + telegram'ga joylandi, lekin ko'rish/layk/izoh/saqlash/ulashish ustunlari bo'sh — baho berilmaydi.
+- 20261128-voila-1 (voila): joylanmagan ('—'), sana ham yozilmagan.
+- Ilova/funksiya/usul/prompt/vaqt bo'yicha yaxshi-yomon xulosa: yo'q (0 ta o'lchangan video).
+
+### YouTube (oxirgi 8 video)
+- apex_wealths (13 obunachi, jami 13407 ko'rish / 67 video): 8 video = 1743 ko'rish, 18 layk.
+  - Eng yaxshi: 11-24 «Sotuvda eng katta xato: gapirish emas, tinglash» — 1697 ko'rish (97%), 17 layk (94%).
+  - Eng yomon: 11-26 «Kuniga 1% yaxshilanish» 3 ko'rish va 11-25 «Biznes boshlashda eng katta xato» 3 ko'rish; ikkalasi 0 layk.
+  - «Eng katta xato» shakli bir kunda 3, keyingi kuni 1697 ko'rish oldi. Taxmin: mavzu nomi emas, boshqa omil hal qiladi (tavsif, kadr, ovoz); 1 video asosida ishonchsiz.
+- bilarmidingiz (7 obunachi, jami 4982 ko'rish / 59 video): 8 video = 99 ko'rish, 0 layk.
+  - Eng yaxshi: 11-21 «Everestdan 2,5 baravar baland tog'» 43 ko'rish (43%); eng yomon: 11-26 kosmik stansiya 1 ko'rish.
+- Umumiy ko'rishlarga oxirgi 8 videoning ulushi: apex 13%, bilarmidingiz 2% — ko'rishlarning katta qismi eski videolardan keladi.
+
+### Tizim holati
+- Ofis (video bo'limi): 24 soatda 6 ta, 2 xato (33%). Studiya 7/2 xato, Tadqiqot 6/1 xato, Tuzatuvchi 47/4 xato — uchtasi ❌ belgilangan.
+- stats.md ning o'zida ziddiyat: yuqorida «status-agent / Status joylash 11 soatdan beri ishlamadi», pastda «✅ Status joylash: oxirgi 22:54 UTC, 24 soatda 9 ta, 0 xato». Qaysi biri to'g'ri ekani noma'lum.
+- Xm-Forex: kunlik Reels va Telegram post 2026-11-10 dan beri 0 ta (19 kun).
+- plan.json: navbat 12-02 gacha band; bugun 20:00 voila-3 (18 s), 12-02 12:30 gotopic-3 (18 s). Ikkalasi stats.md da hali yo'q.
+
+### Tavsiyalar
+1. apextrader-1 raqamlarini 48 soatdan keyin stats.md ga yozish; voila-1 (11-28) nega joylanmaganini aniqlash. Natijasiz tahlil davom etmaydi.
+2. stats.md ga «usul», «prompt», «nashr vaqti» ustunlarini qo'shish — 3 marta so'ralgan, hanuz yo'q; usiz usul/prompt/vaqt tahlili imkonsiz.
+3. apex_wealths: 1697 ko'rishni tasodif deb hisoblab, «xato/tinglash» mavzusida 2-3 video chiqarish; takrorlanmasa mavzu emas, tasodif.
+4. bilarmidingiz: Everest/chuqurlik rekord mavzularini takrorlash, kosmik stansiya mavzusini to'xtatish (Taxmin, 1 video asosida).
+5. status-agent ziddiyatini tekshirish va Ofis xatosini 2/6 dan tushirish; Xm-Forex 19 kundan beri to'xtagan — qayta yoqish yoki to'xtatish qarorini berish.
+
 ## 2026-11-29 (yangilangan)
 Ma'lumot juda kam: natijasi bor ofis videosi 0 ta. Taxmin "Taxmin" deb belgilangan.
 
