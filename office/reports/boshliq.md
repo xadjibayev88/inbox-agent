@@ -1,24 +1,23 @@
-# Boshliq hisoboti — 2026-11-28
+# Boshliq hisoboti — 2026-11-29
 
-## Bugungi reja (2 video)
+## Bugungi reja (2 video, ertaga joylanadi)
 | Video | Ilova | Nashr | G'oya |
 |---|---|---|---|
-| 20261128-voila-1 | Voilà! | 2026-11-29 12:30 | Seriya (olov 364→365) + 5 daqiqalik dars, ref-14 uslubi |
-| 20261128-gotopic-1 | Go Topic | 2026-11-29 20:00 | Hangul → TOPIK 1–6 yo'li va 30 000 so'zlik lug'at |
+| 20261129-gotopic-1 | Go Topic | 2026-11-30 12:30 | «Hori xatoingizni topdi» — do'stona kinoya, TOPIK mashqi, Hori AI ustoz |
+| 20261129-voila-1 | Voilà! | 2026-11-30 20:00 | «Fransuzcha gapirishda qotib qolasizmi?» — Vivi AI ustoz, A1→C2 yo'li |
 
 ## Nega shunday
-- Statistika hali yo'q (learnings.md, stats.md bo'sh), shuning uchun kuniga standart 2 ta video: har ilovaga 1 ta.
-- Hozir 17:02: 20:00 gacha 2 soat ham yo'q-ku, ishlab chiqarishga vaqt kerak. Shuning uchun ikkalasi ertaga qo'yildi (xavfsiz variant).
-- Taqqoslash uchun ikki xil slot: tushlik (12:30) va kechki (20:00). Ilovalar ham har xil, shuning uchun vaqt ta'sirini toza ajratib bo'lmaydi — bir necha kundan keyin ilovalar va vaqtlarni almashtiramiz.
-- Voilà — egasi eng yoqtirgan ref-14 uslubi; Go Topic — prompt-kutubxonadan (demonugc-4c5753) va Hangul harflari vizual qahramon sifatida.
-- Takrorlamaslik: oldingi kunlar plani yo'q. Instagram jadvalidagi eski «dars/AI/o'yin/imkoniyat» videolaridan farqli yangi ilmoqlar tanlandi.
+- Bugungi 12:30 (voila-1) va 20:00 (gotopic-1) slotlarini kechagi reja egallagan, ularni ko'chirmadim. Yangi videolar ertaga.
+- Natija ma'lumoti hali yo'q (ofis videolari joylanmagan), learnings.md ham 3–4 video to'planmaguncha xulosa chiqarma deydi. Shuning uchun standart 2 ta video.
+- Ilovalar va vaqtlar kechagiga nisbatan almashtirildi (Go Topic 12:30, Voilà 20:00). Bir necha kundan keyin ilova va vaqt ta'sirini ajratish mumkin bo'ladi.
+- Kechagi ilmoqlar (seriya bildirishnomasi, Hangul/lug'at) takrorlanmadi. Yangi ilmoqlar tadqiqotdan: muammo-ilmoq (hooks.md, Voilà #1), «AI-ustoz» va «roasting» formatlari (trends.md A.2, A.3). Ularda ilovaning haqiqiy funksiyasi bor: AI ustoz va TOPIK/dars yo'li.
+- Hori kulishi ilmoqdan xalos qiladi: masxara yo'q, do'stona (trends.md A.3 moslashuvi).
 
 ## Topshiriqlar
-- **ssenariychi:** har video uchun sahnama-sahna ssenariy (1-soniyada ilmoq, har sahna 1.2–2.5 s), ekrandagi so'zlar (kadrda ≤6 so'z), ovoz nuqtalari, Instagram/YouTube/Telegram tavsiflari. Faqat brand.md/INSTAGRAM.md dagi faktlar (69 000 so'm/oy, 30 000 so'z), raqib nomisiz.
-- **motion-dizayner:** brief.md bo'yicha 1080x1920 HTML sahna (`window.seek(t)`), kamida 3 usul (plandagi ro'yxat), ilovaning haqiqiy ikonkasi, oxirida logo + havola, cues.json'da SFX (whoosh, click, notify, success). Musiqa zarbga tushsin. Go Topic'da Hangul uchun Noto Sans KR, bitta palitra.
-- **sifat-nazoratchi:** kontakt varag'ini MOTION.md va brand.md bo'yicha tekshirish; slayd-shou, crossfade, sakrovchi easing, 6 so'zdan ortiq matn bo'lsa qaytarish.
-- **analitik:** 06:41 da ertangi statistikani o'qib, learnings.md ni yangilaydi.
+- **ssenariychi:** sahnama-sahna ssenariy; 1-soniyada ilmoq, har sahna 1.2–2.5 s, kadrda ≤6 so'z. Faqat brand.md/INSTAGRAM.md faktlari (69 000 so'm/oy, 35 bo'lim, 30 000 so'z), raqib nomisiz. Ovozsiz ham tushunarli matn.
+- **motion-dizayner:** 1080x1920 HTML (`window.seek(t)`), plandagi usullar, haqiqiy ikonka, oxirida logo + havola. Go Topic'da Hangul uchun Noto Sans KR. cues.json: click, pop, whoosh, success.
+- **sifat-nazoratchi:** slayd-shou, crossfade, sakrovchi easing yoki 6 so'zdan ortiq matn bo'lsa qaytaradi.
+- **analitik:** ertaga 06:41 da birinchi natijalarni (kechagi 2 video) learnings.md ga yozadi.
 
 ## Eslatma
-- ref-14 repodagi motion-examples README ro'yxatida yo'q (oxirgisi ref-12); uslub brain/memory.md dan olindi.
-- Mualliflik huquqi bor `clash-royale-king-cry.mp3` ishlatilmaydi.
+- Mirai sinovi 2/3 marta yiqilgan, Ofis workflow 4/9 xato. Texnik-nazoratchi tekshirsin, aks holda video chiqmaydi.
