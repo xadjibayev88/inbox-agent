@@ -1,0 +1,16 @@
+{
+ "id": "20261129-voila-3",
+ "app": "voila",
+ "idea": "Ilmoq: «Fransuzchada «r» nega bunchalik qiyin?» — kursor savolni yozadi, «r» harfi katta kinetik sarlavhaga aylanadi va tomoqdan chiqqan tovushdek tebranadi, shisha mikrofon shar bosiladi, Vivi AI ovozli suhbatda «r» li so'zga javob beradi (chat pufagi), pufak galochkaga, galochka Vivi logosiga morf bo'ladi; oxirgi kadr birinchisiga ulanadi",
+ "url": "https://cdn.jsdelivr.net/gh/xadjibayev88/inbox-agent@05f3c065e92608e024ec859b1f7441149b1b74db/20261129-voila-3.mp4",
+ "url_alt": "https://raw.githubusercontent.com/xadjibayev88/inbox-agent/media/20261129-voila-3.mp4",
+ "caption": "Fransuzcha «r» nega bunchalik qiyin? 🤔\n\nGapirib mashq qiling — Vivi javob beradi 🐱\n✅ Vivi AI bilan jonli ovozli suhbat\n✅ Mikrofonni bosing va fransuzcha gapiring\n✅ Vivi ovoz bilan javob qaytaradi\n✅ Yangi so'zlar takrorlash tizimiga qo'shiladi\n\nHavola profilda 👆 Do'stingizga yuboring!\n\n#fransuztili #fransuzcha #talaffuz #tilorganish #onlaynkurs #uzbekistan #toshkent #ai #voila #vivi",
+ "title": "Fransuzcha «r» nega bunchalik qiyin? Vivi bilan gaplashing #shorts",
+ "publish_at": "2026-11-29T15:00:00Z",
+ "platforms": [
+  "instagram",
+  "youtube",
+  "telegram"
+ ],
+ "source": "reference: ref-10 (har so'z o'z harakati bilan) + brain/hooks.md: Voilà #9 «Why is X hard» + brain/trends.md: A.4 + brain/prompts.md: U14 (bitta uzluksiz kadr, loop)"
+}

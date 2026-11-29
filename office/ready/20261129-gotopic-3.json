@@ -1,0 +1,16 @@
+{
+ "id": "20261129-gotopic-3",
+ "app": "gotopic",
+ "idea": "Ilmoq: «Hangulda atigi 24 ta harf bor» — hisoblagich 0 dan 24 gacha sanaydi, harflar sarlavha atrofida halqa bo'lib aylanadi va yig'iladi, kursor harfni bosadi va bo'g'inga qo'shadi, Hori «o'qiy oldingiz!» deb quvonadi, 30 000 so'zlik lug'at kartasiga zoom, Hori logoga morf",
+ "url": "https://cdn.jsdelivr.net/gh/xadjibayev88/inbox-agent@05f3c065e92608e024ec859b1f7441149b1b74db/20261129-gotopic-3.mp4",
+ "url_alt": "https://raw.githubusercontent.com/xadjibayev88/inbox-agent/media/20261129-gotopic-3.mp4",
+ "caption": "Hangulda atigi 24 ta harf bor!\n\n✅ 14 undosh + 10 unli — bo'g'inga yig'iladi\n✅ Hangul darslari bepul\n✅ 30 000 so'zlik lug'at bitta ilovada\n\nBirinchi bo'g'iningiz qaysi? Izohda yozing. Havola profilda.\n\n#koreystili #hangul #koreyscha #tilorganish #topik #gotopic #uzbekistan",
+ "title": "Hangulda atigi 24 ta harf bor! #shorts",
+ "publish_at": "2026-12-02T07:30:00Z",
+ "platforms": [
+  "instagram",
+  "youtube",
+  "telegram"
+ ],
+ "source": "reference: ref-9 (hisoblagichli katta matn) + brain/hooks.md: Go Topic #12 «aniq raqam» + brain/prompts.md: U13 (bitta timeline, kursor vaqtlari)"
+}
