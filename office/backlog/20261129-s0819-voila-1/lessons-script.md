@@ -1,0 +1,2 @@
+- Xeshteg soni: script-brain/memory «6–10» deydi, trends #25 esa ≤5 — tahrirchi 5 tadan 8 taga oshirib yubordi; tavsifda ≤5 qoldir.
+- Doimiy yorliq («Turnir») ekrandagi so'z hisobiga kiradi — har sahnada ≤4 so'zni yorliq bilan birga sana.

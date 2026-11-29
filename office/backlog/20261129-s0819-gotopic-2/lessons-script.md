@@ -1,0 +1,2 @@
+- Grammatika savollari: koreyscha q/variant/izoh faqat topik.ts GRAMMAR dan aynan; «rasmiy TOPIK» emas, «TOPIK uslubidagi» deb yoz.
+- 1/3 kabi sanagich ham ekran so'zi hisobiga kiradi — mashq videolarida savol + variant + sanagich ≤4 bo'lsin.

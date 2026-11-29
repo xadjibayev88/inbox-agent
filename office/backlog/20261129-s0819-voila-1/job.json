@@ -1,0 +1,11 @@
+{
+ "id": "20261129-s0819-voila-1",
+ "app": "voila",
+ "idea": "«Hamma kechqurun serial ko'radi — men esa Parijga chiqyapman»: ekranda ikki yonma-yon ustun (xira «hamma» ro'yxati va yorqin «men»), kursor Fransiya shaharlari bo'ylab haftalik turnir yo'lini bosadi, nuqta shahardan shaharga sakraydi (Ruandan Parijgacha), dars tugagach ball oshadi va reyting pog'onasi ko'tariladi; oxirida nuqta Parij nishoniga, so'ng Vivi logosiga morf bo'ladi",
+ "feature": "Fransiya shaharlari bo'ylab haftalik turnir (Ruandan Parijgacha), ball va yutuqlar",
+ "source": "trend: B.16 «In this town everybody goes out partying except me» (RISING, Virlo 2026-11-28) + A.3 do'stona ohang | reference: ref-6 (nuqta shaklga aylanadi) + ref-1 (faol nuqtali ro'yxat) | prompt: U13 (bitta timeline, kursor vaqtlari) (brain/prompts.md)",
+ "techniques": ["Faol nuqtali ro'yxat", "Kursor bilan UI", "Niqobli va kinetik matn", "Shisha pill va nur", "Logo morfi"],
+ "duration": 20,
+ "publish_at": "2026-12-02 12:30",
+ "platforms": ["instagram", "youtube", "telegram"]
+}

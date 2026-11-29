@@ -1,0 +1,11 @@
+{
+ "id": "20261129-s0819-gotopic-2",
+ "app": "gotopic",
+ "idea": "«Bu ikki harfni hali adashtirasizmi?» — qorong'i ekranda juda mayda 은 va 는 yozuvi, kamera zoom qiladi; kursor TOPIK uslubidagi grammatika savoliga («저___ 학생이에요») javob tanlaydi: avval xato variant (silkinish), so'ng to'g'ri «는» yonadi va izoh chiqadi (unlidan keyin «는», undoshdan keyin «은»); 3 ta savol zarbma-zarb, sanagich 1→3; oxirida Hori logoga morf",
+ "feature": "TOPIK uslubidagi grammatika mashqlari (96 savol, 10 kategoriya, har javobga izoh)",
+ "source": "trend: B.13 «Zoom in» interaktiv + hook: Go Topic #4 «Bu ikki harfni hali adashtirasizmi?» | prompt: U13 (kursor yo'li, label'lar, bosish = kichrayish) (brain/prompts.md) | reference: ref-8 (almashinuvchi faol ro'yxat) + ref-11 (zarbma-zarb so'zlar)",
+ "techniques": ["Kursor bilan UI", "Niqobli va kinetik matn", "Faol nuqtali ro'yxat", "Shisha pill va nur", "Logo morfi"],
+ "duration": 17,
+ "publish_at": "2026-12-02 20:00",
+ "platforms": ["instagram", "youtube", "telegram"]
+}
