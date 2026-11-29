@@ -1,7 +1,7 @@
-# Hook banki (hook-ovchi yozadi) — yangilangan: 2026-11-28
+# Hook banki (hook-ovchi yozadi) — yangilangan: 2026-11-29
 
 Format: EN shablon -> UZ variant (lotin, <=7 so'z) -> nega ishlaydi -> manba.
-Ustuvorlik: `brain/learnings.md` dagi haqiqiy natijalar (hozircha yo'q — birinchi videolardan keyin shu yerda tartiblanadi).
+Ustuvorlik: `brain/learnings.md` dagi haqiqiy natijalar. Hozircha yagona signal: apex_wealths «Sotuvda eng katta xato: gapirish emas, tinglash» 1697 ko'rish (qolganlari 3-11); ilovalar bo'yicha natija yo'q. Bitta g'alaba — sinov g'oyasi (apex #7).
 Taqiq: yolg'on clickbait, qo'rqitish, savdo maslahati, "obuna bo'ling" bilan ochish. Raqamlar faqat brand.md dan.
 Eslatma: quyidagi foizlar mualliflar/vendorlarning o'z hisobi, tasdiqlangan benchmark emas. "Birinchi 1-3 s muhim" — hamma manbada bir xil.
 
@@ -13,6 +13,8 @@ Eslatma: quyidagi foizlar mualliflar/vendorlarning o'z hisobi, tasdiqlangan benc
 - Harakat o'rtasidan boshlash (kirish yo'q). [Opus](https://www.opus.pro/blog/youtube-shorts-hook-formulas)
 - Shorts'dan ketganlarning taxminan yarmi birinchi 3 s da ketadi -> hook 1-2 s da tushsin; ko'p ushlaydigan Shorts 15-45 s. [Kompozy, 2026-07-20](https://kompozy.io/how-to/youtube-shorts-optimization-tips)
 - 3 s ushlab turish 60% dan past bo'lsa — hook almashtiriladi; hook 2-2,5 s, ekrandagi matn kamida 2 s turadi; mobil ko'rishning 60% dan ortig'i ovozsiz. [Opus, yangil. 2026-10-29](https://www.opus.pro/blog/youtube-shorts-hook-formulas)
+- Opus: 34 635 TikTok klip (2026-01…03): "mahsulot/natija ko'rsatish" hook o'rtacha 6 037 ko'rish — eng yuqori, eng pastdan ~2x (vendor namunasi, reklama klipsiz). [Opus, 2026-04-17](https://www.opus.pro/blog/tiktok-hooks-that-go-viral-2026)
+- Bir xil video TikTok va Reels'da deyarli bir xil ishlaydi (hook farqi kichik); farq vaqtda: Reels'ni ~1 kundan, TikTok'ni ~1 haftadan keyin baholang; TikTok breakout Reels'da 23% takrorlanadi. ~150 ming juft, vendor. [viral.app, 2026-10](https://viral.app/en/blog/insights/tiktok-hooks-vs-instagram-hooks)
 - Re-hook: har band tugashidan oldin kichik ochilish ("uchinchisi esa..."); retention grafigidagi pasayish joyiga qo'yiladi. [Kompozy](https://kompozy.io/how-to/youtube-shorts-optimization-tips)
 
 ## Ilova reklamasi — Voilà! (fransuz)
@@ -27,6 +29,7 @@ Eslatma: quyidagi foizlar mualliflar/vendorlarning o'z hisobi, tasdiqlangan benc
 9. Why is X hard: "Why is French so hard?" -> "Fransuzchada 'r' nega bunchalik qiyin?" — shikoyat bilan ochilish, mediana 321 657 (14 video). [UGCmaxx](https://ugcmaxx.com/blog/tiktok-formats-for-apps-fall-2026/)
 10. Tutor roasts me: "My tutor is roasting me" -> "Vivi talaffuzimga kulib yubordi" — do'stona kinoya, mediana 299 508 (15 video). [UGCmaxx](https://ugcmaxx.com/blog/tiktok-formats-for-apps-fall-2026/)
 11. Teeny-tiny text: "Zoom in on this word" -> "Shu kichik so'zni kattalashtiring" — ochilishni kutish, keyin so'z + tarjima. [Pepper Agency](https://www.pepperagency.com/blog/tiktok-instagram-trends-for-november-2026-and-how-brands-can-actually-use-them)
+12. Outcome showcase: "This tool did X in 3 minutes" -> "Vivi bir gapni 10 soniyada tuzatdi" — natija 1-kadrda; Opus'da eng yuqori tur. [Opus](https://www.opus.pro/blog/tiktok-hooks-that-go-viral-2026)
 
 ## Ilova reklamasi — Go Topic (koreys)
 1. Result-first: "Read X in 10 seconds" -> "Hangulni 10 soniyada o'qing" — aniq natija, bitta va'da. [AudiencePlayer](https://audienceplayer.com/how-to-go-viral-as-a-language-teacher-on-tiktok/)
@@ -40,6 +43,7 @@ Eslatma: quyidagi foizlar mualliflar/vendorlarning o'z hisobi, tasdiqlangan benc
 9. Before-state: "0% Korean, day one" -> "Koreyscha: 0%. Birinchi kun" — xom boshlanish, progress kutiladi. [Virlo](https://virlo.ai/blog/whats-trending-on-instagram)
 10. Why is X hard: "Why is Korean so hard?" -> "Koreyscha nega bunchalik qiyin?" — o'z fikrini taniydi, javob = bitta Hangul qoidasi. [UGCmaxx](https://ugcmaxx.com/blog/tiktok-formats-for-apps-fall-2026/)
 11. Tutor roasts me: "My tutor is roasting me" -> "Hori kulgisini tutolmadi" — mahsulotning o'zi hazil manbai, ohang do'stona. [UGCmaxx](https://ugcmaxx.com/blog/tiktok-formats-for-apps-fall-2026/)
+12. Specific number: "I did X 3,247 times" -> "Hangulda atigi 24 ta harf bor" — aniq raqam (tekshirilgan fakt bo'lsa). [Opus](https://www.opus.pro/blog/tiktok-hooks-that-go-viral-2026)
 
 ## Faktlar (Bilarmidingiz) — faqat fakt-tekshiruvchidan o'tgan mavzular
 1. Myth-bust: "Everything you know about X is wrong" -> "Bu haqda bilganingiz noto'g'ri bo'lishi mumkin" — faqat haqiqatan inkor etilgan afsonaga. [Jelly Marketing](https://jellymarketing.ca/blog/stop-the-scroll-in-3-seconds-secrets-to-high-performing-short-form-video-hooks/)
@@ -51,6 +55,7 @@ Eslatma: quyidagi foizlar mualliflar/vendorlarning o'z hisobi, tasdiqlangan benc
 7. List tease: "3 facts — the third one..." -> "3 fakt; uchinchisi kutilmaganda" — uchinchi band oldidan micro-cliffhanger, ro'yxat oxirigacha ushlaydi. [Opus 2026](https://www.opus.pro/blog/youtube-shorts-hook-formulas)
 8. Teeny-tiny text: "Can you even read this?" -> "Buni o'qiy olasizmi?" — kichik matn 1-2 s da kattalashadi, ochilishni kutish (trends A.1). [Startups.co.uk](https://startups.co.uk/news/social-media-trends-november-2026/)
 9. Before-state: "This starts at zero" -> "Bugun noldan boshlaymiz" — natija emas, xom boshlanish; 0 dan chiqish kutiladi (trends A.6). [Virlo](https://virlo.ai/blog/whats-trending-on-instagram)
+10. Specific number: "Did you know…? + one odd number" -> "Bilarmidingiz? Bu 8336 metr chuqurlikda" — eng g'alati raqam 1-kadrda; tog'/chuqurlik mavzusi bizda yaxshiroq (43 va 17 ko'rish, kichik namuna). [VidIQ](https://vidiq.com/blog/post/viral-video-hooks-youtube-shorts/)
 
 ## Motivatsiya/biznes (apex_wealths) — savdo maslahati va va'da yo'q
 1. Result-first hikoya: "He started with nothing, then..." -> "U noldan boshladi. Mana qanday" — haqiqiy, tekshirilgan shaxs. [CapCut](https://www.capcut.com/create/short-form-video-hooks-first-3-second-patterns)
@@ -59,6 +64,7 @@ Eslatma: quyidagi foizlar mualliflar/vendorlarning o'z hisobi, tasdiqlangan benc
 4. Real person: "Face/person in frame" -> odam yuzi bilan birinchi kadr — odam ko'rinsa ushlab turish yuqori (bitta nashr da'vosi). [Metricool](https://newsletter.metricool.com/p/8-ideas-for-your-short-videos-and-a-100-meter-world-record)
 5. Contrarian claim: "I did more after I stopped X" -> "Kamroq qildim — ko'proq ulgurdim" — qarshi da'vo, isboti shaxsiy tajriba (pul va'dasi yo'q). [Opus 2026](https://www.opus.pro/blog/youtube-shorts-hook-formulas)
 6. Viewer callout: "If you're starting a business, watch" -> "Biznes boshlayotganlar uchun bitta odat" — aniq auditoriya, noto'g'ri tomoshabin ketishi normal. [Kompozy](https://kompozy.io/how-to/youtube-shorts-optimization-tips)
+7. Mistake + contrarian (BIZNING NATIJA): "The biggest mistake isn't X, it's Y" -> "Katta xato: gapirish emas, tinglash" — 1697 ko'rish (learnings, 2026-11-24); takrorlab tekshirish kerak. [learnings.md](brain/learnings.md)
 
 ## Iqtiboslar (@h6yotiy)
 1. Question: "Ever feel like X?" -> "Hech charchaganmisiz, lekin aytolmadingiz?" — tomoshabin o'zini taniydi. [Jelly Marketing](https://jellymarketing.ca/blog/stop-the-scroll-in-3-seconds-secrets-to-high-performing-short-form-video-hooks/)

@@ -1,6 +1,5 @@
-# Tadqiqot hisoboti — 2026-11-28
-
-1. **"AI-ustoz rejadan chiqadi" va "ustoz xatoga hazil bilan javob beradi"** — kuzda ilovalarning TikTok'larida eng ko'p ishlatilgan format (mediana ~239K–300K ko'rish, UGCMaxx 2026-10-31). Voilà!: Vivi xato javobga kutilmagan javob beradi; Go Topic: Hori do'stona kuladi, ekranda ilovaning haqiqiy darsi.
-2. **"How do you say X?" — gapni so'zma-so'z qurish** — ilovalar videolarining ~70% i "muammo → ilova javobi" tuzilishida. Ikkala ilovaga: 25 s, bitta gap, har so'z alohida kadr + pop SFX; Go Topic'da Hangul bo'g'inlari karaoke tarzida yonadi.
-3. **Teeny-tiny text reveal va before-state hook** — noyabr Reels trendi, ishlab chiqarish arzon. Kichik yozuv → zoom → bitta so'z + tarjima; yoki 0% → 100% progress. Voilà!/Go Topic Reels'iga dekabrgacha (format trendlari 3–4 hafta yashaydi).
-- Shorts: til nishasida mediana 37 s, nomli seriya ("Hangul: 1-kun") qaytuvchi tomoshabin beradi. Bilarmidingiz/apex_wealths/@h6yotiy uchun hook banki yangilandi (`brain/hooks.md`); prompt-motion.com dan yangi prompt kelmagan.
+# Tadqiqot hisoboti — 2026-11-29
+1. **Xeshteg ≤5 va Reel 16–19 s:** xeshteg soni ko'rishga ta'sir qilmaydi, Instagram 5 tagacha ruxsat beradi; Shorts 1 daqiqadan uzun bo'lsa 0,81x ko'rish oladi. Xotiradagi «6–10 xeshteg» qoidasini ≤5 ga o'tkazish (Voilà!, Go Topic, barcha Reels). Manba: vendor tadqiqoti, yo'nalish sifatida.
+2. **Natijani ko'rsatish hook'i + to'g'ridan-to'g'ri ilova demosi:** Voilà! uchun «Vivi bir gapni 10 soniyada tuzatdi», Go Topic uchun «Hangulda atigi 24 ta harf bor»; video bitta timeline'li ref-14 uslubida (U13: «Seriyani saqla» 364→365; so'z plitalari javobga uchadi) yoki kesishsiz morf zanjirida (U14: chat → galochka → olov → logo).
+3. **Kanallar:** apex_wealths — «sotuvda xato: gapirish emas, tinglash» mavzusiga yaqin 2–3 videoda takrorlashni sinash (bitta g'alaba, hali isbotlanmagan). Bilarmidingiz — «Bilarmidingiz? 8336 metr chuqurlikda» kabi raqamli tog'/chuqurlik hook'lari.
+Eslatma: `prompts_new.json` bo'sh, prompt-motion.com yangilari tekshirilmadi; hook foizlari vendor blog ma'lumoti. `brain/trends.md` ~95 qatorga o'sdi (chegara 80).

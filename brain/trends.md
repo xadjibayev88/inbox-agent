@@ -1,4 +1,4 @@
-# Trendlar (viral-ovchi yozadi) — yangilangan: 2026-11-28
+# Trendlar (viral-ovchi yozadi) — yangilangan: 2026-11-29
 
 Qamrov: Voilà! (fransuz) va Go Topic (koreys) reklama videolari. Faqat ochilgan, sanasi ko'rsatilgan manbalar. Raqam faqat manba o'zi bergan bo'lsa keltiriladi; to'qilmaydi. Mualliflik: faqat format/g'oya; birovning videosi, musiqasi, personaji, brendi olinmaydi.
 
@@ -71,6 +71,21 @@ Qamrov: Voilà! (fransuz) va Go Topic (koreys) reklama videolari. Faqat ochilgan
 ## D. Bo'shliqlar
 22. TikTok Creative Center ochilmadi; fransuz/koreys o'rganishga aynan bog'liq yangi viral klip topilmadi (2026-11-28 holatga ko'ra).
 23. Revid AI "Short Form Video Trends 2026" maqolasining to'g'ridan-to'g'ri URL tasdiqlanmadi (blog indeksida yo'q) — B.18 ma'lumot qidiruv xulosasidan; ishonch pastroq, faqat yo'nalish sifatida.
+
+## F. Yangilanish 2026-11-29 (yangi manbalar; eskilar saqlandi)
+24. **"Direct app demo" va "conversational practice skit" — RISING** (Virlo, til-o'rganish nishasi, hisobot 2026-10-03: demo 17 video, skit 10; AI-ustoz "roast" hazili 16 video, steady). Faqat ingliz tili nishasi — yo'nalish. Nega: haqiqiy ilova ishlashi ishonch beradi.
+    Kanal: Voilà!, Go Topic. Moslash: Vivi/Hori bilan 2 replikali suhbat skiti, ilova ekrani yonida. Manba: https://virlo.ai/agents/english-learning-trends-bu7n7n (2026-10-03; 7–14 kundan eski).
+25. **Hashtag: 5 tagacha, ko'p emas** — viral.app (3,3 mln video, 2025-10…2026-08): 6+ hashtag TikTok'da 35%→1,5%, Reels'da 26,6%→1,0%; hashtag soni ko'rishga bog'liq emas (0,97–1,03x). Instagram 5 hashtagga ruxsat (2025-12-18). Mediana uzunlik: Reel 18 s, Short 19 s, TikTok 16 s; Shorts 1 daqiqadan uzun — 0,81x.
+    Kanal: hammasi. Moslash: memory'dagi "6–10 xeshteg" → ≤5; video 15–30 s. Manba: https://viral.app/blog/insights/short-form-video-trends (yangilangan 2026-10-01; eslatma: sahifa metadatasi nomuvofiq).
+26. **Slideshow/karusel: o'rtacha emas, "uzun dum"** — 1 mln ga chiqish 1/290 (video 1/120), o'rtacha 1,02x. Reel o'sha TikTok'ning 1,35x ko'rishini olgan (IG akkaunti kattaroq bo'lsa; teng/kichik bo'lsa 0,77x). Bizda IG kichik — IG'ga alohida montaj, watermarksiz.
+    Manba: https://viral.app/blog/insights/short-form-video-trends (2026-10-01).
+27. **"Did you know…?" hook** — VidIQ 2026 ro'yxatida; 1-soniyada kutilmagan bilim va'dasi; 15–35 s sinash tavsiya. Metricool: oyiga ~5 Short qilgan kanallar o'rtachadan 46% ko'p ko'rish olgan (korrelyatsiya).
+    Kanal: Bilarmidingiz. Moslash: «Bilarmidingiz…» + 1-kadrda eng g'alati raqam. Manba: https://vidiq.com/blog/post/viral-video-hooks-youtube-shorts/ , https://newsletter.metricool.com/p/still-trying-to-figure-out-youtube (sanasi aniqlanmadi).
+28. **"Story hook + reveal" faceless** — sirni ochib, oxirida to'lov; ssenariy-tarix nishasiga 40–60 s; ekranni har 2–4 s almashtirish (vendor da'vosi, o'lchov emas; 60 s faceless'da retention qiyin).
+    Kanal: apex_wealths, Bilarmidingiz. Moslash: 25–40 s, 1-gapda natija ("Jobs bu xatodan keyin…"), keyin sabab. Manba: https://shortsfast.com/blog/faceless-shorts-hooks-retention-2026/ , https://fluxnote.io/guides/faceless-shorts-retention-tips-2026 (2026; aniq sana yo'q; ishonch past).
+29. **Reklama kreativi: UGC-uslub +152% install konversiyasi (Liftoff, 2025 indeksi); soxta/AI-yuz UGC o'rnini real-native kreator oladi (Singular); diqqat oynasi ≈2 s.** Mobil o'yinlar ma'lumoti — til ilovalariga yo'nalish xolos.
+    Manba: https://www.newswire.ca/news-releases/liftoff-s-2025-mobile-ad-creative-index-reveals-ugc-is-a-key-differentiator-for-top-apps-837345804.html (2025), https://www.singular.net/blog/mobile-game-ad-creative/ (sana yo'q).
+30. **Bo'shliq:** apex_wealths (motivatsiya/biznes) va @h6yotiy uchun 7–14 kunlik ishonchli viral format ma'lumoti topilmadi; Creative Center ochilmadi; Instagram/TikTok sahifalari tekshirilmadi. Yangi (≥2026-11-15) sanali til-nishasi hisobot topilmadi.
 
 ## E. Birinchi sinovlar (boshliqqa)
 - 1: "AI-ustoz rejadan chiqadi" (A.2) — eng ko'p ishlatilgan; Voilà! va Go Topic uchun alohida syujet.
