@@ -1,0 +1,72 @@
+name: Joylangan postni o'chirish
+
+# Navbat orqali joylangan videoni (office/ready/<id>) Telegram kanaldan o'chiradi va Instagram'dan o'chirishga urinadi.
+# Post raqamlari shifrlangan holatdan (brain/state.json.enc) olinadi; video qayta joylanmasligi uchun "cancelled" belgilanadi.
+on:
+  workflow_dispatch:
+    inputs:
+      video_id: { description: "Video id (office/ready/<id>.json)", required: true }
+
+concurrency:
+  group: inbox
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  delete:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q -r requirements.txt
+      - name: O'chirish
+        env:
+          BRAIN_KEY: ${{ secrets.BRAIN_KEY }}
+          INBOX_BOT_TOKEN: ${{ secrets.INBOX_BOT_TOKEN }}
+          IG_TOKEN_APEXTRADER: ${{ secrets.IG_TOKEN_APEXTRADER }}
+          TG_CHANNEL_APEXTRADER: ${{ secrets.TG_CHANNEL_APEXTRADER || '@Apex_Trader_Uz' }}
+          VID: ${{ inputs.video_id }}
+        run: |
+          python3 - <<'PY'
+          import json, os, requests
+          from inbox import store
+          vid = os.environ["VID"]
+          item = json.load(open(f"office/ready/{vid}.json", encoding="utf-8"))
+          app = item["app"].upper()
+          state = store.load_state()
+          st = state.setdefault("videos", {}).setdefault(vid, {})
+          ok = True
+          tg = (st.get("telegram") or {}).get("id")
+          if tg:
+              chat = os.environ.get(f"TG_CHANNEL_{app}", "")
+              r = requests.post(f"https://api.telegram.org/bot{os.environ['INBOX_BOT_TOKEN']}/deleteMessage",
+                                data={"chat_id": chat, "message_id": tg}, timeout=60).json()
+              print("telegram", tg, "o'chirildi" if r.get("ok") else f"XATO: {r.get('description')}")
+              ok &= bool(r.get("ok"))
+          else:
+              print("telegram: post raqami yo'q")
+          ig = (st.get("instagram") or {}).get("id")
+          if ig:
+              tok = os.environ.get(f"IG_TOKEN_{app}", "")
+              r = requests.delete(f"https://graph.instagram.com/v23.0/{ig}", params={"access_token": tok}, timeout=60)
+              print("instagram", ig, "o'chirildi" if r.ok else f"API o'chirishga ruxsat bermadi ({r.status_code}): {r.text[:200]}")
+          else:
+              print("instagram: post raqami yo'q")
+          st["cancelled"] = True
+          store.save_state(state)
+          raise SystemExit(0 if ok else 1)
+          PY
+      - name: Holatni saqlash
+        if: always()
+        run: |
+          git config user.name "inbox-agent"
+          git config user.email "inbox-agent@users.noreply.github.com"
+          git add brain/
+          git diff --cached --quiet && exit 0
+          git commit -q -m "inbox: post o'chirildi [skip ci]"
+          for i in 1 2 3 4; do git pull -q --rebase && git push -q && exit 0; sleep $((i*5)); done
+          exit 1
