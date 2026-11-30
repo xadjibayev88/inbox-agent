@@ -1,0 +1,39 @@
+name: Telegram kanal rasmini almashtirish
+
+# Kanal rasmini (avatar) repodagi fayl bilan almashtiradi. inbox boti kanalda "Kanal ma'lumotini o'zgartirish" huquqi bilan admin bo'lishi kerak.
+on:
+  workflow_dispatch:
+    inputs:
+      chat: { description: "Kanal (@nom)", required: true, default: "@Apex_Trader_Uz" }
+      photo: { description: "Rasm fayli (repoda)", required: true, default: "work/apextrader/telegram-avatar-640.png" }
+
+permissions:
+  contents: read
+
+jobs:
+  photo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: setChatPhoto
+        env:
+          TOKEN: ${{ secrets.INBOX_BOT_TOKEN }}
+          CHAT: ${{ inputs.chat }}
+          PHOTO: ${{ inputs.photo }}
+        run: |
+          python3 - <<'PY'
+          import json, os, uuid, urllib.request, urllib.error
+          e = os.environ
+          b = uuid.uuid4().hex
+          body = (f"--{b}\r\nContent-Disposition: form-data; name=\"chat_id\"\r\n\r\n{e['CHAT']}\r\n"
+                  f"--{b}\r\nContent-Disposition: form-data; name=\"photo\"; filename=\"avatar.png\"\r\n"
+                  f"Content-Type: image/png\r\n\r\n").encode() + open(e["PHOTO"], "rb").read() + f"\r\n--{b}--\r\n".encode()
+          req = urllib.request.Request(f"https://api.telegram.org/bot{e['TOKEN']}/setChatPhoto", data=body,
+                                       headers={"Content-Type": f"multipart/form-data; boundary={b}"})
+          try:
+              res = json.loads(urllib.request.urlopen(req, timeout=60).read())
+          except urllib.error.HTTPError as err:
+              res = json.loads(err.read())
+          print("ok" if res.get("ok") else f"XATO: {res.get('description')}")
+          raise SystemExit(0 if res.get("ok") else 1)
+          PY
