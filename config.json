@@ -45,6 +45,20 @@
       "topic": "trading yangiliklari, Forex maktabi",
       "trading": true,
       "token_env": "IG_TOKEN_APEXTRADER"
+    },
+    {
+      "name": "voila_ai.uz",
+      "topic": "Voila ilovasi: fransuz tilini o'zbek tilida o'rganish (Vivi AI ustoz)",
+      "trading": false,
+      "token_env": "IG_TOKEN_VOILA",
+      "backfill_hours": 48
+    },
+    {
+      "name": "gotopic.uz",
+      "topic": "Go Topic ilovasi: koreys tilini o'zbek tilida o'rganish (Ho'ri AI ustoz, TOPIK)",
+      "trading": false,
+      "token_env": "IG_TOKEN_GOTOPIC",
+      "backfill_hours": 48
     }
   ],
   "limits": {

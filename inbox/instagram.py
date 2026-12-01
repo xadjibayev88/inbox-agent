@@ -47,6 +47,12 @@ class Instagram:
     def collect(self, state: dict) -> list[dict]:
         st = state.setdefault("instagram", {}).setdefault(self.acc["name"], {})
         self.me = self._req("GET", "me", params={"fields": "user_id,username"})
+        if "since" not in st and self.acc.get("backfill_hours"):
+            # yangi ulangan akkaunt: oxirgi N soatdagi izohlarga ham javob beriladi (aks holda birinchi ishga tushish o'tkazib yuboradi)
+            from datetime import timedelta
+
+            from .store import iso, now
+            st["since"] = iso(now() - timedelta(hours=int(self.acc["backfill_hours"])))
         since, first_run = window_start(st)
         msgs: list[dict] = []
         media = self._req("GET", "me/media", params={"fields": "id,caption,timestamp",
