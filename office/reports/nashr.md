@@ -1,7 +1,7 @@
-# Nashr hisoboti — 2026-11-29
+# Nashr hisoboti — 2026-12-01
 
-- Statistika deyarli yo'q: 2 ta ofis yozuvi bor, 1 tasi joylangan (20261129-apextrader-1, Instagram + Telegram), lekin ko'rish/layk/saqlash ustunlari bo'sh. 20261128-voila-1 hanuz joylanmagan. Yangi videolar: bugun 20:00 voila-3, 12-02 12:30 gotopic-3.
-- Eng yaxshi natija (ofis videosi emas, YouTube): apex_wealths «Sotuvda eng katta xato» — 1697 ko'rish, 17 layk (kanalning oxirgi 8 videosidagi ko'rishning 97%).
-- Eng yomon: bilarmidingiz «Kosmik stansiyada kuniga 16 marta quyosh chiqadi» — 1 ko'rish, 0 layk; bu kanalning oxirgi 8 videosi jami 99 ko'rish.
-- Texnik: Ofis 24 soatda 6 ta ish, 2 xato; Studiya, Tadqiqot va Tuzatuvchi ❌; status-agent holati stats.md ichida ziddiyatli; Xm-Forex 19 kundan beri to'xtagan.
-- Boshliqqa tavsiya: apextrader-1 raqamlarini 48 soat ichida to'ldir va voila-1 nima uchun chiqmaganini aniqlat; stats.md ga «usul / prompt / nashr vaqti» ustunlarini qo'shdir — usiz 3-kun ketma-ket tahlil quruq qoladi; apex_wealths'da mavzuni tasdiqlash uchun 2-3 ta o'xshash video chiqartir.
+- Statistikada 17 ta ofis videosi bor, 4 tasi joylangan (hammasi apextrader). Go Topic (7 ta) va Voilà! (6 ta) videolarining birortasi joylanmagan.
+- Natija raqami faqat bitta videoda bor: apextrader-1, 3 ko'rish va 1 layk. Shu sabab ilova, usul va vaqt bo'yicha xulosa chiqarilmadi.
+- Eng yaxshi: YouTube'da bilarmidingiz «Tanga ustiga sig'adigan hayvon» va «Eng chuqur ko'l» (16 ko'rishdan), eng yomon: apex_wealths «Kechgi tayyorgarlik…» (0 ko'rish). Kuchli natija yo'q, namuna juda kichik.
+- Texnik: «Ofis» 3 ishga tushishda 2 xato berdi. Kanal statistikasi 30 soatdan beri ishlamagan, ya'ni raqamlar eskirgan bo'lishi mumkin. «Kunlik xulosa» hech qachon ishlamagan.
+- Boshliqqa tavsiya: avval Go Topic va Voilà! nega joylanmayotganini aniqlash. Keyin stats.md ga usul, prompt, nashr vaqti ustunlarini va natija raqamlarini qo'shish, statistika avtomatini tuzatish. 3–4 video natijasi chiqquncha strategiyani o'zgartirmaslik.
