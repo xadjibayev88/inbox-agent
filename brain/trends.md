@@ -1,94 +1,75 @@
-# Trendlar (viral-ovchi yozadi) — yangilangan: 2026-11-29
+# Trendlar (viral-ovchi yozadi) — yangilangan: 2026-12-01
 
-Qamrov: Voilà! (fransuz) va Go Topic (koreys) reklama videolari. Faqat ochilgan, sanasi ko'rsatilgan manbalar. Raqam faqat manba o'zi bergan bo'lsa keltiriladi; to'qilmaydi. Mualliflik: faqat format/g'oya; birovning videosi, musiqasi, personaji, brendi olinmaydi.
+Qamrov: Voilà! (fransuz), Go Topic (koreys), Bilarmidingiz, apex_wealths, @h6yotiy. Faqat ochilgan, sanali manbalar; raqam faqat manba bergan bo'lsa. Vendor blog (FluxNote, ShortsFast va b.) da'volari = past ishonch, yo'nalish xolos. Mualliflik: faqat format/g'oya; birovning videosi, musiqasi, personaji, brendi olinmaydi.
+Kontekst (learnings 2026-12-01): Bilarmidingiz'da chuqurlik/hayvon mavzulari kosmosdan yaxshiroq (8 video, past ishonch); ilova videolari hali joylanmayapti (gotopic 0/7, voila 0/6) — quyidagi ilova formatlari natija o'lchanmagan.
 
 ## A. Til o'rganish ilovalari — reklama formatlari
-1. **Meta Ad Library: 706 til-o'rganish video reklami, 81 reklameber** (sprites.com, 2026-11-23). Video ≈70% hajm; median 49 kun ishlaydi (statik 33). Dastlabki 2 s ovozsiz ishlashi kerak: ochilish natija/yuz/muammo bilan, taklif ekranda matn + voiceover ikkalasida.
-   Kanal: ikkalasi. Moslash: 0–2 s — Vivi/Hori ovozini to'g'irlash lahzasi, matn o'zbek tilida.
-   Manba: https://sprites.com (teardown, yangilangan 2026-11-23).
-2. **"AI-ustoz rejadan chiqadi"** — 25 video, mediana 238 678 ko'rish; eng yuqori 4,5 mln (Pingo AI). Eng ko'p ishlatilgan format. Nega: mahsulot o'zi hazil manbai.
-   Kanal: ikkalasi. Moslash: Vivi xato javobga kutilmagan javob beradi; ekranda haqiqiy ilova interfeysi.
+1. **Meta Ad Library: 706 til-o'rganish video reklami, 81 reklameber** (sprites.com, 2026-11-23). Video ≈70%; median 49 kun ishlaydi (statik 33). Dastlabki 2 s ovozsiz ishlashi kerak; taklif matn + voiceover ikkalasida.
+   Kanal: Voilà!, Go Topic. Moslash: 0–2 s — Vivi/Hori ovozini to'g'irlash lahzasi, o'zbekcha matn.
+   Manba: https://sprites.com (2026-11-23).
+2. **"AI-ustoz rejadan chiqadi"** — 25 video, mediana 238 678; eng yuqori 4,5 mln (Pingo AI). Nega: mahsulot o'zi hazil manbai.
+   Kanal: ikkalasi. Moslash: Vivi xato javobga kutilmagan javob beradi; ekranda haqiqiy interfeys.
    Manba: https://ugcmaxx.com/blog/tiktok-formats-for-apps-fall-2026/ (2026-10-31).
 3. **"My tutor is roasting me"** — 15 video, mediana 299 508. Nega: talaffuz xatosi do'stona kinoyada hal bo'ladi.
    Kanal: ikkalasi. Moslash: Hori masxara qilmaydi, o'zini tutib turolmay kuladi.
-   Manba: https://ugcmaxx.com/blog/tiktok-formats-for-apps-fall-2026/ (2026-10-31).
-4. **"Why is [language] so hard?"** — 14 video, mediana 321 657 (eng yuqori 7,8 mln, 2026-02-12). Nega: shikoyat bilan ochilish — tomoshabin o'z fikrini tanidi.
-   Kanal: Voilà!. Moslash: "fransuzchada 'r' nega bunchalik qiyin" → bitta mashq.
-   Manba: https://ugcmaxx.com/blog/tiktok-formats-for-apps-fall-2026/ (2026-10-31).
-5. **"How do you say X?" — so'zma-so'z qurish** — Tooter'da 71%, SakuraSpeak'da 68% video "muammo → ilova javobi"; so'z birma-bir so'raladi, oxirida butun gap. Nega: har so'z kichik ochilish.
-   Kanal: ikkalasi. Moslash: 25 s da bitta gap, har so'z yangi kadr, SFX bilan.
-   Manba: https://ugcmaxx.com/library/brand/tooter (2026-09-05…11-01), https://ugcmaxx.com/library/brand/sakuraspeak (2026-03-09…10-29).
-6. **"Private tutor without the price tag" pozitsiyasi** — Babbel (sprites.com teardown): tanish xizmatni qiymat me'yori qiladi, keyin bitta taklif. Duolingo: va'da motivatsiya, kurikulum emas; odat tashlab qo'yish asosiy e'tiroz. Praktika: AI-ustoz, "sizning jadvalingizda".
-   Kanal: ikkalasi. Moslash: "shaxsiy ustoz narxisiz" + do'stona ustoz personaji, ilova ekranida javob.
-   Manba: https://sprites.com (2026-11-23).
-7. **Anti-app / "gapirishga o'tish" xabari** — BaseLang: "tayyor bo'lguncha kutish"ga hujum, sportzal analogiyasi; Cambly: "bir yil ilova bilan o'tdingiz — gapirayapsizmi?".
-   Kanal: ikkalasi, o'z ilovamizga qarshi emas: ilova ichida "gapirishga majbur qiluvchi" rejimni ko'rsatamiz.
-   Manba: https://sprites.com (2026-11-23).
-8. **Lingoda "saying it right?" shubhasi** — nutq oldidan o'ziga ishonch shubhasini normal bosqich sifatida ko'rsatadi.
-   Kanal: ikkalasi. Moslash: "noto'g'ri aytishdan qo'rqsangiz — bu odatiy bosqich" → ilovada xavfsiz mashq.
-   Manba: https://sprites.com (2026-11-23).
+   Manba: ugcmaxx (2026-10-31), yuqoridagi URL.
+4. **"Why is [language] so hard?"** — 14 video, mediana 321 657 (eng yuqori 7,8 mln). Nega: shikoyat bilan ochilish, tomoshabin o'zini taniydi.
+   Kanal: Voilà!. Moslash: "fransuzchada 'r' nega qiyin" → bitta mashq. Manba: ugcmaxx (2026-10-31).
+5. **"How do you say X?" so'zma-so'z qurish** — Tooter'da 71%, SakuraSpeak'da 68% video shu tuzilmada; oxirida butun gap. Nega: har so'z kichik ochilish.
+   Kanal: ikkalasi. Moslash: 25 s, bitta gap, har so'z yangi kadr + SFX.
+   Manba: https://ugcmaxx.com/library/brand/tooter , https://ugcmaxx.com/library/brand/sakuraspeak (2026-03…11).
+6. **"Shaxsiy ustoz narxisiz" pozitsiyasi** (Babbel teardown): tanish xizmat qiymat me'yori, keyin bitta taklif. Duolingo: va'da motivatsiya.
+   Kanal: ikkalasi. Moslash: do'stona ustoz personaji + ilova ekranida javob. Manba: sprites.com (2026-11-23).
+7. **Anti-app / "gapirishga o'tish"** — BaseLang, Cambly: "bir yil ilova — gapirayapsizmi?". Kanal: ikkalasi; Moslash: ilovadagi "gapirishga majbur qiluvchi" rejimni ko'rsatish. Manba: sprites.com (2026-11-23).
+8. **Lingoda "saying it right?" shubhasi** — nutq oldidagi qo'rquv normal bosqich. Moslash: "noto'g'ri aytishdan qo'rqsangiz — odatiy" → xavfsiz mashq. Manba: sprites.com (2026-11-23).
+9. **Yangi (2026-12-01): "sayohatga N kun qoldi" hook** — agentlik qo'llanmasi: "30 kunda Ispaniyaga ketyapman…" + kundalik mashq, 1 hafta progress. Nega: aniq muddat = shoshilinch sabab. Vendor, past ishonch.
+   Kanal: Voilà! (Parij), Go Topic (Seul). Moslash: "Seulga 30 kun — bugun 5 ta jumla".
+   Manba: https://fluxnote.io/guides/hook-formulas-video-ad-template-for-language-schools (sana yo'q).
+10. **Yangi: qisqa reaksiya-demo 10–12 s** — Pingo: foydalanuvchi reaksiyasi + ilova javobi; javob boshqa ilovalardan farq qilgani qiziqtiradi.
+   Kanal: ikkalasi. Moslash: bitta savol → Vivi/Hori kutilmagan javobi, 12 s. Manba: https://playkit.substack.com/p/case-study-pingo-tiktok-strategy (sana aniqlanmadi).
+11. **Koreys: "K-drama jumlasi, pauza, takrorla"** — Hangul + romanizatsiya + tarjima ekranda doim. "50% ko'p ko'rish" raqami tasdiqsiz — ishlatilmaydi. Ganada/Cake/Yaeum "dramadan o'rgan"ni allaqachon sotmoqda → o'z farqimiz kerak (Hori personaji).
+   Kanal: Go Topic. Moslash: o'z so'z/jumlamiz, klip emas (mualliflik). Manba: https://fluxnote.io/guides/tiktok-korean-learning-strategy ; App Store listinglari (2026-12-01).
 
-## B. Reels / TikTok — hozir tirik trendlar (noyabr 2026)
-9. **"When life gives you…" carousel** — ingredientlar qator-qator, oxirgi slaydda twist reveal. Nega: sifat va hunarmandchilikni ko'rsatadi, swipe rag'bati.
-   Kanal: ikkalasi. Moslash: fransuzcha imlo qoidalari birma-bir → oxirida ilova interfeysi.
-   Manba: https://socialbee.com/blog/latest-instagram-trends/ (2026-11-26).
-10. **"These can coexist btw" / "It's cool to do both" split-screen carousel** — ikki qarama-qarshi his/qiziqish yonma-yon. Nega: brendni insonlashtiradi, ulashiladi.
-    Kanal: ikkalasi. Moslash: "koreyscha grammatika o'rganish" + "K-drama ko'rish" — bittasi boshqasini osonlashtiradi.
-    Manba: https://socialbee.com/blog/latest-instagram-trends/ (2026-11-26 va 2026-11-11).
-11. **"Born to… forced to…" collage** — orzu qilingan faoliyat vs kattalar majburiyati kontrasti. Nega: qancha dramatik bo'lsa shunchalik hazil.
-    Kanal: ikkalasi. Moslash: "born to parle français, forced to 8:00 dars" → ilova kundalik rejimga sig'adigan 5 daqiqalik dars.
-    Manba: https://socialbee.com/blog/latest-instagram-trends/ (2026-11-19).
-12. **"Some bills are non-negotiable"** — kichik lukslar majburiy "to'lov" sifatida. Nega: mahsulotni shart-deganga aylantiradi.
-    Kanal: ikkalasi. Moslash: "kunlik 10 daqiqalik dars — shart emas, majburiy 'to'lov'".
-    Manba: https://socialbee.com/blog/latest-instagram-trends/ (2026-11-11).
-13. **"Zoom in" interaktiv** — tomoshabin kichik obyektga zoom qilib yashirin xabarni topadi. Nega: o'z-o'zidan interaktiv, izohga undaydi.
-    Kanal: ikkalasi. Moslash: bitta so'z kichik yozuvda → zoom → tarjima + talaffuz audio.
-    Manba: https://socialbee.com/blog/latest-instagram-trends/ (2026-10-21).
-14. **"The tool, the fuel, the work"** — uskuna → yoqilg'i → natija, 3 kadr BTS. Nega: ijro jarayoni ko'rinadi.
-    Kanal: ikkalasi. Moslash: ilova ekrani → motivatsiya/ritual → natija (TOPIK/A1 belgisi).
-    Manba: https://socialbee.com/blog/latest-instagram-trends/ (2026-10-29).
-15. **"My moon my man" slideshow — FADING** (Virlo 2026-11-28: 2 766 video, status fading) — eskirgan; yangi video uchun ishlatilmaydi.
-    Manba: https://virlo.ai/trends/2026-11 (2026-11-28).
-16. **"In this town everybody goes out partying except me" — RISING** (Virlo: 1 299 video, birinchi marta 2026-11-13) — "hamma chiqib ketadi, men esa…" formati; hali ko'tarilmoqda, erta kirish oynasi ochiq.
-    Kanal: ikkalasi. Moslash: "hamma kechqurun serial ko'radi — men esa koreyscha 10 daqiqa" yoki teskarisi.
-    Manba: https://virlo.ai/trends/2026-11 (2026-11-28).
-17. **"Piggyback flip" — FADING** (Virlo 2026-11-28) — eskirgan; yangi video uchun ishlatilmaydi.
-    Manba: https://virlo.ai/trends/2026-11 (2026-11-28).
+## B. Reels / TikTok tirik trendlar
+12. **"When life gives you…" carousel** — qator-qator ingredient, oxirida twist. Kanal: ikkalasi. Moslash: imlo qoidalari birma-bir → ilova. Manba: https://socialbee.com/blog/latest-instagram-trends/ (2026-11-26).
+13. **"These can coexist btw" split-screen** — ikki qarama-qarshi qiziqish yonma-yon. Moslash: "koreys grammatikasi + K-drama". Manba: socialbee (2026-11-26, 11-11).
+14. **"Born to… forced to…" collage** — orzu vs majburiyat. Moslash: "born to parler, forced to 8:00 dars" → 5 daqiqalik dars. Manba: socialbee (2026-11-19).
+15. **"Some bills are non-negotiable"** — kichik lukslar "majburiy to'lov". Moslash: kunlik 10 daqiqa dars. Manba: socialbee (2026-11-11).
+16. **"Zoom in" interaktiv** — kichik obyektga zoom, yashirin xabar. Nega: izohga undaydi, arzon. Moslash: kichik yozuvdagi so'z → tarjima + audio. Manba: socialbee (2026-10-21).
+17. **"The tool, the fuel, the work"** — uskuna → yoqilg'i → natija, 3 kadr. Moslash: ilova → ritual → A1/TOPIK belgisi. Manba: socialbee (2026-10-29).
+18. **"In this town everybody goes out partying except me" — Virlo noyabr yakuni (2026-11-30): 1 487 video, 1 335 muallif, #1; birinchi marta 2026-11-13.** Hamkor "While they're out partying btw" (566 video, 2026-10-11 dan). Sahifada rising/fading belgisi yo'q; format yoshi 3 hafta — oyna yopilmoqda, tezda ishlat.
+   Kanal: ikkalasi, apex_wealths. Moslash: "hamma kechqurun serial ko'radi — men koreyscha 10 daqiqa" / "…men biznes reja yozaman".
+   Manba: https://virlo.ai/trends/2026-11 (2026-11-30).
+19. **"We could stay here or we could go up motivation" — 486 video, 480 muallif; birinchi 2026-10-28** (Virlo noyabr). Motivatsiya trendi; yosh 5 hafta.
+   Kanal: apex_wealths, @h6yotiy. Moslash: "qolishing mumkin… yoki o'sishing" — o'zbekcha matn, o'z musiqamiz/litsenziyali; trend audiosi musiqa huquqi tufayli olinmaydi, faqat tuzilma.
+   Manba: https://virlo.ai/trends/2026-11 (2026-11-30).
+20. **Eskirgan (ishlatma):** "My moon my man" (Virlo 2026-11-28 fading), "Piggyback flip" (1 052 video, 2026-09-07 dan; 11-28 fading). Manba: virlo.ai/trends/2026-11.
 
-## C. YouTube Shorts va umumiy format ma'lumotlari
-18. **Faceless/tutorial statistikasi** (Revid AI, 176 367 TikTok, 2025-10…2026-10): faceless tutorial mediana 156K vs on-camera 52K; POV 107K vs selfie 48K; <40 belgi nutq 123K mediana, 20,2% 1M+; 16–30 s eng yaxshi (~141K).
-    Kanal: ikkalasi — bizning motion-videolar faceless, bu bizga foydali; matn ustuvor, kam gapirish.
-    Manba: Revid AI blog, "Short Form Video Trends 2026" (2026-11-06) — aniq URL tasdiqlanmadi, D.23 ga qara.
-19. **Til o'rganish nishasi o'lchovi** (veedio.co): Shorts'da 24 ta yetakchi "language learning" video medianasi 37 s, 224 595 ko'rish, sarlavha 84 belgi, 58% emoji.
-    Kanal: ikkalasi. Moslash: ≈37 s davomiylik, savol/emoji sarlavha.
-    Manba: https://www.veedio.co/data/best-youtube-shorts-niches (yig'ilgan 2026-11-08…20).
-20. **YouTube Shorts "series" (fasl/epizod) funksiyasi** — 2026-09 Made on YouTube'da e'lon qilindi; microdramas H1 2026'da 6,5 mlrd ko'rish, watch time +50% YoY. ~40% ko'rish 30+ kun keyin keladi — arxiv uzluksiz ishlaydi.
-    Kanal: ikkalasi. Moslash: "Hangul: 1-kun…30-kun" — epizodlar ro'yxatga olinadi, 1-epizod uzoq ishlaydi.
-    Manba: https://blog.youtube (Made on YouTube 2026 hub, 2026-09-23/28).
-21. **Format trendi umrb: audio 7–10 kun, format 3–4 hafta** — erta kirish muhim; kechikkan trend zarar qiladi. Business formatlar: explayner 5×, listicle 4,7×, tutorial 4,4×.
-    Manba: https://virlo.ai/trends/2026-11, https://virlo.ai/tiktok-ideas/business (2026-11-16…28).
+## C. YouTube Shorts va umumiy ma'lumotlar
+21. **Faceless/tutorial** (Revid AI, 176 367 TikTok, 2025-10…2026-10): faceless tutorial mediana 156K vs on-camera 52K; <40 belgi nutq — 123K; 16–30 s eng yaxshi. Bizning motion-videolar faceless. URL tasdiqlanmadi (D.37). Manba: Revid AI blog (2026-11-06).
+22. **Til o'rganish Shorts nishasi** (veedio.co): 24 yetakchi video — mediana 37 s, 224 595 ko'rish, sarlavha 84 belgi, 58% emoji. Manba: https://www.veedio.co/data/best-youtube-shorts-niches (2026-11-08…20).
+23. **Shorts "series" funksiyasi** (Made on YouTube, 2026-09): ~40% ko'rish 30+ kundan keyin. Moslash: "Hangul 1-kun…30-kun". Manba: https://blog.youtube (2026-09-23/28).
+24. **Trend umri:** audio 7–10 kun, format 3–4 hafta; explayner 5×, listicle 4,7×, tutorial 4,4× (business). Manba: https://virlo.ai/tiktok-ideas/business (2026-11-16…28).
+25. **Hashtag ≤5** (viral.app, 3,3 mln video): 6+ hashtag ulushi 35%→1,5%; soni ko'rishga bog'liq emas. Mediana uzunlik: Reel 18 s, Short 19 s, TikTok 16 s; Shorts >1 daq — 0,81×. Memory'dagi "6–10 xeshteg" → ≤5. Manba: https://viral.app/blog/insights/short-form-video-trends (2026-10-01).
+26. **Karusel/slideshow "uzun dum":** 1 mln ga chiqish 1/290 (video 1/120). IG kichik bo'lsa Reel TikTok'ning 0,77× ini oladi → IG'ga alohida montaj, watermarksiz. Manba: viral.app (2026-10-01).
+27. **Bilarmidingiz: "Did you know…?" hook** — 1-soniyada kutilmagan bilim; 15–35 s. Oyiga ~5 Short qilgan kanallar +46% (korrelyatsiya). Moslash: 1-kadrda eng g'alati raqam; chuqurlik/hayvon mavzulari (learnings). Manba: https://vidiq.com/blog/post/viral-video-hooks-youtube-shorts/ , https://newsletter.metricool.com/p/still-trying-to-figure-out-youtube (sana yo'q).
+28. **Yangi: faceless sur'at (vendor, past ishonch)** — rasm har 2–3 s almashsa retention 82% vs 6+ s da 58%; 5 s dan uzun statik kadrda tushish; 160–180 so'z/daq; ajablantiruvchi fakt eng ko'p ulashiladi; 60 s Short kam mos. Manba: https://fluxnote.io/guides/faceless-shorts-retention-tips-2026 (2026; sana aniq emas). Moslash: Bilarmidingiz/apex_wealths — kadr ≤3 s.
+29. **Yangi: tarix = hikoya tuzilmasi, sana ro'yxati emas** — FluxNote; tarix 73% retention da'vosi marketing, ishonilmaydi. Kanal: Bilarmidingiz, apex_wealths. Moslash: "natija → sabab → burilish". Manba: https://fluxnote.io/guides/history-facts-shorts-guide (sana yo'q).
+30. **Yangi: @h6yotiy — umumiy hikmat to'yingan** — "millionlab kanal generic hustle/quote joylaydi; yutayotganlar aniq (specific)". Quote Reel: ekranda matn > statik rasm; 7–20 s; 2 s da hook. Manba: https://fluxnote.io/guides/viral-motivation-reel-ideas-2026 , https://fueler.io/blog/top-5-instagram-reel-trends , https://www.capcut.com/resource/how-to-make-motivational-reels-on-instagram (2026; sana yo'q, vendor).
+    Moslash: bitta aniq vaziyatga (masalan, "kechki 23:00 da…") bog'langan hikmat, 1 jumla + sekin matn.
+31. **Reklama kreativi:** UGC-uslub +152% install (Liftoff 2025, o'yinlar); diqqat oynasi ≈2 s. Manba: https://www.newswire.ca/news-releases/liftoff-s-2025-mobile-ad-creative-index-reveals-ugc-is-a-key-differentiator-for-top-apps-837345804.html (2025).
+32. **"Direct app demo" va "conversational skit" — RISING** (Virlo, ingliz nishasi, 2026-10-03: demo 17, skit 10, AI-roast 16). Moslash: Vivi/Hori bilan 2 replikali skit. Manba: https://virlo.ai/agents/english-learning-trends-bu7n7n (2026-10-03).
 
 ## D. Bo'shliqlar
-22. TikTok Creative Center ochilmadi; fransuz/koreys o'rganishga aynan bog'liq yangi viral klip topilmadi (2026-11-28 holatga ko'ra).
-23. Revid AI "Short Form Video Trends 2026" maqolasining to'g'ridan-to'g'ri URL tasdiqlanmadi (blog indeksida yo'q) — B.18 ma'lumot qidiruv xulosasidan; ishonch pastroq, faqat yo'nalish sifatida.
-
-## F. Yangilanish 2026-11-29 (yangi manbalar; eskilar saqlandi)
-24. **"Direct app demo" va "conversational practice skit" — RISING** (Virlo, til-o'rganish nishasi, hisobot 2026-10-03: demo 17 video, skit 10; AI-ustoz "roast" hazili 16 video, steady). Faqat ingliz tili nishasi — yo'nalish. Nega: haqiqiy ilova ishlashi ishonch beradi.
-    Kanal: Voilà!, Go Topic. Moslash: Vivi/Hori bilan 2 replikali suhbat skiti, ilova ekrani yonida. Manba: https://virlo.ai/agents/english-learning-trends-bu7n7n (2026-10-03; 7–14 kundan eski).
-25. **Hashtag: 5 tagacha, ko'p emas** — viral.app (3,3 mln video, 2025-10…2026-08): 6+ hashtag TikTok'da 35%→1,5%, Reels'da 26,6%→1,0%; hashtag soni ko'rishga bog'liq emas (0,97–1,03x). Instagram 5 hashtagga ruxsat (2025-12-18). Mediana uzunlik: Reel 18 s, Short 19 s, TikTok 16 s; Shorts 1 daqiqadan uzun — 0,81x.
-    Kanal: hammasi. Moslash: memory'dagi "6–10 xeshteg" → ≤5; video 15–30 s. Manba: https://viral.app/blog/insights/short-form-video-trends (yangilangan 2026-10-01; eslatma: sahifa metadatasi nomuvofiq).
-26. **Slideshow/karusel: o'rtacha emas, "uzun dum"** — 1 mln ga chiqish 1/290 (video 1/120), o'rtacha 1,02x. Reel o'sha TikTok'ning 1,35x ko'rishini olgan (IG akkaunti kattaroq bo'lsa; teng/kichik bo'lsa 0,77x). Bizda IG kichik — IG'ga alohida montaj, watermarksiz.
-    Manba: https://viral.app/blog/insights/short-form-video-trends (2026-10-01).
-27. **"Did you know…?" hook** — VidIQ 2026 ro'yxatida; 1-soniyada kutilmagan bilim va'dasi; 15–35 s sinash tavsiya. Metricool: oyiga ~5 Short qilgan kanallar o'rtachadan 46% ko'p ko'rish olgan (korrelyatsiya).
-    Kanal: Bilarmidingiz. Moslash: «Bilarmidingiz…» + 1-kadrda eng g'alati raqam. Manba: https://vidiq.com/blog/post/viral-video-hooks-youtube-shorts/ , https://newsletter.metricool.com/p/still-trying-to-figure-out-youtube (sanasi aniqlanmadi).
-28. **"Story hook + reveal" faceless** — sirni ochib, oxirida to'lov; ssenariy-tarix nishasiga 40–60 s; ekranni har 2–4 s almashtirish (vendor da'vosi, o'lchov emas; 60 s faceless'da retention qiyin).
-    Kanal: apex_wealths, Bilarmidingiz. Moslash: 25–40 s, 1-gapda natija ("Jobs bu xatodan keyin…"), keyin sabab. Manba: https://shortsfast.com/blog/faceless-shorts-hooks-retention-2026/ , https://fluxnote.io/guides/faceless-shorts-retention-tips-2026 (2026; aniq sana yo'q; ishonch past).
-29. **Reklama kreativi: UGC-uslub +152% install konversiyasi (Liftoff, 2025 indeksi); soxta/AI-yuz UGC o'rnini real-native kreator oladi (Singular); diqqat oynasi ≈2 s.** Mobil o'yinlar ma'lumoti — til ilovalariga yo'nalish xolos.
-    Manba: https://www.newswire.ca/news-releases/liftoff-s-2025-mobile-ad-creative-index-reveals-ugc-is-a-key-differentiator-for-top-apps-837345804.html (2025), https://www.singular.net/blog/mobile-game-ad-creative/ (sana yo'q).
-30. **Bo'shliq:** apex_wealths (motivatsiya/biznes) va @h6yotiy uchun 7–14 kunlik ishonchli viral format ma'lumoti topilmadi; Creative Center ochilmadi; Instagram/TikTok sahifalari tekshirilmadi. Yangi (≥2026-11-15) sanali til-nishasi hisobot topilmadi.
+33. TikTok Creative Center, Instagram/TikTok sahifalari ochilmadi; virlo.ai/trends/2026-12 hali yo'q (404).
+34. Fransuz/koreys o'rganishga aynan yangi viral klip va 2026 hook benchmarklari topilmadi.
+35. apex_wealths (biznes/tarix) uchun noyabr sanali mustaqil ma'lumot topilmadi — faqat vendor.
+36. Instagram/TikTok'da raqamli ko'rishlar tekshirilmadi; vendor foizlari tasdiqsiz.
+37. Revid AI maqolasining to'g'ridan-to'g'ri URL tasdiqlanmadi (B.21) — faqat yo'nalish.
 
 ## E. Birinchi sinovlar (boshliqqa)
-- 1: "AI-ustoz rejadan chiqadi" (A.2) — eng ko'p ishlatilgan; Voilà! va Go Topic uchun alohida syujet.
-- 2: "How do you say X" so'zma-so'z qurish (A.5) — 25 s, bitta gap, bitta ilova ekrani.
-- 3: "Zoom in" interaktiv (B.13) — eng arzon ishlab chiqarish, dekabr sikli uchun.
+- 1: "Everybody goes out except me" (B.18) — oyna yopilmoqda, bu hafta; Go Topic + apex_wealths variantlari.
+- 2: "AI-ustoz rejadan chiqadi" (A.2) — Voilà! va Go Topic uchun alohida syujet; avval ikkalasi joylanishini tuzatish.
+- 3: Bilarmidingiz — chuqurlik/hayvon mavzusi + "Did you know" + kadr ≤3 s (C.27/28).
+- 4: "Zoom in" (B.16) — eng arzon.
 - Natijadan keyin `brain/learnings.md` da taqqoslash.

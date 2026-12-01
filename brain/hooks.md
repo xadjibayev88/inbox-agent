@@ -1,7 +1,7 @@
-# Hook banki (hook-ovchi yozadi) — yangilangan: 2026-11-29
+# Hook banki (hook-ovchi yozadi) — yangilangan: 2026-12-01
 
 Format: EN shablon -> UZ variant (lotin, <=7 so'z) -> nega ishlaydi -> manba.
-Ustuvorlik: `brain/learnings.md` dagi haqiqiy natijalar. Hozircha yagona signal: apex_wealths «Sotuvda eng katta xato: gapirish emas, tinglash» 1697 ko'rish (qolganlari 3-11); ilovalar bo'yicha natija yo'q. Bitta g'alaba — sinov g'oyasi (apex #7).
+Ustuvorlik: `brain/learnings.md` dagi haqiqiy natijalar. Signal (learnings 2026-12-01): apex_wealths «gapirish emas, tinglash» 1697 ko'rish, lekin keyingi 8 video 0-12 ko'rish — takrorlanmadi, g'alaba emas, sinov g'oyasi (apex #7). Bilarmidingiz: chuqurlik/hayvon (20, 16, 16) > kosmos (1-12), 8 video, past ishonch. Ilovalar: natija yo'q (gotopic/voila joylanmagan).
 Taqiq: yolg'on clickbait, qo'rqitish, savdo maslahati, "obuna bo'ling" bilan ochish. Raqamlar faqat brand.md dan.
 Eslatma: quyidagi foizlar mualliflar/vendorlarning o'z hisobi, tasdiqlangan benchmark emas. "Birinchi 1-3 s muhim" — hamma manbada bir xil.
 
@@ -15,6 +15,7 @@ Eslatma: quyidagi foizlar mualliflar/vendorlarning o'z hisobi, tasdiqlangan benc
 - 3 s ushlab turish 60% dan past bo'lsa — hook almashtiriladi; hook 2-2,5 s, ekrandagi matn kamida 2 s turadi; mobil ko'rishning 60% dan ortig'i ovozsiz. [Opus, yangil. 2026-10-29](https://www.opus.pro/blog/youtube-shorts-hook-formulas)
 - Opus: 34 635 TikTok klip (2026-01…03): "mahsulot/natija ko'rsatish" hook o'rtacha 6 037 ko'rish — eng yuqori, eng pastdan ~2x (vendor namunasi, reklama klipsiz). [Opus, 2026-04-17](https://www.opus.pro/blog/tiktok-hooks-that-go-viral-2026)
 - Bir xil video TikTok va Reels'da deyarli bir xil ishlaydi (hook farqi kichik); farq vaqtda: Reels'ni ~1 kundan, TikTok'ni ~1 haftadan keyin baholang; TikTok breakout Reels'da 23% takrorlanadi. ~150 ming juft, vendor. [viral.app, 2026-10](https://viral.app/en/blog/insights/tiktok-hooks-vs-instagram-hooks)
+- "Viewed vs swiped away" ~70%+ sog'lom, 60% dan past — tarqalish tez tushadi (Galloway'ga nisbat, ikkinchi qo'l; tadqiq topilmadi). Studio'da o'z raqamingizni ko'ring. [Opus](https://www.opus.pro/blog/youtube-shorts-hook-formulas)
 - Re-hook: har band tugashidan oldin kichik ochilish ("uchinchisi esa..."); retention grafigidagi pasayish joyiga qo'yiladi. [Kompozy](https://kompozy.io/how-to/youtube-shorts-optimization-tips)
 
 ## Ilova reklamasi — Voilà! (fransuz)
@@ -64,7 +65,7 @@ Eslatma: quyidagi foizlar mualliflar/vendorlarning o'z hisobi, tasdiqlangan benc
 4. Real person: "Face/person in frame" -> odam yuzi bilan birinchi kadr — odam ko'rinsa ushlab turish yuqori (bitta nashr da'vosi). [Metricool](https://newsletter.metricool.com/p/8-ideas-for-your-short-videos-and-a-100-meter-world-record)
 5. Contrarian claim: "I did more after I stopped X" -> "Kamroq qildim — ko'proq ulgurdim" — qarshi da'vo, isboti shaxsiy tajriba (pul va'dasi yo'q). [Opus 2026](https://www.opus.pro/blog/youtube-shorts-hook-formulas)
 6. Viewer callout: "If you're starting a business, watch" -> "Biznes boshlayotganlar uchun bitta odat" — aniq auditoriya, noto'g'ri tomoshabin ketishi normal. [Kompozy](https://kompozy.io/how-to/youtube-shorts-optimization-tips)
-7. Mistake + contrarian (BIZNING NATIJA): "The biggest mistake isn't X, it's Y" -> "Katta xato: gapirish emas, tinglash" — 1697 ko'rish (learnings, 2026-11-24); takrorlab tekshirish kerak. [learnings.md](brain/learnings.md)
+7. Mistake + contrarian (BIZNING NATIJA, takrorlanmagan): "The biggest mistake isn't X, it's Y" -> "Katta xato: gapirish emas, tinglash" — 1697 ko'rish (2026-11-24), keyingi 8 video 0-12; yangi mavzuda qayta sinang. [learnings.md](brain/learnings.md)
 
 ## Iqtiboslar (@h6yotiy)
 1. Question: "Ever feel like X?" -> "Hech charchaganmisiz, lekin aytolmadingiz?" — tomoshabin o'zini taniydi. [Jelly Marketing](https://jellymarketing.ca/blog/stop-the-scroll-in-3-seconds-secrets-to-high-performing-short-form-video-hooks/)
@@ -76,4 +77,4 @@ Eslatma: quyidagi foizlar mualliflar/vendorlarning o'z hisobi, tasdiqlangan benc
 
 ## Tekshirilmagan (ishlatishdan oldin sinab ko'ring)
 - "3 s ushlab turish 68%" (dev.to, bitta muallif); "problem-agitation hook CTR +15%" (bitta Meta-audit da'vosi); "62% -> 84%" (Telegram anekdot). Foydalanilmaydi, faqat sinov g'oyasi.
-- Opus: "500 dan 50 000 ko'rishga" (manbasiz kreator misoli); Kompozy: "loop 2x watch time" (vendor). Sinov g'oyasi, va'da emas.
+- Opus: "500 dan 50 000 ko'rishga"; Kompozy: "loop 2x watch time"; dev.to "curiosity +42%"; ShortsFast "har 4 s pattern interrupt: 58% vs 41%" (manbasiz). Sinov g'oyasi, va'da emas.
