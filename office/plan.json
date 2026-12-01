@@ -1,16 +1,47 @@
-{"date": "2026-12-01",
- "note": "Hali bitta ilova videosi ham o'lchanmagan (learnings), shuning uchun yangi funksiyalarni sinaymiz: Go Topic — TOPIK grammatika mashqi (hali ko'rsatilmagan), Voilà — tinglab yozish + «zoom in» interaktiv (hali ishlatilmagan); kuniga 2 ta, 20:00 slotlar (12:30 slotlar band).",
+{
+ "date": "2026-12-01",
+ "note": "Ertangi slotlar uchun: Go Topic — Hori bilan «Seulga 30 kun» sayohat jumlalari (yangi ilmoq, grammatika emas); Voilà — tinglab yozish + zoom-in (oldingi rejadan, hali yasalmagan). Natija o'lchanmagan, shuning uchun yangi funksiya/ilmoqlarni sinaymiz.",
  "jobs": [
-  {"id": "20261201-gotopic-5", "app": "gotopic",
-   "idea": "Ilmoq: «은/는 yoki 이/가? Hali adashtirasizmi?» — ekranda ikki variant, kursor birini bosadi, javob kartasi yashil galochka bilan ochiladi va qisqa o'zbekcha izoh chiqadi; keyin 3 ta savol zarbma-zarb o'tadi, faol nuqta bo'lim ro'yxatida sakraydi, +XP oltin rangda sanaladi, Hori yo'lbars bosh irg'aydi, logoga morf",
-   "feature": "TOPIK mashqlari: 96 grammatika savoli, izohlari bilan",
-   "source": "reference: ref-8 (faol nuqtali ro'yxat) + brain/hooks.md: Go Topic #4 problem-first + brain/prompts.md: U14 (kesishsiz morf zanjiri: tugma→savol→galochka→logo) va U13 (kursor vaqtlari)",
-   "techniques": ["Kursor bilan UI", "Faol nuqtali ro'yxat", "Niqobli va kinetik matn", "Shisha pill va nur", "Logo morfi"],
-   "duration": 20, "publish_at": "2026-12-01 20:00", "platforms": ["instagram", "youtube", "telegram"]},
-  {"id": "20261201-voila-5", "app": "voila",
+  {
+   "id": "20261201-gotopic-6",
+   "app": "gotopic",
+   "idea": "Ilmoq: «Seulga 30 kun qoldi — bugun 5 ta jumla»: ekranda kun hisoblagichi 30→29, kursor Hori chatiga «Kafeda buyurtma berish» deb yozadi, Hori koreyscha jumlani beradi (Hangul + o'qilishi + o'zbekcha tarjima), 3D egilgan kartalarda 5 ta jumla birin-ketin suzib o'tadi, bo'lim paneli (Salom / Kafe / Yo'l / Narx / Rahmat) faol bo'ladi, oxirida Hori logoga morf",
+   "feature": "Hori AI ustoz bilan suhbat (sayohat jumlalari) + 30 000 so'zlik lug'at",
+   "source": "brain/trends.md: A.9 «sayohatga N kun qoldi» + brain/hooks.md: Go Topic #7 (seriya) va #4 + brain/prompts.md: U13 (kursor vaqtlari), U18 (Hangul xavfsiz zona, so'z ≥0.5 s)",
+   "techniques": [
+    "Kursor bilan UI",
+    "3D perspektivadagi suzuvchi ekranlar",
+    "Bo'lim paneli",
+    "Niqobli va kinetik matn",
+    "Logo morfi"
+   ],
+   "duration": 20,
+   "publish_at": "2026-12-02 12:30",
+   "platforms": [
+    "instagram",
+    "youtube",
+    "telegram"
+   ]
+  },
+  {
+   "id": "20261201-voila-5",
+   "app": "voila",
    "idea": "Ilmoq: «Shu kichik so'zni kattalashtiring» — ekranda mayda yozuv, kamera zoom qiladi va fransuzcha so'z ochiladi; kursor ovoz tugmasini bosadi, Vivi talaffuz qiladi (to'lqin chiziqlari), harflar birin-ketin tinglab yozish qatoriga tushadi, to'g'ri javobda success zarbi va XP; oxirida Vivi logoga morf",
    "feature": "Tinglab yozish mashqi (Vivi ovozi bilan diktant)",
    "source": "brain/trends.md: B.13 «Zoom in» interaktiv + brain/hooks.md: Voilà #11 + reference: ref-6 (nuqta/to'lqin shaklga aylanadi) + brain/prompts.md: U13",
-   "techniques": ["Kursor bilan UI", "Niqobli va kinetik matn", "Shisha pill va nur", "Logo morfi"],
-   "duration": 18, "publish_at": "2026-12-02 20:00", "platforms": ["instagram", "youtube", "telegram"]}
- ]}
+   "techniques": [
+    "Kursor bilan UI",
+    "Niqobli va kinetik matn",
+    "Shisha pill va nur",
+    "Logo morfi"
+   ],
+   "duration": 18,
+   "publish_at": "2026-12-02 20:00",
+   "platforms": [
+    "instagram",
+    "youtube",
+    "telegram"
+   ]
+  }
+ ]
+}
