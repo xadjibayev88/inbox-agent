@@ -63,6 +63,24 @@ def _download(item: dict) -> bytes:
     return r.content
 
 
+# Instagram 2025-12-18 dan beri postdagi faqat 5 ta hashtagni hisobga oladi; ortiqchasi foydasiz va eski uslub ko'rinadi.
+IG_HASHTAG_CAP = 5
+
+
+def cap_hashtags(text: str, cap: int = IG_HASHTAG_CAP) -> str:
+    """Birinchi `cap` ta hashtagni qoldiradi, qolganlarini olib tashlaydi (matnning o'zi o'zgarmaydi)."""
+    import re
+    seen = 0
+
+    def keep(m: "re.Match[str]") -> str:
+        nonlocal seen
+        seen += 1
+        return m.group(0) if seen <= cap else ""
+    out = re.sub(r"(?<![\w&])#[\w\u0400-\u04FF']+", keep, text)
+    out = re.sub(r"[ \t]{2,}", " ", out)
+    return re.sub(r"[ \t]+\n", "\n", out).rstrip()
+
+
 # ---------------- platformalar ----------------
 def _instagram(item: dict) -> str:
     token = _env(f"IG_TOKEN_{item['app'].upper()}")
@@ -70,7 +88,7 @@ def _instagram(item: dict) -> str:
         raise LookupError(f"IG_TOKEN_{item['app'].upper()} yo'q")
     r = requests.post(f"{IG}/me/media", timeout=60, data={
         "access_token": token, "media_type": "REELS", "video_url": _live_url(item),
-        "caption": item.get("caption", "")[:2200], "share_to_feed": "true",
+        "caption": cap_hashtags(item.get("caption", ""))[:2200], "share_to_feed": "true",
         **({"cover_url": item["cover"]} if item.get("cover") else {})})   # hook yozilgan muqova (grid'da ko'rinadi)
     if not r.ok:
         raise RuntimeError(f"Instagram {r.status_code}: {r.text[:300]}")
