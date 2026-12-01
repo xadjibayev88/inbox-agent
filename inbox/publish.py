@@ -140,8 +140,9 @@ def publish_due(state: dict) -> list[str]:
     notes: list[str] = []
     vids = state.setdefault("videos", {})
     now = store.now()
-    for item in ready_items():
-        if store.parse(item["publish_at"]) > now:
+    busy: set[str] = set()   # bir ishga tushishda har ilovaga ko'pi bilan bitta video — navbatma-navbat chiqadi
+    for item in sorted(ready_items(), key=lambda i: (i["publish_at"], i["id"])):
+        if store.parse(item["publish_at"]) > now or item["app"] in busy:
             continue
         st = vids.setdefault(item["id"], {})
         if st.get("cancelled"):
@@ -153,6 +154,7 @@ def publish_due(state: dict) -> list[str]:
             try:
                 mid = PLATFORMS[plat](item)
                 st[plat] = {"done": True, "id": mid, "at": store.iso()}
+                busy.add(item["app"])
                 notes.append(f"📤 {item['app']} · {item['id']} → {plat}: joylandi")
             except LookupError as e:  # kalit yo'q — xato emas, kutamiz
                 if not cur.get("missing_reported"):

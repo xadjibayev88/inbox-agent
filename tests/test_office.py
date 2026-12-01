@@ -42,6 +42,20 @@ class PublishTest(unittest.TestCase):
         self.assertNotIn("b", state["videos"])
         self.assertEqual(sum("TG_CHANNEL_VOILA" in n for n in n1 + n2), 1)
 
+    def test_one_video_per_app_per_run_oldest_first(self):
+        import json as _j
+        for vid, at in (("z-intro", "2026-11-01T00:00:00Z"), ("y-next", "2026-11-02T00:00:00Z")):
+            (publish.READY / f"{vid}.json").write_text(_j.dumps({"id": vid, "app": "gotopic", "url": "u", "publish_at": at, "platforms": ["instagram"]}), encoding="utf-8")
+        state = {}
+        ig = mock.Mock(return_value="m")
+        with mock.patch.dict(publish.PLATFORMS, {"instagram": ig}):
+            publish.publish_due(state)
+            first = [c.args[0]["id"] for c in ig.call_args_list if c.args[0]["app"] == "gotopic"]
+            publish.publish_due(state)
+            both = [c.args[0]["id"] for c in ig.call_args_list if c.args[0]["app"] == "gotopic"]
+        self.assertEqual(first, ["z-intro"])
+        self.assertEqual(both, ["z-intro", "y-next"])
+
     def test_errors_retry_then_stop_and_cancel(self):
         state = {}
         ig = mock.Mock(side_effect=RuntimeError("Instagram 500"))
