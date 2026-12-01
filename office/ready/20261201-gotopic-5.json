@@ -1,0 +1,16 @@
+{
+ "id": "20261201-gotopic-5",
+ "app": "gotopic",
+ "idea": "Ilmoq: «은/는 yoki 이/가? Hali adashtirasizmi?» — ekranda ikki variant, kursor birini bosadi, javob kartasi yashil galochka bilan ochiladi va qisqa o'zbekcha izoh chiqadi; keyin 3 ta savol zarbma-zarb o'tadi, faol nuqta bo'lim ro'yxatida sakraydi, +XP oltin rangda sanaladi, Hori yo'lbars bosh irg'aydi, logoga morf",
+ "url": "https://cdn.jsdelivr.net/gh/xadjibayev88/inbox-agent@a065f34b9f33a8f8a20c198c6a85c4e3c9bdb150/20261201-gotopic-5.mp4",
+ "url_alt": "https://raw.githubusercontent.com/xadjibayev88/inbox-agent/media/20261201-gotopic-5.mp4",
+ "caption": "은/는 yoki 이/가? Hali adashtirasizmi?\n✅ 96 ta TOPIK uslubidagi grammatika savoli\n✅ Har javobga qisqa o'zbekcha izoh\n✅ Darslar bepul\nHavola profilda 👆\n#koreystili #topik #gotopic #tilorganish #uzbekistan",
+ "title": "은/는 yoki 이/가? Adashtirmang #shorts",
+ "publish_at": "2026-12-01T15:00:00Z",
+ "platforms": [
+  "instagram",
+  "youtube",
+  "telegram"
+ ],
+ "source": "reference: ref-8 (faol nuqtali ro'yxat) + brain/hooks.md: Go Topic #4 problem-first + brain/prompts.md: U14 (kesishsiz morf zanjiri: tugma→savol→galochka→logo) va U13 (kursor vaqtlari)"
+}
