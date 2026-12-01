@@ -55,6 +55,7 @@ class Instagram:
             st["since"] = iso(now() - timedelta(hours=int(self.acc["backfill_hours"])))
         since, first_run = window_start(st)
         msgs: list[dict] = []
+        seen = {"izoh": 0, "eski": 0, "o'zimiz": 0, "javob_bor": 0}
         media = self._req("GET", "me/media", params={"fields": "id,caption,timestamp",
                                                      "limit": self.media_to_scan}).get("data", [])
         for md in media:
@@ -62,13 +63,17 @@ class Instagram:
                                  params={"fields": "id,text,username,timestamp,from,replies{username}",
                                          "limit": 50}).get("data", [])
             for c in comments:
+                seen["izoh"] += 1
                 ts = ts_parse(c["timestamp"])
                 if first_run or ts <= since:
+                    seen["eski"] += 1
                     continue
                 if c.get("username") == self.me.get("username"):
+                    seen["o'zimiz"] += 1
                     continue
                 replies = (c.get("replies") or {}).get("data", [])
                 if any(x.get("username") == self.me.get("username") for x in replies):
+                    seen["javob_bor"] += 1
                     continue  # status-agent/faollik.py yoki o'zimiz allaqachon javob berganmiz
                 msgs.append({**self._base(), "key": f"ig:c:{c['id']}", "source": "instagram",
                              "author": c.get("username", "?"), "author_id": (c.get("from") or {}).get("id", ""),
@@ -76,6 +81,8 @@ class Instagram:
                              "context": (md.get("caption") or "")[:300],
                              "private": False, "addressed": True,
                              "ref": {"kind": "comment", "id": c["id"]}})
+        log.info("%s: %d post, %s, oyna: %s%s", self.acc["name"], len(media), seen, since.isoformat()[:16],
+                 " (birinchi ishga tushish)" if first_run else "")
         if self.dm_ok:
             try:
                 msgs += self._collect_dm(since, first_run)
