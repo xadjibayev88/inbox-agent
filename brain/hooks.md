@@ -78,3 +78,12 @@ Eslatma: quyidagi foizlar mualliflar/vendorlarning o'z hisobi, tasdiqlangan benc
 ## Tekshirilmagan (ishlatishdan oldin sinab ko'ring)
 - "3 s ushlab turish 68%" (dev.to, bitta muallif); "problem-agitation hook CTR +15%" (bitta Meta-audit da'vosi); "62% -> 84%" (Telegram anekdot). Foydalanilmaydi, faqat sinov g'oyasi.
 - Opus: "500 dan 50 000 ko'rishga"; Kompozy: "loop 2x watch time"; dev.to "curiosity +42%"; ShortsFast "har 4 s pattern interrupt: 58% vs 41%" (manbasiz). Sinov g'oyasi, va'da emas.
+
+## Egasining 20 iborasi (Kasbly karuseli, egasi 2026-12-01 yubordi — har videoda ishlatiladi)
+Tuzilma: boshlanish (0–3 s) + o'rtada bitta ushlab turuvchi ibora + oxirida yakunlovchi CTA. Muqova (cover) va 0-kadrda katta hook matni bo'lishi shart — egasi grid'dagi muqovalarda hook yo'qligini aytdi.
+- Boshlanish: «Buni endi bildim…» · «Hozir sizni hayratda qoldiraman…» · «Agar buni qilsangiz — to'xtating…» · «Ishoning, buni ko'pchilik bilmaydi…» · «Mana, nega bu ishlamaydi…»
+- Ushlab turish: «Lekin bu yerda bir muammo bor…» · «Bu variant aniq ishlaydi…» · «Xulosa qilishga shoshilmang…» · «Aynan shu joyda hammasi o'zgaradi…» · «Siz ham shuni his qilasizmi?..»
+- Qiziqish: «Buni sinab ko'ring va natijani ko'ring…» · «Nega bu usul hammaga yoqmoqda?..» · «Buning siri nimada?..» · «Buni qilish uchun atigi 5 daqiqa kifoya…» · «Oxirigacha ko'ring, muhim qism oxirida…»
+- His-tuyg'u: «Buni eshitganda hayron qoldim…» · «Men ham avval shunday o'ylardim…» · «Bu meni juda ilhomlantirdi…» · «Ochig'ini aytsam, bu oson emas…» · «Siz ham shunday holatni boshdan kechirgansiz, to'g'rimi?..»
+- Yakun: «To'liq natijani ko'rish uchun oxirigacha tomosha qiling…» · «Endi bu usulni siz ham sinab ko'ring…» · «Foydali bo'lsa, saqlab qo'ying…» · «Sizning fikringiz qiziq, izohlarda yozing…» · «Bunday videolarni ko'proq ko'rish uchun obuna bo'ling…»
+Natijalar (2026-12-01, egasining skrinshoti): Go Topic reels 51–197 ko'rish (eng yaxshisi «안|» yozish ilmog'i 197, «Hori xatomni topdi» 144); Voila 49–191 (eng yaxshisi Vivi AI suhbat 191, «Seriyang o'chmoqda» 140).
