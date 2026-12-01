@@ -1,14 +1,15 @@
-# Texnik hisobot — 2026-11-29
+# Texnik hisobot (2026-12-01)
 
-## 1. Mirai sinovi — 2/3 xato
-- Holat: hal. Xato run 46194164389 `push` hodisasidan ishga tushgan ("Unsupported event type: push"). Hozirgi `mirai-test.yml` faqat `workflow_dispatch`, qo'lda ishga tushirilgan run muvaffaqiyatli.
-- Qilindi: hech narsa (kod xatosi yo'q). Xatolar health oynasidan chiqib ketgach yo'qoladi.
+Kod o'zgartirilmadi: tuzatuvchi `office.yml` ni tahrirlamoqchi bo'ldi, ruxsat tizimi rad etdi. Tuzatish quyida taklif sifatida turibdi.
 
-## 2. Ofis (4 xato) va Tuzatuvchi (2 xato)
-- Sabab: `plan` bosqichida Claude `--max-turns` (18/30) limitiga yetgan ("error_max_turns"); biri `channels` da is_error. Tuzatuvchi ham shu runlarni ta'mirlashda yiqilgan.
-- Holat: workflow'da limitlar allaqachon 25/50 ga ko'tarilgan; hozirgi run 46216973754 da `plan` muvaffaqiyatli (2m39s), make/channels davom etmoqda.
-- Qoldi: shu run tugagach natijani tekshirish. Yana error_max_turns chiqsa, limitni oshirish.
+## Muammolar
+1. **Kanal statistikasi (shorts-agent)**: kod xatosi yo'q. GitHub `schedule` kechikdi va 11-30 kunini tashlab yubordi. Yechim: qo'lda bir marta ishga tushirish. Kechikish takrorlansa, cron'ni band soatdan uzoqroqqa (`:07`, `:23`) siljitish.
+2. **Kunlik xulosa (inbox-agent)**: "hech qachon ishlamagan" noto'g'ri signal. 3 ta run muvaffaqiyatli o'tgan (11-28, 11-29). `schedule` kechikmoqda, 11-30 da ishlamadi. Yechim: qo'lda ishga tushirish, monitor kutish oynasini kengaytirish.
+3. **Tuzatuvchi ❌**: haqiqiy xato emas. Oxirgi 6 run "skipped" (`conclusion == 'failure'` sharti bajarilmagan). Monitor skipped'ni xato deb sanamasligi kerak.
+4. **Joylangan postni o'chirish ❌**: Telegram post allaqachon o'chirilgan. Instagram `Unsupported delete request` qaytardi (API ruxsat bermaydi). Kod to'g'ri. Instagram postni ilovadan qo'lda o'chirish kerak.
+5. **Ofis (video bo'limi), 2 xato**:
+   - **A (asosiy)**: `non-human actor: github-actions. Add bot to allowed_bots`. `.github/workflows/office.yml` dagi 6 ta `claude-code-action@v1` qadamida `allowed_bots` yo'q. Taklif: har qadamda `github_token:` dan keyin `allowed_bots: "github-actions,github-actions[bot]"` qo'shish (`repair.yml`, `research.yml`, `studio.yml`, `task.yml` da bor). **Bajarilmadi, ruxsat kerak.**
+   - **B**: 11-30 10:35 da Claude 581 ms da yiqildi (xarajat 0). Ehtimol `CLAUDE_CODE_OAUTH_TOKEN` yaroqsiz yoki obuna limiti tugagan. Tasdiqlanmagan. Yechim: `claude setup-token` bilan tokenni yangilash va limitni tekshirish.
 
-## 3. Xm-Forex Kunlik Reels va Telegram kunlik post
-- Sabab: 2026-11-10 dan 401 (bot tokeni eskirgan); `telegram-post.yml` jadvali ataylab o'chirilgan, kunlik darslar Apex_Agent_Gemini "Forex maktabi" dan chiqadi. Daily Reels ham o'sha kundan xato bergan.
-- Egasi: bu ikki avtomat kerak bo'lmasa, health.py ro'yxatidan chiqarish; kerak bo'lsa Xm-Forex da TELEGRAM_BOT_TOKEN yangilash.
+## Xulosa
+Haqiqiy tuzatish kerak: `office.yml` da `allowed_bots` (A) va OAuth token (B). Qolganlari GitHub cron kechikishi yoki monitorning noto'g'ri signali.
