@@ -70,7 +70,8 @@ def _instagram(item: dict) -> str:
         raise LookupError(f"IG_TOKEN_{item['app'].upper()} yo'q")
     r = requests.post(f"{IG}/me/media", timeout=60, data={
         "access_token": token, "media_type": "REELS", "video_url": _live_url(item),
-        "caption": item.get("caption", "")[:2200], "share_to_feed": "true"})
+        "caption": item.get("caption", "")[:2200], "share_to_feed": "true",
+        **({"cover_url": item["cover"]} if item.get("cover") else {})})   # hook yozilgan muqova (grid'da ko'rinadi)
     if not r.ok:
         raise RuntimeError(f"Instagram {r.status_code}: {r.text[:300]}")
     cid = r.json()["id"]
