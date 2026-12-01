@@ -1,0 +1,3 @@
+- 20261201: trek boshi kicksiz ambient bo'lishi mumkin — kadr-rejissyoridan oldin drop vaqtini o'lchab, cues.json ga `music_ss` yoz (mix.py endi qo'llaydi).
+- 20261201: «arvoh kvadrat» sababi blur emas, fondagi deko Hangul harfi (ㅁ) bo'lishi mumkin — avval deko elementlarni tekshir.
+- 20261201: ro'yxat sahnasida bandlarni boshidan katta (balandlik ≥130, shrift ≥60) va vertikal markazda qo'y — aks holda 3 tekshiruvda ham «bo'sh fon» chiqadi.

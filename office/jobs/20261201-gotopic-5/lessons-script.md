@@ -1,0 +1,2 @@
+- 20261201: job g'oyasidagi «ikki variant» (은/는 vs 이/가) topik.ts da bitta savol emas — hookda pill sifatida, savollarda real juftlar (는/은, 가/이) bilan ko'rsat.
+- 20261201: «+XP» miqdori brand.md/README da yo'q — ekranga raqam yozma, faqat «+XP» belgisi.

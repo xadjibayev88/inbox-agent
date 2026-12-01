@@ -14,7 +14,7 @@ def main() -> int:
     dur = float(c["duration"])
     args, filters, labels = ["ffmpeg", "-y", "-hide_banner", "-v", "error"], [], []
     if c.get("music"):
-        args += ["-stream_loop", "-1", "-i", str(sfx_dir / c["music"])]
+        args += ["-ss", str(c.get("music_ss", 0)), "-stream_loop", "-1", "-i", str(sfx_dir / c["music"])]
         g = float(c.get("music_gain", 0.35))
         filters.append(f"[0:a]atrim=0:{dur},volume={g},afade=t=out:st={max(dur - 1.2, 0)}:d=1.2,"
                        f"aresample=48000,aformat=channel_layouts=stereo[m]")

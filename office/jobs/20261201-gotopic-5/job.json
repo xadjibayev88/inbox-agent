@@ -1,0 +1,21 @@
+{
+ "id": "20261201-gotopic-5",
+ "app": "gotopic",
+ "idea": "Ilmoq: «은/는 yoki 이/가? Hali adashtirasizmi?» — ekranda ikki variant, kursor birini bosadi, javob kartasi yashil galochka bilan ochiladi va qisqa o'zbekcha izoh chiqadi; keyin 3 ta savol zarbma-zarb o'tadi, faol nuqta bo'lim ro'yxatida sakraydi, +XP oltin rangda sanaladi, Hori yo'lbars bosh irg'aydi, logoga morf",
+ "feature": "TOPIK mashqlari: 96 grammatika savoli, izohlari bilan",
+ "source": "reference: ref-8 (faol nuqtali ro'yxat) + brain/hooks.md: Go Topic #4 problem-first + brain/prompts.md: U14 (kesishsiz morf zanjiri: tugma→savol→galochka→logo) va U13 (kursor vaqtlari)",
+ "techniques": [
+  "Kursor bilan UI",
+  "Faol nuqtali ro'yxat",
+  "Niqobli va kinetik matn",
+  "Shisha pill va nur",
+  "Logo morfi"
+ ],
+ "duration": 20,
+ "publish_at": "2026-12-01 20:00",
+ "platforms": [
+  "instagram",
+  "youtube",
+  "telegram"
+ ]
+}
