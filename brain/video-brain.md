@@ -37,3 +37,6 @@ Har video oldidan to'liq o'qiladi. Har video tugagach 2-menejer «Darslar» bo'l
 - 20261129: Kursor bosishidan chiqadigan ovoz halqasi shisha pill orqali ko'rinib, matnni kesadi: ring() ga matn/pill to'rtburchaklarini evenodd clip bilan kesib tashlash parametrini ber.
 - 20261129: Chat sahnasida javob pufagi kech chiqsa kadrning pastki yarmi bo'sh qoladi: pufak skeletini (ikonka + «gapirmoqda» ustunchalari) oldindan qo'y, matnni zarbda yoz; oldingi javobni tepada chat tarixi qilib qoldir.
 - 20261129: office/mix.py SFX ni qirqmaydi va fade bermaydi: uzun fayllar (typing 24 s, success 3 s) kerakli joydan oshib ketadi — qisqa fayl tanla yoki mix.py ga trim qo'shilsin.
+- 20261201: 20261201: trek boshi kicksiz ambient bo'lishi mumkin — kadr-rejissyoridan oldin drop vaqtini o'lchab, cues.json ga `music_ss` yoz (mix.py endi qo'llaydi).
+- 20261201: 20261201: «arvoh kvadrat» sababi blur emas, fondagi deko Hangul harfi (ㅁ) bo'lishi mumkin — avval deko elementlarni tekshir.
+- 20261201: 20261201: ro'yxat sahnasida bandlarni boshidan katta (balandlik ≥130, shrift ≥60) va vertikal markazda qo'y — aks holda 3 tekshiruvda ham «bo'sh fon» chiqadi.
