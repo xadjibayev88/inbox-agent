@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8">
+<title>Go Topic — 3 ta so'z (ovozli)</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#F3F1FB}
+.l{position:absolute;left:0;top:0}
+.ub{font-family:'Unbounded',sans-serif;font-weight:900}
+.on{font-family:'Onest',sans-serif;font-weight:700}
+.kr{font-family:'Noto Sans KR',sans-serif;font-weight:900}
+#stage{position:absolute;inset:0;overflow:hidden;transform-origin:540px 900px}
+.glow{position:absolute;border-radius:50%;filter:blur(140px)}
+.center{position:absolute;left:0;width:1080px;text-align:center;white-space:nowrap}
+.pill{border-radius:999px;background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.28)}
+.chip{position:absolute;padding:18px 34px;border-radius:999px;font:700 40px/1 'Onest';white-space:nowrap;color:#fff;background:linear-gradient(135deg,#7B5CF0,#E0479E);box-shadow:0 18px 40px rgba(123,92,240,.35)}
+.deco{position:absolute;font-family:'Noto Sans KR';font-weight:900;color:rgba(180,156,255,.10);line-height:1}
+#cap{position:absolute;left:60px;width:960px;top:1500px;text-align:center;font:900 64px/84px 'Unbounded';white-space:normal}
+#cap span{display:inline-block;margin:0 10px}
+.card3d{position:absolute;left:150px;width:780px;height:330px;top:1110px;border-radius:40px;background:rgba(18,21,58,.82);border:1.5px solid rgba(255,255,255,.22);box-shadow:0 40px 90px rgba(0,0,0,.45);transform-style:preserve-3d}
+#tick span{display:inline-block;width:3px;height:20px;margin:0 20px;background:currentColor;vertical-align:middle}
+</style></head><body>
+<div id="stage">
+  <div id="bgDark" class="l" style="width:1080px;height:1920px;background:#0B0D24;opacity:0"></div>
+  <div id="g1" class="glow" style="width:900px;height:900px;background:#B49CFF;opacity:0"></div>
+  <div id="g2" class="glow" style="width:800px;height:800px;background:#FF8FD0;opacity:0"></div>
+  <div id="decos" class="l" style="width:1080px;height:1920px"></div>
+
+  <!-- 1. ILMOQ -->
+  <div id="hook" class="l" style="width:1080px;height:1920px">
+    <svg id="three" class="l" width="1080" height="1100" viewBox="0 0 1080 1100" style="top:260px">
+      <defs>
+        <linearGradient id="liq" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7B5CF0"/><stop offset="1" stop-color="#E0479E"/></linearGradient>
+        <clipPath id="clip3"><text x="540" y="900" text-anchor="middle" font-family="Unbounded" font-weight="900" font-size="1000">3</text></clipPath>
+      </defs>
+      <text x="540" y="900" text-anchor="middle" font-family="Unbounded" font-weight="900" font-size="1000" fill="#1A1640">3</text>
+      <g clip-path="url(#clip3)"><path id="wave" fill="url(#liq)"/></g>
+    </svg>
+    <div id="chipA" class="chip">K-pop 🎤</div>
+    <div id="chipB" class="chip">K-drama 🎬</div>
+    <div id="hookT1" class="center ub" style="top:1230px;font-size:104px;color:#1A1640">ta so'z</div>
+    <div id="drop" class="l" style="width:76px;height:76px;border-radius:50%;background:#E0479E"></div>
+  </div>
+  <div id="flood" class="l" style="width:1080px;height:1920px;background:linear-gradient(135deg,#7B5CF0,#E0479E);clip-path:circle(0px at 540px 900px)"></div>
+
+  <!-- 2. Ma'nosini bilasizmi? -->
+  <div id="ask" class="l" style="width:1080px;height:1920px;display:none">
+    <div id="qmark" class="center ub" style="top:220px;font-size:620px;line-height:1;color:transparent;-webkit-text-stroke:6px rgba(180,156,255,.55)">?</div>
+    <img id="hori" src="assets/hori.svg" class="l" style="width:480px;height:480px;left:300px;top:560px">
+    <div id="askT" class="center ub" style="top:1110px;font-size:92px;line-height:116px;color:#EEF0FF">Ma'nosini<br><span style="color:#FF8FD0">bilasizmi?</span></div>
+  </div>
+
+  <!-- 3–5. So'zlar -->
+  <div id="words" class="l" style="width:1080px;height:1920px;display:none">
+    <div id="bar" class="l" style="left:140px;top:170px;width:800px;height:56px;color:rgba(238,240,255,.5)">
+      <div class="l" style="top:27px;width:800px;height:3px;background:rgba(238,240,255,.3)"></div>
+      <div id="tick" class="l on" style="width:800px;text-align:center;line-height:56px"></div>
+      <div id="barDot" class="l" style="top:10px;width:36px;height:36px;border-radius:50%;background:#FF8FD0;box-shadow:0 0 30px #FF8FD0"></div>
+    </div>
+    <div id="wLabel" class="center on" style="top:260px;font-size:42px;color:#B49CFF"></div>
+    <svg id="rays" class="l" width="1080" height="1080" viewBox="-540 -540 1080 1080" style="top:230px"></svg>
+    <div id="wKr" class="center kr" style="top:560px;font-size:250px;line-height:320px;color:#EEF0FF"></div>
+    <div id="wRom" class="center on" style="top:910px;font-size:62px;color:#B49CFF"></div>
+    <div style="perspective:1400px" class="l"><div id="card" class="card3d">
+      <div class="l on" style="left:44px;top:40px;font-size:34px;color:rgba(238,240,255,.6)">🔊 Go Topic lug'ati</div>
+      <div id="wMean" class="l ub" style="left:44px;top:120px;width:700px;font-size:96px;line-height:120px;color:#FF8FD0;white-space:nowrap"></div>
+      <div id="xp" class="l ub" style="left:590px;top:36px;font-size:36px;color:#FFD23F">+10 XP</div>
+    </div></div>
+  </div>
+
+  <!-- 6. Nuqtalar to'ri → 30 000 -->
+  <div id="grid" class="l" style="width:1080px;height:1920px;display:none">
+    <canvas id="cv" width="1080" height="1920" class="l"></canvas>
+    <div id="count" class="center ub" style="top:740px;font-size:170px;color:#EEF0FF"></div>
+    <div id="countSub" class="center on" style="top:950px;font-size:56px;color:#B49CFF">so'z Go Topic'da</div>
+  </div>
+
+  <!-- 7. Chaqiruv -->
+  <div id="cta" class="l" style="width:1080px;height:1920px;display:none">
+    <div id="c1" class="center ub" style="top:620px;font-size:96px;line-height:122px;color:#EEF0FF">Qaysi birini<br><span style="color:#FF8FD0">bilardingiz?</span></div>
+    <div id="opts" class="center" style="top:930px"></div>
+  </div>
+  <div id="logo" class="l" style="width:1080px;height:1920px;display:none">
+    <img id="icon" src="assets/gotopic-icon.svg" class="l" style="width:300px;height:300px;left:390px;top:560px;border-radius:72px">
+    <div id="lName" class="center ub" style="top:920px;font-size:110px;color:#EEF0FF">Go Topic</div>
+    <div id="lSub" class="center on" style="top:1080px;font-size:50px;color:#B49CFF">Koreys tili · bepul · havola profilda</div>
+    <div id="lAt" class="center on" style="top:1170px;font-size:46px;color:#FF8FD0">@gotopic.uz</div>
+  </div>
+
+  <!-- karaoke subtitr -->
+  <div id="cap"></div>
+</div>
+<script>
+const $ = (id) => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const eo = (x) => (x >= 1 ? 1 : 1 - Math.pow(2, -10 * x));
+const ei = (x) => (x <= 0 ? 0 : Math.pow(2, 10 * x - 10));
+const spring = (x) => { x = clamp(x); return 1 - Math.exp(-7 * x) * Math.cos(2.2 * x); };
+const lerp = (a, b, x) => a + (b - a) * x;
+const set = (el, s) => Object.assign(el.style, s);
+const show = (el, on) => { el.style.display = on ? '' : 'none'; return on; };
+
+// Ovoz (ElevenLabs, Akmal) so'z vaqtlari — videoda ovoz 0.10 s dan boshlanadi
+const OFF = 0.10;
+const VW = [["Bu",0.08,0.24],["uchta",0.32,0.64],["so'zni",0.72,1.04],["K-pop",1.12,1.6],["va",1.64,1.68],["K-dramada",1.76,2.4],["DOIM",2.48,2.88],["eshitasiz...",2.96,3.6],["lekin",3.84,4.32],["ma'nosini",4.56,4.96],["bilasizmi?",5.04,5.8],["Birinchisi",6.149,6.64],["—",6.96,7.04],["sarang.",7.12,7.64],["Bu",7.84,8.08],["—",8.32,8.373],["sevgi.",8.427,9.0],["Ikkinchisi",9.337,9.84],["—",10.08,10.107],["gwenchana.",10.133,11.067],["Ya'ni",11.093,11.36],["—",11.6,11.68],["hammasi",11.76,12.08],["joyida.",12.16,12.68],["Uchinchisi",12.96,13.44],["—",13.76,13.787],["bogo",13.813,14.08],["sipeo.",14.12,14.907],["Ma'nosi",14.933,15.68],["—",15.72,15.76],["sog'indim.",15.8,16.651],["Go",16.72,16.88],["Topic'da",16.96,17.36],["bunday",17.4,17.68],["so'zlar",17.76,18.24],["—",18.267,18.293],["30 000",18.32,19.531],["Qaysi",19.6,19.84],["birini",19.88,20.08],["bilardingiz?",20.12,20.92],["Izohda",20.96,21.28],["yozing.",21.32,21.92]].map(([w,a,b]) => ({ w, a: a + OFF, b: b + OFF }));
+// subtitr qatorlari (3–4 so'z)
+const LINES = [[0,3],[3,8],[8,11],[11,14],[14,17],[17,20],[20,24],[24,28],[28,31],[31,35],[35,37],[37,40],[40,42]];
+const W0 = (i) => VW[i].a;
+
+const T = { hookEnd: 3.8, askA: 3.8, w: [W0(11) - 0.15, W0(17) - 0.15, W0(24) - 0.15], gridA: W0(31) - 0.15, ctaA: W0(37) - 0.2, logoA: 22.1, end: 23.7 };
+T.w.push(T.gridA);
+const WORDS = [
+  { label: "1-so'z · K-pop'da", kr: '사랑', rom: 'sarang', mean: 'sevgi', romAt: W0(13), meanAt: W0(16) },
+  { label: "2-so'z · K-dramada", kr: '괜찮아', rom: 'gwenchana', mean: 'hammasi joyida', romAt: W0(19), meanAt: W0(22) },
+  { label: "3-so'z · K-pop'da", kr: '보고 싶어', rom: 'bogo sipeo', mean: "sog'indim", romAt: W0(26), meanAt: W0(30) },
+];
+
+// bezak: suzuvchi Hangul harflari (parallaks)
+const DECO = ['ㅅ','ㄹ','ㅇ','ㄱ','ㅂ','ㅎ','ㅁ','ㄴ'].map((c, i) => {
+  const d = document.createElement('div'); d.className = 'deco'; d.textContent = c;
+  d.style.fontSize = (160 + (i * 53) % 220) + 'px'; $('decos').appendChild(d);
+  return { d, x: (i * 263) % 1000, y: (i * 389) % 1800, sp: 18 + (i * 7) % 26, z: 0.4 + (i % 4) * 0.25 };
+});
+(function () {
+  let h = ''; for (let i = 0; i < 28; i++) { const a = (i / 28) * Math.PI * 2, r1 = i % 2 ? 340 : 360;
+    h += `<line x1="${Math.cos(a) * r1}" y1="${Math.sin(a) * r1}" x2="${Math.cos(a) * 440}" y2="${Math.sin(a) * 440}" stroke="${i % 7 ? '#B49CFF' : '#FF8FD0'}" stroke-width="5" stroke-linecap="round"/>`; }
+  $('rays').innerHTML = h;
+})();
+$('tick').innerHTML = Array.from({ length: 9 }, () => '<span></span>').join('');
+
+function wavePath(level, t) {
+  const top = lerp(960, 60, level), amp = 28 * (1 - level * 0.6);
+  let d = `M0 1100 L0 ${top}`;
+  for (let x = 0; x <= 1080; x += 30) d += ` L${x} ${top + Math.sin(x / 120 + t * 7) * amp + Math.sin(x / 47 - t * 4) * amp * 0.35}`;
+  return d + ' L1080 1100 Z';
+}
+
+function captions(t, darkBg) {
+  const li = LINES.findIndex(([a, b]) => t >= VW[a].a - 0.12 && t < (VW[b] ? VW[b].a - 0.12 : 99));
+  const cap = $('cap');
+  if (li < 0 || t > T.logoA) { cap.innerHTML = ''; return; }
+  const [a, b] = LINES[li];
+  const base = darkBg ? 'rgba(238,240,255,.45)' : 'rgba(26,22,64,.35)';
+  const on = darkBg ? '#FFFFFF' : '#1A1640';
+  cap.innerHTML = VW.slice(a, b).filter((x) => x.w !== '—').map((x) => {
+    const p = eo(prog(t, x.a - 0.05, x.a + 0.12));
+    const key = /sarang|sevgi|gwenchana|hammasi|joyida|bogo|sipeo|sog'indim|30 000|DOIM/i.test(x.w);
+    const col = p > 0.5 ? (key ? '#FF8FD0' : on) : base;
+    return `<span style="color:${col}">${x.w}</span>`;
+  }).join(' ');
+  cap.style.top = t < T.hookEnd ? '1440px' : '1520px';
+}
+
+function seek(t) {
+  const cuts = [T.askA, ...T.w.slice(0, 3), T.gridA, T.ctaA, T.logoA];
+  const kick = cuts.reduce((m, k) => Math.max(m, t >= k ? Math.exp(-(t - k) * 9) : 0), 0);
+  $('stage').style.transform = 'none'; void kick;
+
+  const dark = eo(prog(t, T.hookEnd - 0.3, T.hookEnd + 0.2));
+  $('bgDark').style.opacity = dark;
+  set($('g1'), { opacity: 0.38 * dark, transform: `translate(${-200 + Math.sin(t * 0.5) * 140}px, ${200 + Math.cos(t * 0.4) * 160}px)` });
+  set($('g2'), { opacity: 0.3 * dark, transform: `translate(${500 + Math.cos(t * 0.45) * 160}px, ${1100 + Math.sin(t * 0.35) * 180}px)` });
+  DECO.forEach((o) => { const y = ((o.y - t * o.sp * o.z) % 2100 + 2100) % 2100 - 200; set(o.d, { left: o.x + 'px', top: y + 'px', opacity: dark * o.z, transform: `rotate(${(o.x % 30) - 15}deg)` }); });
+
+  // 1. ILMOQ — birinchi kadrdanoq urilgan katta «3», suyuqlik to'ladi, chiplar aylanadi
+  if (show($('hook'), t < T.hookEnd + 0.1)) {
+    $('wave').setAttribute('d', wavePath(eo(prog(t, 0.05, 2.6)), t));
+    const slam = spring(prog(t, 0, 0.45));
+    $('three').style.transform = `translateY(${(1 - slam) * 90}px) scale(${lerp(1.2, 1, slam)})`;
+    const dp = prog(t, 0.0, 0.45);
+    set($('drop'), { left: '502px', top: `${lerp(-90, 640, ei(dp))}px`, opacity: dp < 1 ? 1 : 0, transform: `scale(${1 - dp * 0.3}, ${1 + dp * 0.45})` });
+    // chiplar «3» atrofida halqa bo'ylab — K-pop / K-drama aytilganda kirib keladi
+    [['chipA', W0(3), 0], ['chipB', W0(5), Math.PI]].forEach(([id, at, ph]) => {
+      const p = spring(prog(t, at - 0.1, at + 0.4)), ang = ph + t * 0.9 - 0.6;
+      const el = $(id), w = el.offsetWidth;
+      set(el, { left: `${540 + Math.cos(ang) * 400 - w / 2}px`, top: `${760 + Math.sin(ang) * 330}px`, opacity: clamp(p), transform: `scale(${lerp(0.4, 1, clamp(p))})`, zIndex: Math.sin(ang) > 0 ? 3 : 0 });
+    });
+    const a1 = eo(prog(t, 0.35, 0.8));
+    set($('hookT1'), { opacity: a1, transform: `translateY(${(1 - a1) * 60}px)`, clipPath: `inset(0 0 ${(1 - a1) * 100}% 0)` });
+    // «DOIM» — 3 urg'u bilan sakraydi
+    const doim = Math.exp(-Math.max(0, t - W0(6)) * 8) * (t >= W0(6) ? 1 : 0);
+    $('three').style.transform += ` scale(${1 + doim * 0.06})`;
+    $('hook').style.opacity = 1 - ei(prog(t, T.hookEnd - 0.25, T.hookEnd));
+  }
+  const fl = prog(t, T.hookEnd - 0.45, T.hookEnd + 0.1), flOut = prog(t, T.hookEnd + 0.1, T.hookEnd + 0.5);
+  set($('flood'), { clipPath: `circle(${eo(fl) * 1500}px at 540px 900px)`, opacity: 1 - eo(flOut) });
+
+  // 2. Ma'nosini bilasizmi?
+  if (show($('ask'), t >= T.askA && t < T.w[0] + 0.05)) {
+    const lt = t - T.askA, out = ei(prog(t, T.w[0] - 0.3, T.w[0]));
+    $('ask').style.opacity = eo(prog(lt, 0.1, 0.5)) * (1 - out);
+    const q = spring(prog(lt, 0.05, 0.6));
+    set($('qmark'), { transform: `scale(${lerp(1.6, 1, q)}) rotate(${(1 - q) * -20}deg)`, opacity: q * 0.9 });
+    const hs = spring(prog(lt, 0.2, 0.8));
+    $('hori').style.transform = `translateY(${(1 - hs) * 140 + Math.sin(t * 3) * 10}px) scale(${lerp(0.6, 1, hs)}) rotate(${Math.sin(t * 2.4) * 4}deg)`;
+    const a = eo(prog(t, W0(9) - 0.2, W0(9) + 0.25));
+    set($('askT'), { opacity: a, clipPath: `inset(0 0 ${(1 - a) * 100}% 0)`, transform: `translateY(${(1 - a) * 70}px)` });
+  }
+
+  // 3–5. So'zlar
+  const wi = [0, 1, 2].find((i) => t >= T.w[i] && t < T.w[i + 1]);
+  if (show($('words'), wi !== undefined)) {
+    const s = T.w[wi], e = T.w[wi + 1], lt = t - s, W = WORDS[wi];
+    $('words').style.opacity = (wi === 0 ? eo(prog(lt, 0, 0.35)) : 1) * (wi === 2 ? 1 - ei(prog(t, e - 0.3, e)) : 1);
+    $('wLabel').textContent = W.label;
+    const hd = eo(prog(lt, 0, 0.4));
+    set($('wLabel'), { opacity: hd, transform: `translateY(${(1 - hd) * 24}px)`, letterSpacing: `${lerp(14, 2, hd)}px` });
+    const r = eo(prog(t, W.romAt - 0.35, W.romAt + 0.2));
+    $('rays').style.transform = `rotate(${lt * 45 + wi * 40}deg) scale(${lerp(1.5, 1, r)})`;
+    $('rays').style.opacity = r * 0.85 * (1 - eo(prog(t, W.romAt + 0.9, W.romAt + 1.6)) * 0.6);
+    // Hangul — so'z aytilganda harfma-harf urilib chiqadi
+    $('wKr').style.fontSize = (W.kr.length > 3 ? 196 : 260) + 'px';
+    $('wKr').innerHTML = [...W.kr].map((c, k) => {
+      if (c === ' ') return ' ';
+      const p = spring(prog(t, W.romAt - 0.3 + k * 0.09, W.romAt + 0.15 + k * 0.09));
+      return `<span style="display:inline-block;opacity:${clamp(p * 1.4)};transform:translateY(${(1 - p) * 140}px) scale(${lerp(1.6, 1, clamp(p))}) rotate(${(1 - clamp(p)) * (k % 2 ? 14 : -14)}deg);filter:blur(${(1 - clamp(p)) * 20}px)">${c}</span>`;
+    }).join('');
+    const ro = eo(prog(t, W.romAt, W.romAt + 0.4));
+    $('wRom').textContent = W.rom;
+    set($('wRom'), { opacity: ro, letterSpacing: `${lerp(28, 4, ro)}px` });
+    // lug'at kartasi 3D aylanib ochiladi — ma'no aytilganda
+    const c = spring(prog(t, W.meanAt - 0.45, W.meanAt + 0.1));
+    set($('card'), { opacity: clamp(c * 1.3), transform: `rotateX(${(1 - clamp(c)) * 75}deg) translateZ(${(1 - clamp(c)) * -200}px)` });
+    $('wMean').textContent = W.mean;
+    $('wMean').style.fontSize = '100px'; $('wMean').style.width = 'auto';
+    const mw = $('wMean').scrollWidth; if (mw > 690) $('wMean').style.fontSize = Math.floor(100 * 690 / mw) + 'px';
+    const m = eo(prog(t, W.meanAt - 0.05, W.meanAt + 0.35));
+    set($('wMean'), { clipPath: `inset(0 ${(1 - m) * 100}% 0 0)` });
+    const xp = spring(prog(t, W.meanAt + 0.25, W.meanAt + 0.6));
+    set($('xp'), { opacity: clamp(xp), transform: `translateY(${(1 - clamp(xp)) * 30}px) scale(${lerp(0.6, 1, clamp(xp))})` });
+    $('wKr').style.transform = '';
+    if (wi < 2) { const ex = ei(prog(t, e - 0.28, e)); ['wKr', 'wRom'].forEach((id) => { $(id).style.transform += ` translateY(${-ex * 300}px)`; $(id).style.opacity = String((Number($(id).style.opacity) || 1) * (1 - ex)); }); $('card').style.transform += ` translateX(${ex * -900}px)`; }
+    const bp = eo(prog(lt, 0.05, 0.5)), from = wi === 0 ? 0 : (wi - 1) / 2;
+    $('barDot').style.left = `${lerp(from, wi / 2, bp) * 764}px`;
+  }
+
+  // 6. Nuqtalar to'ri: 3 → 30 → 3 000 → 30 000 (oxirgisi «o'ttiz ming» aytilganda)
+  if (show($('grid'), t >= T.gridA && t < T.ctaA + 0.05)) {
+    const lt = t - T.gridA, land = W0(36);
+    $('grid').style.opacity = eo(prog(lt, 0, 0.3)) * (1 - ei(prog(t, T.ctaA - 0.25, T.ctaA)));
+    const steps = [[T.gridA, 2, '3'], [T.gridA + 0.55, 6, '30'], [T.gridA + 1.1, 16, '3 000'], [land, 48, '30 000']];
+    let k = 0; steps.forEach((sx, i) => { if (t >= sx[0]) k = i; });
+    const [st, cols, label] = steps[k], local = eo(prog(t, st, st + 0.45));
+    const cx = $('cv').getContext('2d'); cx.clearRect(0, 0, 1080, 1920);
+    const c = lerp(k ? steps[k - 1][1] : 1, cols, local), gap = 1080 / (c + 1), rows = Math.ceil(1920 / gap) + 1;
+    for (let y = 0; y < rows; y++) for (let x = 0; x < Math.ceil(c) + 1; x++) {
+      const px = gap * (x + 1), py = 860 + (y - rows / 2) * gap;
+      const dx = px - 540, dy = py - 860; if (Math.abs(dx) < 380 && Math.abs(dy) < 230) continue;
+      const wave = Math.sin(Math.hypot(dx, dy) / 60 - t * 6) * 0.5 + 0.5;
+      const hot = (x * 7 + y * 3 + k) % 23 === 0;
+      cx.fillStyle = hot ? '#FF8FD0' : `rgba(238,240,255,${(0.25 + 0.55 * local) * (0.6 + 0.4 * wave)})`;
+      cx.beginPath(); cx.arc(px, py, Math.max(1.6, Math.min(16, gap * 0.16)) * (hot ? 1.6 : 1), 0, Math.PI * 2); cx.fill();
+    }
+    $('count').textContent = label;
+    const pop = spring(prog(t, st, st + 0.35));
+    set($('count'), { transform: `scale(${lerp(1.3, 1, pop)})`, color: k === 3 ? '#FFD23F' : '#EEF0FF', textShadow: k === 3 ? '0 0 60px rgba(255,210,63,.45)' : 'none' });
+    const su = eo(prog(t, land, land + 0.4));
+    set($('countSub'), { opacity: su, transform: `translateY(${(1 - su) * 30}px)` });
+  }
+
+  // 7. Chaqiruv: uch so'z tanlov tugmalari bo'lib chiqadi
+  if (show($('cta'), t >= T.ctaA && t < T.logoA + 0.05)) {
+    const lt = t - T.ctaA;
+    $('cta').style.opacity = 1 - ei(prog(t, T.logoA - 0.25, T.logoA));
+    const a = eo(prog(lt, 0.05, 0.45));
+    set($('c1'), { opacity: a, clipPath: `inset(0 0 ${(1 - a) * 100}% 0)`, transform: `translateY(${(1 - a) * 80}px)` });
+    $('opts').innerHTML = ['사랑', '괜찮아', '보고 싶어'].map((w, i) => {
+      const p = spring(prog(lt, 0.35 + i * 0.12, 0.8 + i * 0.12));
+      return `<div class="pill kr" style="display:inline-block;margin:14px 12px;padding:22px 40px;font-size:60px;color:#EEF0FF;opacity:${clamp(p)};transform:translateY(${(1 - p) * 60}px) scale(${lerp(0.8, 1, clamp(p))})">${w}</div>`;
+    }).join('');
+  }
+  if (show($('logo'), t >= T.logoA)) {
+    const lt = t - T.logoA;
+    $('logo').style.opacity = eo(prog(lt, 0, 0.3));
+    const s = spring(prog(lt, 0, 0.55));
+    $('icon').style.transform = `scale(${lerp(0.4, 1, s)}) rotate(${(1 - s) * -14}deg)`;
+    const n = eo(prog(lt, 0.2, 0.6)), m = eo(prog(lt, 0.4, 0.8));
+    set($('lName'), { opacity: n, clipPath: `inset(0 0 ${(1 - n) * 100}% 0)`, transform: `translateY(${(1 - n) * 50}px)` });
+    set($('lSub'), { opacity: m, transform: `translateY(${(1 - m) * 24}px)` });
+    set($('lAt'), { opacity: m });
+  }
+  captions(t, t >= T.hookEnd - 0.1);
+}
+window.seek = seek;
+window.ready = document.fonts.ready.then(() => Promise.all([...document.images].map((i) => i.complete ? 0 : new Promise((r) => (i.onload = i.onerror = r))))).then(() => seek(0));
+</script>
+</body></html>
