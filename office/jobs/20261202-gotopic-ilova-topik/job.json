@@ -1,0 +1,20 @@
+{
+ "id": "20261202-gotopic-ilova-topik",
+ "app": "gotopic",
+ "idea": "Ilova ichidan haqiqiy ekran yozuvi: TOPIK savoli 5 soniya taymer ilmog'i, so'zni bosib tarjima, 3-2-1 va to'g'ri javob +2 XP, 2-savol, 30 000 so'zlik lug'at; Yusufxon ovozi",
+ "feature": "TOPIK mashqlari (186 savol, so'z tarjimasi) + lug'at",
+ "source": "egasi: ilova ichidan vazifa bajarilayotgan video (2026-12-02)",
+ "techniques": [
+  "Kursor bilan UI",
+  "3D perspektivadagi suzuvchi ekranlar",
+  "Niqobli va kinetik matn",
+  "Logo morfi"
+ ],
+ "duration": 27.6,
+ "publish_at": "2026-12-02 22:30",
+ "platforms": [
+  "instagram",
+  "youtube",
+  "telegram"
+ ]
+}

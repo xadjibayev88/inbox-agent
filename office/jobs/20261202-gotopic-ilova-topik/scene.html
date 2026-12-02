@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8">
+<title>Go Topic — ilova ichida TOPIK</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0B0D24}
+.l{position:absolute;left:0;top:0}
+.ub{font-family:'Unbounded',sans-serif;font-weight:900}
+.on{font-family:'Onest',sans-serif;font-weight:700}
+.kr{font-family:'Noto Sans KR',sans-serif;font-weight:900}
+.center{position:absolute;left:0;width:1080px;text-align:center;white-space:nowrap}
+.glow{position:absolute;border-radius:50%;filter:blur(150px)}
+#phoneWrap{position:absolute;left:0;top:0;width:1080px;height:1920px;perspective:1800px}
+#phone{position:absolute;left:220px;top:470px;width:640px;height:1385px;border-radius:78px;padding:16px;background:linear-gradient(160deg,#2a2d5a,#12153A 40%,#0B0D24);
+  box-shadow:0 0 0 2px rgba(255,255,255,.18) inset,0 60px 120px rgba(0,0,0,.6),0 0 90px rgba(180,156,255,.25);transform-origin:540px 1160px}
+#screen{width:608px;height:1353px;border-radius:64px;overflow:hidden;position:relative;background:#000}
+#screen img{width:608px;height:1316px;display:block;margin-top:18px}
+#notch{position:absolute;left:236px;top:12px;width:136px;height:34px;border-radius:20px;background:#000;z-index:3}
+#cap{position:absolute;left:60px;width:960px;top:150px;text-align:center;font:900 62px/82px 'Unbounded';white-space:normal}
+#cap span{display:inline-block;margin:0 9px}
+.badge{position:absolute;white-space:nowrap;border-radius:999px;padding:18px 34px;font:900 46px/1 'Unbounded';color:#fff}
+#ring{position:absolute;left:290px;top:560px;width:500px;height:500px}
+#cd{position:absolute;right:70px;top:610px;width:230px;height:230px;border-radius:50%;display:grid;place-items:center;font:900 140px/1 'Unbounded';color:#fff;
+  background:radial-gradient(circle at 35% 30%,#FF8FD0,#7B5CF0);box-shadow:0 30px 70px rgba(224,71,158,.5)}
+</style></head><body>
+<div id="g1" class="glow" style="width:900px;height:900px;background:#7B5CF0;opacity:.35"></div>
+<div id="g2" class="glow" style="width:800px;height:800px;background:#E0479E;opacity:.28"></div>
+
+<!-- 1. ILMOQ: 5 soniyalik taymer -->
+<div id="hook" class="l" style="width:1080px;height:1920px">
+  <div id="hTop" class="center on" style="top:440px;font-size:46px;color:#B49CFF;letter-spacing:6px">TOPIK SAVOLI</div>
+  <svg id="ring" viewBox="0 0 500 500">
+    <circle cx="250" cy="250" r="220" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="26"/>
+    <circle id="arc" cx="250" cy="250" r="220" fill="none" stroke="url(#gr)" stroke-width="26" stroke-linecap="round" transform="rotate(-90 250 250)" stroke-dasharray="1382" stroke-dashoffset="0"/>
+    <defs><linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B49CFF"/><stop offset="1" stop-color="#FF8FD0"/></linearGradient></defs>
+  </svg>
+  <div id="five" class="center ub" style="top:640px;font-size:330px;line-height:340px;color:#EEF0FF">5</div>
+  <div id="hSub" class="center ub" style="top:1150px;font-size:84px;color:#EEF0FF">soniya</div>
+  <div id="hQ" class="center kr" style="top:1310px;font-size:80px;color:#EEF0FF">저는 학교<span style="color:#FF8FD0"> ＿＿ </span>가요</div>
+</div>
+
+<!-- 2. Telefon: ilova ichidagi haqiqiy yozuv -->
+<div id="phoneWrap"><div id="phone"><div id="screen"><div id="notch"></div><img id="ph" src="assets/ph/0001.jpg"></div></div></div>
+<div id="cd">3</div>
+<div id="ok" class="badge" style="left:120px;top:560px;background:linear-gradient(135deg,#1FBF8F,#16a37a)">✓ <span class="kr">에</span> — to'g'ri!</div>
+<div id="xp" class="badge" style="left:640px;top:660px;background:linear-gradient(135deg,#FFD23F,#E0A100);color:#1A1640">+2 XP</div>
+<div id="tap" class="badge" style="left:170px;top:560px;background:linear-gradient(135deg,#7B5CF0,#E0479E)">👆 bosing = tarjima</div>
+<div id="fast" class="badge" style="left:300px;top:560px;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.3)">⚡ 2-savol</div>
+<div id="dictB" class="badge" style="left:190px;top:560px;background:linear-gradient(135deg,#7B5CF0,#E0479E)">📖 30 000 so'z</div>
+
+<!-- 3. Yakun -->
+<div id="end" class="l" style="width:1080px;height:1920px;display:none">
+  <img id="icon" src="assets/gotopic-icon.svg" class="l" style="width:280px;height:280px;left:400px;top:560px;border-radius:68px">
+  <div id="eName" class="center ub" style="top:900px;font-size:110px;color:#EEF0FF">Go Topic</div>
+  <div id="eSub" class="center on" style="top:1050px;font-size:52px;color:#B49CFF">Bepul · havola profilda</div>
+  <div id="eAsk" class="center" style="top:1180px"><span class="on" style="display:inline-block;padding:24px 50px;border-radius:999px;background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.3);font-size:50px;color:#EEF0FF">Siz topdingizmi? Izohda yozing <span style="color:#FF8FD0">↓</span></span></div>
+</div>
+<div id="cap"></div>
+<script>
+const $ = (id) => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const eo = (x) => (x >= 1 ? 1 : 1 - Math.pow(2, -10 * x));
+const ei = (x) => (x <= 0 ? 0 : Math.pow(2, 10 * x - 10));
+const spring = (x) => { x = clamp(x); return 1 - Math.exp(-7 * x) * Math.cos(2.2 * x); };
+const lerp = (a, b, x) => a + (b - a) * x;
+const set = (el, s) => Object.assign(el.style, s);
+const OFF = 0.1, PH0 = 3.3, PHN = 550;
+const VW = [["TOPIK",0.08],["savoliga",0.4],["BESH",1.0],["soniyada",1.28],["javob",1.76],["bera",2.0],["olasizmi?",2.293],["Savol:",3.349],["«Men",4.08],["maktabga",4.32],["boraman».",4.8],["Bilmagan",5.493],["so'zni",5.88],["bosing",6.293],["—",6.72],["tarjimasi",6.827],["darhol",7.48],["chiqadi.",7.84],["Qaysi",8.64],["qo'shimcha",8.92],["keladi?",9.36],["Uch...",10.08],["ikki...",11.04],["bir!",11.8],["To'g'ri",12.457],["javob",12.76],["—",13.28],["에",13.333],["Plyus",13.973],["ikki",14.4],["XP!",14.88],["Keyingisi",15.92],["—",16.72],["undan",16.933],["ham",17.2],["oson.",17.44],["Lug'atda",18.15],["esa",18.64],["30 000",18.88],["so'z,",19.52],["o'zbekcha",19.96],["tarjimasi",20.4],["bilan.",20.88],["Go Topic",21.52],["—",22.4],["bepul.",22.453],["Havola",23.253],["profilda.",23.6],["Siz",24.44],["topdingizmi?",24.64],["Izohda",25.48],["yozing!",25.88]].map(([w, a]) => ({ w, a: a + OFF }));
+const LINES = [[0,4],[4,7],[7,11],[11,15],[15,18],[18,21],[21,24],[24,28],[28,31],[31,36],[36,40],[40,43],[43,46],[46,48],[48,50],[50,52]];
+const KEY = /BESH|에|XP|30 000|bepul|Qaysi|bosing|tarjimasi/i;
+
+function captions(t) {
+  const li = LINES.findIndex(([a, b]) => t >= VW[a].a - 0.12 && t < (VW[b] ? VW[b].a - 0.12 : 99));
+  if (li < 0) { $('cap').innerHTML = ''; return; }
+  const [a, b] = LINES[li];
+  $('cap').innerHTML = VW.slice(a, b).filter((x) => x.w !== '—').map((x) => {
+    const on = t >= x.a - 0.03;
+    const col = on ? (KEY.test(x.w) ? '#FF8FD0' : '#FFFFFF') : 'rgba(238,240,255,.38)';
+    return `<span class="${x.w === '에' ? 'kr' : ''}" style="color:${col}">${x.w}</span>`;
+  }).join(' ');
+}
+
+let lastSrc = '';
+async function seek(t) {
+  set($('g1'), { transform: `translate(${-200 + Math.sin(t * 0.5) * 140}px, ${150 + Math.cos(t * 0.4) * 160}px)` });
+  set($('g2'), { transform: `translate(${520 + Math.cos(t * 0.45) * 160}px, ${1150 + Math.sin(t * 0.35) * 180}px)` });
+
+  // 1. ILMOQ: «5» — har soniyada kamayadi, halqa qisqaradi
+  const hk = $('hook');
+  if (t < PH0 + 0.4) {
+    hk.style.display = '';
+    const n = Math.max(3, 5 - Math.floor(t / 1.1));
+    $('five').textContent = String(n);
+    const tick = t % 1.1;
+    $('five').style.transform = `scale(${lerp(1.25, 1, eo(clamp(tick / 0.25)))})`;
+    $('arc').setAttribute('stroke-dashoffset', String(1382 * clamp(t / 5)));
+    const r = spring(prog(t, 0, 0.45));
+    $('ring').style.transform = `scale(${lerp(0.6, 1, r)})`;
+    const q = eo(prog(t, 0.6, 1.0));
+    set($('hQ'), { opacity: q, transform: `translateY(${(1 - q) * 50}px)` });
+    set($('hSub'), { opacity: eo(prog(t, 0.3, 0.7)) });
+    hk.style.opacity = 1 - ei(prog(t, PH0 - 0.3, PH0 + 0.1));
+    hk.style.transform = `scale(${1 + ei(prog(t, PH0 - 0.3, PH0 + 0.2)) * 0.25})`;
+  } else hk.style.display = 'none';
+
+  // 2. Telefon: pastdan 3D egilib kirib keladi; kerakli joylarda kamera savolga yaqinlashadi
+  const ph = $('phone');
+  const inP = spring(prog(t, PH0 - 0.15, PH0 + 0.55));
+  const endT = 21.45, outP = eo(prog(t, endT, endT + 0.6));
+  let zoom = 1, zy = 0;
+  const zq = eo(prog(t, 5.5, 6.0)) * (1 - eo(prog(t, 12.4, 12.8)));         // 3-2-1 da savolga yaqin
+  const zd = eo(prog(t, 18.6, 19.2)) * (1 - eo(prog(t, 21.0, 21.4)));        // lug'at natijasiga
+  zoom = 1 + zq * 0.55 + zd * 0.3; zy = zq * 60;
+  ph.style.transformOrigin = zd > 0.01 ? '320px 700px' : '320px 470px';
+  ph.style.transform = `translateY(${(1 - inP) * 1300 + outP * 1500 + zy}px) rotateX(${(1 - clamp(inP)) * 38}deg) scale(${zoom * lerp(0.85, 1, clamp(inP))})`;
+  ph.style.display = t < PH0 - 0.2 || t > endT + 0.7 ? 'none' : '';
+  if (ph.style.display !== 'none') {
+    const k = Math.min(PHN, Math.max(1, Math.round((t - PH0) * 30) + 1));
+    const src = `assets/ph/${String(k).padStart(4, '0')}.jpg`;
+    if (src !== lastSrc) { lastSrc = src; $('ph').src = src; await $('ph').decode().catch(() => {}); }
+  }
+
+  // 3-2-1 sanog'i
+  const ci = [VW[21].a, VW[22].a, VW[23].a];
+  const cIdx = ci.findIndex((x, i) => t >= x && t < (ci[i + 1] ?? ci[2] + 0.6));
+  if (cIdx >= 0) { const p = spring(prog(t, ci[cIdx], ci[cIdx] + 0.3)); $('cd').textContent = String(3 - cIdx); set($('cd'), { display: 'grid', transform: `scale(${lerp(0.4, 1, clamp(p))})`, opacity: 1 }); }
+  else $('cd').style.display = 'none';
+
+  // to'g'ri javob va XP nishonlari
+  const okP = spring(prog(t, 12.65, 13.05)), okOut = ei(prog(t, 15.6, 15.9));
+  set($('ok'), { opacity: clamp(okP) * (1 - okOut), transform: `translateY(${(1 - clamp(okP)) * 60}px) scale(${lerp(0.6, 1, clamp(okP))})` });
+  const xpP = spring(prog(t, VW[28].a, VW[28].a + 0.4));
+  set($('xp'), { opacity: clamp(xpP) * (1 - okOut), transform: `translateY(${(1 - clamp(xpP)) * 60}px) scale(${lerp(0.5, 1, clamp(xpP))})` });
+  const tP = spring(prog(t, VW[13].a - 0.15, VW[13].a + 0.3)), tOut = ei(prog(t, 8.4, 8.7));
+  set($('tap'), { opacity: clamp(tP) * (1 - tOut), transform: `translateY(${(1 - clamp(tP)) * 50}px) scale(${lerp(0.6, 1, clamp(tP))})` });
+  const fP = eo(prog(t, 15.95, 16.3)), fOut = ei(prog(t, 17.8, 18.1));
+  set($('fast'), { opacity: fP * (1 - fOut), transform: `translateX(${(1 - fP) * -200}px)` });
+  const dP = spring(prog(t, VW[38].a - 0.2, VW[38].a + 0.25)), dOut = ei(prog(t, 21.0, 21.3));
+  set($('dictB'), { opacity: clamp(dP) * (1 - dOut), transform: `scale(${lerp(0.6, 1, clamp(dP))})` });
+
+  // 3. Yakun: logo, bepul, izoh chaqiruvi
+  const en = $('end');
+  if (t >= endT + 0.2) {
+    en.style.display = '';
+    const lt = t - endT - 0.2;
+    const s = spring(prog(lt, 0, 0.55));
+    $('icon').style.transform = `scale(${lerp(0.4, 1, s)}) rotate(${(1 - s) * -14}deg)`;
+    const a = eo(prog(lt, 0.2, 0.6)), b = eo(prog(lt, 0.45, 0.85)), c = spring(prog(t, VW[48].a - 0.1, VW[48].a + 0.4));
+    set($('eName'), { opacity: a, clipPath: `inset(0 0 ${(1 - a) * 100}% 0)`, transform: `translateY(${(1 - a) * 50}px)` });
+    set($('eSub'), { opacity: b, transform: `translateY(${(1 - b) * 24}px)` });
+    set($('eAsk'), { opacity: clamp(c), transform: `translateY(${(1 - clamp(c)) * 50}px)` });
+  } else en.style.display = 'none';
+  captions(t);
+}
+window.seek = seek;
+window.ready = document.fonts.ready.then(() => Promise.all([...document.images].map((i) => i.complete ? 0 : new Promise((r) => (i.onload = i.onerror = r))))).then(() => seek(0));
+</script>
+</body></html>
