@@ -131,6 +131,8 @@ jobs:
             ASOSIY MAQSAD (egasi, 2026-12-02): @gotopic.uz 31-dekabrgacha 1000+ obunachi, har video 10 000+ ko'rish. brain/memory.md dagi «MAQSAD» bo'limiga qat'iy amal qil.
             Qoidalar: kuniga 5 ta video — Go Topic 3 ta (12:30, 17:00, 20:30), Voilà 2 ta (12:30, 20:30). Go Topic videolarining kamida 70 foizi:
             interaktiv «o'zingni top» (har kuni kamida 1 ta), K-pop so'z/iboralari, K-drama iboralari. Eng ko'p ko'rilgan videoning 2 ta yangi variantini qo'y.
+            SAQLAB QOLISH (egasi, 2026-12-02): brain/retention.md bo'lsa o'qi; har kuni Go Topic videolaridan bittasi mavjud foydalanuvchilarni qaytarishga qaratilsin (seriya, liga, yangi funksiya, ilova ichidagi haqiqiy ekran).
+            Dushanba va payshanba kunlari office/reports/boshliq.md oxiriga «saqlab-qolish ishchisi: brain/retention.md ni yangilash kerak» deb yoz.
             Vaqtlar bugun yoki ertaga, hozirdan kamida 2 soat keyin. Oldingi kunlardagi g'oya (aynan shu so'z/mavzu) takrorlanmasin — format takrorlanishi mumkin.
             Oxirida office/reports/boshliq.md ga egasi uchun qisqa hisobot: bugungi reja, nega shunday, kimga qanday topshiriq berildi.
           claude_args: "--model sonnet --max-turns 50 --allowedTools ${{ env.CLAUDE_TOOLS_READ }}"
