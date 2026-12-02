@@ -1,0 +1,112 @@
+{
+ "duration": 24,
+ "music": "music/nightfall-future-bass-music-228100.mp3",
+ "music_gain": 0.32,
+ "cues": [
+  {
+   "t": 0.0,
+   "sfx": "pop/creatorshome-sharp-pop-328170.mp3",
+   "gain": 0.9
+  },
+  {
+   "t": 0.42,
+   "sfx": "pop/marimba-bloop-2-188149.mp3",
+   "gain": 0.7
+  },
+  {
+   "t": 1.75,
+   "sfx": "whoosh/simple-whoosh-382724.mp3",
+   "gain": 0.8
+  },
+  {
+   "t": 2.45,
+   "sfx": "pop/bubble_pop_1-476367.mp3",
+   "gain": 0.7
+  },
+  {
+   "t": 2.7,
+   "sfx": "typing/phone-typing-333292.mp3",
+   "gain": 0.45
+  },
+  {
+   "t": 4.3,
+   "sfx": "whoosh/swoosh-010-352856.mp3",
+   "gain": 0.75
+  },
+  {
+   "t": 4.55,
+   "sfx": "pop/creatorshome-sharp-pop-328170.mp3",
+   "gain": 0.6
+  },
+  {
+   "t": 5.8,
+   "sfx": "notify/happy-message-ping-351298.mp3",
+   "gain": 0.5
+  },
+  {
+   "t": 8.3,
+   "sfx": "whoosh/swoosh-010-352856.mp3",
+   "gain": 0.75
+  },
+  {
+   "t": 8.55,
+   "sfx": "pop/creatorshome-sharp-pop-328170.mp3",
+   "gain": 0.6
+  },
+  {
+   "t": 9.8,
+   "sfx": "notify/happy-message-ping-351298.mp3",
+   "gain": 0.5
+  },
+  {
+   "t": 12.3,
+   "sfx": "whoosh/swoosh-010-352856.mp3",
+   "gain": 0.75
+  },
+  {
+   "t": 12.55,
+   "sfx": "pop/creatorshome-sharp-pop-328170.mp3",
+   "gain": 0.6
+  },
+  {
+   "t": 13.8,
+   "sfx": "notify/happy-message-ping-351298.mp3",
+   "gain": 0.5
+  },
+  {
+   "t": 16.3,
+   "sfx": "whoosh/swoosh-015-383769.mp3",
+   "gain": 0.8
+  },
+  {
+   "t": 17.2,
+   "sfx": "pop/bubble_pop_1-476367.mp3",
+   "gain": 0.6
+  },
+  {
+   "t": 18.1,
+   "sfx": "pop/bubble_pop_1-476367.mp3",
+   "gain": 0.6
+  },
+  {
+   "t": 18.9,
+   "sfx": "success/success-340660.mp3",
+   "gain": 0.65
+  },
+  {
+   "t": 19.9,
+   "sfx": "whoosh/swoosh-010-352856.mp3",
+   "gain": 0.7
+  },
+  {
+   "t": 20.45,
+   "sfx": "click/mouse-click-290204.mp3",
+   "gain": 0.8
+  },
+  {
+   "t": 22.2,
+   "sfx": "success/sfx-acceptation-363730.mp3",
+   "gain": 0.75
+  }
+ ]
+}

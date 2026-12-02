@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8">
+<title>Go Topic — 3 ta so'z</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#F3F1FB}
+.l{position:absolute;left:0;top:0}
+.ub{font-family:'Unbounded',sans-serif;font-weight:900}
+.on{font-family:'Onest',sans-serif;font-weight:700}
+.kr{font-family:'Noto Sans KR',sans-serif;font-weight:900}
+#stage{position:absolute;inset:0;overflow:hidden;transform-origin:540px 960px}
+.glow{position:absolute;border-radius:50%;filter:blur(140px)}
+.center{position:absolute;left:0;width:1080px;text-align:center;white-space:nowrap}
+#tick span{display:inline-block;width:3px;height:22px;margin:0 22px;background:currentColor;vertical-align:middle}
+.dots{position:absolute;inset:0}
+.pill{border-radius:999px;background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.28);backdrop-filter:blur(18px)}
+</style></head><body>
+<div id="stage">
+  <!-- fonlar -->
+  <div id="bgLight" class="l" style="width:1080px;height:1920px;background:#F3F1FB"></div>
+  <div id="bgDark" class="l" style="width:1080px;height:1920px;background:#0B0D24;opacity:0"></div>
+  <div id="g1" class="glow" style="width:900px;height:900px;background:#B49CFF;opacity:0"></div>
+  <div id="g2" class="glow" style="width:800px;height:800px;background:#FF8FD0;opacity:0"></div>
+
+  <!-- 1. ILMOQ: suyuqlik bilan to'ladigan «3» -->
+  <div id="hook" class="l" style="width:1080px;height:1920px">
+    <div id="hookQ" class="center on" style="top:300px;font-size:52px;color:#7B5CF0">Bilasizmi?</div>
+    <svg id="three" class="l" width="1080" height="1100" viewBox="0 0 1080 1100" style="top:380px">
+      <defs>
+        <linearGradient id="liq" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7B5CF0"/><stop offset="1" stop-color="#E0479E"/></linearGradient>
+        <clipPath id="clip3"><text x="540" y="900" text-anchor="middle" font-family="Unbounded" font-weight="900" font-size="1000">3</text></clipPath>
+      </defs>
+      <text id="outline3" x="540" y="900" text-anchor="middle" font-family="Unbounded" font-weight="900" font-size="1000" fill="#1A1640">3</text>
+      <g clip-path="url(#clip3)"><path id="wave" fill="url(#liq)"/></g>
+    </svg>
+    <div id="hookT1" class="center ub" style="top:1380px;font-size:96px;color:#1A1640">ta so'z</div>
+    <div id="hookT2" class="center on" style="top:1520px;font-size:50px;color:#1A1640;opacity:.75">K-pop va K-dramada doim eshitasiz</div>
+    <div id="drop" class="l" style="width:70px;height:70px;border-radius:50%;background:#E0479E"></div>
+  </div>
+
+  <!-- to'liq ekranga yoyiladigan suyuqlik (o'tish) -->
+  <div id="flood" class="l" style="width:1080px;height:1920px;background:linear-gradient(135deg,#7B5CF0,#E0479E);clip-path:circle(0px at 540px 1100px)"></div>
+
+  <!-- 2. Salom, men Hori -->
+  <div id="intro" class="l" style="width:1080px;height:1920px;opacity:0">
+    <img id="hori" src="assets/hori.svg" class="l" style="width:520px;height:520px;left:280px;top:430px">
+    <div id="hi1" class="center ub" style="top:1060px;font-size:96px;color:#EEF0FF"></div>
+    <div id="hi2" class="center on" style="top:1210px;font-size:50px;color:#B49CFF">Go Topic'dagi AI ustozingiz</div>
+  </div>
+
+  <!-- 3–5. So'zlar -->
+  <div id="words" class="l" style="width:1080px;height:1920px;opacity:0">
+    <div id="wLabel" class="l on" style="left:96px;top:250px;font-size:40px;color:#B49CFF;white-space:nowrap"></div>
+    <div id="wHead" class="l ub" style="left:92px;top:300px;font-size:104px;color:#EEF0FF;white-space:nowrap"></div>
+    <svg id="rays" class="l" width="1080" height="1080" viewBox="-540 -540 1080 1080" style="top:420px"></svg>
+    <div id="wKr" class="center kr" style="top:690px;font-size:250px;line-height:320px;color:#EEF0FF"></div>
+    <div id="wRom" class="center on" style="top:1060px;font-size:58px;color:#B49CFF"></div>
+    <div id="wMean" class="center ub" style="top:1180px;font-size:112px;color:#FF8FD0"></div>
+    <div id="bar" class="l" style="left:140px;top:1560px;width:800px;height:60px;color:rgba(238,240,255,.55)">
+      <div class="l" style="top:29px;width:800px;height:3px;background:rgba(238,240,255,.35)"></div>
+      <div id="tick" class="l on" style="top:0;width:800px;text-align:center;line-height:60px"></div>
+      <div id="barDot" class="l" style="top:12px;width:36px;height:36px;border-radius:50%;background:#FF8FD0"></div>
+    </div>
+    <div id="wNum" class="l on" style="left:860px;top:1640px;font-size:34px;color:rgba(238,240,255,.6)"></div>
+  </div>
+
+  <!-- 6. Nuqtalar to'ri → 30 000 -->
+  <div id="grid" class="l" style="width:1080px;height:1920px;opacity:0">
+    <canvas id="cv" width="1080" height="1920" class="l"></canvas>
+    <div id="count" class="center ub" style="top:840px;font-size:150px;color:#EEF0FF"></div>
+    <div id="countSub" class="center on" style="top:1030px;font-size:54px;color:#B49CFF">so'z Go Topic'da</div>
+  </div>
+
+  <!-- 7. Chaqiruv va logo -->
+  <div id="cta" class="l" style="width:1080px;height:1920px;opacity:0">
+    <div id="c1" class="center ub" style="top:700px;font-size:92px;line-height:118px;color:#EEF0FF">Qaysi birini<br>bilardingiz?</div>
+    <div id="c2" class="center" style="top:1000px"><span class="pill on" style="display:inline-block;padding:26px 54px;font-size:52px;color:#EEF0FF">Izohda yozing <span style="color:#FF8FD0">↓</span></span></div>
+  </div>
+  <div id="logo" class="l" style="width:1080px;height:1920px;opacity:0">
+    <img id="icon" src="assets/gotopic-icon.svg" class="l" style="width:300px;height:300px;left:390px;top:620px;border-radius:72px">
+    <div id="lName" class="center ub" style="top:980px;font-size:110px;color:#EEF0FF">Go Topic</div>
+    <div id="lSub" class="center on" style="top:1140px;font-size:50px;color:#B49CFF">Koreys tili · bepul · havola profilda</div>
+    <div id="lAt" class="center on" style="top:1230px;font-size:46px;color:#FF8FD0">@gotopic.uz</div>
+  </div>
+</div>
+<script>
+const $ = (id) => document.getElementById(id);
+// matn 960 px kenglikka sig'masa shrift kichraytiriladi
+function fit(el, base, max = 960) { el.style.fontSize = base + 'px'; const w = el.scrollWidth || el.getBoundingClientRect().width; if (w > max) el.style.fontSize = Math.floor(base * max / w) + 'px'; }
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const eo = (x) => (x >= 1 ? 1 : 1 - Math.pow(2, -10 * x));            // eksponensial ease-out
+const ei = (x) => (x <= 0 ? 0 : Math.pow(2, 10 * x - 10));             // ease-in (chiqish)
+const spring = (x) => { x = clamp(x); return 1 - Math.exp(-7 * x) * Math.cos(2.2 * x); }; // kritikka yaqin so'ndirilgan
+const lerp = (a, b, x) => a + (b - a) * x;
+const set = (el, s) => Object.assign(el.style, s);
+
+// Sahna vaqtlari (s)
+const T = { hookEnd: 2.3, introA: 2.3, introB: 4.3, w: [4.3, 8.3, 12.3], wLen: 4.0, gridA: 16.3, gridB: 19.9, ctaA: 19.9, logoA: 22.2, end: 24.0 };
+const WORDS = [
+  { label: "1-so'z · K-pop", head: 'sevgi', kr: '사랑', rom: 'sarang', mean: 'sevgi', dotAt: 1 },
+  { label: "2-so'z · K-drama", head: 'tasalli', kr: '괜찮아', rom: 'gwenchana', mean: 'hammasi joyida', dotAt: 2 },
+  { label: "3-so'z · K-pop", head: 'sogʼinch', kr: '보고 싶어', rom: 'bogo sipeo', mean: "sog'indim", dotAt: 0 },
+];
+
+// nurlar (ref: «reels» sahnasidagi aylana chiziqlar)
+(function () {
+  const svg = $('rays'); let h = '';
+  for (let i = 0; i < 24; i++) { const a = (i / 24) * Math.PI * 2; h += `<line x1="${Math.cos(a) * 330}" y1="${Math.sin(a) * 330}" x2="${Math.cos(a) * 420}" y2="${Math.sin(a) * 420}" stroke="#B49CFF" stroke-width="5" stroke-linecap="round"/>`; }
+  svg.innerHTML = h;
+})();
+$('tick').innerHTML = Array.from({ length: 9 }, () => '<span></span>').join('');
+
+function wavePath(level, t) { // level 0..1 — «3» ichidagi suyuqlik balandligi
+  const top = lerp(960, 60, level), amp = 26 * (1 - level * 0.6);
+  let d = `M0 1100 L0 ${top}`;
+  for (let x = 0; x <= 1080; x += 30) d += ` L${x} ${top + Math.sin(x / 120 + t * 7) * amp + Math.sin(x / 47 - t * 4) * amp * 0.35}`;
+  return d + ' L1080 1100 Z';
+}
+
+function seek(t) {
+  // kamera: doimiy sekin push-in, sahna almashinuvida zarb
+  const kick = [T.introA, ...T.w, T.gridA, T.ctaA, T.logoA].reduce((m, k) => Math.max(m, t >= k ? Math.exp(-(t - k) * 9) : 0), 0);
+  $('stage').style.transform = `scale(${1 + 0.012 * (t % 4) / 4 + kick * 0.035})`;
+
+  // fon
+  const dark = eo(prog(t, 2.0, 2.6));
+  $('bgDark').style.opacity = dark;
+  set($('g1'), { opacity: 0.35 * dark, transform: `translate(${-200 + Math.sin(t * 0.5) * 120}px, ${200 + Math.cos(t * 0.4) * 140}px)` });
+  set($('g2'), { opacity: 0.28 * dark, transform: `translate(${500 + Math.cos(t * 0.45) * 140}px, ${1100 + Math.sin(t * 0.35) * 160}px)` });
+
+  // 1. ILMOQ (birinchi kadrdanoq katta «3»)
+  const hk = $('hook');
+  if (t < T.hookEnd + 0.4) {
+    hk.style.display = '';
+    const fill = eo(prog(t, 0.05, 1.7));
+    $('wave').setAttribute('d', wavePath(fill, t));
+    const slam = spring(prog(t, 0, 0.45));
+    $('three').style.transform = `translateY(${(1 - slam) * 90}px) scale(${lerp(1.18, 1, slam)})`;
+    $('outline3').setAttribute('fill', t < 0.9 ? '#1A1640' : '#1A1640');
+    const q = eo(prog(t, 0.0, 0.4));
+    set($('hookQ'), { opacity: q, transform: `translateY(${(1 - q) * 30}px)` });
+    const a1 = eo(prog(t, 0.35, 0.8)), a2 = eo(prog(t, 0.6, 1.05));
+    set($('hookT1'), { opacity: a1, transform: `translateY(${(1 - a1) * 60}px)`, clipPath: `inset(0 0 ${(1 - a1) * 100}% 0)` });
+    set($('hookT2'), { opacity: a2 * 0.75, transform: `translateY(${(1 - a2) * 40}px)` });
+    // tomchi: tepadan tushib «3» ga uriladi (0.0–0.55 s)
+    const dp = prog(t, 0.0, 0.5);
+    set($('drop'), { left: '505px', top: `${lerp(-80, 760, ei(dp))}px`, opacity: dp < 1 ? 1 : 0, transform: `scale(${1 - dp * 0.3}, ${1 + dp * 0.4})` });
+    const out = ei(prog(t, 2.0, 2.3));
+    hk.style.opacity = 1 - out;
+  } else hk.style.display = 'none';
+
+  // suyuqlik ekranni to'ldiradi → qorong'i fonga o'tadi
+  const fl = prog(t, 1.75, 2.35), flOut = prog(t, 2.35, 2.75);
+  set($('flood'), { clipPath: `circle(${eo(fl) * 1500}px at 540px 1000px)`, opacity: 1 - eo(flOut) });
+
+  // 2. Salom, men Hori
+  const it = $('intro');
+  if (t >= T.introA && t < T.introB + 0.4) {
+    it.style.display = '';
+    const a = eo(prog(t, 2.45, 2.95));
+    const out = ei(prog(t, T.introB - 0.25, T.introB + 0.05));
+    it.style.opacity = a * (1 - out);
+    const hs = spring(prog(t, 2.45, 3.1));
+    $('hori').style.transform = `translateY(${(1 - hs) * 120 + Math.sin(t * 3) * 8}px) scale(${lerp(0.7, 1, hs) * (1 + out * 0.3)})`;
+    const full = 'Salom, men Hori', n = Math.round(prog(t, 2.7, 3.45) * full.length);
+    const shown = full.slice(0, n), caret = t < 3.9 && Math.floor(t * 4) % 2 === 0;
+    $('hi1').innerHTML = shown.replace('Hori', '<span style="color:#FF8FD0">Hori</span>').replace(/H(o?r?i?)$/, (m) => m) + (caret ? '<span style="color:#FF8FD0">|</span>' : '');
+    const b = eo(prog(t, 3.45, 3.85));
+    set($('hi2'), { opacity: b, transform: `translateY(${(1 - b) * 30}px)` });
+  } else it.style.display = 'none';
+
+  // 3–5. So'zlar
+  const wd = $('words');
+  const wi = T.w.findIndex((s, i) => t >= s && t < s + T.wLen);
+  if (wi >= 0) {
+    wd.style.display = '';
+    const s = T.w[wi], lt = t - s, W = WORDS[wi];
+    const first = wi === 0, last = wi === 2;
+    const enter = first ? eo(prog(lt, 0, 0.45)) : 1;
+    const out = last ? ei(prog(lt, T.wLen - 0.3, T.wLen)) : 0;
+    wd.style.opacity = enter * (1 - out);
+    // sarlavha (kichik label + katta so'z) — har so'zda niqob bilan almashadi
+    $('wLabel').textContent = W.label;
+    const hd = eo(prog(lt, 0, 0.45));
+    set($('wLabel'), { opacity: hd, transform: `translateY(${(1 - hd) * 20}px)` });
+    $('wHead').textContent = 'Koreyschada';
+    set($('wHead'), { opacity: 1, clipPath: `inset(0 0 ${(1 - hd) * 100}% 0)`, transform: `translateY(${(1 - hd) * 50}px)` });
+    // nurlar aylanadi va yig'iladi
+    const r = eo(prog(lt, 0.05, 0.6));
+    $('rays').style.transform = `rotate(${lt * 40 + wi * 30}deg) scale(${lerp(1.4, 1, r)})`;
+    $('rays').style.opacity = r * (1 - eo(prog(lt, 1.6, 2.2))) * 0.85;
+    // Hangul harfma-harf urilib chiqadi
+    const chars = [...W.kr];
+    const html = chars.map((c, k) => {
+      if (c === ' ') return ' ';
+      const p = spring(prog(lt, 0.25 + k * 0.12, 0.7 + k * 0.12));
+      const blur = (1 - clamp(p)) * 18;
+      return `<span style="display:inline-block;opacity:${clamp(p * 1.4)};transform:translateY(${(1 - p) * 120}px) scale(${lerp(1.5, 1, clamp(p))});filter:blur(${blur}px)">${c}</span>`;
+    }).join('');
+    $('wKr').innerHTML = html;
+    $('wKr').style.display = 'block'; const kw = W.kr.length > 3 ? 190 : 250; $('wKr').style.fontSize = kw + 'px';
+    // pushti nuqta — so'z ustida sakraydi (ref: «B●ld», «L●ok»)
+    const ro = eo(prog(lt, 1.05, 1.45));
+    $('wRom').textContent = W.rom;
+    set($('wRom'), { opacity: ro, letterSpacing: `${lerp(24, 4, ro)}px` });
+    const mo = eo(prog(lt, 1.5, 1.95));
+    $('wMean').textContent = W.mean; $('wMean').style.fontSize = (W.mean.length > 10 ? 84 : 112) + 'px';
+    set($('wMean'), { opacity: mo, clipPath: `inset(0 0 ${(1 - mo) * 100}% 0)`, transform: `translateY(${(1 - mo) * 70}px) scale(${lerp(0.92, 1, mo)})` });
+    // so'z sekin yaqinlashadi (qotib turmaydi)
+    $('wKr').style.transform = `scale(${1 + lt * 0.018})`;
+    // keyingi so'zga o'tish: yuqoriga sirpanib, niqobda yo'qoladi
+    const ex = last ? 0 : ei(prog(lt, T.wLen - 0.3, T.wLen));
+    ['wKr', 'wRom', 'wMean'].forEach((id) => { const e = $(id); e.style.transform += ` translateY(${-ex * 260}px)`; e.style.opacity = String(Number(e.style.opacity || 1) * (1 - ex)); });
+    // progress paneli: 01/03 → 03/03
+    const bp = eo(prog(lt, 0.1, 0.6));
+    const from = wi === 0 ? 0 : (wi - 1) / 2, to = wi / 2;
+    $('barDot').style.left = `${lerp(from, to, bp) * 764}px`;
+    $('wNum').textContent = `0${wi + 1} / 03`;
+  } else wd.style.display = 'none';
+
+  // 6. Nuqtalar to'ri: 3 → 30 → 3 000 → 30 000
+  const gr = $('grid');
+  if (t >= T.gridA - 0.05 && t < T.gridB + 0.4) {
+    gr.style.display = '';
+    const lt = t - T.gridA;
+    gr.style.opacity = eo(prog(lt, 0, 0.35)) * (1 - ei(prog(t, T.gridB - 0.3, T.gridB)));
+    const steps = [[0, 2, '3'], [0.9, 6, '30'], [1.8, 18, '3 000'], [2.6, 54, '30 000']];
+    let k = 0; for (let i = 0; i < steps.length; i++) if (lt >= steps[i][0]) k = i;
+    const [st, cols, label] = steps[k];
+    const local = eo(prog(lt, st, st + 0.5));
+    const cv = $('cv'), cx = cv.getContext('2d');
+    cx.clearRect(0, 0, 1080, 1920);
+    const prevCols = k ? steps[k - 1][1] : 1;
+    const c = lerp(prevCols, cols, local), gap = 1080 / (c + 1);
+    const rows = Math.ceil(1920 / gap) + 1;
+    for (let y = 0; y < rows; y++) for (let x = 0; x < Math.ceil(c) + 1; x++) {
+      const px = gap * (x + 1), py = 960 + (y - rows / 2) * gap;
+      if (Math.abs(px - 540) < 330 && Math.abs(py - 960) < 210) continue; // raqam uchun bo'sh joy
+      const r = Math.max(1.6, Math.min(16, gap * 0.16));
+      const hot = (x * 7 + y * 3 + k) % 23 === 0;
+      cx.fillStyle = hot ? '#FF8FD0' : `rgba(238,240,255,${0.35 + 0.5 * local})`;
+      cx.beginPath(); cx.arc(px, py, r * (hot ? 1.5 : 1), 0, Math.PI * 2); cx.fill();
+    }
+    $('count').textContent = label;
+    const pop = spring(prog(lt, st, st + 0.35));
+    $('count').style.transform = `scale(${lerp(1.25, 1, pop)})`;
+    $('count').style.color = k === 3 ? '#FFD23F' : '#EEF0FF';
+    const su = eo(prog(lt, 2.6, 3.0));
+    set($('countSub'), { opacity: su, transform: `translateY(${(1 - su) * 30}px)` });
+  } else gr.style.display = 'none';
+
+  // 7. Chaqiruv
+  const ct = $('cta');
+  if (t >= T.ctaA && t < T.logoA + 0.3) {
+    ct.style.display = '';
+    const lt = t - T.ctaA;
+    ct.style.opacity = 1 - ei(prog(t, T.logoA - 0.25, T.logoA));
+    const a = eo(prog(lt, 0.05, 0.5));
+    set($('c1'), { opacity: a, clipPath: `inset(0 0 ${(1 - a) * 100}% 0)`, transform: `translateY(${(1 - a) * 80}px) scale(${1 + lt * 0.02})` });
+    const b = spring(prog(lt, 0.55, 1.05));
+    set($('c2'), { opacity: clamp(b), transform: `translateY(${(1 - b) * 60}px) scale(${lerp(0.9, 1, clamp(b))})` });
+  } else ct.style.display = 'none';
+
+  // Logo kartasi
+  const lg = $('logo');
+  if (t >= T.logoA - 0.05) {
+    lg.style.display = '';
+    const lt = t - T.logoA;
+    lg.style.opacity = eo(prog(lt, 0, 0.3));
+    const s = spring(prog(lt, 0, 0.55));
+    $('icon').style.transform = `scale(${lerp(0.4, 1, s)}) rotate(${(1 - s) * -14}deg)`;
+    const n = eo(prog(lt, 0.25, 0.65)), m = eo(prog(lt, 0.45, 0.85));
+    set($('lName'), { opacity: n, clipPath: `inset(0 0 ${(1 - n) * 100}% 0)`, transform: `translateY(${(1 - n) * 50}px)` });
+    set($('lSub'), { opacity: m, transform: `translateY(${(1 - m) * 24}px)` });
+    set($('lAt'), { opacity: m });
+  } else lg.style.display = 'none';
+}
+window.seek = seek;
+window.ready = document.fonts.ready.then(() => Promise.all([...document.images].map((i) => i.complete ? 0 : new Promise((r) => (i.onload = i.onerror = r))))).then(() => seek(0));
+</script>
+</body></html>
