@@ -9,7 +9,9 @@
     "title":  "Bitta so\u0027z",
     "publish_at":  "2026-12-02T11:00:00Z",
     "platforms":  [
-                      "instagram"
+                      "instagram",
+                      "youtube",
+                      "telegram"
                   ],
     "source":  "egasining topshirig\u0027i 2026-12-02: Claude Code (huashu-motion + ElevenLabs)"
 }
