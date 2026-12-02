@@ -1,0 +1,20 @@
+{
+ "id": "20261202-gotopic-3soz-ovozli",
+ "app": "gotopic",
+ "idea": "Ilmoq: suyuqlik bilan to'ladigan katta «3» — «3 ta so'z, K-pop va K-dramada doim eshitasiz»; Hori tanishtiradi; 사랑, 괜찮아, 보고 싶어 harfma-harf, nurlar va progress paneli; nuqtalar to'ri 3→30 000 so'z; izoh chaqiruvi; logo — ElevenLabs ovozi (Akmal), karaoke subtitr, 3D lug'at kartasi",
+ "feature": "30 000 so'zlik lug'at + Hori AI ustoz",
+ "source": "egasining namuna videolari (2026-12-02): suyuq raqam, kinetik matn, nuqta to'ri hisoblagichi + ElevenLabs ovoz (Akmal - Reels and Shorts)",
+ "techniques": [
+  "Niqobli va kinetik matn",
+  "Sarlavha atrofidagi halqa",
+  "Bo'lim paneli",
+  "Logo morfi"
+ ],
+ "duration": 24.2,
+ "publish_at": "2026-12-02 16:30",
+ "platforms": [
+  "instagram",
+  "youtube",
+  "telegram"
+ ]
+}

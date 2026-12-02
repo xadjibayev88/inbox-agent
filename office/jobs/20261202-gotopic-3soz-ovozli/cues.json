@@ -1,0 +1,142 @@
+{
+ "duration": 24.2,
+ "music": "music/nightfall-future-bass-music-228100.mp3",
+ "music_gain": 0.16,
+ "cues": [
+  {
+   "t": 0.0,
+   "sfx": "pop/creatorshome-sharp-pop-328170.mp3",
+   "gain": 0.8
+  },
+  {
+   "t": 0.42,
+   "sfx": "pop/marimba-bloop-2-188149.mp3",
+   "gain": 0.6
+  },
+  {
+   "t": 1.2,
+   "sfx": "pop/bubble_pop_1-476367.mp3",
+   "gain": 0.45
+  },
+  {
+   "t": 1.9,
+   "sfx": "pop/bubble_pop_1-476367.mp3",
+   "gain": 0.45
+  },
+  {
+   "t": 3.55,
+   "sfx": "whoosh/simple-whoosh-382724.mp3",
+   "gain": 0.7
+  },
+  {
+   "t": 4.05,
+   "sfx": "pop/marimba-bloop-3-188151.mp3",
+   "gain": 0.5
+  },
+  {
+   "t": 6.35,
+   "sfx": "whoosh/swoosh-010-352856.mp3",
+   "gain": 0.6
+  },
+  {
+   "t": 7.08,
+   "sfx": "pop/creatorshome-sharp-pop-328170.mp3",
+   "gain": 0.5
+  },
+  {
+   "t": 8.29,
+   "sfx": "whoosh/swoosh-2-359826.mp3",
+   "gain": 0.45
+  },
+  {
+   "t": 8.94,
+   "sfx": "notify/happy-message-ping-351298.mp3",
+   "gain": 0.4
+  },
+  {
+   "t": 9.39,
+   "sfx": "whoosh/swoosh-010-352856.mp3",
+   "gain": 0.6
+  },
+  {
+   "t": 10.17,
+   "sfx": "pop/creatorshome-sharp-pop-328170.mp3",
+   "gain": 0.5
+  },
+  {
+   "t": 11.7,
+   "sfx": "whoosh/swoosh-2-359826.mp3",
+   "gain": 0.45
+  },
+  {
+   "t": 12.35,
+   "sfx": "notify/happy-message-ping-351298.mp3",
+   "gain": 0.4
+  },
+  {
+   "t": 13.15,
+   "sfx": "whoosh/swoosh-010-352856.mp3",
+   "gain": 0.6
+  },
+  {
+   "t": 13.93,
+   "sfx": "pop/creatorshome-sharp-pop-328170.mp3",
+   "gain": 0.5
+  },
+  {
+   "t": 15.78,
+   "sfx": "whoosh/swoosh-2-359826.mp3",
+   "gain": 0.45
+  },
+  {
+   "t": 16.43,
+   "sfx": "notify/happy-message-ping-351298.mp3",
+   "gain": 0.4
+  },
+  {
+   "t": 16.99,
+   "sfx": "whoosh/swoosh-015-383769.mp3",
+   "gain": 0.65
+  },
+  {
+   "t": 17.54,
+   "sfx": "pop/bubble_pop_1-476367.mp3",
+   "gain": 0.45
+  },
+  {
+   "t": 18.09,
+   "sfx": "pop/bubble_pop_1-476367.mp3",
+   "gain": 0.45
+  },
+  {
+   "t": 18.82,
+   "sfx": "success/success-340660.mp3",
+   "gain": 0.55
+  },
+  {
+   "t": 20.0,
+   "sfx": "whoosh/swoosh-010-352856.mp3",
+   "gain": 0.55
+  },
+  {
+   "t": 20.4,
+   "sfx": "pop/bubble_pop_1-476367.mp3",
+   "gain": 0.4
+  },
+  {
+   "t": 20.52,
+   "sfx": "pop/bubble_pop_1-476367.mp3",
+   "gain": 0.4
+  },
+  {
+   "t": 20.64,
+   "sfx": "pop/bubble_pop_1-476367.mp3",
+   "gain": 0.4
+  },
+  {
+   "t": 22.6,
+   "sfx": "success/sfx-acceptation-363730.mp3",
+   "gain": 0.6
+  }
+ ]
+}
