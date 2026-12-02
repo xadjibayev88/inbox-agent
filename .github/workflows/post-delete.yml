@@ -28,6 +28,10 @@ jobs:
           BRAIN_KEY: ${{ secrets.BRAIN_KEY }}
           INBOX_BOT_TOKEN: ${{ secrets.INBOX_BOT_TOKEN }}
           IG_TOKEN_APEXTRADER: ${{ secrets.IG_TOKEN_APEXTRADER }}
+          IG_TOKEN_GOTOPIC: ${{ secrets.IG_TOKEN_GOTOPIC }}
+          IG_TOKEN_VOILA: ${{ secrets.IG_TOKEN_VOILA }}
+          TG_CHANNEL_GOTOPIC: ${{ secrets.TG_CHANNEL_GOTOPIC }}
+          TG_CHANNEL_VOILA: ${{ secrets.TG_CHANNEL_VOILA }}
           TG_CHANNEL_APEXTRADER: ${{ secrets.TG_CHANNEL_APEXTRADER || '@Apex_Trader_Uz' }}
           VID: ${{ inputs.video_id }}
         run: |
