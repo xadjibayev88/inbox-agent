@@ -30,7 +30,7 @@ env:
   CLAUDE_TOOLS: "Read,Write,Edit,Glob,Grep,Task,Agent"
   BACKLOG_TARGET: "6"
   HAS_PAT: ${{ secrets.REPOS_PAT != '' }}
-  DAILY_VIDEO_LIMIT: "4"
+  DAILY_VIDEO_LIMIT: "5"
 
 jobs:
   studio:

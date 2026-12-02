@@ -45,8 +45,8 @@ def check_plan() -> None:
     jobs = p.get("jobs")
     if not isinstance(jobs, list) or not jobs:
         raise SystemExit("plan.json: jobs bo'sh")
-    if len(jobs) > 4:
-        raise SystemExit("plan.json: kuniga 4 tadan ortiq video emas")
+    if len(jobs) > 5:  # egasi 2026-12-02: Go Topic 3 + Voilà 2
+        raise SystemExit("plan.json: kuniga 5 tadan ortiq video emas")
     seen = set()
     for j in jobs:
         for k in ("id", "app", "idea", "publish_at", "duration"):

@@ -127,8 +127,10 @@ jobs:
                        "techniques": ["MOTION.md dan kamida 3 usul"], "duration": 20,
                        "publish_at": "YYYY-MM-DD HH:MM", "platforms": ["instagram", "youtube", "telegram"]}]}
             Videolar egasidan so'ramasdan avtomatik joylanadi (egasining qarori, 2026-11-28): "platforms" doim ["instagram", "youtube", "telegram"].
-            Qoidalar: kuniga 2 ta video (har ilovaga 1 ta) — learnings.md boshqacha tavsiya qilsa, 1–4 oralig'ida o'zgartirishing mumkin.
-            Vaqtlar 12:30 yoki 20:00 (Toshkent), bugun yoki ertaga, hozirdan kamida 2 soat keyin. Oldingi kunlardagi g'oya takrorlanmasin.
+            ASOSIY MAQSAD (egasi, 2026-12-02): @gotopic.uz 31-dekabrgacha 1000+ obunachi, har video 10 000+ ko'rish. brain/memory.md dagi «MAQSAD» bo'limiga qat'iy amal qil.
+            Qoidalar: kuniga 5 ta video — Go Topic 3 ta (12:30, 17:00, 20:30), Voilà 2 ta (12:30, 20:30). Go Topic videolarining kamida 70 foizi:
+            interaktiv «o'zingni top» (har kuni kamida 1 ta), K-pop so'z/iboralari, K-drama iboralari. Eng ko'p ko'rilgan videoning 2 ta yangi variantini qo'y.
+            Vaqtlar bugun yoki ertaga, hozirdan kamida 2 soat keyin. Oldingi kunlardagi g'oya (aynan shu so'z/mavzu) takrorlanmasin — format takrorlanishi mumkin.
             Oxirida office/reports/boshliq.md ga egasi uchun qisqa hisobot: bugungi reja, nega shunday, kimga qanday topshiriq berildi.
           claude_args: "--model sonnet --max-turns 50 --allowedTools ${{ env.CLAUDE_TOOLS_READ }}"
       - name: Rejani tekshirish va saqlash

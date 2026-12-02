@@ -2,6 +2,27 @@
 
 Ofis har ish oldidan shuni o'qiydi. Yangi bilim `brain/learnings.md` ga yoziladi.
 
+## 🎯 MAQSAD (egasining buyrug'i, 2026-12-02) — barcha rejalar shunga bo'ysunadi
+- **@gotopic.uz: 31-dekabrgacha 1000+ obunachi** (2-dekabrda 128). Har video **10 000+ ko'rish** maqsadi.
+- **Nima ishladi (Instagram, 2-dekabr holati):**
+  | Video | Format | Ko'rish |
+  |---|---|---|
+  | «Tug'ilgan oyingizni toping» (20261201-gotopic-oy) | interaktiv «o'zingni top» | **5 019** |
+  | «K-POP tinglaysiz-u, so'zlarini tushunmaysizmi?» | K-pop | **3 340** |
+  | «사랑 · 괜찮아 ma'nosini bilasizmi?» (K-pop so'zlari) | K-pop so'zlari | **1 811** |
+  | «Seul 23:47 — Bitta so'z butun oilani jim qoldirdi» | K-drama hikoya | 352 |
+  | «Hangulda atigi 24 harf» | o'quv fakt | 173 |
+  | «Hori AI qo'ng'iroq qilmoqda» | funksiya reklamasi | 161 |
+- **Qaror:** Go Topic videolarining **kamida 70 foizi** shu uch yo'nalishda bo'ladi:
+  1. **Interaktiv «o'zingni top»** (tug'ilgan oy/kun/ism harfi → koreyscha ism, K-pop guruhdagi o'rning, K-drama qahramoning; «izohda yoz» chaqiruvi). Eng kuchli format — har kuni kamida 1 ta.
+  2. **K-pop**: mashhur qo'shiqlardagi so'z va iboralar (사랑, 괜찮아, 보고 싶어, 화이팅…), «qo'shiqda eshitgansiz, ma'nosi nima?», fandom so'zlari. Qo'shiq audiosi va guruh logotiplari ishlatilmaydi (mualliflik huquqi) — faqat so'z va ma'no.
+  3. **K-drama**: dramalarda eng ko'p eshitiladigan iboralar (오빠, 대박, 미안해, 사랑해), «drama ko'rasizu shu so'zni bilmaysiz», qisqa hikoya-sahna. Drama kadrlari va aktyor rasmlari ishlatilmaydi.
+- Funksiya reklamasi va quruq o'quv faktlar (161–173 ko'rish) — haftasiga 1 tadan ko'p emas.
+- **Ilmoq qoidasi:** 1-soniyada savol yoki «toping/bilasizmi» + katta koreyscha so'z; 3-soniyagacha javob va'da qilinadi; oxirida izoh yoki saqlash chaqiruvi («izohda oyingizni yozing», «saqlab qo'ying»). Bu izoh va saqlashni oshiradi, Instagram esa shu bilan ko'proq odamga ko'rsatadi.
+- **Chastota:** Go Topic kuniga 3 ta Reels (12:30, 17:00, 20:30 Toshkent), Voilà kuniga 2 ta (shu ishlagan formatlarning fransuzcha varianti: «tug'ilgan oyingizga mos fransuzcha so'z», fransuz qo'shiqlari/filmlaridagi iboralar).
+- Har kuni analitik eng ko'p ko'rilgan 3 ta videoni aniqlaydi va boshliq ertangi rejada **eng yaxshisining 2 ta yangi variantini** qo'yadi (bir xil format, boshqa so'z/mavzu). 48 soatda 1 000 ko'rishdan past format 1 haftaga to'xtatiladi.
+- UI kadrlar va ilova ekranlari uchun `.claude/skills/ui-ux-pro-max` skilli ishlatiladi (rang, tipografiya, kompozitsiya tekshiruvi) — ilovaning `MOTION.md` va `brand.md` qoidalari ustun.
+
 ## Ilovalar
 - **Voilà!** — fransuz tilini o'zbek tilida o'yin kabi o'rgatadi, Vivi AI ustoz (mushuk maskot), A1 → C2. Repo `xadjibayev88/Salut`. Sayt https://voila-fr.up.railway.app, bot https://t.me/VoilaAi_bot, Instagram @voila_ai.uz. Darslar bepul, Super 69 000 so'm/oy.
 - **Go Topic** — koreys tilini o'zbek tilida o'rgatadi, Hori AI ustoz (yo'lbars), Hangul → TOPIK 6, 30 000 so'z. Repo `xadjibayev88/gotopic`. Sayt https://gotopic.up.railway.app, bot https://t.me/GoTopicUz_bot, Instagram @gotopic.uz.
