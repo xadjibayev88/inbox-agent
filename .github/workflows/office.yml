@@ -30,6 +30,7 @@ permissions:
   id-token: write
 
 env:
+  ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
   GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
   INBOX_BOT_TOKEN: ${{ secrets.INBOX_BOT_TOKEN }}
   TELEGRAM_OWNER_ID: ${{ secrets.TELEGRAM_OWNER_ID }}

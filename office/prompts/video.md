@@ -6,9 +6,12 @@ ishchi natija bermasa yoki fayl yozmasa — uning `.claude/agents/<nom>.md` ko'r
 Topshiriq papkasi: `<JOB>/` (`job.json`, `brief.md`). Ilova repo: `apps/Salut` (voila) yoki `apps/gotopic` (gotopic).
 Avval o'qi: `brain/video-brain.md` (taqiqlar va darslar), ilovaning `MOTION.md`.
 
+0. **Ovoz (majburiy, egasi buyrug'i 2026-12-02):** `<JOB>/voice.txt` — o'zbekcha diktor matni (brief.md dan, 18–28 s, eleven_v4 teglari: [excited], [short pause], [warmly]; koreyscha so'zlar lotin yozuvida: «sarang»). Keyin `python3 office/voice.py <JOB>` → `voice.mp3` + `voice.words.json` (so'z vaqtlari). Ovoz doim «Qo'qonlik smmchi Yusufxon» (`office/voice.py` dagi VOICE_ID) — boshqa ovoz tanlanmaydi. Sahnalar, karaoke subtitr va urg'ular `voice.words.json` vaqtlariga (+0.10 s) moslanadi; video uzunligi = ovoz + 1.5 s.
 1. `kadr-rejissyori` → `<JOB>/shots.md` (kadrlar ro'yxati, BPM).
 2. `motion-dizayner` → `<JOB>/scene.html` (`office/lib/motion.js` bilan).
-3. `ovoz-rejissyori` → `<JOB>/cues.json` (zarbga mos).
+3. `ovoz-rejissyori` → `<JOB>/cues.json` (zarbga mos; musiqa `music_gain` 0.16 — ovoz ustun).
+   Titrash taqiqi: matn va harflar doimiy scale/rotate/sin bilan qimirlamaydi; kamera zarbi va doimiy push-in matnli kadrda ishlatilmaydi (egasi «harflar o'ynayapti» deb rad etgan, 2026-12-02).
+   Kreativ talab: har 2-videoda ilovaning haqiqiy ekran yozuvi (Playwright, `apps/gotopic` lokal serverda) telefon maketida — foydalanuvchi vazifa bajarayotgani ko'rsatiladi.
 4. `bash office/build.sh <ID> preview` → `<JOB>/sheet.jpg`.
 5. `sifat-nazoratchi` sheet.jpg ni tekshiradi. Tuzatish bo'lsa — dizaynerga tuzattirib 4-qadamni qaytar (ko'pi bilan 3 marta, kamida 2 tekshiruv).
 6. `bash office/build.sh <ID> final` → `<JOB>/video.mp4`. Xato bo'lsa — tuzatib qayta urin.

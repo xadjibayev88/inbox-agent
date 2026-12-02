@@ -2,6 +2,11 @@
 
 Ofis har ish oldidan shuni o'qiydi. Yangi bilim `brain/learnings.md` ga yoziladi.
 
+## 🎙 OVOZ (egasining buyrug'i, 2026-12-02)
+- Har bir video **ovozli**: ElevenLabs, **«Qo'qonlik smmchi Yusufxon»** (voice_id `xrpEtydi1ZmspNmYkdHD`, model `eleven_v4`). Boshqa ovoz ishlatilmaydi. Tartib: `office/prompts/video.md` 0-qadam, `office/voice.py`.
+- Harflar/matn qimirlamaydi (doimiy scale/rotate yo'q) — egasi rad etgan.
+- Videolar bir xil bo'lmasin: har kuni boshqa format; har 2-video — ilova ichidagi haqiqiy ekran yozuvi (vazifa bajarilayotgani) telefon maketida.
+
 ## 🎯 MAQSAD (egasining buyrug'i, 2026-12-02) — barcha rejalar shunga bo'ysunadi
 - **@gotopic.uz: 31-dekabrgacha 1000+ obunachi** (2-dekabrda 128). Har video **10 000+ ko'rish** maqsadi.
 - **Nima ishladi (Instagram, 2-dekabr holati):**

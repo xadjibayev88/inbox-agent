@@ -17,7 +17,14 @@ if [ "$mode" = preview ]; then
 fi
 tmp=$(mktemp -d)
 node office/render.cjs "$job/scene.html" "$tmp/frames" "$dur" 30
-python3 office/mix.py "$job/cues.json" "$repo/media/sfx" "$tmp/audio.wav"
+python3 office/mix.py "$job/cues.json" "$repo/media/sfx" "$tmp/bed.wav"
+if [ -f "$job/voice.mp3" ]; then  # ElevenLabs ovozi (Yusufxon): musiqa ovoz ostida pasayadi
+  ffmpeg -hide_banner -v error -y -i "$tmp/bed.wav" -i "$job/voice.mp3" -filter_complex \
+    "[1:a]adelay=100|100,aresample=48000,aformat=channel_layouts=stereo,loudnorm=I=-15:TP=-1.5:LRA=7,asplit=2[v][vk];[0:a][vk]sidechaincompress=threshold=0.05:ratio=6:attack=20:release=300[bd];[bd][v]amix=inputs=2:normalize=0,alimiter=limit=0.95" \
+    -ar 48000 "$tmp/audio.wav"
+else
+  mv "$tmp/bed.wav" "$tmp/audio.wav"
+fi
 ffmpeg -hide_banner -v error -y -framerate 30 -i "$tmp/frames/%05d.jpg" -i "$tmp/audio.wav" \
   -c:v libx264 -preset medium -crf 20 -pix_fmt yuv420p -profile:v high -r 30 \
   -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv \
