@@ -1,0 +1,8 @@
+{
+ "id": "20261203-gotopic-neon",
+ "app": "gotopic",
+ "idea": "Lemo-Opuscar «Neon Tubes» uslubi: yomg'irli Seul ko'chasi, 5 ta neon yozuv (편의점/노래방/약국/치킨/카페) birin-ketin yonadi; hook — «O'QIY OLASIZMI?»; Yusufxon ovozi",
+ "engine": "lemo-opuscar neon-tubes (canvas + WebGL2), 1080x1920 30fps",
+ "duration": 23.6,
+ "platforms": ["instagram", "youtube", "telegram"]
+}
