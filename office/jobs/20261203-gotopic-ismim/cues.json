@@ -1,0 +1,82 @@
+{
+ "duration": 26.0,
+ "music": "/tmp/claude-0/rem/music_ismim.wav",
+ "music_gain": 0.5,
+ "cues": [
+  {
+   "t": 0.1,
+   "sfx": "pop/creatorshome-sharp-pop-328170.mp3",
+   "gain": 0.7
+  },
+  {
+   "t": 3.12,
+   "sfx": "whoosh/swoosh-015-383769.mp3",
+   "gain": 0.45
+  },
+  {
+   "t": 3.85,
+   "sfx": "click/app-click-1.wav",
+   "gain": 0.6
+  },
+  {
+   "t": 5.2,
+   "sfx": "whoosh/swoosh-015-383769.mp3",
+   "gain": 0.5
+  },
+  {
+   "t": 8.45,
+   "sfx": "click/flipcard-91468.mp3",
+   "gain": 0.5
+  },
+  {
+   "t": 11.2,
+   "sfx": "click/flipcard-91468.mp3",
+   "gain": 0.5
+  },
+  {
+   "t": 15.0,
+   "sfx": "whoosh/swoosh-015-383769.mp3",
+   "gain": 0.45
+  },
+  {
+   "t": 16.38,
+   "sfx": "pop/creatorshome-sharp-pop-328170.mp3",
+   "gain": 0.55
+  },
+  {
+   "t": 17.46,
+   "sfx": "pop/creatorshome-sharp-pop-328170.mp3",
+   "gain": 0.55
+  },
+  {
+   "t": 18.14,
+   "sfx": "pop/creatorshome-sharp-pop-328170.mp3",
+   "gain": 0.55
+  },
+  {
+   "t": 19.25,
+   "sfx": "success/success-340660.mp3",
+   "gain": 0.5
+  },
+  {
+   "t": 20.2,
+   "sfx": "whoosh/swoosh-015-383769.mp3",
+   "gain": 0.45
+  },
+  {
+   "t": 21.0,
+   "sfx": "typing/mensaje-de-texto-iphone-218138.mp3",
+   "gain": 0.4
+  },
+  {
+   "t": 22.15,
+   "sfx": "click/app-click-1.wav",
+   "gain": 0.6
+  },
+  {
+   "t": 22.6,
+   "sfx": "whoosh/swoosh-015-383769.mp3",
+   "gain": 0.5
+  }
+ ]
+}
