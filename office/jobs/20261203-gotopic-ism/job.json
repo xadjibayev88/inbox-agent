@@ -1,0 +1,20 @@
+{
+ "id": "20261203-gotopic-ism",
+ "app": "gotopic",
+ "idea": "Remotion reel: «Ismingiz koreyscha qanday yoziladi?» — TO'XTANG ilmog'i, ismlar Hangul kartalarga yig'iladi, 말 = ㅁ+ㅏ+ㄹ kvadrati, izohga ism yozish chaqirig'i; Yusufxon ovozi, sintez musiqa",
+ "techniques": [
+  "Kursor bilan UI",
+  "Faol nuqtali ro'yxat",
+  "Niqobli va kinetik matn",
+  "Shisha pill va nur",
+  "Bo'lim paneli",
+  "Logo morfi"
+ ],
+ "duration": 19.2,
+ "engine": "remotion 4.0.242",
+ "platforms": [
+  "instagram",
+  "youtube",
+  "telegram"
+ ]
+}
