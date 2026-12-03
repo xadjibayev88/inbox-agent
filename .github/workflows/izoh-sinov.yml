@@ -14,6 +14,9 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -q -r requirements.txt
+      - run: python tools/ig_probe.py
+        env:
+          IG_TOKEN_GOTOPIC: ${{ secrets.IG_TOKEN_GOTOPIC }}
       - run: python -m inbox.fast --dry
         env:
           IG_TOKEN_GOTOPIC: ${{ secrets.IG_TOKEN_GOTOPIC }}
