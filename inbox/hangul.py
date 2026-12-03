@@ -1,0 +1,155 @@
+"""Ismni koreyscha (Hangul) yozish — «Ismingizni izohga yozing, koreyschasini yozib beramiz» postlari uchun.
+
+Egasi buyrug'i (2026-12-03): shu postdagi har bir izohga ism(lar)ning koreyscha yozilishi bilan javob beriladi.
+LLM ishlatilmaydi: qoidaga asoslangan, koreys tilidagi chet so'zlar yozilishi (외래어 표기) uslubida.
+Malika → 말리카, Aziz → 아지즈, Dilnoza → 딜노자, Jasur → 자수르, Islom → 이슬롬.
+"""
+from __future__ import annotations
+
+import random
+import re
+
+# Postni tanish: sarlavhada shu iboralardan biri bo'lsa, izohlar ism deb qaraladi
+TRIGGERS = ("ismingiz koreyscha", "ismingizni izohga", "koreyschasini yozib beramiz")
+
+CYR = {
+    "ш": "sh", "ч": "ch", "ў": "o'", "ғ": "g'", "қ": "q", "ҳ": "h", "ё": "yo", "ю": "yu", "я": "ya", "е": "e",
+    "а": "a", "б": "b", "в": "v", "г": "g", "д": "d", "ж": "j", "з": "z", "и": "i", "й": "y", "к": "k", "л": "l",
+    "м": "m", "н": "n", "о": "o", "п": "p", "р": "r", "с": "s", "т": "t", "у": "u", "ф": "f", "х": "x", "ц": "s",
+    "ъ": "", "ь": "", "э": "e", "ы": "i", "щ": "sh",
+}
+ONSET = {"g": 0, "g'": 0, "n": 2, "d": 3, "l": 5, "r": 5, "m": 6, "b": 7, "v": 7, "s": 9, "sh": 9,
+         "j": 12, "z": 12, "ch": 14, "k": 15, "q": 15, "t": 16, "f": 17, "p": 17, "h": 18, "x": 18}
+VOWEL = {"a": 0, "e": 5, "i": 20, "o": 8, "o'": 8, "u": 13,
+         "ya": 2, "ye": 7, "yi": 20, "yo": 12, "yo'": 12, "yu": 17}
+IOTA = {"a": "ya", "o": "yo", "o'": "yo'", "u": "yu", "e": "ye", "i": "i"}   # sha → 샤, shu → 슈
+CODA = {"n": 4, "m": 16, "l": 8, "k": 1, "q": 1, "p": 17, "ng": 21}
+NOT_NAMES = {
+    "zor", "zo'r", "rahmat", "raxmat", "salom", "assalomu", "alaykum", "ha", "yo'q", "yoq", "super", "wow", "vau",
+    "klass", "class", "zur", "ajoyib", "qoyil", "zo'rku", "menda", "men", "meni", "mani", "ismim", "ism", "isim",
+    "mening", "bu", "va", "ok", "okay", "yes", "no", "nice", "good", "cool", "lol", "haha", "xaxa", "omg", "the",
+    "and", "my", "name", "is", "please", "iltimos", "menikiyam", "meniki", "menikini", "yozing", "yozib", "bering",
+    "ber", "qani", "qaniydi", "koreyscha", "koreys", "go", "topic", "gotopic", "app", "ilova", "zo'r-ku", "uzbek",
+    "o'zbek", "yaxshi", "zo'rsiz", "zorsiz", "kerak", "manga", "menga", "bizga", "xop", "xo'p", "hop", "mani", "ismi",
+}
+NAME_RE = re.compile(r"(?:ismim|isimim|ismi|mening ismim|my name is|name)\s*[:\-—]?\s*([^\s,.!?]+(?:\s+[^\s,.!?]+){0,4})", re.I)
+
+
+def _latin(word: str) -> str:
+    w = word.lower().replace("ʻ", "'").replace("ʼ", "'").replace("‘", "'").replace("’", "'").replace("`", "'")
+    w = "".join(CYR.get(c, c) for c in w)
+    return w.replace("kh", "x").replace("w", "v").replace("c", "k").replace("ph", "f")
+
+
+def _units(w: str) -> list[tuple[str, str]]:
+    """Harflarni tovush birliklariga bo'ladi: ('C','sh'), ('V','yo'), ..."""
+    out: list[tuple[str, str]] = []
+    i = 0
+    while i < len(w):
+        two, ch = w[i:i + 2], w[i]
+        if two in ("sh", "ch", "g'", "o'"):
+            out.append(("V", "o'") if two == "o'" else ("C", two))
+            i += 2
+            continue
+        if ch == "y":
+            nxt = w[i + 1:i + 3]
+            v = "o'" if nxt == "o'" else w[i + 1:i + 2]
+            if v in IOTA:
+                out.append(("V", "y" + v))
+                i += 1 + len(v)
+            else:
+                out.append(("V", "i"))    # ay, oy → 아이, 오이
+                i += 1
+            continue
+        if ch in "aeiou":
+            out.append(("V", ch))
+        elif ch in ONSET:
+            out.append(("C", ch))
+        i += 1  # ' va boshqa belgilar tashlanadi
+    # ng — faqat undoshdan oldin yoki oxirida (Shabnam emas, Mingbuloq)
+    fixed: list[tuple[str, str]] = []
+    for j, u in enumerate(out):
+        if u == ("C", "g") and fixed and fixed[-1] == ("C", "n") and (j + 1 == len(out) or out[j + 1][0] == "C"):
+            fixed[-1] = ("C", "ng")
+            continue
+        fixed.append(u)
+    return fixed
+
+
+def _syl(on: int, v: int, t: int = 0) -> list[int]:
+    return [on, v, t]
+
+
+def to_hangul(word: str) -> str:
+    """Bitta so'zni (ismni) Hangulga o'giradi. Bo'sh qator — o'girib bo'lmadi."""
+    units = _units(_latin(word))
+    if not any(k == "V" for k, _ in units):
+        return ""
+    syls: list[list[int]] = []
+    for j, (kind, val) in enumerate(units):
+        nxt = units[j + 1] if j + 1 < len(units) else None
+        prev = units[j - 1] if j else None
+        if kind == "V":
+            onset = 11  # ㅇ
+            v = val
+            if prev and prev[0] == "C":
+                onset = ONSET.get(prev[1], 11) if prev[1] != "ng" else 11
+                if prev[1] == "sh":
+                    v = IOTA.get(val, val) if not val.startswith("y") else val
+                if prev[1] == "l" and syls and syls[-1][2] == 0:
+                    syls[-1][2] = 8   # oraliq l → ㄹㄹ: Malika 말리카, Islom 이슬롬
+            syls.append(_syl(onset, VOWEL.get(v, 18)))
+            continue
+        if nxt and nxt[0] == "V":
+            continue          # keyingi bo'g'inning boshi
+        if val in CODA and syls and syls[-1][2] == 0 and not (val in ("k", "q", "p") and nxt and nxt[1] == "l"):
+            syls[-1][2] = CODA[val]
+            continue
+        if val == "ng":
+            syls.append(_syl(2, 18))
+            syls.append(_syl(0, 18))
+            continue
+        epv = 20 if val in ("sh", "ch", "j") else 18     # 시 / 치 / 지, qolganlari ㅡ
+        syls.append(_syl(ONSET[val], epv))
+    return "".join(chr(0xAC00 + (on * 21 + v) * 28 + t) for on, v, t in syls)
+
+
+def is_trigger_post(caption: str) -> bool:
+    c = (caption or "").lower()
+    return any(t in c for t in TRIGGERS)
+
+
+def extract_names(text: str) -> list[str]:
+    """Izohdan ism(lar)ni oladi. Ism topilmasa — bo'sh ro'yxat (oddiy javob zanjiriga qaytadi)."""
+    t = re.sub(r"[^\w\s'ʻʼ‘’`\-]", " ", text or "", flags=re.U).strip()
+    m = NAME_RE.search(t)
+    words = [w for w in (m.group(1) if m else t).split() if w.lower() not in ("va", "and", "bilan", "hamda")]
+    if not words or len(words) > 3:
+        return []
+    names = []
+    for w in words:
+        w = w.strip("-'")
+        lw = _latin(w)
+        if not re.fullmatch(r"[a-z']{2,15}", lw) or lw in NOT_NAMES or lw.replace("'", "") in NOT_NAMES:
+            return [] if not m else names
+        names.append(w[:1].upper() + w[1:].lower())
+    return names[:3]
+
+
+TAILS = [
+    "Endi ismingizni koreyscha yoza olasiz 🇰🇷",
+    "Chiroyli chiqdi-a? 🇰🇷 Hangulni Go Topic'da o'rganing",
+    "Koreyschada shunday yoziladi 🇰🇷",
+    "Saqlab qo'ying 😉 Har bir bo'g'in — bitta kvadrat",
+]
+
+
+def reply_for(text: str, rnd: random.Random | None = None) -> str:
+    """Izoh matni uchun tayyor javob yoki bo'sh qator."""
+    names = extract_names(text)
+    pairs = [(n, to_hangul(n)) for n in names]
+    pairs = [(n, h) for n, h in pairs if h]
+    if not pairs:
+        return ""
+    body = "\n".join(f"{n} → {h}" for n, h in pairs)
+    return f"{body}\n{(rnd or random).choice(TAILS)}"

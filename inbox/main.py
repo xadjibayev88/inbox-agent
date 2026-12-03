@@ -14,7 +14,7 @@ from pathlib import Path
 
 import requests
 
-from . import brain, digest, posts, publish, store
+from . import brain, digest, hangul, posts, publish, store
 from .instagram import Instagram
 from .telegram import Telegram
 from .youtube import YouTube
@@ -193,15 +193,22 @@ def run() -> int:
 
     for i in range(0, len(others), lim["batch_size"]):
         batch = others[i:i + lim["batch_size"]]
+        # «Ismingizni izohga yozing» postlari: ismga koreyscha yozilishi bilan javob (LLMsiz, egasi buyrug'i 2026-12-03)
+        named = {m["key"]: {"category": "fikr", "reply": r, "notify_owner": False, "note": "ism → hangul"}
+                 for _, m in batch
+                 if (m.get("ref") or {}).get("kind") == "comment" and hangul.is_trigger_post(m.get("context", ""))
+                 and (r := hangul.reply_for(m["text"]))}
         try:
-            decisions = brain.decide([m for _, m in batch])
+            rest = [m for _, m in batch if m["key"] not in named]
+            decisions = {**(brain.decide(rest) if rest else {}), **named}
         except Exception as e:  # noqa: BLE001
             problems.append(f"modellar javob bermadi: {e}"[:300])
             # YouTube/Instagram xabarlari keyingi safar qayta o'qiladi; Telegram'nikini saqlab qo'yamiz
             pend = state.setdefault("pending", [])
             pend += [m for _, m in batch if m["source"] == "telegram"]
             state["pending"] = pend[-200:]
-            continue
+            batch = [(s, m) for s, m in batch if m["key"] in named]  # ism javoblari modelsiz ham ketadi
+            decisions = named
         for src, m in batch:
             res = brain.guard(m, decisions.get(m["key"], {}))
             sent = False
