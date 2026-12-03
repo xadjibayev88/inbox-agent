@@ -1,0 +1,102 @@
+{
+ "duration": 25.8,
+ "music": "/tmp/claude-0/rem/music_soxta.wav",
+ "music_gain": 0.5,
+ "cues": [
+  {
+   "t": 0.05,
+   "sfx": "typing/mensaje-de-texto-iphone-218138.mp3",
+   "gain": 0.4
+  },
+  {
+   "t": 0.6,
+   "sfx": "click/app-click-1.wav",
+   "gain": 0.6
+  },
+  {
+   "t": 1.05,
+   "sfx": "pop/creatorshome-sharp-pop-328170.mp3",
+   "gain": 0.75
+  },
+  {
+   "t": 3.2,
+   "sfx": "whoosh/swoosh-015-383769.mp3",
+   "gain": 0.5
+  },
+  {
+   "t": 7.55,
+   "sfx": "whoosh/swoosh-015-383769.mp3",
+   "gain": 0.5
+  },
+  {
+   "t": 8.85,
+   "sfx": "click/flipcard-91468.mp3",
+   "gain": 0.45
+  },
+  {
+   "t": 9.55,
+   "sfx": "pop/creatorshome-sharp-pop-328170.mp3",
+   "gain": 0.55
+  },
+  {
+   "t": 10.65,
+   "sfx": "whoosh/swoosh-015-383769.mp3",
+   "gain": 0.45
+  },
+  {
+   "t": 12.0,
+   "sfx": "click/flipcard-91468.mp3",
+   "gain": 0.45
+  },
+  {
+   "t": 12.6,
+   "sfx": "pop/creatorshome-sharp-pop-328170.mp3",
+   "gain": 0.55
+  },
+  {
+   "t": 14.75,
+   "sfx": "whoosh/swoosh-015-383769.mp3",
+   "gain": 0.45
+  },
+  {
+   "t": 15.7,
+   "sfx": "pop/creatorshome-sharp-pop-328170.mp3",
+   "gain": 0.55
+  },
+  {
+   "t": 16.95,
+   "sfx": "whoosh/swoosh-015-383769.mp3",
+   "gain": 0.45
+  },
+  {
+   "t": 17.78,
+   "sfx": "pop/creatorshome-sharp-pop-328170.mp3",
+   "gain": 0.55
+  },
+  {
+   "t": 19.1,
+   "sfx": "success/success-340660.mp3",
+   "gain": 0.5
+  },
+  {
+   "t": 19.6,
+   "sfx": "whoosh/swoosh-015-383769.mp3",
+   "gain": 0.45
+  },
+  {
+   "t": 20.5,
+   "sfx": "typing/mensaje-de-texto-iphone-218138.mp3",
+   "gain": 0.4
+  },
+  {
+   "t": 21.7,
+   "sfx": "click/app-click-1.wav",
+   "gain": 0.6
+  },
+  {
+   "t": 22.3,
+   "sfx": "whoosh/swoosh-015-383769.mp3",
+   "gain": 0.5
+  }
+ ]
+}

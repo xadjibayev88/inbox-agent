@@ -1,0 +1,20 @@
+{
+ "id": "20261203-gotopic-soxta",
+ "app": "gotopic",
+ "idea": "Remotion: «O'zbekcha eshitiladi, ma'nosi boshqa» — 바보/오빠/아파/차; kanalda yo'q mavzu; hook — chatda «Bobo, salom!» → «바보?!»; Yusufxon ovozi",
+ "techniques": [
+  "Kursor bilan UI",
+  "Faol nuqtali ro'yxat",
+  "Niqobli va kinetik matn",
+  "Sarlavha atrofidagi halqa",
+  "Shisha pill va nur",
+  "3D perspektiva"
+ ],
+ "duration": 25.8,
+ "engine": "remotion 4.0.242",
+ "platforms": [
+  "instagram",
+  "youtube",
+  "telegram"
+ ]
+}
