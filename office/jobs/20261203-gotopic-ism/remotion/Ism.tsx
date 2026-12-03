@@ -15,21 +15,21 @@ export const DURATION = 576; // 19.2 s
 const D = 3; // ovoz kechikishi (kadr)
 const T = (s: number) => Math.round(s * 30) + D;
 
-const C = {
+export const C = {
   bg: '#0B0D24', card: '#12153A', vio: '#B49CFF', vio2: '#7B5CF0', pink: '#FF8FD0', pink2: '#E0479E', text: '#EEF0FF',
 };
-const KR = '"Noto Sans KR", sans-serif';
-const UB = 'Unbounded, sans-serif';
-const ON = 'Onest, sans-serif';
-const GRAD = `linear-gradient(120deg, ${C.vio} 0%, ${C.pink} 100%)`;
+export const KR = '"Noto Sans KR", sans-serif';
+export const UB = 'Unbounded, sans-serif';
+export const ON = 'Onest, sans-serif';
+export const GRAD = `linear-gradient(120deg, ${C.vio} 0%, ${C.pink} 100%)`;
 
-const out = Easing.out(Easing.exp);
-const io = (f: number, a: number, b: number, x: number, y: number, e = out) =>
+export const out = Easing.out(Easing.exp);
+export const io = (f: number, a: number, b: number, x: number, y: number, e = out) =>
   interpolate(f, [a, b], [x, y], { easing: e, extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
 const win = (f: number, a: number, b: number) => f >= a && f < b;
 
 // ---------- umumiy elementlar ----------
-const Background: React.FC<{ f: number }> = ({ f }) => {
+export const Background: React.FC<{ f: number }> = ({ f }) => {
   const t = f / 30;
   const g1x = 30 + Math.sin(t * 0.35) * 18, g1y = 22 + Math.cos(t * 0.28) * 10;
   const g2x = 72 + Math.cos(t * 0.31) * 16, g2y = 78 + Math.sin(t * 0.25) * 9;
@@ -46,7 +46,7 @@ const JAMO = [
   { ch: 'ㅅ', x: 180, y: 1500, s: 130, sp: 0.75 }, { ch: 'ㄹ', x: 900, y: 1640, s: 110, sp: 0.5 },
   { ch: 'ㅎ', x: 760, y: 980, s: 90, sp: 1.1 }, { ch: 'ㄱ', x: 70, y: 920, s: 80, sp: 0.8 },
 ];
-const FloatingJamo: React.FC<{ f: number; dim?: number }> = ({ f, dim = 1 }) => (
+export const FloatingJamo: React.FC<{ f: number; dim?: number }> = ({ f, dim = 1 }) => (
   <AbsoluteFill>
     {JAMO.map((j, i) => (
       <span key={i} style={{
@@ -57,7 +57,7 @@ const FloatingJamo: React.FC<{ f: number; dim?: number }> = ({ f, dim = 1 }) => 
   </AbsoluteFill>
 );
 
-const Cursor: React.FC<{ x: number; y: number; press?: number; o?: number }> = ({ x, y, press = 0, o = 1 }) => (
+export const Cursor: React.FC<{ x: number; y: number; press?: number; o?: number }> = ({ x, y, press = 0, o = 1 }) => (
   <svg width="64" height="64" viewBox="0 0 24 24" style={{
     position: 'absolute', left: x, top: y, opacity: o, transform: `scale(${1 - press * 0.12})`, transformOrigin: '10% 10%',
     filter: 'drop-shadow(0 6px 14px rgba(0,0,0,.45))',
@@ -66,13 +66,13 @@ const Cursor: React.FC<{ x: number; y: number; press?: number; o?: number }> = (
   </svg>
 );
 
-const Glass: React.CSSProperties = {
+export const Glass: React.CSSProperties = {
   background: 'rgba(18,21,58,.62)', border: '2px solid rgba(255,255,255,.16)', backdropFilter: 'blur(18px)',
   boxShadow: '0 30px 80px rgba(0,0,0,.35)',
 };
 
 // Niqob ortidan chiqadigan so'z
-const Mask: React.FC<{ p: number; children: React.ReactNode; style?: React.CSSProperties }> = ({ p, children, style }) => (
+export const Mask: React.FC<{ p: number; children: React.ReactNode; style?: React.CSSProperties }> = ({ p, children, style }) => (
   <div style={{ overflow: 'hidden', ...style }}>
     <div style={{ transform: `translateY(${(1 - p) * 110}%)` }}>{children}</div>
   </div>

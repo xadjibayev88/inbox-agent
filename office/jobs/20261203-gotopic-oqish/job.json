@@ -1,0 +1,19 @@
+{
+ "id": "20261203-gotopic-oqish",
+ "app": "gotopic",
+ "idea": "Remotion viktorina: «Koreyscha bilmasangiz ham o'qiy olasiz» — 커피/택시/바나나/컴퓨터 3-2-1 bilan, 아이스크림 izohga; tezkor javob avtomati; Yusufxon ovozi",
+ "techniques": [
+  "3D perspektivadagi suzuvchi ekranlar",
+  "Niqobli va kinetik matn",
+  "Shisha pill va nur",
+  "Bo'lim paneli",
+  "Logo morfi"
+ ],
+ "duration": 26.0,
+ "engine": "remotion 4.0.242",
+ "platforms": [
+  "instagram",
+  "youtube",
+  "telegram"
+ ]
+}

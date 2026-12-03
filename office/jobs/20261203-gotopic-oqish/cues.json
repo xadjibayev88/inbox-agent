@@ -1,0 +1,127 @@
+{
+ "duration": 26.0,
+ "music": "/tmp/claude-0/rem/music2.wav",
+ "music_gain": 0.5,
+ "cues": [
+  {
+   "t": 0.0,
+   "sfx": "pop/creatorshome-sharp-pop-328170.mp3",
+   "gain": 0.7
+  },
+  {
+   "t": 3.27,
+   "sfx": "whoosh/swoosh-015-383769.mp3",
+   "gain": 0.5
+  },
+  {
+   "t": 4.2,
+   "sfx": "click/app-click-1.wav",
+   "gain": 0.6
+  },
+  {
+   "t": 4.7,
+   "sfx": "click/app-click-1.wav",
+   "gain": 0.6
+  },
+  {
+   "t": 5.2,
+   "sfx": "click/app-click-1.wav",
+   "gain": 0.6
+  },
+  {
+   "t": 5.72,
+   "sfx": "success/sfx-acceptation-363730.mp3",
+   "gain": 0.5
+  },
+  {
+   "t": 6.56,
+   "sfx": "whoosh/swoosh-015-383769.mp3",
+   "gain": 0.5
+  },
+  {
+   "t": 7.52,
+   "sfx": "click/app-click-1.wav",
+   "gain": 0.6
+  },
+  {
+   "t": 8.02,
+   "sfx": "click/app-click-1.wav",
+   "gain": 0.6
+  },
+  {
+   "t": 8.52,
+   "sfx": "click/app-click-1.wav",
+   "gain": 0.6
+  },
+  {
+   "t": 9.1,
+   "sfx": "success/sfx-acceptation-363730.mp3",
+   "gain": 0.5
+  },
+  {
+   "t": 9.9,
+   "sfx": "whoosh/swoosh-015-383769.mp3",
+   "gain": 0.5
+  },
+  {
+   "t": 10.68,
+   "sfx": "click/app-click-1.wav",
+   "gain": 0.6
+  },
+  {
+   "t": 11.18,
+   "sfx": "click/app-click-1.wav",
+   "gain": 0.6
+  },
+  {
+   "t": 11.68,
+   "sfx": "click/app-click-1.wav",
+   "gain": 0.6
+  },
+  {
+   "t": 12.24,
+   "sfx": "success/sfx-acceptation-363730.mp3",
+   "gain": 0.5
+  },
+  {
+   "t": 13.2,
+   "sfx": "whoosh/swoosh-015-383769.mp3",
+   "gain": 0.5
+  },
+  {
+   "t": 14.34,
+   "sfx": "click/app-click-1.wav",
+   "gain": 0.6
+  },
+  {
+   "t": 14.84,
+   "sfx": "click/app-click-1.wav",
+   "gain": 0.6
+  },
+  {
+   "t": 15.34,
+   "sfx": "click/app-click-1.wav",
+   "gain": 0.6
+  },
+  {
+   "t": 15.9,
+   "sfx": "success/sfx-acceptation-363730.mp3",
+   "gain": 0.5
+  },
+  {
+   "t": 16.9,
+   "sfx": "whoosh/quick-double-swish-sfx-230502.mp3",
+   "gain": 0.55
+  },
+  {
+   "t": 18.66,
+   "sfx": "notify/happy-message-ping-351298.mp3",
+   "gain": 0.5
+  },
+  {
+   "t": 21.76,
+   "sfx": "success/success-340660.mp3",
+   "gain": 0.45
+  }
+ ]
+}
