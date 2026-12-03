@@ -50,17 +50,41 @@ def run_account(ig: Instagram) -> int:
     return sent
 
 
-def main() -> int:
+def run_once(accounts: list[Instagram]) -> int:
+    total = 0
+    for ig in accounts:
+        try:
+            n = run_account(ig)
+            total += n
+            if n:
+                log.info("%s: %d ta tezkor javob", ig.acc["name"], n)
+        except Exception as e:  # noqa: BLE001
+            log.warning("%s: %s", ig.acc["name"], str(e)[:200])
+    return total
+
+
+def main(argv: list[str] | None = None) -> int:
+    """python -m inbox.fast [--loop SONIYA --minutes DAQIQA] — GitHub jadvali ishonchsiz, shuning uchun bitta ish
+    ichida uzluksiz aylanadi (har SONIYA da tekshiradi), tugagach workflow o'zini qayta ishga tushiradi."""
+    import argparse
+    import time
+
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--loop", type=int, default=0)
+    ap.add_argument("--minutes", type=int, default=0)
+    a = ap.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     cfg = json.loads(Path("config.json").read_text(encoding="utf-8"))
-    for acc in cfg["instagram"]:
-        ig = Instagram(acc)
-        if not ig.enabled:
-            continue
-        try:
-            log.info("%s: %d ta tezkor javob", acc["name"], run_account(ig))
-        except Exception as e:  # noqa: BLE001
-            log.warning("%s: %s", acc["name"], str(e)[:200])
+    accounts = [ig for ig in (Instagram(acc) for acc in cfg["instagram"]) if ig.enabled]
+    end = time.time() + a.minutes * 60
+    rounds = sent = 0
+    while True:
+        sent += run_once(accounts)
+        rounds += 1
+        if not a.loop or time.time() + a.loop > end:
+            break
+        time.sleep(a.loop)
+    log.info("tugadi: %d marta tekshirildi, %d ta javob", rounds, sent)
     return 0
 
 

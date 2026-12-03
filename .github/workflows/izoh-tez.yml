@@ -1,8 +1,10 @@
 name: Izohlarga tezkor javob
-# Ism → Hangul va viktorina postlaridagi izohlarga har 5 daqiqada modelsiz javob (egasi buyrug'i 2026-12-03).
+# Ism → Hangul va viktorina postlaridagi izohlarga modelsiz javob (egasi buyrug'i 2026-12-03).
+# GitHub jadvali (cron) kechikadi yoki umuman ishlamaydi, shuning uchun ish ~5.8 soat davomida har 2 daqiqada
+# tekshiradi va tugagach o'zini qayta ishga tushiradi. Soatlik cron — zanjir uzilsa tiklash uchun zaxira.
 on:
   schedule:
-    - cron: "*/5 * * * *"
+    - cron: "17 * * * *"
   workflow_dispatch:
 
 concurrency:
@@ -11,21 +13,27 @@ concurrency:
 
 permissions:
   contents: read
+  actions: write
 
 jobs:
   javob:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 358
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install -q -r requirements.txt
-      - run: python -m inbox.fast
+      - run: python -m inbox.fast --loop 120 --minutes 345
         env:
           IG_TOKEN_GOTOPIC: ${{ secrets.IG_TOKEN_GOTOPIC }}
           IG_TOKEN_VOILA: ${{ secrets.IG_TOKEN_VOILA }}
           IG_TOKEN_APEXWEALTHS: ${{ secrets.IG_TOKEN_APEXWEALTHS }}
           IG_TOKEN_H6YOTIY: ${{ secrets.IG_TOKEN_H6YOTIY }}
           IG_TOKEN_APEXTRADER: ${{ secrets.IG_TOKEN_APEXTRADER }}
+      - name: Keyingi navbatni ishga tushirish
+        if: always() && github.event_name != 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run izoh-tez.yml --ref "${{ github.ref_name }}"
