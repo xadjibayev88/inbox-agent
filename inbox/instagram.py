@@ -59,6 +59,12 @@ class Instagram:
             from .store import iso, now
             st["since"] = iso(now() - timedelta(hours=int(self.acc["backfill_hours"])))
         since, first_run = window_start(st)
+        if os.environ.get("IG_BACKFILL_DAYS", "").strip().isdigit():
+            # egasining buyrug'i bilan bir martalik: oxirgi N kundagi javobsiz izohlarga ham javob beriladi
+            from datetime import timedelta
+
+            from .store import now
+            since, first_run = now() - timedelta(days=int(os.environ["IG_BACKFILL_DAYS"])), False
         msgs: list[dict] = []
         seen = {"izoh": 0, "eski": 0, "o'zimiz": 0, "javob_bor": 0}
         media = self._req("GET", "me/media", params={"fields": "id,caption,timestamp",

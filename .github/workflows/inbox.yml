@@ -54,6 +54,11 @@ on:
     - cron: "12 23 * * *"
     - cron: "42 23 * * *"
   workflow_dispatch:
+    inputs:
+      ig_backfill_days:
+        description: "Instagram: oxirgi N kundagi javobsiz izohlarga ham javob berish (bo'sh — odatdagidek)"
+        required: false
+        default: ""
 
 concurrency:
   group: inbox
@@ -76,6 +81,7 @@ jobs:
       - name: Xabarlarni qayta ishlash
         run: python -m inbox.main
         env:
+          IG_BACKFILL_DAYS: ${{ github.event.inputs.ig_backfill_days }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           BRAIN_KEY: ${{ secrets.BRAIN_KEY }}
           INBOX_BOT_TOKEN: ${{ secrets.INBOX_BOT_TOKEN }}
