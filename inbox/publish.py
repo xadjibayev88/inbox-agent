@@ -26,6 +26,10 @@ from . import store
 log = logging.getLogger("inbox")
 ROOT = Path(__file__).resolve().parent.parent
 READY = ROOT / "office" / "ready"
+# Joylanganlik belgisi: har video+platforma uchun alohida kichik fayl, joylangan zahoti push qilinadi.
+# Shifrlangan holat (state.json.enc) parallel ishga tushishlarda to'qnashib yo'qolishi mumkin edi — video 3 marta
+# joylangan (2026-12-03). Belgi fayllari nomi takrorlanmaydi, shuning uchun to'qnashmaydi.
+POSTED = ROOT / "office" / "posted"
 IG = "https://graph.instagram.com/v23.0"
 MAX_TRIES = 3
 
@@ -154,6 +158,37 @@ def _telegram(item: dict) -> str:
 PLATFORMS = {"instagram": _instagram, "youtube": _youtube, "telegram": _telegram}
 
 
+_DEFAULT_READY = READY
+
+
+def _posted_dir() -> Path:
+    # Testlar READY ni vaqtinchalik papkaga almashtiradi — belgilar ham o'sha papka ichida qoladi.
+    return POSTED if READY == _DEFAULT_READY else READY / ".posted"
+
+
+def _marker(vid: str, plat: str) -> Path:
+    return _posted_dir() / f"{vid}.{plat}"
+
+
+def _save_marker(vid: str, plat: str, mid: str) -> None:
+    import subprocess
+    _posted_dir().mkdir(parents=True, exist_ok=True)
+    m = _marker(vid, plat)
+    m.write_text(f"{mid}\n{store.iso()}\n", encoding="utf-8")
+    if not os.environ.get("GITHUB_ACTIONS"):
+        return
+    git = ["git", "-c", "user.name=inbox-agent", "-c", "user.email=inbox-agent@users.noreply.github.com"]
+    subprocess.run(git + ["add", str(m)], cwd=ROOT, check=False)
+    subprocess.run(git + ["commit", "-q", "-m", f"nashr: {vid} → {plat} [skip ci]", "--", str(m)], cwd=ROOT, check=False)
+    for i in range(4):
+        if subprocess.run(git + ["pull", "-q", "--rebase", "--autostash", "-X", "theirs"], cwd=ROOT).returncode == 0 and \
+           subprocess.run(git + ["push", "-q"], cwd=ROOT).returncode == 0:
+            return
+        subprocess.run(git + ["rebase", "--abort"], cwd=ROOT, capture_output=True)
+        time.sleep(5 * (i + 1))
+    log.warning("Belgi push qilinmadi: %s", m.name)
+
+
 def publish_due(state: dict) -> list[str]:
     """Vaqti kelgan videolarni joylaydi. Egasiga yuboriladigan qisqa hisobotlar ro'yxatini qaytaradi."""
     notes: list[str] = []
@@ -168,11 +203,15 @@ def publish_due(state: dict) -> list[str]:
             continue
         for plat in item.get("platforms", list(PLATFORMS)):
             cur = st.get(plat) or {}
+            if not cur.get("done") and _marker(item["id"], plat).exists():  # boshqa ishga tushish allaqachon joylagan
+                mid = _marker(item["id"], plat).read_text(encoding="utf-8").split("\n")[0]
+                st[plat] = cur = {"done": True, "id": mid, "at": store.iso()}
             if cur.get("done") or cur.get("tries", 0) >= MAX_TRIES:
                 continue
             try:
                 mid = PLATFORMS[plat](item)
                 st[plat] = {"done": True, "id": mid, "at": store.iso()}
+                _save_marker(item["id"], plat, str(mid))
                 busy.add(item["app"])
                 notes.append(f"📤 {item['app']} · {item['id']} → {plat}: joylandi")
             except LookupError as e:  # kalit yo'q — xato emas, kutamiz

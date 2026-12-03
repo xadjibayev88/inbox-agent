@@ -42,6 +42,16 @@ class PublishTest(unittest.TestCase):
         self.assertNotIn("b", state["videos"])
         self.assertEqual(sum("TG_CHANNEL_VOILA" in n for n in n1 + n2), 1)
 
+    def test_lost_state_does_not_repost(self):
+        # Shifrlangan holat yo'qolsa ham (parallel ishga tushish), belgi fayli qayta joylashga yo'l qo'ymaydi.
+        ig = mock.Mock(return_value="m1")
+        tg = mock.Mock(side_effect=LookupError("yo'q"))
+        with mock.patch.dict(publish.PLATFORMS, {"instagram": ig, "telegram": tg}):
+            publish.publish_due({})
+            publish.publish_due({})  # yangi, bo'sh holat — xuddi saqlanmay qolgandek
+        self.assertEqual(ig.call_count, 1)
+        self.assertTrue((self.tmp / ".posted" / "a.instagram").exists())
+
     def test_one_video_per_app_per_run_oldest_first(self):
         import json as _j
         for vid, at in (("z-intro", "2026-11-01T00:00:00Z"), ("y-next", "2026-11-02T00:00:00Z")):
