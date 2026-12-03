@@ -33,7 +33,7 @@ jobs:
           IG_TOKEN_H6YOTIY: ${{ secrets.IG_TOKEN_H6YOTIY }}
           IG_TOKEN_APEXTRADER: ${{ secrets.IG_TOKEN_APEXTRADER }}
       - name: Keyingi navbatni ishga tushirish
-        if: always() && github.event_name != 'schedule'
+        if: always()
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run izoh-tez.yml --ref "${{ github.ref_name }}"
