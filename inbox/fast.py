@@ -18,12 +18,17 @@ log = logging.getLogger("inbox")
 MAX_PER_RUN = 40
 MAX_PER_AUTHOR = 3   # bitta odamning bitta postdagi izohlariga ko'pi bilan 3 javob (spam himoyasi)
 MEDIA = 15
+VERBOSE = False
+DRY = False
 
 
 def run_account(ig: Instagram) -> int:
     me = ig._req("GET", "me", params={"fields": "user_id,username"}).get("username")
     sent = 0
     media = ig._req("GET", "me/media", params={"fields": "id,caption", "limit": MEDIA}).get("data", [])
+    if VERBOSE:
+        log.info("%s (@%s): %d media, trigger postlar: %d", ig.acc["name"], me, len(media),
+                 sum(1 for m in media if hangul.quiz_for(m.get("caption") or "") or hangul.is_trigger_post(m.get("caption") or "")))
     for md in media:
         cap = md.get("caption") or ""
         if not (hangul.quiz_for(cap) or hangul.is_trigger_post(cap)):
@@ -32,6 +37,8 @@ def run_account(ig: Instagram) -> int:
                            params={"fields": "id,text,username,replies{username}", "limit": 100}).get("data", [])
         answered = Counter(c.get("username") for c in comments
                            if any(r.get("username") == me for r in (c.get("replies") or {}).get("data", [])))
+        log.info("%s: post %s — %d izoh, %d tasiga javob bergan; misol: %s", ig.acc["name"], md["id"], len(comments),
+                 sum(answered.values()), json.dumps(comments[:2], ensure_ascii=False)[:400]) if VERBOSE else None
         for c in comments:
             who = c.get("username")
             if sent >= MAX_PER_RUN or who == me or answered[who] >= MAX_PER_AUTHOR:
@@ -40,6 +47,9 @@ def run_account(ig: Instagram) -> int:
                 continue
             text = hangul.fast_reply(cap, c.get("text") or "")
             if not text:
+                continue
+            if DRY:
+                log.info("%s: [sinov] %r → %r", ig.acc["name"], (c.get("text") or "")[:60], text[:60])
                 continue
             try:
                 ig.reply({"ref": {"kind": "comment", "id": c["id"]}}, text)
@@ -72,7 +82,11 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--loop", type=int, default=0)
     ap.add_argument("--minutes", type=int, default=0)
+    ap.add_argument("--verbose", action="store_true")
+    ap.add_argument("--dry", action="store_true")
     a = ap.parse_args(argv)
+    global VERBOSE, DRY
+    VERBOSE, DRY = a.verbose or a.dry, a.dry
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     cfg = json.loads(Path("config.json").read_text(encoding="utf-8"))
     accounts = [ig for ig in (Instagram(acc) for acc in cfg["instagram"]) if ig.enabled]
@@ -81,6 +95,7 @@ def main(argv: list[str] | None = None) -> int:
     while True:
         sent += run_once(accounts)
         rounds += 1
+        VERBOSE = False  # batafsil log faqat birinchi aylanishda
         if not a.loop or time.time() + a.loop > end:
             break
         time.sleep(a.loop)

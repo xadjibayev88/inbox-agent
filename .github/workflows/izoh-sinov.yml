@@ -1,0 +1,23 @@
+name: Izohlar — sinov (javob yubormaydi)
+# Tezkor javob agentining diagnostikasi: bitta aylanish, hech narsa yubormaydi, faqat logga yozadi.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sinov:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q -r requirements.txt
+      - run: python -m inbox.fast --dry
+        env:
+          IG_TOKEN_GOTOPIC: ${{ secrets.IG_TOKEN_GOTOPIC }}
+          IG_TOKEN_VOILA: ${{ secrets.IG_TOKEN_VOILA }}
+          IG_TOKEN_APEXWEALTHS: ${{ secrets.IG_TOKEN_APEXWEALTHS }}
+          IG_TOKEN_H6YOTIY: ${{ secrets.IG_TOKEN_H6YOTIY }}
+          IG_TOKEN_APEXTRADER: ${{ secrets.IG_TOKEN_APEXTRADER }}
