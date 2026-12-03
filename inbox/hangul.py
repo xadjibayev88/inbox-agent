@@ -80,8 +80,14 @@ def _syl(on: int, v: int, t: int = 0) -> list[int]:
     return [on, v, t]
 
 
+KOREAN_SURNAMES = {"kim": "김", "li": "이", "lee": "이", "pak": "박", "park": "박", "choi": "최", "chong": "정", "jung": "정",
+                   "kang": "강", "yun": "윤", "jang": "장", "han": "한", "shin": "신", "song": "송"}
+
+
 def to_hangul(word: str) -> str:
     """Bitta so'zni (ismni) Hangulga o'giradi. Bo'sh qator — o'girib bo'lmadi."""
+    if _latin(word) in KOREAN_SURNAMES:
+        return KOREAN_SURNAMES[_latin(word)]
     units = _units(_latin(word))
     if not any(k == "V" for k, _ in units):
         return ""
@@ -167,6 +173,19 @@ QUIZZES = [
 _PUNCT = re.compile(r"[\s'ʻʼ‘’`\-.,!?]+")
 
 
+def _near(a: str, b: str, k: int = 2) -> bool:
+    """Imlo xatosiga chidamli taqqoslash (Levenshtein ≤ k, so'z kamida 6 harf): «Musqaymoq» = «muzqaymoq»."""
+    if len(a) < 6 or abs(len(a) - len(b)) > k:
+        return False
+    prev = list(range(len(b) + 1))
+    for i, ca in enumerate(a, 1):
+        cur = [i]
+        for j, cb in enumerate(b, 1):
+            cur.append(min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (ca != cb)))
+        prev = cur
+    return prev[-1] <= k
+
+
 def quiz_for(caption: str) -> dict | None:
     c = (caption or "").lower().replace("‘", "'").replace("’", "'").replace("ʻ", "'")
     return next((q for q in QUIZZES if q["trigger"] in c), None)
@@ -176,7 +195,7 @@ def quiz_reply(q: dict, text: str) -> str:
     """To'g'ri javob → tabrik; qisqa urinish (≤3 so'z) → to'g'ri javobni ko'rsatish; uzun matn → bo'sh (oddiy zanjir)."""
     t = (text or "").lower()
     flat = _PUNCT.sub("", t)
-    if any(a in flat for a in q["answers"]):
+    if any(a in flat for a in q["answers"]) or any(_near(w, a) for w in _PUNCT.split(t) if w for a in q["answers"]):
         return q["right"]
     words = re.sub(r"[^\w\s'-]", " ", t, flags=re.U).split()
     if not 1 <= len(words) <= 3 or all(_latin(w).strip("'") in NOT_NAMES for w in words):
