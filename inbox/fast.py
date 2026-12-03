@@ -28,10 +28,10 @@ def run_account(ig: Instagram) -> int:
     media = ig._req("GET", "me/media", params={"fields": "id,caption", "limit": MEDIA}).get("data", [])
     if VERBOSE:
         log.info("%s (@%s): %d media, trigger postlar: %d", ig.acc["name"], me, len(media),
-                 sum(1 for m in media if hangul.quiz_for(m.get("caption") or "") or hangul.is_trigger_post(m.get("caption") or "")))
+                 sum(1 for m in media if hangul.fast_post(m.get("caption") or "")))
     for md in media:
         cap = md.get("caption") or ""
-        if not (hangul.quiz_for(cap) or hangul.is_trigger_post(cap)):
+        if not (hangul.quiz_for(cap) or hangul.is_trigger_post(cap) or hangul.is_kname_post(cap)):
             continue
         comments = ig._req("GET", f"{md['id']}/comments",
                            params={"fields": "id,text,username,replies{username}", "limit": 100}).get("data", [])

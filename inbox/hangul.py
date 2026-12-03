@@ -203,9 +203,76 @@ def quiz_reply(q: dict, text: str) -> str:
     return q["wrong"]
 
 
+# ---- «Koreyscha ismingiz» o'yini (tug'ilgan yil/oy/kun → 3 bo'g'inli ism), 2026-12-03 reel ----
+KNAME_TRIGGER = "tug'ilganingizda ismingiz"
+_SUR = {"kim": "김", "li": "이", "lee": "이", "i": "이", "pak": "박", "park": "박", "choy": "최", "choi": "최", "chey": "최",
+        "jong": "정", "jung": "정", "jeong": "정", "kang": "강", "gang": "강", "cho": "조", "jo": "조", "yun": "윤", "yoon": "윤",
+        "jang": "장", "chang": "장", "im": "임", "lim": "임"}
+_MID = {"so": "서", "seo": "서", "min": "민", "ji": "지", "ha": "하", "yu": "유", "su": "수", "ye": "예", "te": "태", "tae": "태",
+        "do": "도", "che": "채", "chae": "채", "hyon": "현", "hyun": "현", "hyeon": "현", "xyon": "현", "na": "나"}
+_END = {"jun": "준", "joon": "준", "yon": "연", "yeon": "연", "un": "은", "eun": "은", "yun": "윤", "jin": "진", "hi": "희",
+        "hee": "희", "rin": "린", "xo": "호", "ho": "호", "von": "원", "won": "원", "bin": "빈"}
+_ROM = {"김": "Kim", "이": "Li", "박": "Pak", "최": "Choy", "정": "Jong", "강": "Kang", "조": "Cho", "윤": "Yun", "장": "Jang", "임": "Im",
+        "서": "So", "민": "Min", "지": "Ji", "하": "Ha", "유": "Yu", "수": "Su", "예": "Ye", "태": "Te", "도": "Do", "채": "Che",
+        "현": "Hyon", "나": "Na", "준": "jun", "연": "yon", "은": "un", "진": "jin", "희": "hi", "린": "rin", "호": "xo", "원": "von", "빈": "bin"}
+KNAME_TAILS = [
+    "Chiroyli ism chiqdi! 🇰🇷 Talaffuzini Go Topic'da eshiting 🎧",
+    "Zo'r chiqdi 😍 Endi koreyscha tanishtirish: «제 이름은 ...예요» 🇰🇷",
+    "Juda chiroyli! ✨ Do'stingiznikini ham hisoblang 😉",
+    "Ajoyib ism 🇰🇷 Hangulda shunday yoziladi!",
+]
+
+
+def _syll(words: list[str]) -> list[str] | None:
+    """[familiya, bo'g'in, bo'g'in] → Hangul; «Pak Che Jun», «Pak Chejun», «Im Do-Yun»."""
+    if len(words) == 2:  # «Pak Chejun» — ikkinchi so'zni ikkiga bo'lamiz
+        w = words[1]
+        for i in range(1, len(w)):
+            if w[:i] in _MID and w[i:] in _END:
+                words = [words[0], w[:i], w[i:]]
+                break
+    if len(words) != 3:
+        return None
+    a, b, c = words
+    if a in _SUR and b in _MID and c in _END:
+        return [_SUR[a], _MID[b], _END[c]]
+    return None
+
+
+def _rom3(h: str) -> str:
+    return f"{_ROM[h[0]]} {_ROM[h[1]].capitalize()}{_ROM[h[2]].lower()}"
+
+
+def kname_reply(text: str, rnd: random.Random | None = None) -> str:
+    """Izohdagi koreyscha ismni (lotin yoki Hangul) ikkinchi yozuvi bilan qaytaradi. Topilmasa — bo'sh."""
+    rnd = rnd or random
+    t = text or ""
+    hang = re.findall(r"[\uac00-\ud7a3]{3}", t)
+    if hang and all(ch in _ROM for ch in hang[0]):
+        h = hang[0]
+        return f"{h} — {_rom3(h)} ✨\n{rnd.choice(KNAME_TAILS)}"
+    words = re.sub(r"[^a-z\s'-]", " ", t.lower().replace("-", " ")).split()
+    got = _syll(words)
+    if not got:
+        return ""
+    name = "".join(got)
+    return f"{_rom3(name)} → {name} 🇰🇷\n{rnd.choice(KNAME_TAILS)}"
+
+
+def is_kname_post(caption: str) -> bool:
+    return KNAME_TRIGGER in (caption or "").lower().replace("‘", "'").replace("’", "'").replace("ʻ", "'")
+
+
 def fast_reply(caption: str, text: str) -> str:
     """Tezkor (modelsiz) javob: ism postlari va viktorinalar. Bo'sh — bu izoh oddiy javob zanjiriga qoladi."""
+    if is_kname_post(caption):
+        return kname_reply(text)
     q = quiz_for(caption)
     if q:
         return quiz_reply(q, text)
     return reply_for(text) if is_trigger_post(caption) else ""
+
+
+def fast_post(caption: str) -> bool:
+    """Bu postning izohlariga tezkor (modelsiz) javob beriladimi."""
+    return bool(quiz_for(caption) or is_trigger_post(caption) or is_kname_post(caption))

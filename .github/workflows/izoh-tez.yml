@@ -25,7 +25,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -q -r requirements.txt
-      - run: python -m inbox.fast --loop 120 --minutes 345
+      - run: python -m inbox.fast --loop 60 --minutes 345
         env:
           IG_TOKEN_GOTOPIC: ${{ secrets.IG_TOKEN_GOTOPIC }}
           IG_TOKEN_VOILA: ${{ secrets.IG_TOKEN_VOILA }}

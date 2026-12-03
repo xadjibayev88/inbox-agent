@@ -84,3 +84,20 @@ class HangulFlowTest(FlowTest):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_kname_reply_latin_and_hangul():
+    import random
+    from inbox import hangul
+    cap = "Koreyada tug'ilganingizda ismingiz nima bo'lardi? 🇰🇷"
+    assert hangul.is_kname_post(cap) and hangul.fast_post(cap)
+    r = random.Random(1)
+    assert hangul.kname_reply("Pak che jun", r).startswith("Pak Chejun → 박채준")
+    assert hangul.kname_reply("Im Do Yun", r).startswith("Im Doyun → 임도윤")
+    assert hangul.kname_reply("Li hyon jun😂", r).startswith("Li Hyonjun → 이현준")
+    assert hangul.kname_reply("Kim Seo-yeon", r).startswith("Kim Soyon → 김서연")
+    assert hangul.kname_reply("박소호👽", r) == ""          # 소 jadvalda yo'q — model javob beradi
+    assert hangul.kname_reply("정지호", r).startswith("정지호 — Jong Jixo")
+    assert hangul.kname_reply("Lileyun", r) == ""
+    assert hangul.kname_reply("Zo'r video!", r) == ""
+    assert hangul.fast_reply(cap, "Pak che jun").startswith("Pak Chejun")
