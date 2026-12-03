@@ -1,0 +1,132 @@
+{
+ "duration": 27.6,
+ "music": "/tmp/claude-0/rem/music_turnir.wav",
+ "music_gain": 0.5,
+ "cues": [
+  {
+   "t": 0.1,
+   "sfx": "pop/creatorshome-sharp-pop-328170.mp3",
+   "gain": 0.8
+  },
+  {
+   "t": 0.2,
+   "sfx": "whoosh/swoosh-015-383769.mp3",
+   "gain": 0.45
+  },
+  {
+   "t": 1.15,
+   "sfx": "pop/marimba-bloop-2-188149.mp3",
+   "gain": 0.6
+  },
+  {
+   "t": 2.75,
+   "sfx": "pop/creatorshome-sharp-pop-328170.mp3",
+   "gain": 0.7
+  },
+  {
+   "t": 3.9,
+   "sfx": "whoosh/swoosh-015-383769.mp3",
+   "gain": 0.45
+  },
+  {
+   "t": 5.05,
+   "sfx": "whoosh/swoosh-015-383769.mp3",
+   "gain": 0.45
+  },
+  {
+   "t": 7.5,
+   "sfx": "whoosh/swoosh-015-383769.mp3",
+   "gain": 0.45
+  },
+  {
+   "t": 10.55,
+   "sfx": "whoosh/swoosh-015-383769.mp3",
+   "gain": 0.45
+  },
+  {
+   "t": 13.15,
+   "sfx": "whoosh/swoosh-015-383769.mp3",
+   "gain": 0.45
+  },
+  {
+   "t": 16.55,
+   "sfx": "whoosh/swoosh-015-383769.mp3",
+   "gain": 0.45
+  },
+  {
+   "t": 21.25,
+   "sfx": "whoosh/swoosh-015-383769.mp3",
+   "gain": 0.45
+  },
+  {
+   "t": 24.3,
+   "sfx": "whoosh/swoosh-015-383769.mp3",
+   "gain": 0.45
+  },
+  {
+   "t": 25.9,
+   "sfx": "whoosh/swoosh-015-383769.mp3",
+   "gain": 0.45
+  },
+  {
+   "t": 6.65,
+   "sfx": "click/app-click-1.wav",
+   "gain": 0.7
+  },
+  {
+   "t": 10.05,
+   "sfx": "click/app-click-1.wav",
+   "gain": 0.7
+  },
+  {
+   "t": 10.2,
+   "sfx": "pop/marimba-bloop-2-188149.mp3",
+   "gain": 0.6
+  },
+  {
+   "t": 14.3,
+   "sfx": "pop/creatorshome-sharp-pop-328170.mp3",
+   "gain": 0.6
+  },
+  {
+   "t": 19.1,
+   "sfx": "pop/marimba-bloop-2-188149.mp3",
+   "gain": 0.55
+  },
+  {
+   "t": 19.8,
+   "sfx": "pop/creatorshome-sharp-pop-328170.mp3",
+   "gain": 0.7
+  },
+  {
+   "t": 25.0,
+   "sfx": "click/app-click-1.wav",
+   "gain": 0.6
+  },
+  {
+   "t": 11.4,
+   "sfx": "pop/minimal-pop-click-ui-11-198311.mp3",
+   "gain": 0.4
+  },
+  {
+   "t": 11.75,
+   "sfx": "pop/minimal-pop-click-ui-11-198311.mp3",
+   "gain": 0.4
+  },
+  {
+   "t": 12.1,
+   "sfx": "pop/minimal-pop-click-ui-11-198311.mp3",
+   "gain": 0.4
+  },
+  {
+   "t": 12.45,
+   "sfx": "pop/minimal-pop-click-ui-11-198311.mp3",
+   "gain": 0.4
+  },
+  {
+   "t": 12.8,
+   "sfx": "pop/minimal-pop-click-ui-11-198311.mp3",
+   "gain": 0.4
+  }
+ ]
+}

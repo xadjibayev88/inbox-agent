@@ -1,0 +1,11 @@
+{
+ "id": "20261203-gotopic-turnir",
+ "app": "gotopic",
+ "engine": "remotion 4.0.242",
+ "duration": 27.6,
+ "platforms": [
+  "instagram",
+  "youtube",
+  "telegram"
+ ]
+}
