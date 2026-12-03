@@ -2,7 +2,7 @@
 import unittest
 from unittest import mock
 
-from inbox import brain, hangul, main
+from inbox import brain, fast, hangul, main
 from tests.test_flow import FakeTG, FlowTest, tg_msg
 
 CAPTION = "Ismingiz koreyscha qanday yoziladi? 🇰🇷\n\nMalika — 말리카"
@@ -26,22 +26,58 @@ class HangulTest(unittest.TestCase):
         self.assertFalse(brain.LINKS.search(r))
 
 
+class QuizTest(unittest.TestCase):
+    CAP = "Koreyscha bilmasangiz ham o'qiysiz! Oxirgisini o'zingiz o'qing 👇"
+
+    def test_quiz(self):
+        self.assertTrue(hangul.fast_reply(self.CAP, "Muzqaymoq!").startswith("To'g'ri"))
+        self.assertTrue(hangul.fast_reply(self.CAP, "ice cream 🍦").startswith("To'g'ri"))
+        self.assertTrue(hangul.fast_reply(self.CAP, "pitsa").startswith("Yaqin"))
+        self.assertEqual(hangul.fast_reply(self.CAP, "Bu ilova juda zo'r ekan, qayerdan yuklasa bo'ladi?"), "")
+        self.assertEqual(hangul.fast_reply("Oddiy post", "Islom"), "")
+        self.assertTrue(hangul.fast_reply(CAPTION, "Islom").startswith("Islom → 이슬롬"))
+
+
+class FakeIG:
+    def __init__(self, comments):
+        self.acc, self.sent, self.comments = {"name": "gotopic.uz"}, [], comments
+
+    def _req(self, method, path, **kw):
+        if path == "me":
+            return {"username": "gotopic.uz"}
+        if path == "me/media":
+            return {"data": [{"id": "m1", "caption": CAPTION}, {"id": "m2", "caption": "Boshqa post"}]}
+        return {"data": self.comments if path == "m1/comments" else [{"id": "x", "text": "Islom", "username": "a"}]}
+
+    def reply(self, msg, text):
+        self.sent.append((msg["ref"]["id"], text))
+
+
+class FastTest(unittest.TestCase):
+    def test_replies_once_and_limits_author(self):
+        mine = {"data": [{"username": "gotopic.uz"}]}
+        ig = FakeIG([
+            {"id": "1", "text": "Islom", "username": "a"},
+            {"id": "2", "text": "Malika", "username": "b", "replies": mine},      # allaqachon javob berilgan
+            {"id": "3", "text": "Zo'r!", "username": "c"},                         # ism emas
+            {"id": "4", "text": "Aziz", "username": "gotopic.uz"},                 # o'zimiz
+        ] + [{"id": f"s{i}", "text": "Jasur", "username": "spam"} for i in range(6)])
+        n = fast.run_account(ig)
+        ids = [i for i, _ in ig.sent]
+        self.assertEqual(ids[:1], ["1"])
+        self.assertNotIn("2", ids)
+        self.assertNotIn("3", ids)
+        self.assertNotIn("x", ids)        # boshqa post
+        self.assertEqual(sum(1 for i in ids if i.startswith("s")), fast.MAX_PER_AUTHOR)
+        self.assertEqual(n, len(ids))
+
+
 class HangulFlowTest(FlowTest):
-    def _comment(self, key, text, caption=CAPTION):
-        m = tg_msg(key, text)
-        m.update(context=caption, ref={"kind": "comment", "id": key})
-        return m
-
-    def test_name_comment_answered_even_when_models_down(self):
-        FakeTG.inbox = [self._comment("ig:c:1", "Islom"), self._comment("ig:c:2", "Zo'r!")]
-        with mock.patch.object(brain, "decide", side_effect=RuntimeError("down")):
-            main.run()
-        self.assertEqual(self.replies().get("ig:c:1", "").split("\n")[0], "Islom → 이슬롬")
-        self.assertNotIn("ig:c:2", self.replies())
-
-    def test_other_posts_unchanged(self):
-        FakeTG.inbox = [self._comment("ig:c:3", "Islom", caption="Boshqa post")]
-        with mock.patch.object(brain, "decide", side_effect=RuntimeError("down")):
+    def test_main_leaves_name_comments_to_fast(self):
+        m = tg_msg("ig:c:1", "Islom")
+        m.update(context=CAPTION, ref={"kind": "comment", "id": "ig:c:1"})
+        FakeTG.inbox = [m]
+        with mock.patch.object(brain, "decide", side_effect=AssertionError("model chaqirilmasin")):
             main.run()
         self.assertEqual(self.replies(), {})
 

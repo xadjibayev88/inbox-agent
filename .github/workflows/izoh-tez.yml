@@ -1,0 +1,31 @@
+name: Izohlarga tezkor javob
+# Ism → Hangul va viktorina postlaridagi izohlarga har 5 daqiqada modelsiz javob (egasi buyrug'i 2026-12-03).
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: izoh-tez
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  javob:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q -r requirements.txt
+      - run: python -m inbox.fast
+        env:
+          IG_TOKEN_GOTOPIC: ${{ secrets.IG_TOKEN_GOTOPIC }}
+          IG_TOKEN_VOILA: ${{ secrets.IG_TOKEN_VOILA }}
+          IG_TOKEN_APEXWEALTHS: ${{ secrets.IG_TOKEN_APEXWEALTHS }}
+          IG_TOKEN_H6YOTIY: ${{ secrets.IG_TOKEN_H6YOTIY }}
+          IG_TOKEN_APEXTRADER: ${{ secrets.IG_TOKEN_APEXTRADER }}

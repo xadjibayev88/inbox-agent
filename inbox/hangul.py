@@ -153,3 +153,40 @@ def reply_for(text: str, rnd: random.Random | None = None) -> str:
         return ""
     body = "\n".join(f"{n} → {h}" for n, h in pairs)
     return f"{body}\n{(rnd or random).choice(TAILS)}"
+
+
+# ---- Viktorina postlari: «Oxirgisini o'qing — javobni izohga yozing» ----
+# Har viktorina: sarlavhadagi trigger ibora, to'g'ri javob variantlari (bo'shliq va belgilarsiz, kichik harf), javob matnlari.
+QUIZZES = [
+    {"trigger": "oxirgisini o'zingiz o'qing", "word": "아이스크림",
+     "answers": ("muzqaymoq", "muzqaymok", "icecream", "aiseukeurim", "aysikrim", "ayskrim", "aiskrim", "ayskirim",
+                 "aysekrim", "aiseukurim", "morojniy", "morojenoe", "мороженое", "морожный", "музқаймоқ", "айскрим"),
+     "right": "To'g'ri! 🎉 아이스크림 = ice cream — muzqaymoq 🍦\nHangulni o'qishni allaqachon boshladingiz!",
+     "wrong": "Yaqin! 😉 아이스크림 = a-i-seu-keu-rim → ice cream, ya'ni muzqaymoq 🍦"},
+]
+_PUNCT = re.compile(r"[\s'ʻʼ‘’`\-.,!?]+")
+
+
+def quiz_for(caption: str) -> dict | None:
+    c = (caption or "").lower().replace("‘", "'").replace("’", "'").replace("ʻ", "'")
+    return next((q for q in QUIZZES if q["trigger"] in c), None)
+
+
+def quiz_reply(q: dict, text: str) -> str:
+    """To'g'ri javob → tabrik; qisqa urinish (≤3 so'z) → to'g'ri javobni ko'rsatish; uzun matn → bo'sh (oddiy zanjir)."""
+    t = (text or "").lower()
+    flat = _PUNCT.sub("", t)
+    if any(a in flat for a in q["answers"]):
+        return q["right"]
+    words = re.sub(r"[^\w\s'-]", " ", t, flags=re.U).split()
+    if not 1 <= len(words) <= 3 or all(_latin(w).strip("'") in NOT_NAMES for w in words):
+        return ""          # «Zo'r!», «Rahmat» — urinish emas, oddiy zanjirga qoladi
+    return q["wrong"]
+
+
+def fast_reply(caption: str, text: str) -> str:
+    """Tezkor (modelsiz) javob: ism postlari va viktorinalar. Bo'sh — bu izoh oddiy javob zanjiriga qoladi."""
+    q = quiz_for(caption)
+    if q:
+        return quiz_reply(q, text)
+    return reply_for(text) if is_trigger_post(caption) else ""

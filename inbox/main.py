@@ -193,22 +193,23 @@ def run() -> int:
 
     for i in range(0, len(others), lim["batch_size"]):
         batch = others[i:i + lim["batch_size"]]
-        # «Ismingizni izohga yozing» postlari: ismga koreyscha yozilishi bilan javob (LLMsiz, egasi buyrug'i 2026-12-03)
-        named = {m["key"]: {"category": "fikr", "reply": r, "notify_owner": False, "note": "ism → hangul"}
-                 for _, m in batch
-                 if (m.get("ref") or {}).get("kind") == "comment" and hangul.is_trigger_post(m.get("context", ""))
-                 and (r := hangul.reply_for(m["text"]))}
+        # Ism va viktorina postlari: bu izohlarga inbox.fast (har 5 daqiqa, modelsiz) javob beradi — bu yerda o'tkaziladi
+        fast = [m for _, m in batch
+                if (m.get("ref") or {}).get("kind") == "comment" and hangul.fast_reply(m.get("context", ""), m["text"])]
+        for m in fast:
+            store.mark_seen(state, m["key"])
+        batch = [(s_, m) for s_, m in batch if m not in fast]
+        if not batch:
+            continue
         try:
-            rest = [m for _, m in batch if m["key"] not in named]
-            decisions = {**(brain.decide(rest) if rest else {}), **named}
+            decisions = brain.decide([m for _, m in batch])
         except Exception as e:  # noqa: BLE001
             problems.append(f"modellar javob bermadi: {e}"[:300])
             # YouTube/Instagram xabarlari keyingi safar qayta o'qiladi; Telegram'nikini saqlab qo'yamiz
             pend = state.setdefault("pending", [])
             pend += [m for _, m in batch if m["source"] == "telegram"]
             state["pending"] = pend[-200:]
-            batch = [(s, m) for s, m in batch if m["key"] in named]  # ism javoblari modelsiz ham ketadi
-            decisions = named
+            continue
         for src, m in batch:
             res = brain.guard(m, decisions.get(m["key"], {}))
             sent = False
