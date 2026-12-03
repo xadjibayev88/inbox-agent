@@ -1,0 +1,67 @@
+{
+ "duration": 26.0,
+ "music": "music/nightfall-future-bass-music-228100.mp3",
+ "music_gain": 0.16,
+ "cues": [
+  {
+   "t": 0,
+   "sfx": "pop/creatorshome-sharp-pop-328170.mp3",
+   "gain": 0.8
+  },
+  {
+   "t": 0.1,
+   "sfx": "pop/bubble_pop_1-476367.mp3",
+   "gain": 0.5
+  },
+  {
+   "t": 0.2,
+   "sfx": "pop/bubble_pop_1-476367.mp3",
+   "gain": 0.5
+  },
+  {
+   "t": 2.8,
+   "sfx": "whoosh/simple-whoosh-382724.mp3",
+   "gain": 0.7
+  },
+  {
+   "t": 3.3,
+   "sfx": "pop/marimba-bloop-2-188149.mp3",
+   "gain": 0.5
+  },
+  {
+   "t": 7.7,
+   "sfx": "click/mouse-click-290204.mp3",
+   "gain": 0.6
+  },
+  {
+   "t": 9.1,
+   "sfx": "click/ui-sound-374228.mp3",
+   "gain": 0.5
+  },
+  {
+   "t": 11.8,
+   "sfx": "click/mouse-click-290204.mp3",
+   "gain": 0.6
+  },
+  {
+   "t": 15.0,
+   "sfx": "click/mouse-click-290204.mp3",
+   "gain": 0.6
+  },
+  {
+   "t": 18.0,
+   "sfx": "success/sfx-acceptation-363730.mp3",
+   "gain": 0.6
+  },
+  {
+   "t": 19.75,
+   "sfx": "whoosh/swoosh-015-383769.mp3",
+   "gain": 0.6
+  },
+  {
+   "t": 22.6,
+   "sfx": "pop/bubble_pop_1-476367.mp3",
+   "gain": 0.45
+  }
+ ]
+}

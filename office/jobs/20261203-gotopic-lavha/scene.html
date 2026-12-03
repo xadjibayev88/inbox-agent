@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8"><title>Go Topic reel</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0B0D24;color:#EEF0FF}
+.l{position:absolute;left:0;top:0}.ub{font-family:'Unbounded',sans-serif;font-weight:900}.on{font-family:'Onest',sans-serif;font-weight:700}.kr{font-family:'Noto Sans KR',sans-serif;font-weight:900}
+.center{position:absolute;left:0;width:1080px;text-align:center;white-space:nowrap}
+.glow{position:absolute;border-radius:50%;filter:blur(150px)}
+#phoneWrap{position:absolute;inset:0;perspective:1800px}
+#phone{position:absolute;left:220px;top:470px;width:640px;height:1385px;border-radius:78px;padding:16px;background:linear-gradient(160deg,#2a2d5a,#12153A 40%,#0B0D24);box-shadow:0 0 0 2px rgba(255,255,255,.18) inset,0 60px 120px rgba(0,0,0,.6),0 0 90px rgba(180,156,255,.25)}
+#screen{width:608px;height:1353px;border-radius:64px;overflow:hidden;position:relative;background:#000}
+#screen img{width:608px;height:1316px;display:block;margin-top:18px}
+#notch{position:absolute;left:236px;top:12px;width:136px;height:34px;border-radius:20px;background:#000;z-index:3}
+#cap{position:absolute;left:60px;width:960px;top:150px;text-align:center;font:900 62px/82px 'Unbounded';white-space:normal}
+#cap span{display:inline-block;margin:0 9px}
+.badge{position:absolute;white-space:nowrap;border-radius:999px;padding:18px 34px;font:900 46px/1 'Unbounded';color:#fff;opacity:0}
+#cd{position:absolute;right:70px;top:610px;width:230px;height:230px;border-radius:50%;display:none;place-items:center;font:900 140px/1 'Unbounded';color:#fff;background:radial-gradient(circle at 35% 30%,#FF8FD0,#7B5CF0);box-shadow:0 30px 70px rgba(224,71,158,.5)}
+</style></head><body>
+<div id="g1" class="glow" style="width:900px;height:900px;background:#7B5CF0;opacity:.35"></div>
+<div id="g2" class="glow" style="width:800px;height:800px;background:#E0479E;opacity:.28"></div>
+<div id="hook" class="l" style="width:1080px;height:1920px"><div class='center on' data-in='0' style='top:330px;font-size:48px;color:#B49CFF;letter-spacing:5px'>ESHITIB TOPING</div><img data-in='0' data-big='1' src='assets/street-reunion.jpg' style='position:absolute;left:90px;top:470px;width:900px;height:506px;border-radius:36px;object-fit:cover;box-shadow:0 40px 80px rgba(0,0,0,.55)'><div class='center' data-in='0.08' style='top:600px'><span style='display:inline-grid;place-items:center;width:150px;height:150px;border-radius:50%;background:rgba(11,13,36,.6);font-size:70px'>▶</span></div><div class='center kr' data-in='0.12' style='top:1060px;font-size:84px'>와, <span style='display:inline-block;min-width:300px;border-bottom:8px dashed #FF8FD0;color:transparent'>오랜만이야</span>!</div><div class='center kr' data-in='0.25' style='top:1190px;font-size:66px;color:rgba(238,240,255,.8)'>그동안 잘 지냈어?</div><div class='center ub' data-in='0.45' style='top:1340px;font-size:60px;color:#FFD23F'>Bo'sh joyga nima?</div></div>
+<div id="phoneWrap"><div id="phone"><div id="screen"><div id="notch"></div><img id="ph" src="assets/ph/0001.jpg"></div></div></div>
+<div id="cd">3</div>
+<div id="b0" class="badge" style="left:250px;top:560px;background:linear-gradient(135deg,#7B5CF0,#E0479E)">🎬 haqiqiy video</div><div id="b1" class="badge" style="left:290px;top:560px;background:linear-gradient(135deg,#1FBF8F,#16a37a);font-family:'Noto Sans KR'">✓ 오랜만이야</div><div id="b2" class="badge" style="left:300px;top:560px;background:linear-gradient(135deg,#29a8ff,#7B5CF0)">🎞 50 ta lavha</div><div id="b3" class="badge" style="left:300px;top:560px;background:linear-gradient(135deg,#1FBF8F,#16a37a)">🐢 sekin rejim</div>
+<div id="end" class="l" style="width:1080px;height:1920px;display:none">
+  <img id="icon" src="assets/gotopic-icon.svg" class="l" style="width:280px;height:280px;left:400px;top:560px;border-radius:68px">
+  <div id="eName" class="center ub" style="top:900px;font-size:110px">Go Topic</div>
+  <div id="eSub" class="center on" style="top:1050px;font-size:52px;color:#B49CFF"></div>
+  <div id="eAsk" class="center" style="top:1180px"><span id="eAskT" class="on" style="display:inline-block;padding:24px 50px;border-radius:999px;background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.3);font-size:50px"></span></div>
+</div>
+<div id="cap"></div>
+<script>
+const CFG = {"ph0": 3.9, "phn": 436, "end_t": 18.4, "duration": 23.6, "key": "qaysi|topa|Uch|ikki|bir|orenmaniya|ellikta|video|sekin|Bepul", "countdown": [6.63, 7.46, 8.3], "hook_html": "<div class='center on' data-in='0' style='top:330px;font-size:48px;color:#B49CFF;letter-spacing:5px'>ESHITIB TOPING</div><img data-in='0' data-big='1' src='assets/street-reunion.jpg' style='position:absolute;left:90px;top:470px;width:900px;height:506px;border-radius:36px;object-fit:cover;box-shadow:0 40px 80px rgba(0,0,0,.55)'><div class='center' data-in='0.08' style='top:600px'><span style='display:inline-grid;place-items:center;width:150px;height:150px;border-radius:50%;background:rgba(11,13,36,.6);font-size:70px'>▶</span></div><div class='center kr' data-in='0.12' style='top:1060px;font-size:84px'>와, <span style='display:inline-block;min-width:300px;border-bottom:8px dashed #FF8FD0;color:transparent'>오랜만이야</span>!</div><div class='center kr' data-in='0.25' style='top:1190px;font-size:66px;color:rgba(238,240,255,.8)'>그동안 잘 지냈어?</div><div class='center ub' data-in='0.45' style='top:1340px;font-size:60px;color:#FFD23F'>Bo'sh joyga nima?</div>", "badges": [{"text": "🎬 haqiqiy video", "style": "left:250px;top:560px;background:linear-gradient(135deg,#7B5CF0,#E0479E)", "a": 4.1, "b": 6.5}, {"text": "✓ 오랜만이야", "style": "left:290px;top:560px;background:linear-gradient(135deg,#1FBF8F,#16a37a);font-family:'Noto Sans KR'", "a": 8.9, "b": 13.6}, {"text": "🎞 50 ta lavha", "style": "left:300px;top:560px;background:linear-gradient(135deg,#29a8ff,#7B5CF0)", "a": 14.4, "b": 16.5}, {"text": "🐢 sekin rejim", "style": "left:300px;top:560px;background:linear-gradient(135deg,#1FBF8F,#16a37a)", "a": 16.6, "b": 18.4}], "zooms": [{"a": 6.5, "b": 8.8, "scale": 1.3, "origin": "320px 250px"}], "end": {"sub": "Koreys tili · bepul · havola profilda", "ask": "Siz topdingizmi? Izohda yozing <span style='color:#FF8FD0'>↓</span>"}, "vw": [["Bu", 0.18], ["gapni", 0.38], ["eshitib,", 0.66], ["bo'sh", 1.18], ["joyga", 1.487], ["qaysi", 1.78], ["so'z", 2.14], ["kelishini", 2.34], ["topa", 2.74], ["olasizmi?", 3.06], ["Videoni", 4.089], ["ko'ring...", 4.5], ["va", 5.34], ["tinglang.", 5.46], ["Uch...", 6.626], ["ikki...", 7.46], ["bir!", 8.3], ["To'g'ri", 8.887], ["javob", 9.14], ["«orenmaniya».", 9.9], ["Ya'ni", 10.94], ["«ko'rishmaganimizga", 11.42], ["ancha", 12.42], ["bo'ldi»!", 12.9], ["Go", 13.769], ["Topic'da", 13.86], ["ellikta", 14.5], ["shunday", 15.06], ["video", 15.58], ["lavha", 15.78], ["bor,", 16.22], ["sekin", 16.58], ["rejimda", 16.98], ["ham", 17.38], ["tinglasa", 17.54], ["bo'ladi.", 17.94], ["Bepul", 18.649], ["havola", 19.273], ["profilda.", 19.74], ["Siz", 20.54], ["topdingizmi?", 20.78], ["Izohda", 21.66], ["yozing!", 21.98]], "lines": [[0, 3], [3, 7], [7, 10], [10, 12], [12, 14], [14, 15], [15, 16], [16, 17], [17, 20], [20, 24], [24, 28], [28, 31], [31, 35], [35, 36], [36, 39], [39, 41], [41, 43]]};
+const $ = (id) => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const eo = (x) => (x >= 1 ? 1 : 1 - Math.pow(2, -10 * x));
+const ei = (x) => (x <= 0 ? 0 : Math.pow(2, 10 * x - 10));
+const spring = (x) => { x = clamp(x); return 1 - Math.exp(-7 * x) * Math.cos(2.2 * x); };
+const lerp = (a, b, x) => a + (b - a) * x;
+const set = (el, s) => Object.assign(el.style, s);
+const VW = CFG.vw.map(([w, a]) => ({ w, a })), KEY = new RegExp(CFG.key, 'i');
+$('eSub').textContent = CFG.end.sub; $('eAskT').innerHTML = CFG.end.ask;
+function captions(t) {
+  const li = CFG.lines.findIndex(([a, b]) => t >= VW[a].a - 0.12 && t < (VW[b] ? VW[b].a - 0.12 : 99));
+  if (li < 0) { $('cap').innerHTML = ''; return; }
+  const [a, b] = CFG.lines[li];
+  $('cap').innerHTML = VW.slice(a, b).map((x) => { const on = t >= x.a - 0.03; return `<span style="color:${on ? (KEY.test(x.w) ? '#FF8FD0' : '#fff') : 'rgba(238,240,255,.38)'}">${x.w}</span>`; }).join(' ');
+}
+let lastSrc = '';
+async function seek(t) {
+  set($('g1'), { transform: `translate(${-200 + Math.sin(t * 0.5) * 140}px, ${150 + Math.cos(t * 0.4) * 160}px)` });
+  set($('g2'), { transform: `translate(${520 + Math.cos(t * 0.45) * 160}px, ${1150 + Math.sin(t * 0.35) * 180}px)` });
+  const P0 = CFG.ph0, E = CFG.end_t;
+  // ilmoq
+  const hk = $('hook');
+  if (t < P0 + 0.4) {
+    hk.style.display = '';
+    hk.querySelectorAll('[data-in]').forEach((el) => { const a = +el.dataset.in; const p = spring(prog(t, a, a + 0.5)); set(el, { opacity: clamp(p * 1.3), transform: `translateY(${(1 - clamp(p)) * 60}px) scale(${lerp(el.dataset.big ? 1.4 : 0.9, 1, clamp(p))})` }); });
+    hk.style.opacity = 1 - ei(prog(t, P0 - 0.3, P0 + 0.1));
+  } else hk.style.display = 'none';
+  // telefon
+  const ph = $('phone'), inP = spring(prog(t, P0 - 0.15, P0 + 0.55)), outP = eo(prog(t, E, E + 0.6));
+  let zoom = 1, origin = '320px 470px';
+  for (const z of CFG.zooms) { const k = eo(prog(t, z.a, z.a + 0.5)) * (1 - eo(prog(t, z.b - 0.4, z.b))); if (k > 0.001) { zoom = 1 + (z.scale - 1) * k; origin = z.origin; } }
+  ph.style.transformOrigin = origin;
+  ph.style.transform = `translateY(${(1 - inP) * 1300 + outP * 1500}px) rotateX(${(1 - clamp(inP)) * 38}deg) scale(${zoom * lerp(0.85, 1, clamp(inP))})`;
+  ph.style.display = t < P0 - 0.2 || t > E + 0.7 ? 'none' : '';
+  if (ph.style.display !== 'none') {
+    const k = Math.min(CFG.phn, Math.max(1, Math.round((t - P0) * 30) + 1));
+    const src = `assets/ph/${String(k).padStart(4, '0')}.jpg`;
+    if (src !== lastSrc) { lastSrc = src; $('ph').src = src; await $('ph').decode().catch(() => {}); }
+  }
+  // 3-2-1
+  const cdw = CFG.countdown || [];
+  const ci = cdw.findIndex((x, i) => t >= x && t < (cdw[i + 1] ?? cdw[cdw.length - 1] + 0.6));
+  if (ci >= 0) { const p = spring(prog(t, cdw[ci], cdw[ci] + 0.3)); $('cd').textContent = String(3 - ci); set($('cd'), { display: 'grid', transform: `scale(${lerp(0.4, 1, clamp(p))})` }); } else $('cd').style.display = 'none';
+  // nishonlar
+  CFG.badges.forEach((b, i) => { const p = spring(prog(t, b.a, b.a + 0.4)), o = ei(prog(t, b.b - 0.3, b.b)); set($('b' + i), { opacity: clamp(p) * (1 - o), transform: `translateY(${(1 - clamp(p)) * 60}px) scale(${lerp(0.6, 1, clamp(p))})` }); });
+  // yakun
+  const en = $('end');
+  if (t >= E + 0.2) {
+    en.style.display = '';
+    const lt = t - E - 0.2, s = spring(prog(lt, 0, 0.55));
+    $('icon').style.transform = `scale(${lerp(0.4, 1, s)}) rotate(${(1 - s) * -14}deg)`;
+    const a = eo(prog(lt, 0.2, 0.6)), b = eo(prog(lt, 0.45, 0.85)), c = spring(prog(lt, 1.0, 1.5));
+    set($('eName'), { opacity: a, clipPath: `inset(0 0 ${(1 - a) * 100}% 0)`, transform: `translateY(${(1 - a) * 50}px)` });
+    set($('eSub'), { opacity: b }); set($('eAsk'), { opacity: clamp(c), transform: `translateY(${(1 - clamp(c)) * 50}px)` });
+  } else en.style.display = 'none';
+  captions(t);
+}
+window.seek = seek;
+window.ready = document.fonts.ready.then(() => Promise.all([...document.images].map((i) => i.complete ? 0 : new Promise((r) => (i.onload = i.onerror = r))))).then(() => seek(0));
+</script></body></html>

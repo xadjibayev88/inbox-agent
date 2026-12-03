@@ -1,0 +1,20 @@
+{
+ "id": "20261203-gotopic-kitoblar",
+ "app": "gotopic",
+ "idea": "Ilova ichidan yozuv: 50 ta koreyscha kitob — foto muqovali javonlar, o'qilayotgan so'z yonadi, so'zni bosib tarjima, gap tarjimasi, +10 XP; Yusufxon ovozi",
+ "feature": "Kitoblar va Lavhalar",
+ "source": "egasi: hikoya va lavhalarni Instagram videosiga aylantirish (2026-12-03)",
+ "techniques": [
+  "Kursor bilan UI",
+  "3D perspektivadagi suzuvchi ekranlar",
+  "Niqobli va kinetik matn",
+  "Logo morfi"
+ ],
+ "duration": 26.0,
+ "publish_at": "2026-12-03 07:00",
+ "platforms": [
+  "instagram",
+  "youtube",
+  "telegram"
+ ]
+}

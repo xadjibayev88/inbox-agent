@@ -1,0 +1,20 @@
+{
+ "id": "20261203-gotopic-lavha",
+ "app": "gotopic",
+ "idea": "Ilova ichidan yozuv: haqiqiy video lavha, eshitib bo'sh joyni topish (오랜만이야), 3-2-1, sekin rejim, 50 ta lavha; Yusufxon ovozi",
+ "feature": "Kitoblar va Lavhalar",
+ "source": "egasi: hikoya va lavhalarni Instagram videosiga aylantirish (2026-12-03)",
+ "techniques": [
+  "Kursor bilan UI",
+  "3D perspektivadagi suzuvchi ekranlar",
+  "Niqobli va kinetik matn",
+  "Logo morfi"
+ ],
+ "duration": 23.6,
+ "publish_at": "2026-12-03 07:00",
+ "platforms": [
+  "instagram",
+  "youtube",
+  "telegram"
+ ]
+}
