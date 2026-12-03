@@ -122,7 +122,7 @@ nm_ = lambda *a: [nm(x) for x in a]
 CH = {'F': (nm('F2'), nm_('A3', 'C4', 'E4', 'G4')), 'Bb': (nm('Bb1'), nm_('A3', 'D4', 'F4', 'C5')), 'C': (nm('C2'), nm_('Bb3', 'D4', 'E4', 'G4')),
       'Am': (nm('A1'), nm_('G3', 'C4', 'E4', 'B4')), 'Dm': (nm('D2'), nm_('F3', 'A3', 'C4', 'E4'))}
 BEAT = 0.5; BAR = 2.0; PROG = ['Bb', 'C', 'Am', 'Dm']
-GROOVE = 9.4; WIDE = 18.35; GO = 21.0
+GROOVE = 8.8; WIDE = 34.4; GO = 38.6
 for b in range(int(DUR // BAR) + 1):
     t0 = b * BAR
     ch = 'F' if t0 >= GO - 0.01 else PROG[b % 4]
@@ -153,18 +153,18 @@ put(mus, bell(nm('C6'), 0.6, 2.0), GO, 0.4)
 # neon foley
 for e in EV:
     if e['type'] == 'strike':
-        sd = len(e['circ']) * 3.1 + e['t']; g = 0.75 if e['circ'].endswith(('.ko', 'go.en')) else 0.5
+        sd = len(e['circ']) * 3.1 + e['t']; g = 0.32 if e['circ'].endswith(('.ko', 'go.en')) else 0.2
         put(fx, neon_strike(sd, e.get('gas') or 'neon'), e['t'], g, 0.0); put(fx, thump(0.5, 60), e['t'], 0.2 * g)
     if e['type'] == 'move': put(fx, whoosh(0.5), e['t'], 0.18, 0.0)
-rb = rain_bed(DUR + 1); put(fx, np.stack([rb * 0.1, np.roll(rb, 1931) * 0.1], 1), 0, 0.55)
-for k in range(60): put(fx, drip(1.0), rng.random() * DUR, 0.05 * (0.4 + rng.random()), rng.uniform(-0.8, 0.8))
+rb = rain_bed(DUR + 1); put(fx, np.stack([rb * 0.1, np.roll(rb, 1931) * 0.1], 1), 0, 0.12)
+for k in range(60): put(fx, drip(1.0), rng.random() * DUR, 0.02 * (0.4 + rng.random()), rng.uniform(-0.8, 0.8))
 ht = np.arange(N) / SR
-hum = hp(lp(buzz(DUR + 0.1, 100, 0.25)[:N], 900), 90) * np.interp(ht, [0, 0.4, 9, 20, DUR], [0.2, 0.6, 0.8, 1.0, 0.8]) * 0.05
+hum = hp(lp(buzz(DUR + 0.1, 100, 0.25)[:N], 900), 90) * np.interp(ht, [0, 0.4, 9, 20, DUR], [0.2, 0.6, 0.8, 1.0, 0.8]) * 0.008
 fx[:N, 0] += hum; fx[:N, 1] += np.roll(hum, 211)
 music = mus[:N] * 0.25
 for c in range(2): music[:, c] = hp(music[:, c], 48, 3)
 fxl = np.sqrt(np.convolve(np.mean(fx[:N] ** 2, 1), np.ones(2400) / 2400, 'same'))
-mix = music / (1 + 14 * fxl)[:, None] + fx[:N]
+mix = music * 1.6 / (1 + 6 * fxl)[:, None] + fx[:N]
 fo = int(0.8 * SR); mix[N - fo:N] *= np.linspace(1, 0, fo)[:, None] ** 1.5
 mix /= max(1e-9, np.abs(mix).max()) / 0.7
 sf.write(os.path.join(HERE, 'bed.wav'), mix.astype(np.float32), SR, subtype='PCM_24')

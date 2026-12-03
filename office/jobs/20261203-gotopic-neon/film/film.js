@@ -6,7 +6,7 @@ import { buildStreet, BUILDINGS, FRONTS, UPPER, AC, GAS, COLX } from './world.js
 import { makeGL } from './gl.js';
 
 const W = innerWidth, H = innerHeight, S = W / 1920;
-const DUR = 23.6; window.DUR = DUR;
+const DUR = 43.5; window.DUR = DUR;
 const G = await (await fetch('glyphs.json')).json();
 const F = 1.3 * W;
 const ST = buildStreet(G);
@@ -15,8 +15,8 @@ const VO = 0.6;           // the voice starts 0.6 s in; every cue below is film 
 
 // ================================================================== timeline
 export const T = {
-  s1: 0.35, q: 1.05, en1: 7.45, m2: 8.6, s2: 9.4, en2: 10.5, m3: 11.0, s3: 11.58, en3: 12.42, m4: 12.95, s4: 13.55, en4: 14.3,
-  m5: 15.0, s5: 15.64, en5: 16.85, wide0: 18.35, wide1: 19.9, cta: 20.12, go: 21.0,
+  s1: 0.3, q: 1.0, en1: 10.86, m2: 15.6, s2: 16.2, en2: 18.1, m3: 21.0, s3: 21.62, en3: 23.42, m4: 25.5, s4: 26.14, en4: 27.85,
+  m5: 30.8, s5: 31.38, en5: 32.7, wide0: 34.4, wide1: 36.2, cta: 36.62, go: 38.6,
 };
 function strike(t, t0, sd = 0) {
   const d = t - t0; if (d < 0) return 0;
@@ -46,7 +46,7 @@ function circuit(name, t) {
 const L = Math.log;
 const SC = [[1, COLX.L, 3.0], [2, COLX.R, 5.62], [3, COLX.L + 0.25, 7.62], [4, COLX.R, 9.62], [5, COLX.L, 11.62]];
 const KS = L(500);
-const keys = [[0, COLX.L, 3.0, L(470), 1.6], [T.m2 - 0.05, COLX.L, 3.05, L(520), 1.6]];
+const keys = [[0, COLX.L, 3.6, L(330), 1.6], [3.0, COLX.L, 3.2, L(430), 1.6], [T.m2 - 0.05, COLX.L, 3.05, L(520), 1.6]];
 const MV = [T.m2, T.m3, T.m4, T.m5];
 MV.forEach((m, i) => { const [, x, y] = SC[i + 1]; keys.push([m + 0.55, x, y, KS, y]); const nxt = MV[i + 1] ?? T.wide0; keys.push([nxt - 0.05, x, y + 0.04, KS + 0.05, y]); });
 keys.push([T.wide1, 4.2, 6.95, L(222), 1.6], [DUR, 4.2, 7.05, L(226), 1.6]);
