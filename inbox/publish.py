@@ -31,6 +31,7 @@ READY = ROOT / "office" / "ready"
 # joylangan (2026-12-03). Belgi fayllari nomi takrorlanmaydi, shuning uchun to'qnashmaydi.
 POSTED = ROOT / "office" / "posted"
 IG = "https://graph.instagram.com/v23.0"
+from . import igapi  # noqa: E402
 MAX_TRIES = 3
 
 
@@ -90,7 +91,7 @@ def _instagram(item: dict) -> str:
     token = _env(f"IG_TOKEN_{item['app'].upper()}")
     if not token:
         raise LookupError(f"IG_TOKEN_{item['app'].upper()} yo'q")
-    r = requests.post(f"{IG}/me/media", timeout=60, data={
+    r = requests.post(igapi.url(token, f"IG_TOKEN_{item['app'].upper()}", "me/media"), timeout=60, data={
         "access_token": token, "media_type": "REELS", "video_url": _live_url(item),
         "caption": cap_hashtags(item.get("caption", ""))[:2200], "share_to_feed": "true",
         **({"cover_url": item["cover"]} if item.get("cover") else {})})   # hook yozilgan muqova (grid'da ko'rinadi)
@@ -98,7 +99,7 @@ def _instagram(item: dict) -> str:
         raise RuntimeError(f"Instagram {r.status_code}: {r.text[:300]}")
     cid = r.json()["id"]
     for _ in range(60):
-        s = requests.get(f"{IG}/{cid}", timeout=30,
+        s = requests.get(igapi.url(token, "", cid), timeout=30,
                          params={"access_token": token, "fields": "status_code"}).json()
         if s.get("status_code") == "FINISHED":
             break
@@ -107,7 +108,7 @@ def _instagram(item: dict) -> str:
         time.sleep(5)
     else:
         raise TimeoutError("Instagram videoni 5 daqiqada qayta ishlamadi")
-    r = requests.post(f"{IG}/me/media_publish", timeout=60, data={"access_token": token, "creation_id": cid})
+    r = requests.post(igapi.url(token, f"IG_TOKEN_{item['app'].upper()}", "me/media_publish"), timeout=60, data={"access_token": token, "creation_id": cid})
     if not r.ok:
         raise RuntimeError(f"Instagram joylash {r.status_code}: {r.text[:300]}")
     return r.json().get("id", "")
@@ -241,9 +242,9 @@ def collect_stats(state: dict) -> None:
         if not token:
             continue
         try:
-            base = requests.get(f"{IG}/{ig['id']}", timeout=30, params={
+            base = requests.get(igapi.url(token, "", ig['id']), timeout=30, params={
                 "access_token": token, "fields": "like_count,comments_count"}).json()
-            ins = requests.get(f"{IG}/{ig['id']}/insights", timeout=30, params={
+            ins = requests.get(igapi.url(token, "", f"{ig['id']}/insights"), timeout=30, params={
                 "access_token": token, "metric": "views,saved,shares,reach"}).json()
             vals = {m["name"]: (m.get("values") or [{}])[0].get("value") for m in ins.get("data", [])}
             ig["stats"] = {"likes": base.get("like_count"), "comments": base.get("comments_count"), **vals}

@@ -11,6 +11,7 @@ import os
 
 import requests
 
+from . import igapi
 from .store import ts_parse, window_start
 
 log = logging.getLogger("inbox")
@@ -30,12 +31,16 @@ class Instagram:
         return bool(self.token)
 
     def _req(self, method: str, path: str, **kw) -> dict:
-        r = requests.request(method, f"{API}/{path}", headers={"Authorization": f"Bearer {self.token}"},
-                             timeout=40, **kw)
+        if "params" in kw:
+            kw["params"] = igapi.fields(self.token, path, kw["params"])
+        r = requests.request(method, igapi.url(self.token, self.acc["token_env"], path),
+                             headers={"Authorization": f"Bearer {self.token}"}, timeout=40, **kw)
         try:
             data = r.json() if r.content else {}
         except ValueError:
             data = {}
+        if path == "me" and igapi.is_fb(self.token) and "id" in data:
+            data.setdefault("user_id", data["id"])
         if r.status_code >= 400:
             raise RuntimeError(f"Instagram {path}: {(data.get('error') or {}).get('message', r.text[:200])}")
         return data
