@@ -11,7 +11,13 @@ import os
 IG_BASE = "https://graph.instagram.com/v23.0"
 FB_BASE = "https://graph.facebook.com/v23.0"
 # Instagram professional akkaunt ID'lari (ochiq ma'lumot, kalit emas). Env IG_USER_ID_<NOM> ustun turadi.
-KNOWN_IDS = {"IG_TOKEN_GOTOPIC": "17841419006585049"}
+KNOWN_IDS = {
+    "IG_TOKEN_GOTOPIC": "17841419006585049",
+    "IG_TOKEN_VOILA": "17841460235704486",
+    "IG_TOKEN_APEXWEALTHS": "17841432851262699",
+    "IG_TOKEN_H6YOTIY": "17841476061797883",
+    "IG_TOKEN_APEXTRADER": "17841417027056692",
+}
 
 
 def is_fb(token: str) -> bool:
