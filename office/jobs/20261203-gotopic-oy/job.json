@@ -1,0 +1,20 @@
+{
+ "id": "20261203-gotopic-oy",
+ "app": "gotopic",
+ "idea": "Remotion: «Tug'ilgan oyingiz — K-dramadagi gapingiz» — eng ko'p ko'rilgan 2 reel (K-pop so'zlari, tug'ilgan oy) g'oyasi birlashtirildi; 12 oylik kartalar, to'xtatish ilmog'i, izohga oy yozish; Yusufxon ovozi",
+ "techniques": [
+  "Kursor bilan UI",
+  "Faol nuqtali ro'yxat",
+  "Niqobli va kinetik matn",
+  "Sarlavha atrofidagi halqa",
+  "Shisha pill va nur",
+  "Logo morfi"
+ ],
+ "duration": 21.6,
+ "engine": "remotion 4.0.242",
+ "platforms": [
+  "instagram",
+  "youtube",
+  "telegram"
+ ]
+}
