@@ -66,7 +66,7 @@
     "max_replies_per_author_per_day": 3,
     "batch_size": 20,
     "log_keep_days": 30,
-    "media_to_scan": 8
+    "media_to_scan": 15
   },
   "posts": {
     "_izoh": "Rejalashtirilgan postlar shu kanalga ketadi. POST_CHAT_ID: kanal @username yoki -100... ID. Bot kanalda admin bo'lishi kerak.",
