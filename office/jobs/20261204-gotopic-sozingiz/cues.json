@@ -1,0 +1,172 @@
+{
+ "duration": 31,
+ "music": "/tmp/claude-0/soz/music.wav",
+ "music_gain": 0.45,
+ "cues": [
+  {
+   "t": 0.02,
+   "sfx": "pop/creatorshome-sharp-pop-328170.mp3",
+   "gain": 0.75
+  },
+  {
+   "t": 0.76,
+   "sfx": "pop/marimba-bloop-2-188149.mp3",
+   "gain": 0.55
+  },
+  {
+   "t": 2.27,
+   "sfx": "whoosh/swoosh-015-383769.mp3",
+   "gain": 0.4
+  },
+  {
+   "t": 2.6,
+   "sfx": "pop/creatorshome-sharp-pop-328170.mp3",
+   "gain": 0.55
+  },
+  {
+   "t": 3.4,
+   "sfx": "pop/marimba-bloop-2-188149.mp3",
+   "gain": 0.6
+  },
+  {
+   "t": 4.25,
+   "sfx": "whoosh/swoosh-015-383769.mp3",
+   "gain": 0.4
+  },
+  {
+   "t": 4.6,
+   "sfx": "click/flipcard-91468.mp3",
+   "gain": 0.5
+  },
+  {
+   "t": 5.95,
+   "sfx": "click/mouse-click-290204.mp3",
+   "gain": 0.7
+  },
+  {
+   "t": 6.4,
+   "sfx": "notify/happy-message-ping-351298.mp3",
+   "gain": 0.6
+  },
+  {
+   "t": 8.15,
+   "sfx": "whoosh/swoosh-015-383769.mp3",
+   "gain": 0.4
+  },
+  {
+   "t": 8.56,
+   "sfx": "pop/marimba-bloop-2-188149.mp3",
+   "gain": 0.55
+  },
+  {
+   "t": 10.24,
+   "sfx": "pop/marimba-bloop-2-188149.mp3",
+   "gain": 0.55
+  },
+  {
+   "t": 11.88,
+   "sfx": "pop/marimba-bloop-2-188149.mp3",
+   "gain": 0.55
+  },
+  {
+   "t": 13.2,
+   "sfx": "whoosh/swoosh-015-383769.mp3",
+   "gain": 0.4
+  },
+  {
+   "t": 14.5,
+   "sfx": "scifi/shine-6-268910.mp3",
+   "gain": 0.7
+  },
+  {
+   "t": 15.65,
+   "sfx": "pop/creatorshome-sharp-pop-328170.mp3",
+   "gain": 0.55
+  },
+  {
+   "t": 16.45,
+   "sfx": "pop/creatorshome-sharp-pop-328170.mp3",
+   "gain": 0.55
+  },
+  {
+   "t": 17.05,
+   "sfx": "whoosh/swoosh-015-383769.mp3",
+   "gain": 0.4
+  },
+  {
+   "t": 18.0,
+   "sfx": "notify/happy-message-ping-351298.mp3",
+   "gain": 0.45
+  },
+  {
+   "t": 18.32,
+   "sfx": "notify/happy-message-ping-351298.mp3",
+   "gain": 0.45
+  },
+  {
+   "t": 18.64,
+   "sfx": "notify/happy-message-ping-351298.mp3",
+   "gain": 0.45
+  },
+  {
+   "t": 18.96,
+   "sfx": "notify/happy-message-ping-351298.mp3",
+   "gain": 0.45
+  },
+  {
+   "t": 19.75,
+   "sfx": "whoosh/swoosh-015-383769.mp3",
+   "gain": 0.4
+  },
+  {
+   "t": 20.3,
+   "sfx": "click/flipcard-91468.mp3",
+   "gain": 0.5
+  },
+  {
+   "t": 21.2,
+   "sfx": "click/mouse-click-290204.mp3",
+   "gain": 0.55
+  },
+  {
+   "t": 22.24,
+   "sfx": "click/mouse-click-290204.mp3",
+   "gain": 0.55
+  },
+  {
+   "t": 24.9,
+   "sfx": "success/success-340660.mp3",
+   "gain": 0.75
+  },
+  {
+   "t": 25.3,
+   "sfx": "scifi/shine-6-268910.mp3",
+   "gain": 0.6
+  },
+  {
+   "t": 25.95,
+   "sfx": "whoosh/swoosh-015-383769.mp3",
+   "gain": 0.4
+  },
+  {
+   "t": 26.3,
+   "sfx": "pop/creatorshome-sharp-pop-328170.mp3",
+   "gain": 0.5
+  },
+  {
+   "t": 27.6,
+   "sfx": "click/flipcard-91468.mp3",
+   "gain": 0.5
+  },
+  {
+   "t": 28.6,
+   "sfx": "whoosh/swoosh-015-383769.mp3",
+   "gain": 0.4
+  },
+  {
+   "t": 28.86,
+   "sfx": "success/success-340660.mp3",
+   "gain": 0.6
+  }
+ ]
+}
