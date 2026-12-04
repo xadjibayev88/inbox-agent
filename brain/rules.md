@@ -37,5 +37,15 @@ Bitta odam yuritadigan, AI agentlar va avtomatika bilan ishlaydigan o'zbek media
 ## Egasiga yuboriladi (javob bermasdan)
 Hamkorlik yoki reklama taklifi, shikoyat, xato haqida xabar, huquqiy masala, matbuot, juda salbiy yoki xavfli xabar, aniq javobni faqat egasi bera oladigan savol.
 
+## Go Topic: O'yinlar va turnir (egasi buyrug'i, 2026-12-04) — @gotopic.uz izohlari
+Egasi videoda «izohga yozing, hammasiga javob beraman» dedi. Shuning uchun @gotopic.uz dagi o'yinlar, XP va turnir haqidagi HAR BIR savolga javob yoziladi (salom, rahmat, emoji izohlariga ham qisqa, iliq javob). Quyidagi faktlar e'lon qilingan rasmiy shartlar, ularni aytish va'da hisoblanmaydi. Shu ro'yxatda yo'q narsa to'qilmaydi: «aniq bilmayman, tez orada aytamiz» deb javob berib, egasiga yuboriladi.
+- O'yinlar bo'limi: ilovada Mashqlar → O'yinlar. To'rtta o'yin: «Josus kim?» (4 do'st bir mavzuda koreyscha so'z aytadi, biri begona — uni topasiz), «Yolg'onchini top» (3 do'stdan biri tarjimani noto'g'ri aytadi), «Shahar-daryo» (15 soniyada e'lon qilingan mavzudagi so'zlarni topasiz), «Butilka» (kimga tushsa o'sha javob beradi, botga tushsa siz hakam bo'lasiz). Botlar bilan o'ynaladi, telefonda yengil ishlaydi.
+- 2x XP: o'yinlardagi har to'g'ri javob 4 XP (oddiy 2 XP ning ikki barobari). O'yinlardan kuniga ko'pi bilan 80 XP olinadi, turnir adolatli bo'lishi uchun.
+- XP boshqa yo'llar bilan ham yig'iladi: darslar, takrorlash, TOPIK mashqlari, kitoblar, lavhalar va Ho'ri bilan suhbat.
+- Hamma XP turnirga (haftalik liga) qo'shiladi. Har hafta jadvalda birinchi 10 kishi keyingi ligaga ko'tariladi.
+- Konkurs: 4–24-dekabr. 4-dekabrdan keyin eng ko'p XP yig'gan 50 kishi 1 oylik bepul Hori AI Super oladi. G'oliblar 25-dekabrda e'lon qilinadi. Qatnashish: @gotopic.uz ga obuna bo'lish va ilovada ro'yxatdan o'tish. Instagram bu konkursga homiylik qilmaydi.
+- Ilovani qayerdan olish: «profilimizdagi havola orqali» deb ayting (havolaning o'zi yozilmaydi).
+- Super'ni sotib olish narxi, chegirma yoki boshqa sovg'a so'ralsa — egasiga yuboriladi.
+
 ## Egasining qo'shimcha qoidalari
 (Egasi bu yerga yangi qoidalar qo'shadi.)

@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="uz" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      /*FONTS*/
+      :root { --bg: #0B0D24; --card: #12153A; --vio: #B49CFF; --vio2: #7B5CF0; --pink: #FF8FD0; --gold: #FFD23F; --ink: #EEF0FF; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); font-family: 'Onest', sans-serif; color: var(--ink); }
+      .full { position: absolute; inset: 0; }
+      .glow { position: absolute; border-radius: 50%; filter: blur(120px); opacity: .55; }
+      #g1 { width: 900px; height: 900px; left: -300px; top: -200px; background: radial-gradient(circle, #7B5CF0, transparent 65%); }
+      #g2 { width: 900px; height: 900px; right: -320px; bottom: -160px; background: radial-gradient(circle, #E0479E, transparent 65%); }
+      .hg { position: absolute; font-family: 'Noto Sans KR'; font-weight: 900; color: rgba(180,156,255,.07); line-height: 1; }
+      .d { font-family: 'Unbounded', sans-serif; font-weight: 900; letter-spacing: -0.02em; line-height: .98; text-transform: uppercase; }
+      .grad { background: linear-gradient(90deg, var(--vio), var(--pink)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+      .goldt { color: var(--gold); text-shadow: 0 0 40px rgba(255,210,63,.45); }
+      .center { position: absolute; left: 0; right: 0; text-align: center; }
+      .mask { display: block; overflow: hidden; padding: 0 10px; }
+      .mask > span { display: inline-block; }
+      /* phone */
+      #stage { position: absolute; left: 0; right: 0; top: 560px; height: 1400px; perspective: 1800px; }
+      #phone { position: absolute; left: 250px; top: 0; width: 580px; height: 1256px; border-radius: 64px; background: #05061a; border: 12px solid #1d2156; box-shadow: 0 60px 120px rgba(0,0,0,.6), 0 0 0 2px rgba(255,255,255,.08), 0 0 120px rgba(180,156,255,.25); overflow: hidden; }
+      #phone video { position: absolute; left: 0; top: 0; width: 556px; height: 1232px; object-fit: cover; }
+      #phone > img, #phone canvas { position: absolute !important; left: 0 !important; top: 0 !important; width: 556px !important; height: 1232px !important; object-fit: cover; }
+      #glare { position: absolute; inset: 0; background: linear-gradient(115deg, rgba(255,255,255,.14), transparent 35%); pointer-events: none; }
+      .pill { display: inline-flex; align-items: center; gap: 18px; padding: 18px 34px; border-radius: 999px; background: rgba(18,21,58,.75); border: 2px solid rgba(255,255,255,.14); font-family: 'Onest'; font-weight: 700; font-size: 44px; color: var(--ink); box-shadow: 0 20px 60px rgba(0,0,0,.35); }
+      .pill .ic { font-size: 54px; }
+      .sub { font-family: 'Onest'; font-weight: 700; font-size: 42px; color: rgba(238,240,255,.85); }
+      .badge { display: inline-block; font-family: 'Unbounded'; font-weight: 900; color: #3a2a00; background: linear-gradient(135deg, #FFD23F, #FF9F1C); border-radius: 999px; box-shadow: 0 16px 50px rgba(255,170,30,.45); }
+      /* hook ring */
+      #ring { position: absolute; left: 540px; top: 1000px; width: 0; height: 0; }
+      .rg { position: absolute; width: 120px; height: 120px; margin: -60px; display: grid; place-items: center; font-family: 'Noto Sans KR'; font-weight: 900; font-size: 84px; color: var(--vio); }
+      /* leaderboard */
+      #board { position: absolute; left: 150px; width: 760px; top: 600px; padding: 26px 30px; border-radius: 40px; background: rgba(18,21,58,.82); border: 2px solid rgba(255,255,255,.12); box-shadow: 0 40px 100px rgba(0,0,0,.45); }
+      .row { display: flex; align-items: center; gap: 18px; height: 84px; }
+      .rk { width: 64px; font-family: 'Unbounded'; font-weight: 900; font-size: 40px; color: var(--vio); }
+      .av { width: 80px; height: 80px; border-radius: 50%; display: grid; place-items: center; font-size: 46px; background: linear-gradient(135deg, var(--vio2), var(--pink)); }
+      .nm { width: 180px; font-weight: 700; font-size: 40px; }
+      .bar { flex: 1; height: 26px; border-radius: 99px; background: rgba(255,255,255,.08); overflow: hidden; }
+      .bar i { display: block; height: 100%; width: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--vio), var(--pink)); transform-origin: left center; }
+      .xp { width: 120px; text-align: right; font-family: 'Unbounded'; font-weight: 800; font-size: 36px; color: var(--gold); }
+      .row.you { margin: 6px -16px; padding: 0 16px; border-radius: 28px; background: rgba(255,210,63,.12); box-shadow: inset 0 0 0 3px rgba(255,210,63,.6); }
+      .chip { position: absolute; font-family: 'Unbounded'; font-weight: 900; font-size: 64px; color: var(--gold); text-shadow: 0 0 30px rgba(255,210,63,.6); }
+      /* comment */
+      #cbox { position: absolute; left: 120px; right: 140px; top: 900px; padding: 30px 34px; border-radius: 44px; background: rgba(255,255,255,.08); border: 2px solid rgba(255,255,255,.2); display: flex; align-items: center; gap: 24px; box-shadow: 0 30px 80px rgba(0,0,0,.4); }
+      #cbox .av { flex: none; }
+      #ctext { flex: 1; font-size: 38px; font-weight: 500; white-space: nowrap; overflow: hidden; }
+      #caret { display: inline-block; width: 4px; height: 52px; background: var(--pink); vertical-align: middle; margin-left: 4px; }
+      #csend { flex: none; font-weight: 700; font-size: 34px; color: var(--vio); }
+      .reply { position: absolute; left: 190px; right: 140px; padding: 26px 30px; border-radius: 34px; background: rgba(180,156,255,.16); border: 2px solid rgba(180,156,255,.35); font-size: 36px; font-weight: 600; display: flex; gap: 20px; align-items: center; }
+      #cursor { position: absolute; left: 0; top: 0; width: 70px; height: 70px; z-index: 50; }
+      #logo { width: 260px; height: 260px; border-radius: 64px; box-shadow: 0 30px 90px rgba(180,156,255,.45); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="37.8" data-width="1080" data-height="1920">
+      <!-- background (always) -->
+      <div id="bg" class="full" data-layout-ignore>
+        <div id="g1" class="glow"></div><div id="g2" class="glow"></div>
+        <div id="hg1" class="hg" style="left:-60px;top:180px;font-size:520px">게</div>
+        <div id="hg2" class="hg" style="right:-80px;top:1180px;font-size:560px">임</div>
+        <div id="hg3" class="hg" style="left:640px;top:-120px;font-size:300px">ㅇ</div>
+      </div>
+
+      <!-- S1 hook 0–5.8 -->
+      <div id="s1" class="clip full" data-start="0" data-duration="5.8" data-track-index="1" data-layout-allow-overlap>
+        <div id="s1a" class="center" style="top:420px">
+          <span class="mask d" style="font-size:108px"><span id="w-turnir">Turnirda</span></span>
+          <span class="mask d" style="font-size:70px;margin-top:14px"><span id="w-yut" class="grad">yutmoqchimisiz?</span></span>
+        </div>
+        <div id="s1b" class="center" style="top:470px">
+          <span class="mask d" style="font-size:88px"><span id="w-oyin">O'yin o'ynab</span></span>
+          <span class="mask d" style="font-size:108px;margin-top:20px"><span id="w-xp" class="goldt">XP yig'ing</span></span>
+        </div>
+        <div id="ring">
+          <div class="rg">ㅇ</div><div class="rg">ㅁ</div><div class="rg">ㅅ</div><div class="rg">게</div><div class="rg">임</div><div class="rg">ㅎ</div><div class="rg">ㄱ</div><div class="rg">ㅂ</div>
+        </div>
+        <div id="big2x" class="center d goldt" style="top:760px;font-size:440px;line-height:1;text-transform:none">2x</div>
+        <div id="ikki" class="center d" style="top:1320px;font-size:76px">ikki barobar</div>
+      </div>
+
+      <!-- phone (S2–S6), wrapper untimed, videos timed -->
+      <div id="stage" data-layout-allow-overflow>
+        <div id="phone">
+          <video style="position:absolute;left:0;top:0;width:556px;height:1232px;object-fit:cover" id="v-hub" class="clip" src="assets/clips/hub.mp4" muted playsinline data-start="5.8" data-duration="2.7" data-media-start="0.4" data-track-index="2"></video>
+          <video style="position:absolute;left:0;top:0;width:556px;height:1232px;object-fit:cover" id="v-spy" class="clip" src="assets/clips/spy.mp4" muted playsinline data-start="8.5" data-duration="4.9" data-media-start="0.4" data-track-index="2"></video>
+          <video style="position:absolute;left:0;top:0;width:556px;height:1232px;object-fit:cover" id="v-liar" class="clip" src="assets/clips/liar.mp4" muted playsinline data-start="13.4" data-duration="3.3" data-media-start="1.3" data-track-index="2"></video>
+          <video style="position:absolute;left:0;top:0;width:556px;height:1232px;object-fit:cover" id="v-cat" class="clip" src="assets/clips/cat.mp4" muted playsinline data-start="16.7" data-duration="3.8" data-media-start="0.9" data-track-index="2"></video>
+          <video style="position:absolute;left:0;top:0;width:556px;height:1232px;object-fit:cover" id="v-bottle" class="clip" src="assets/clips/bottle.mp4" muted playsinline data-start="20.5" data-duration="3.3" data-media-start="0.7" data-playback-rate="1.8" data-track-index="2"></video>
+          <div id="glare"></div>
+        </div>
+      </div>
+
+      <!-- S2 title 5.8–8.5 -->
+      <div id="s2" class="clip center" data-start="5.8" data-duration="2.7" data-track-index="3" style="top:250px">
+        <div id="s2p" class="pill">✨ Go Topic'da yangi bo'lim</div>
+        <div style="margin-top:34px;display:flex;justify-content:center;align-items:center;gap:30px">
+          <span class="mask d" style="font-size:104px"><span id="s2t" class="grad">O'yinlar</span></span>
+          <span id="s2b" class="badge" style="font-size:58px;padding:14px 28px">2x XP</span>
+        </div>
+      </div>
+      <!-- game labels -->
+      <div id="s3" class="clip center" data-start="8.5" data-duration="4.9" data-track-index="3" style="top:270px">
+        <div id="s3p" class="pill"><span class="ic">🕵️</span>Josus kim?</div>
+        <div id="s3s" class="sub" style="margin-top:30px">4 do'st · 1 begona. Toping!</div>
+      </div>
+      <div id="s4" class="clip center" data-start="13.4" data-duration="3.3" data-track-index="3" style="top:270px">
+        <div id="s4p" class="pill"><span class="ic">🤥</span>Yolg'onchini top</div>
+        <div id="s4s" class="sub" style="margin-top:30px">Kim noto'g'ri tarjima qildi?</div>
+      </div>
+      <div id="s5" class="clip center" data-start="16.7" data-duration="3.8" data-track-index="3" style="top:270px">
+        <div id="s5p" class="pill"><span class="ic">⏱️</span>Shahar-daryo</div>
+        <div id="s5s" class="sub" style="margin-top:30px">15 soniya · bitta mavzu</div>
+      </div>
+      <div id="s6" class="clip center" data-start="20.5" data-duration="3.3" data-track-index="3" style="top:270px">
+        <div id="s6p" class="pill"><span class="ic">🍾</span>Butilka</div>
+        <div id="s6s" class="sub" style="margin-top:30px">Kimga tushsa, o'sha javob beradi</div>
+      </div>
+
+      <!-- S7 XP → turnir 23.8–31.8 -->
+      <div id="s7" class="clip full" data-start="23.8" data-duration="8" data-track-index="1" data-layout-allow-overlap>
+        <div class="center" style="top:290px">
+          <span class="mask d" style="font-size:66px"><span id="s7a">Har to'g'ri javob</span></span>
+          <div style="margin-top:30px;display:flex;justify-content:center;align-items:center;gap:34px">
+            <span id="s7old" class="d" style="font-size:84px;color:rgba(238,240,255,.45);position:relative">+2 XP<i id="s7strike" style="position:absolute;left:-6px;right:-6px;top:50%;height:10px;margin-top:-5px;background:var(--pink);border-radius:9px;transform-origin:left center"></i></span>
+            <span id="s7new" class="badge" style="font-size:84px;padding:16px 36px">+4 XP</span>
+          </div>
+        </div>
+        <div id="chips">
+          <span class="chip" id="c1" style="left:190px;top:560px">+4</span><span class="chip" id="c2" style="left:760px;top:580px">+4</span><span class="chip" id="c3" style="left:480px;top:530px">+4</span>
+        </div>
+        <div id="board">
+          <div class="center" style="position:relative;margin-bottom:18px"><span class="d" style="font-size:54px">🏆 <span class="grad">Turnir</span></span><div style="font-size:32px;font-weight:600;color:rgba(238,240,255,.6);margin-top:8px">4–24-dekabr · namuna</div></div>
+          <div class="row"><span class="rk">1</span><span class="av">🦊</span><span class="nm">Aziz</span><span class="bar"><i id="b1"></i></span><span class="xp" id="x1">1240</span></div>
+          <div class="row"><span class="rk">2</span><span class="av">🐰</span><span class="nm">Malika</span><span class="bar"><i id="b2"></i></span><span class="xp" id="x2">1105</span></div>
+          <div class="row you" id="you"><span class="rk">3</span><span class="av">🙋</span><span class="nm">Siz</span><span class="bar"><i id="b3"></i></span><span class="xp" id="x3">980</span></div>
+          <div class="row"><span class="rk">4</span><span class="av">🐻</span><span class="nm">Jasur</span><span class="bar"><i id="b4"></i></span><span class="xp" id="x4">860</span></div>
+        </div>
+        <div id="prize" class="center" style="top:1110px"><span class="badge" style="font-size:54px;padding:22px 40px">👑 Top 50 → 1 oy Super</span></div>
+      </div>
+
+      <!-- S8 comment CTA + logo 31.8–37 -->
+      <div id="s8" class="clip full" data-start="31.8" data-duration="3.7" data-track-index="1" data-layout-allow-overlap>
+        <div class="center" style="top:330px">
+          <span class="mask d" style="font-size:76px"><span id="s8a">Savollaringizni</span></span>
+          <span class="mask d" style="font-size:92px;margin-top:12px"><span id="s8b" class="grad">izohga yozing</span></span>
+        </div>
+        <div id="cbox"><span class="av">🙋</span><span id="ctext"><span id="ctyped"></span><span id="caret"></span></span><span id="csend">Yuborish</span></div>
+        <div id="rep" class="reply" style="top:1110px"><img src="assets/logo.png" style="width:72px;height:72px;border-radius:20px" alt="" /><span>Hammasiga javob beraman! 💜</span></div>
+        <svg id="cursor" viewBox="0 0 24 24"><path d="M4 2l16 9-7 2-3 7z" fill="#fff" stroke="#0B0D24" stroke-width="1.2" stroke-linejoin="round" /></svg>
+      </div>
+      <div id="s9" class="clip full" data-start="35.5" data-duration="2.3" data-track-index="1">
+        <div class="center" style="top:500px"><img id="logo" src="assets/logo.png" alt="Go Topic" /></div>
+        <div id="s9t" class="center d" style="top:810px;font-size:96px"><span class="grad">Go Topic</span></div>
+        <div id="s9s" class="center" style="top:950px;font-size:50px;font-weight:700">Mashqlar → 🎮 O'yinlar · <span class="goldt">2x XP</span></div>
+        <div id="s9h" class="center" style="top:1040px;font-size:44px;font-weight:600;color:rgba(238,240,255,.7)">@gotopic.uz</div>
+      </div>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const X = 'expo.out', P = 'power3.out';
+      // background drift (whole film)
+      tl.fromTo('#g1', { x: 0, y: 0 }, { x: 220, y: 300, duration: 37.8, ease: 'sine.inOut' }, 0);
+      tl.fromTo('#g2', { x: 0, y: 0 }, { x: -200, y: -260, duration: 37, ease: 'sine.inOut' }, 0);
+      tl.fromTo('#hg1', { y: 0 }, { y: -160, duration: 37, ease: 'none' }, 0);
+      tl.fromTo('#hg2', { y: 0 }, { y: -220, duration: 37, ease: 'none' }, 0);
+      tl.fromTo('#hg3', { y: 0, rotation: 0 }, { y: 120, rotation: 30, duration: 37, ease: 'none' }, 0);
+
+      // S1
+      tl.fromTo('#w-turnir', { yPercent: 110 }, { yPercent: 0, duration: 0.5, ease: X }, 0.02);
+      tl.fromTo('#w-yut', { yPercent: 110 }, { yPercent: 0, duration: 0.5, ease: X }, 0.5);
+      tl.fromTo('#s1a', { scale: 1 }, { scale: 1.06, duration: 1.7, ease: 'none' }, 0);
+      tl.to('#s1a', { yPercent: -60, opacity: 0, duration: 0.3, ease: 'power2.in' }, 1.6);
+      tl.fromTo('#w-oyin', { yPercent: 110 }, { yPercent: 0, duration: 0.45, ease: X }, 1.75);
+      tl.fromTo('#w-xp', { yPercent: 110 }, { yPercent: 0, duration: 0.45, ease: X }, 2.6);
+      tl.fromTo('#s1b', { opacity: 1, y: 0, scale: 1 }, { scale: 1.05, duration: 1.9, ease: 'none' }, 1.7);
+      tl.to('#s1b', { y: -330, scale: .62, duration: 0.5, ease: P }, 3.75);
+      tl.fromTo('#big2x', { scale: 2.4, opacity: 0, filter: 'blur(20px)' }, { scale: 1, opacity: 1, filter: 'blur(0px)', duration: 0.42, ease: X }, 4.55);
+      tl.fromTo('#big2x', { rotation: -6 }, { rotation: 0, duration: 1.2, ease: X }, 4.55);
+      tl.fromTo('#ikki', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.4, ease: X }, 5.0);
+      gsap.utils.toArray('#ring .rg').forEach((el, i) => {
+        const a = (i / 8) * Math.PI * 2;
+        tl.fromTo(el, { x: 0, y: 0, opacity: 0, scale: .3 }, { x: Math.cos(a) * 420, y: Math.sin(a) * 420, opacity: 1, scale: 1, duration: 0.6, ease: X }, 4.6 + i * 0.02);
+      });
+      tl.fromTo('#ring', { rotation: 0 }, { rotation: 50, duration: 1.3, ease: 'none' }, 4.55);
+      tl.to(['#big2x', '#ikki', '#ring', '#s1b'], { opacity: 0, scale: .9, duration: 0.25, ease: 'power2.in' }, 5.55);
+
+      // phone in and per-scene tilts
+      tl.set('#phone', { opacity: 0 }, 0);
+      tl.fromTo('#phone', { opacity: 0, y: 700, rotationX: 38, rotationY: 0, scale: .86 }, { opacity: 1, y: 0, rotationX: 8, rotationY: -10, scale: 1, duration: 0.6, ease: X }, 5.8);
+      const tilt = [[8.5, 12], [13.4, -12], [16.7, 10], [20.5, -10]];
+      tilt.forEach(([t, ry]) => {
+        tl.to('#phone', { rotationY: ry, rotationX: 6, scale: 1.04, duration: 0.45, ease: X }, t);
+        tl.fromTo('#phone', { y: 0 }, { y: -40, duration: 3, ease: 'none' }, t + 0.45);
+      });
+      tl.fromTo('#phone', { scale: 1 }, { scale: 1.06, duration: 2.7, ease: 'none' }, 6.4);
+      tl.to('#phone', { y: 1600, rotationX: -30, scale: .8, opacity: 0, duration: 0.3, ease: 'power3.in' }, 23.55);
+
+      // S2
+      tl.fromTo('#s2p', { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.4, ease: X }, 5.85);
+      tl.fromTo('#s2t', { yPercent: 110 }, { yPercent: 0, duration: 0.5, ease: X }, 6.0);
+      tl.fromTo('#s2b', { scale: 0, rotation: -20 }, { scale: 1, rotation: -6, duration: 0.45, ease: X }, 7.6);
+      // game labels
+      [['#s3p', '#s3s', 8.5], ['#s4p', '#s4s', 13.4], ['#s5p', '#s5s', 16.7], ['#s6p', '#s6s', 20.5]].forEach(([p, s, t]) => {
+        tl.fromTo(p, { opacity: 0, scale: .7, y: -40 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: X }, t + 0.02);
+        tl.fromTo(s, { opacity: 0, y: 30, clipPath: 'inset(0 100% 0 0)' }, { opacity: 1, y: 0, clipPath: 'inset(0 0% 0 0)', duration: 0.5, ease: X }, t + 0.25);
+      });
+
+      // S7 XP → turnir
+      tl.fromTo('#s7a', { yPercent: 110 }, { yPercent: 0, duration: 0.45, ease: X }, 23.85);
+      tl.fromTo('#s7old', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: X }, 24.1);
+      tl.fromTo('#s7strike', { scaleX: 0 }, { scaleX: 1, duration: 0.25, ease: P }, 24.85);
+      tl.fromTo('#s7new', { scale: 0, rotation: 12 }, { scale: 1, rotation: -4, duration: 0.45, ease: X }, 25.15);
+      tl.fromTo('#board', { opacity: 0, y: 260, rotationX: 25 }, { opacity: 1, y: 0, rotationX: 0, duration: 0.6, ease: X }, 26.3);
+      const W = [1, .89, .79, .69];
+      W.forEach((w, i) => tl.fromTo(`#b${i + 1}`, { scaleX: 0 }, { scaleX: w, duration: 0.8, ease: X }, 26.5 + i * 0.06));
+      ['#c1', '#c2', '#c3'].forEach((c, i) => {
+        tl.fromTo(c, { opacity: 0, scale: .4, x: 0, y: 0 }, { opacity: 1, scale: 1, duration: 0.3, ease: X }, 27.6 + i * 0.22);
+        tl.to(c, { x: 480 - parseInt(document.querySelector(c).style.left), y: 520, scale: .5, opacity: 0, duration: 0.45, ease: 'power2.in' }, 27.9 + i * 0.22);
+      });
+      const xp3 = { v: 980 };
+      tl.fromTo(xp3, { v: 980 }, { v: 1012, duration: 0.9, ease: P, onUpdate: () => { document.querySelector('#x3').textContent = Math.round(xp3.v); } }, 28.0);
+      tl.fromTo('#b3', { scaleX: .79 }, { scaleX: .82, duration: 0.9, ease: P }, 28.0);
+      tl.fromTo('#you', { scale: 1 }, { scale: 1.04, duration: 0.25, yoyo: true, repeat: 1, ease: 'power2.out' }, 28.5);
+      tl.fromTo('#prize', { opacity: 0, y: 60, scale: .8 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: X }, 28.9);
+      tl.fromTo('#board', { scale: 1 }, { scale: 1.03, duration: 5, ease: 'none' }, 26.9);
+
+      // S8 comment
+      tl.fromTo('#s8a', { yPercent: 110 }, { yPercent: 0, duration: 0.45, ease: X }, 31.85);
+      tl.fromTo('#s8b', { yPercent: 110 }, { yPercent: 0, duration: 0.45, ease: X }, 32.95);
+      tl.fromTo('#cbox', { opacity: 0, y: 80, scale: .9 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: X }, 32.0);
+      const msg = "XP qanday tez yig'iladi? 🤔";
+      const typed = { n: 0 };
+      tl.fromTo(typed, { n: 0 }, { n: msg.length, duration: 1.0, ease: 'none', onUpdate: () => { document.querySelector('#ctyped').textContent = Array.from(msg).slice(0, Math.round(typed.n)).join(''); } }, 32.3);
+      tl.fromTo('#caret', { opacity: 1 }, { opacity: 0, duration: 0.25, yoyo: true, repeat: 7, ease: 'steps(1)' }, 32.0);
+      tl.fromTo('#cursor', { x: 1100, y: 1500, opacity: 0 }, { x: 840, y: 960, opacity: 1, duration: 0.45, ease: X }, 33.1);
+      tl.fromTo('#csend', { scale: 1 }, { scale: .9, duration: 0.08, yoyo: true, repeat: 1, ease: 'power2.out' }, 33.55);
+      tl.fromTo('#rep', { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.45, ease: X }, 33.7);
+      tl.to('#s8 .center, #cbox, #rep, #cursor', { opacity: 0, y: -60, duration: 0.25, ease: 'power2.in' }, 35.25);
+
+      // S9 logo
+      tl.fromTo('#logo', { scale: .4, opacity: 0, rotation: -12 }, { scale: 1, opacity: 1, rotation: 0, duration: 0.5, ease: X }, 35.5);
+      tl.fromTo('#s9t', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.4, ease: X }, 35.65);
+      tl.fromTo('#s9s', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: X }, 35.6);
+      tl.fromTo('#s9h', { opacity: 0 }, { opacity: 1, duration: 0.4, ease: X }, 35.6);
+      window.__timelines['main'] = tl;
+    </script>
+  </body>
+</html>
