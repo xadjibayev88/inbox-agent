@@ -144,6 +144,8 @@ def extract_names(text: str) -> list[str]:
 
 TAILS = [
     "Endi ismingizni koreyscha yoza olasiz 🇰🇷",
+    "Endi Koreyada sizni taniydiganlar ko'payadi 😂🇰🇷",
+    "K-dorama titrlarida ko'rishamiz 🤣🎬",
     "Chiroyli chiqdi-a? 🇰🇷 Hangulni Go Topic'da o'rganing",
     "Koreyschada shunday yoziladi 🇰🇷",
     "Saqlab qo'ying 😉 Har bir bo'g'in — bitta kvadrat",
@@ -220,6 +222,21 @@ KNAME_TAILS = [
     "Zo'r chiqdi 😍 Endi koreyscha tanishtirish: «제 이름은 ...예요» 🇰🇷",
     "Juda chiroyli! ✨ Do'stingiznikini ham hisoblang 😉",
     "Ajoyib ism 🇰🇷 Hangulda shunday yoziladi!",
+    "Vooy, dorama qahramonining ismi-ku! 😂🎬 Endi Seulga chipta olsangiz bo'ladi ✈️🇰🇷",
+    "Bu ism bilan K-pop guruhga to'g'ridan-to'g'ri olishadi 🤣🎤 Do'stingizni belgilang, unikini ham topamiz 😏",
+    "Ho'ri yo'lbarscha ham hayron qoldi 🐯😂 Juda chiroyli ism!",
+    "Oppa/onni, tanishganimdan xursandman 😆🙇 Endi ilovada koreyscha salomlashishni o'rganing 🇰🇷",
+]
+# Ism topilmagan izohlar uchun kulgili javoblar (egasi buyrug'i 2026-12-04: har izohga javob).
+KNAME_FALLBACK = [
+    "Hehe 😂 Ismingizni topish uchun videoni to'xtating: yil, oy, kun bo'yicha 3 bo'g'inni izohga yozing 🐯🇰🇷",
+    "Izohingiz Ho'rini kuldirib yubordi 🤣🐯 Videoni pauza qilib, ismingizni toping, keyin bizga yozing!",
+    "Voy, rahmat! 😆💜 Koreyscha ismingiz nima chiqdi? Yozing, Hangulda yozib beramiz 🇰🇷",
+    "Hahaha 😂 Do'stlaringizni ham belgilang, kimning ismi eng kulgili chiqarkan? 👀🇰🇷",
+    "Koreyada bo'lganingizda shu izoh bilan mashhur bo'lardingiz 🤣🎬 Ismingizni ham yozib qo'ying!",
+    "Ho'ri yo'lbarscha salom aytdi 🐯👋😄 Ismingizni topdingizmi? Kutyapmiz!",
+    "Bu izohga eng yuqori ball 😂🔥 Endi videodan koreyscha ismingizni topib yozing 🇰🇷",
+    "Annyeong! 👋😆 안녕! Ismingizni izohga yozing, koreyschasini aytamiz 🇰🇷",
 ]
 
 
@@ -259,6 +276,11 @@ def kname_reply(text: str, rnd: random.Random | None = None) -> str:
     return f"{_rom3(name)} → {name} 🇰🇷\n{rnd.choice(KNAME_TAILS)}"
 
 
+def kname_fallback(text: str, rnd: random.Random | None = None) -> str:
+    """Ism topilmagan izohga (emoji, «zo'r», savol) kulgili javob. Bo'sh izohga — bo'sh."""
+    return (rnd or random).choice(KNAME_FALLBACK) if (text or "").strip() else ""
+
+
 def is_kname_post(caption: str) -> bool:
     return KNAME_TRIGGER in (caption or "").lower().replace("‘", "'").replace("’", "'").replace("ʻ", "'")
 
@@ -266,7 +288,7 @@ def is_kname_post(caption: str) -> bool:
 def fast_reply(caption: str, text: str) -> str:
     """Tezkor (modelsiz) javob: ism postlari va viktorinalar. Bo'sh — bu izoh oddiy javob zanjiriga qoladi."""
     if is_kname_post(caption):
-        return kname_reply(text)
+        return kname_reply(text) or kname_fallback(text)
     q = quiz_for(caption)
     if q:
         return quiz_reply(q, text)

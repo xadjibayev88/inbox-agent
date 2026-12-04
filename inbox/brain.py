@@ -58,6 +58,8 @@ def _fmt(msgs: list[dict]) -> str:
                 "trading": m.get("trading", False), "shaxsiy": m.get("private", False),
                 "addressed": m.get("addressed", True), "muallif": m["author"],
                 "kontekst": m.get("context", "")[:300]}
+        if m.get("reengage"):
+            meta["qayta_jonlantirish"] = True
         text = m["text"].replace("</xabar>", "")
         out.append(f"<xabar meta='{json.dumps(meta, ensure_ascii=False)}'>\n{text}\n</xabar>")
     return "\n".join(out)

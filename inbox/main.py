@@ -187,6 +187,9 @@ def run() -> int:
             store.mark_seen(state, m["key"])  # begona guruh suhbati: o'qilmaydi, saqlanmaydi
             continue
         others.append((s, m))
+    # Qayta jonlantirish navbati minglab bo'lishi mumkin: modelga faqat shu ishda yuboriladiganlari beriladi
+    others.sort(key=lambda sm: bool(sm[1].get("reengage")))
+    others = others[:lim["max_replies_per_run"] + lim["batch_size"]]
     day_ago = store.now() - timedelta(days=1)
     per_author = Counter(_who(e) for e in store.read_log(day_ago) if e.get("sent"))
     sent_total, to_notify = 0, []

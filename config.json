@@ -58,7 +58,13 @@
       "topic": "Go Topic ilovasi: koreys tilini o'zbek tilida o'rganish (Ho'ri AI ustoz, TOPIK)",
       "trading": false,
       "token_env": "IG_TOKEN_GOTOPIC",
-      "backfill_hours": 48
+      "backfill_hours": 48,
+      "reengage": {
+        "_izoh": "Egasi buyrug'i 2026-12-04: barcha postlardagi izohlarga qaytadan kulgili javob. Muddat tugagach o'zi o'chadi.",
+        "from": "2026-12-04T06:00:00Z",
+        "until": "2026-12-09T00:00:00Z",
+        "max_media": 200
+      }
     }
   ],
   "limits": {

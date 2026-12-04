@@ -67,7 +67,7 @@ class Instagram:
             since, first_run = now() - timedelta(days=int(os.environ["IG_BACKFILL_DAYS"])), False
         msgs: list[dict] = []
         seen = {"izoh": 0, "eski": 0, "o'zimiz": 0, "javob_bor": 0}
-        media = self._req("GET", "me/media", params={"fields": "id,caption,timestamp",
+        media = [] if self._reengage_active() else self._req("GET", "me/media", params={"fields": "id,caption,timestamp",
                                                      "limit": self.media_to_scan}).get("data", [])
         for md in media:
             comments = self._req("GET", f"{md['id']}/comments",
@@ -92,8 +92,11 @@ class Instagram:
                              "context": (md.get("caption") or "")[:300],
                              "private": False, "addressed": True,
                              "ref": {"kind": "comment", "id": c["id"]}})
-        log.info("%s: %d post, %s, oyna: %s%s", self.acc["name"], len(media), seen, since.isoformat()[:16],
-                 " (birinchi ishga tushish)" if first_run else "")
+        if self._reengage_active():
+            msgs = self._collect_reengage(since)
+        else:
+            log.info("%s: %d post, %s, oyna: %s%s", self.acc["name"], len(media), seen, since.isoformat()[:16],
+                     " (birinchi ishga tushish)" if first_run else "")
         if self.dm_ok:
             try:
                 msgs += self._collect_dm(since, first_run)
@@ -101,6 +104,57 @@ class Instagram:
                 self.dm_ok = False
                 log.warning("%s: Direct o'qilmadi (ruxsat yo'q bo'lishi mumkin): %s", self.acc["name"], e)
         return msgs
+
+    # ---- Qayta jonlantirish (egasi buyrug'i 2026-12-04): barcha postlardagi izohlarga kulgili javob ----
+    def _reengage_active(self) -> bool:
+        from .store import now
+        r = self.acc.get("reengage") or {}
+        return bool(r) and ts_parse(r["from"]) <= now() < ts_parse(r["until"])
+
+    def _pages(self, path: str, params: dict, cap: int) -> list[dict]:
+        out: list[dict] = []
+        params = dict(params)
+        while len(out) < cap:
+            page = self._req("GET", path, params=dict(params))
+            out += page.get("data", [])
+            pg = page.get("paging") or {}
+            after = (pg.get("cursors") or {}).get("after")
+            if not after or not pg.get("next"):
+                break
+            params["after"] = after
+        return out
+
+    def _collect_reengage(self, since) -> list[dict]:
+        """Barcha postlar, barcha izohlar. Javobsiz izoh — oddiy javob; biz «from» dan oldin javob bergan izoh —
+        bitta yangi, kulgili javob (ig:r: kaliti, 'seen' takrorlashni to'xtatadi). Ism/viktorina postlari inbox.fast'da."""
+        from . import hangul
+        r = self.acc["reengage"]
+        start = ts_parse(r["from"])
+        me = self.me.get("username")
+        media = self._pages("me/media", {"fields": "id,caption,timestamp", "limit": 50}, int(r.get("max_media", 200)))
+        new, again = [], []
+        for md in media:
+            cap = md.get("caption") or ""
+            if hangul.fast_post(cap):
+                continue
+            for c in self._pages(f"{md['id']}/comments", {"fields": "id,text,username,timestamp,from,replies{username,timestamp}",
+                                                          "limit": 100}, 3000):
+                if c.get("username") == me or not (c.get("text") or "").strip():
+                    continue
+                mine = [x for x in (c.get("replies") or {}).get("data", []) if x.get("username") == me]
+                if mine and any(ts_parse(x["timestamp"]) >= start for x in mine if x.get("timestamp")):
+                    continue  # qayta jonlantirish davrida allaqachon javob berilgan
+                base = {**self._base(), "author": c.get("username", "?"), "author_id": (c.get("from") or {}).get("id", ""),
+                        "text": (c.get("text") or "")[:2000], "context": cap[:300], "private": False, "addressed": True,
+                        "ref": {"kind": "comment", "id": c["id"]}}
+                if mine:
+                    again.append({**base, "key": f"ig:r:{c['id']}", "source": "instagram", "reengage": True})
+                else:
+                    new.append({**base, "key": f"ig:c:{c['id']}", "source": "instagram"})
+        log.info("%s: qayta jonlantirish — %d post, %d javobsiz izoh, %d qayta javob navbatda",
+                 self.acc["name"], len(media), len(new), len(again))
+        new.sort(key=lambda m: m["key"], reverse=True)
+        return new + again
 
     def _collect_dm(self, since, first_run: bool) -> list[dict]:
         convs = self._req("GET", "me/conversations", params={

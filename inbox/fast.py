@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import logging
+import time
 from collections import Counter
 from pathlib import Path
 
@@ -16,10 +17,33 @@ from .instagram import Instagram
 
 log = logging.getLogger("inbox")
 MAX_PER_RUN = 40
+MAX_PER_HOUR = 180   # Instagram spam deb bloklamasligi uchun (izohlar ko'paygan postda navbat soatlab tarqatiladi)
+MAX_COMMENTS = 3000  # postdagi izohlar sahifalab o'qiladi (oldin faqat birinchi 100 tasi ko'rinardi)
+_sent_at: list[float] = []
 MAX_PER_AUTHOR = 3   # bitta odamning bitta postdagi izohlariga ko'pi bilan 3 javob (spam himoyasi)
 MEDIA = 15
 VERBOSE = False
 DRY = False
+
+
+def hour_full() -> bool:
+    cut = time.time() - 3600
+    _sent_at[:] = [t for t in _sent_at if t > cut]
+    return len(_sent_at) >= MAX_PER_HOUR
+
+
+def all_comments(ig: Instagram, media_id: str, fields: str, cap: int = MAX_COMMENTS) -> list[dict]:
+    """Postning barcha izohlari (sahifalab, «after» kursori bilan)."""
+    out: list[dict] = []
+    params = {"fields": fields, "limit": 100}
+    while len(out) < cap:
+        page = ig._req("GET", f"{media_id}/comments", params=dict(params))
+        out += page.get("data", [])
+        after = ((page.get("paging") or {}).get("cursors") or {}).get("after")
+        if not after or not (page.get("paging") or {}).get("next"):
+            break
+        params["after"] = after
+    return out
 
 
 def run_account(ig: Instagram) -> int:
@@ -33,15 +57,14 @@ def run_account(ig: Instagram) -> int:
         cap = md.get("caption") or ""
         if not (hangul.quiz_for(cap) or hangul.is_trigger_post(cap) or hangul.is_kname_post(cap)):
             continue
-        comments = ig._req("GET", f"{md['id']}/comments",
-                           params={"fields": "id,text,username,replies{username}", "limit": 100}).get("data", [])
+        comments = all_comments(ig, md["id"], "id,text,username,replies{username}")
         answered = Counter(c.get("username") for c in comments
                            if any(r.get("username") == me for r in (c.get("replies") or {}).get("data", [])))
         log.info("%s: post %s — %d izoh, %d tasiga javob bergan; misol: %s", ig.acc["name"], md["id"], len(comments),
                  sum(answered.values()), json.dumps(comments[:2], ensure_ascii=False)[:400]) if VERBOSE else None
         for c in comments:
             who = c.get("username")
-            if sent >= MAX_PER_RUN or who == me or answered[who] >= MAX_PER_AUTHOR:
+            if sent >= MAX_PER_RUN or hour_full() or who == me or answered[who] >= MAX_PER_AUTHOR:
                 continue
             if any(r.get("username") == me for r in (c.get("replies") or {}).get("data", [])):
                 continue
@@ -54,6 +77,7 @@ def run_account(ig: Instagram) -> int:
             try:
                 ig.reply({"ref": {"kind": "comment", "id": c["id"]}}, text)
                 sent += 1
+                _sent_at.append(time.time())
                 answered[who] += 1
             except Exception as e:  # noqa: BLE001
                 log.warning("%s: javob yuborilmadi: %s", ig.acc["name"], str(e)[:200])
