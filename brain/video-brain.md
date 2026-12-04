@@ -40,3 +40,12 @@ Har video oldidan to'liq o'qiladi. Har video tugagach 2-menejer «Darslar» bo'l
 - 20261201: 20261201: trek boshi kicksiz ambient bo'lishi mumkin — kadr-rejissyoridan oldin drop vaqtini o'lchab, cues.json ga `music_ss` yoz (mix.py endi qo'llaydi).
 - 20261201: 20261201: «arvoh kvadrat» sababi blur emas, fondagi deko Hangul harfi (ㅁ) bo'lishi mumkin — avval deko elementlarni tekshir.
 - 20261201: 20261201: ro'yxat sahnasida bandlarni boshidan katta (balandlik ≥130, shrift ≥60) va vertikal markazda qo'y — aks holda 3 tekshiruvda ham «bo'sh fon» chiqadi.
+
+## Video vositalari (egasi buyrug'i, 2026-12-04): Hyperframes, Remotion, Claude Video, Claude Shorts, Motion Skills
+Hammasi `.claude/skills/` da (72 skill). Qaysi biri qachon:
+- **HyperFrames** (`hyperframes`, `hyperframes-registry` ~450 tayyor blok: o'tishlar, kinetik matn, sarlavhalar, grafiklar, 3D) — HTML'dan video. Yangi motion reel uchun birinchi tanlov. CLI: `npm i -g hyperframes@0.10.11`; render: `PRODUCER_HEADLESS_SHELL_PATH=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell DO_NOT_TRACK=1 hyperframes render -q looks -w 4 -o out.mp4` (portret: `init --resolution portrait`). Mavjud Remotion ishini ko'chirish: `remotion-to-hyperframes`.
+- **Remotion** (`remotion-*` rasmiy skill'lar) — mavjud `/tmp/claude-0/rem` loyihasi, karaoke titrlar (`remotion-captions`), tayyor Elements.
+- **Claude Video** (`video`, `video-edit`, `video-audio`, `video-caption`, `video-export`, `video-analyze`...) — FFmpeg ishlari: kesish, ovoz LUFS, titr, platforma eksporti.
+- **Claude Shorts** (`claude-shorts`, `video-shorts`) — uzun videodan qisqa kliplar. Python: `/root/.shorts-skill` (faster-whisper CPU, mediapipe, opencv).
+- **Motion Skills** (iart: `short-form-video`, `caption-animation`, `explainer-video`, `chart-animation`, `animated-infographic`, `countdown-video`, `ad-creative-video`, `ad-launch-video`...; Charlie Hills: `motion-effects`, `title-sequence-3d`, `vox-explainer`...).
+- TAQIQ: pullik API'li qismlar (`video-generate` Veo/Runway, `video-image` Gemini/OpenAI, HeyGen avatar/TTS) ishlatilmaydi — pul sarflanmaydi. Ovoz har doim ElevenLabs "Qo'qonlik smmchi Yusufxon". MOTION.md avval o'qiladi.
