@@ -160,7 +160,7 @@ def reply_for(text: str, rnd: random.Random | None = None) -> str:
     if not pairs:
         return ""
     body = "\n".join(f"{n} → {h}" for n, h in pairs)
-    return f"{body}\n{(rnd or random).choice(TAILS)}"
+    return f"{body}\n{fun_line(rnd, cta=False)}"
 
 
 # ---- Viktorina postlari: «Oxirgisini o'qing — javobni izohga yozing» ----
@@ -267,18 +267,22 @@ def kname_reply(text: str, rnd: random.Random | None = None) -> str:
     hang = re.findall(r"[\uac00-\ud7a3]{3}", t)
     if hang and all(ch in _ROM for ch in hang[0]):
         h = hang[0]
-        return f"{h} — {_rom3(h)} ✨\n{rnd.choice(KNAME_TAILS)}"
+        return f"{h} — {_rom3(h)} ✨\n{_tail(rnd)}"
     words = re.sub(r"[^a-z\s'-]", " ", t.lower().replace("-", " ")).split()
     got = _syll(words)
     if not got:
         return ""
     name = "".join(got)
-    return f"{_rom3(name)} → {name} 🇰🇷\n{rnd.choice(KNAME_TAILS)}"
+    return f"{_rom3(name)} → {name} 🇰🇷\n{_tail(rnd)}"
 
 
 def kname_fallback(text: str, rnd: random.Random | None = None) -> str:
     """Ism topilmagan izohga (emoji, «zo'r», savol) kulgili javob. Bo'sh izohga — bo'sh."""
-    return (rnd or random).choice(KNAME_FALLBACK) if (text or "").strip() else ""
+    return fun_line(rnd) if (text or "").strip() else ""
+
+
+def _tail(rnd: random.Random) -> str:
+    return fun_line(rnd, cta=rnd.random() < 0.5)
 
 
 def is_kname_post(caption: str) -> bool:
@@ -298,3 +302,40 @@ def fast_reply(caption: str, text: str) -> str:
 def fast_post(caption: str) -> bool:
     """Bu postning izohlariga tezkor (modelsiz) javob beriladimi."""
     return bool(quiz_for(caption) or is_trigger_post(caption) or is_kname_post(caption))
+
+
+# ---- Har javob o'zgacha (egasi buyrug'i 2026-12-04): bo'laklardan yig'iladi, minglab xil birikma ----
+_OPEN = ["Hahaha", "Voy-voy", "Ana xolos", "Uff", "Hehe", "Vooy", "Oho", "Wow", "Qoyil", "Ajoyib", "Ha-ha",
+         "Yo'g'-e", "Ana endi", "Ooo", "Ey-ey", "Barakalla", "Zo'r-ku", "Bo'ldi-da", "Annyeong", "Daebak"]
+_MID_FUN = ["Ho'ri yo'lbarscha kulib yubordi", "bu izoh K-dorama sahnasiga loyiq", "Seuldagi do'stlarimiz ham o'qib kulishdi",
+            "izohingiz kunimizni yasadi", "shu izoh uchun alohida mukofot kerak", "K-pop guruh menejeri sizni qidiryapti",
+            "Ho'ri dumini likillatib o'tiribdi", "biz ham xuddi shunday deb o'ylagandik", "bunaqa izohni kutmagandik",
+            "kimchi yeyayotgan Ho'ri ham to'xtab qoldi", "izohingizni ramkaga solib qo'yamiz", "admin stuldan yiqilib tushdi",
+            "bu izoh trendga chiqadi", "Koreyada bunga «daebak» deyishadi", "Ho'ri izohingizni do'stlariga ko'rsatyapti",
+            "bu izohni o'qib choyimiz sovib qoldi", "izohingiz energiyasi bizga ham yuqdi", "sizda haqiqiy dorama ruhi bor",
+            "Ho'ri sizga yurakcha yubordi", "bu izohdan keyin biz ham koreyscha gapirib yubordik"]
+_CTA = ["Do'stingizni belgilang, uniki nima chiqarkan?", "Koreyscha ismingizni ham yozib qo'ying!",
+        "Videoni pauza qilib, ismingizni toping!", "Ilovadagi O'yinlarni sinab ko'rdingizmi? U yerda 2x XP!",
+        "Turnirda sizni kutyapmiz!", "Keyingi videoda ham shunday izoh kutamiz!", "Yana nima deysiz? Yozing!",
+        "Ismingizni Hangulda yozib beraylikmi?", "Qaysi dorama sizga yoqadi? Yozing!", "Koreyscha «salom» deb yozing, ko'ramiz!",
+        "Do'stingiz bilan bellashing, kim tezroq topadi?", "Eng kulgili ism kimniki chiqarkan?",
+        "Ho'ri bilan koreyschani o'rganamizmi?", "Bitta koreyscha so'z yozing, tarjima qilamiz!", "Sizga qaysi K-pop qo'shiq yoqadi?"]
+_EMO = ["😂", "🤣", "😆", "😄", "😹", "🐯", "🔥", "💜", "🇰🇷", "✨", "🙈", "😎", "🥳", "🤩", "😜", "🎬", "🎤", "👏", "🫶", "💥"]
+_used: set[str] = set()
+
+
+def _emo(rnd: random.Random, n: int) -> str:
+    return "".join(rnd.sample(_EMO, n))
+
+
+def fun_line(rnd: random.Random | None = None, cta: bool = True) -> str:
+    """Kulgili, har safar boshqacha qator: ochilish + hazil + (taklif) + smayliklar. Takror chiqmaydi."""
+    rnd = rnd or random
+    for _ in range(30):
+        line = f"{rnd.choice(_OPEN)} {_emo(rnd, rnd.randint(1, 2))} {rnd.choice(_MID_FUN).capitalize()}! {_emo(rnd, 1)}"
+        if cta:
+            line += f" {rnd.choice(_CTA)} {_emo(rnd, rnd.randint(1, 2))}"
+        if line not in _used:
+            break
+    _used.add(line)
+    return line
