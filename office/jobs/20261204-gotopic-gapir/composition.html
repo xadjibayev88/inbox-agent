@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="uz" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      /*FONTS*/
+      :root { --bg: #0B0D24; --card: #12153A; --vio: #B49CFF; --vio2: #7B5CF0; --pink: #FF8FD0; --pink2: #E0479E; --gold: #FFD23F; --ink: #EEF0FF; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); font-family: 'Onest', sans-serif; color: var(--ink); }
+      .full { position: absolute; inset: 0; }
+      .glow { position: absolute; border-radius: 50%; filter: blur(130px); opacity: .5; }
+      #g1 { width: 900px; height: 900px; left: -340px; top: -260px; background: radial-gradient(circle, #7B5CF0, transparent 65%); }
+      #g2 { width: 900px; height: 900px; right: -340px; bottom: -200px; background: radial-gradient(circle, #E0479E, transparent 65%); }
+      .d { font-family: 'Unbounded', sans-serif; font-weight: 900; letter-spacing: -0.03em; line-height: 1; text-transform: uppercase; }
+      .grad { background: linear-gradient(90deg, var(--vio), var(--pink)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+      .center { position: absolute; left: 0; right: 0; text-align: center; }
+      .mask { display: block; overflow: hidden; padding: 0 12px 14px; }
+      .mask > span { display: inline-block; }
+      .ko { font-family: 'Noto Sans KR'; font-weight: 900; }
+      .sub { font-family: 'Onest'; font-weight: 700; font-size: 50px; color: rgba(238,240,255,.9); }
+      .tag { display: inline-block; font-family: 'Unbounded'; font-weight: 800; font-size: 30px; letter-spacing: .04em; padding: 10px 22px; border-radius: 12px; background: var(--ink); color: var(--bg); text-transform: uppercase; }
+
+      /* sahna: spot nuri, pol, Hori */
+      #stage { position: absolute; inset: 0; }
+      #beam { position: absolute; left: 190px; top: -40px; width: 700px; height: 1560px; clip-path: polygon(40% 0, 60% 0, 100% 100%, 0 100%);
+        background: linear-gradient(180deg, rgba(238,240,255,.42), rgba(180,156,255,.16) 55%, rgba(255,143,208,.05)); filter: blur(18px); }
+      #lamp { position: absolute; left: 440px; top: -70px; width: 200px; height: 120px; border-radius: 50%; background: radial-gradient(circle, #fff, rgba(180,156,255,.6) 45%, transparent 70%); filter: blur(8px); }
+      #floor { position: absolute; left: 90px; top: 1380px; width: 900px; height: 230px; border-radius: 50%; background: radial-gradient(ellipse, rgba(255,143,208,.55), rgba(123,92,240,.25) 45%, transparent 70%); filter: blur(10px); }
+      #hori { position: absolute; left: 290px; top: 960px; width: 500px; height: 500px; }
+      #hori > div { position: absolute; inset: 0; opacity: 0; }
+      #hori > div.on { opacity: 1; }
+      .spark { position: absolute; font-family: 'Noto Sans KR'; font-weight: 900; color: rgba(238,240,255,.75); }
+
+      /* bo'lim paneli */
+      #prog { position: absolute; left: 90px; right: 90px; top: 150px; display: flex; gap: 14px; }
+      #prog .p { flex: 1; text-align: center; }
+      #prog .bar { height: 8px; border-radius: 8px; background: rgba(238,240,255,.16); overflow: hidden; }
+      #prog .bar i { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, var(--vio), var(--pink)); transform-origin: left; transform: scaleX(0); }
+      #prog .lb { margin-top: 12px; font-size: 32px; font-weight: 700; color: rgba(238,240,255,.45); }
+      #prog .p.on .lb { color: var(--ink); }
+
+      /* S1 */
+      #ring1 { position: absolute; left: 140px; top: 260px; width: 800px; height: 800px; border-radius: 50%; border: 3px dashed rgba(238,240,255,.35); }
+      #ring1b { position: absolute; left: 190px; top: 310px; width: 700px; height: 700px; border-radius: 50%; border: 2px solid rgba(255,143,208,.35); }
+      .corner { position: absolute; width: 22px; height: 22px; background: var(--ink); border-radius: 4px; }
+
+      /* S2 */
+      .box { display: inline-block; padding: 6px 30px 14px; border: 8px solid var(--ink); border-radius: 26px; }
+      #strike { position: absolute; left: 150px; top: 860px; width: 780px; height: 22px; border-radius: 12px; background: linear-gradient(90deg, var(--vio), var(--pink)); transform-origin: left; }
+      .blob { position: absolute; border: 9px solid var(--ink); border-radius: 46% 54% 40% 60% / 55% 45% 55% 45%; }
+
+      /* S3 kartalar */
+      .card3 { position: absolute; width: 430px; height: 400px; top: 380px; border-radius: 40px; background: rgba(18,21,58,.84); border: 2px solid rgba(255,255,255,.16); box-shadow: 0 40px 100px rgba(0,0,0,.5); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; }
+      .card3 .ic { width: 110px; height: 110px; border-radius: 50%; display: grid; place-items: center; font-family: 'Unbounded'; font-weight: 900; font-size: 64px; }
+      .card3 .w { font-family: 'Unbounded'; font-weight: 900; font-size: 58px; text-transform: uppercase; }
+      #wave { display: flex; gap: 8px; align-items: center; height: 70px; }
+      #wave i { display: block; width: 12px; border-radius: 6px; background: var(--pink); height: 12px; }
+
+      /* S4 */
+      #fx { position: absolute; left: 190px; top: 330px; width: 700px; height: 600px; }
+      .fcard { position: absolute; width: 380px; height: 480px; border-radius: 40px; box-shadow: 0 40px 100px rgba(0,0,0,.5); }
+      #fc1 { left: 40px; top: 60px; background: linear-gradient(160deg, #12153A, #262a66); border: 2px solid rgba(255,255,255,.14); }
+      #fc2 { left: 280px; top: 20px; background: linear-gradient(160deg, var(--vio2), var(--pink2)); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
+      #fc2 .ko { font-size: 170px; line-height: 1; color: #fff; }
+      #fc2 .s { font-family: 'Unbounded'; font-weight: 900; font-size: 40px; color: #fff; text-transform: uppercase; }
+      #sticker { position: absolute; left: 0; top: 0; padding: 12px 26px; border-radius: 16px; background: var(--pink); color: var(--bg); font-family: 'Unbounded'; font-weight: 900; font-size: 32px; transform: rotate(-12deg); }
+      #ring4 { position: absolute; left: 110px; top: 210px; width: 860px; height: 860px; border-radius: 50%; border: 26px solid rgba(238,240,255,.16); }
+
+      /* S5 */
+      #timer { position: absolute; left: 340px; top: 300px; width: 400px; height: 400px; }
+      #timer svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+      #tnum { position: absolute; inset: 0; display: grid; place-items: center; }
+      .row { position: absolute; left: 150px; right: 120px; height: 150px; display: flex; align-items: center; gap: 36px; }
+      .row .k { font-family: 'Noto Sans KR'; font-weight: 900; font-size: 64px; width: 220px; white-space: nowrap; text-align: center; color: var(--vio); }
+      .row .t { font-family: 'Unbounded'; font-weight: 900; font-size: 70px; text-transform: uppercase; }
+      #dot { position: absolute; opacity: 0; top: 883px; left: 92px; width: 34px; height: 34px; border-radius: 50%; background: var(--pink); box-shadow: 0 0 40px var(--pink); }
+
+      /* S6 telefon ekranlari */
+      #persp { position: absolute; inset: 0; perspective: 1700px; }
+      .ph { position: absolute; width: 420px; height: 860px; border-radius: 56px; background: #12153A; border: 3px solid rgba(255,255,255,.18); box-shadow: 0 50px 120px rgba(0,0,0,.6); overflow: hidden; padding: 70px 34px 0; transform-style: preserve-3d; }
+      .ph .hd { font-family: 'Onest'; font-weight: 700; font-size: 32px; color: rgba(238,240,255,.7); }
+      .ph .big { margin-top: 40px; font-family: 'Noto Sans KR'; font-weight: 900; font-size: 70px; white-space: nowrap; text-align: center; }
+      .ph .rm { text-align: center; font-size: 34px; font-weight: 700; color: var(--vio); margin-top: 8px; }
+      .ph .opt { margin-top: 26px; padding: 26px; border-radius: 26px; background: rgba(255,255,255,.07); border: 2px solid rgba(255,255,255,.12); font-size: 36px; font-weight: 700; }
+      .ph .opt.ok { background: rgba(180,156,255,.22); border-color: var(--vio); }
+      .ph .spk { margin: 60px auto 0; width: 210px; height: 210px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, var(--pink), var(--vio2)); box-shadow: 0 0 80px rgba(255,143,208,.5); display: grid; place-items: center; }
+      .ph .xp { margin-top: 40px; text-align: center; font-family: 'Unbounded'; font-weight: 900; font-size: 64px; color: var(--gold); text-shadow: 0 0 40px rgba(255,210,63,.45); }
+
+      /* S7 izoh */
+      .cbox { position: absolute; left: 100px; right: 100px; padding: 30px 34px; border-radius: 44px; background: rgba(255,255,255,.09); border: 2px solid rgba(255,255,255,.2); display: flex; align-items: center; gap: 24px; box-shadow: 0 30px 80px rgba(0,0,0,.4); }
+      .av { flex: none; width: 84px; height: 84px; border-radius: 50%; background: linear-gradient(135deg, var(--vio2), var(--pink)); }
+      .ctext { flex: 1; font-size: 48px; font-weight: 500; white-space: nowrap; overflow: hidden; }
+      .caret { display: inline-block; width: 4px; height: 56px; background: var(--pink); vertical-align: middle; margin-left: 4px; }
+      .send { flex: none; font-weight: 700; font-size: 36px; color: var(--bg); padding: 16px 28px; border-radius: 99px; background: var(--vio); }
+      .reply { position: absolute; left: 170px; right: 100px; padding: 28px 32px; border-radius: 38px; background: rgba(180,156,255,.16); border: 2px solid rgba(180,156,255,.4); display: flex; gap: 22px; align-items: center; }
+      .reply .lg { flex: none; width: 80px; height: 80px; border-radius: 22px; }
+      .reply .who { font-size: 30px; font-weight: 700; color: var(--vio); }
+      .reply .t { font-size: 46px; font-weight: 700; }
+      #cursor { position: absolute; left: 0; top: 0; width: 80px; height: 80px; z-index: 50; }
+      #logo { width: 250px; height: 250px; border-radius: 64px; box-shadow: 0 30px 90px rgba(180,156,255,.45); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="22.4" data-width="1080" data-height="1920">
+      <div id="bg" class="full">
+        <div id="g1" class="glow"></div>
+        <div id="g2" class="glow"></div>
+      </div>
+
+      <!-- Sahna (S1, S3, S4) -->
+      <div id="stage" class="full">
+        <div id="beam"></div>
+        <div id="lamp"></div>
+        <div id="floor"></div>
+        <div class="spark" id="sp1" style="left:150px;top:1180px;font-size:70px">ㅇ</div>
+        <div class="spark" id="sp2" style="left:860px;top:1080px;font-size:60px">ㅅ</div>
+        <div class="spark" id="sp3" style="left:880px;top:1420px;font-size:50px">ㅁ</div>
+        <div id="hori">
+          <div id="h-sad" class="on">{{sad}}</div>
+          <div id="h-think">{{think}}</div>
+          <div id="h-cheer">{{cheer}}</div>
+          <div id="h-happy">{{happy}}</div>
+        </div>
+      </div>
+
+      <div id="prog">
+        <div class="p" id="p1"><div class="bar"><i></i></div><div class="lb">Muammo</div></div>
+        <div class="p" id="p2"><div class="bar"><i></i></div><div class="lb">Sabab</div></div>
+        <div class="p" id="p3"><div class="bar"><i></i></div><div class="lb">Yechim</div></div>
+        <div class="p" id="p4"><div class="bar"><i></i></div><div class="lb">Boshlash</div></div>
+      </div>
+
+      <!-- S1 ilmoq -->
+      <div id="s1" class="clip full" data-start="0" data-duration="2.8" data-track-index="1" data-layout-allow-overlap>
+        <div id="ring1"></div><div id="ring1b"></div>
+        <div class="corner" style="left:150px;top:420px"></div><div class="corner" style="left:908px;top:420px"></div>
+        <div class="corner" style="left:150px;top:790px"></div><div class="corner" style="left:908px;top:790px"></div>
+        <div class="center" style="top:400px"><span class="mask"><span id="w-oq" class="sub">yillab o'qiysiz...</span></span></div>
+        <div class="center" style="top:490px"><span class="mask"><span id="w-yil" class="d" style="font-size:150px">Yillab</span></span></div>
+        <div class="center" style="top:470px"><span class="mask"><span id="w-jim" class="d grad" style="font-size:230px">Jim</span></span></div>
+        <div class="center" style="top:720px"><span class="mask"><span id="w-gap" class="sub">lekin gapira olmaysiz?</span></span></div>
+      </div>
+
+      <!-- S2 burilish -->
+      <div id="s2" class="clip full" data-start="2.8" data-duration="1.85" data-track-index="1" data-layout-allow-overlap>
+        <div class="blob" id="b1" style="left:150px;top:330px;width:110px;height:100px"></div>
+        <div class="blob" id="b2" style="left:290px;top:300px;width:70px;height:66px"></div>
+        <div class="blob" id="b3" style="left:780px;top:1150px;width:120px;height:110px"></div>
+        <div class="blob" id="b4" style="left:700px;top:1290px;width:70px;height:64px"></div>
+        <div class="center" style="top:560px"><span class="mask"><span id="w-sab" class="d" style="font-size:96px">Sababi</span></span></div>
+        <div class="center" style="top:720px"><span id="w-kit" class="box d" style="font-size:150px">Kitob</span></div>
+        <div id="strike"></div>
+        <div class="center" style="top:980px"><span class="mask"><span id="w-emas" class="d grad" style="font-size:170px">emas</span></span></div>
+      </div>
+
+      <!-- S3 sabab -->
+      <div id="s3" class="clip full" data-start="4.65" data-duration="3.0" data-track-index="1" data-layout-allow-overlap>
+        <div class="card3" id="c3a" style="left:90px">
+          <div class="ic" style="background:rgba(180,156,255,.25);color:var(--vio)">✓</div>
+          <div class="w">Yodlash</div>
+          <div class="sub" style="font-size:36px;opacity:.7">bor</div>
+        </div>
+        <div class="card3" id="c3b" style="left:560px">
+          <div class="ic" style="background:rgba(255,143,208,.25);color:var(--pink)">✕</div>
+          <div class="w grad">Ovoz</div>
+          <div id="wave"></div>
+        </div>
+      </div>
+
+      <!-- S4 bitta narsa -->
+      <div id="s4" class="clip full" data-start="7.65" data-duration="1.75" data-track-index="1" data-layout-allow-overlap>
+        <div id="ring4"></div>
+        <div id="fx">
+          <div class="fcard" id="fc1"></div>
+          <div class="fcard" id="fc2"><div class="ko">말</div><div class="s">gapiring</div></div>
+          <div id="sticker">1 ta narsa</div>
+        </div>
+        <div class="center" style="top:880px"><span class="mask"><span id="w-ozg" class="d" style="font-size:84px">O'zgartiring</span></span></div>
+      </div>
+
+      <!-- S5 yechim -->
+      <div id="s5" class="clip full" data-start="9.4" data-duration="4.15" data-track-index="1" data-layout-allow-overlap>
+        <div class="center" style="top:250px"><span class="mask"><span id="w-har" class="tag">har kuni</span></span></div>
+        <div id="timer">
+          <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="rgba(238,240,255,.12)" stroke-width="7"/>
+            <circle id="tarc" cx="50" cy="50" r="44" fill="none" stroke="url(#tg)" stroke-width="7" stroke-linecap="round" stroke-dasharray="276.5" stroke-dashoffset="276.5"/>
+            <defs><linearGradient id="tg"><stop offset="0" stop-color="#B49CFF"/><stop offset="1" stop-color="#FF8FD0"/></linearGradient></defs></svg>
+          <div id="tnum"><div style="text-align:center"><div id="t5" class="d" style="font-size:170px">5</div><div class="sub" style="font-size:40px;margin-top:6px">daqiqa</div></div></div>
+        </div>
+        <div id="dot"></div>
+        <div class="row" id="r1" style="top:830px"><div class="k">듣기</div><div class="t">Eshiting</div></div>
+        <div class="row" id="r2" style="top:1000px"><div class="k">말하기</div><div class="t">Takrorlang</div></div>
+        <div class="row" id="r3" style="top:1170px"><div class="k">쓰기</div><div class="t">Yozing</div></div>
+      </div>
+
+      <!-- S6 Go Topic -->
+      <div id="s6" class="clip full" data-start="13.55" data-duration="3.4" data-track-index="1" data-layout-allow-overlap>
+        <div class="center" style="top:250px"><span class="mask"><span id="w-gt" class="d" style="font-size:110px">Go Topic</span></span></div>
+        <div id="persp">
+          <div class="ph" id="ph1" style="left:10px;top:560px">
+            <div class="hd">Eshiting</div>
+            <div class="spk"><svg width="100" height="100" viewBox="0 0 24 24" fill="#fff"><path d="M4 9v6h4l5 5V4L8 9H4z"/><path d="M16 8a5 5 0 0 1 0 8" stroke="#fff" stroke-width="2" fill="none"/></svg></div>
+            <div class="rm" style="margin-top:40px;font-size:30px">annyeong-<br>haseyo</div>
+          </div>
+          <div class="ph" id="ph2" style="left:330px;top:500px">
+            <div class="hd">So'zni tarjima qiling</div>
+            <div class="big">안녕하세요</div>
+            <div class="opt">Rahmat</div>
+            <div class="opt ok">Salom</div>
+            <div class="opt">Xayr</div>
+          </div>
+          <div class="ph" id="ph3" style="left:650px;top:560px">
+            <div class="hd">Dars tugadi</div>
+            <div class="xp">+10 XP</div>
+            <div class="opt ok" style="text-align:center">Davom etish</div>
+          </div>
+        </div>
+        <div class="center" style="top:1420px"><span class="mask"><span id="w-bep" class="d grad" style="font-size:150px">Bepul</span></span></div>
+      </div>
+
+      <!-- S7 chorlov -->
+      <div id="s7" class="clip full" data-start="16.95" data-duration="3.4" data-track-index="1" data-layout-allow-overlap>
+        <div class="center" style="top:300px"><span class="mask"><span id="w-izo" class="tag">izohga</span></span></div>
+        <div class="center" style="top:380px"><span class="mask"><span id="w-bit" class="d" style="font-size:112px">Bitta so'z</span></span></div>
+        <div class="cbox" id="cb" style="top:640px"><div class="av"></div><div class="ctext"><span id="typed"></span><span class="caret" id="car"></span></div><div class="send" id="send">Yuborish</div></div>
+        <div class="reply" id="rep" style="top:860px"><img class="lg" src="assets/logo.png" /><div><div class="who">gotopic.uz</div><div class="t">salom → <span class="ko">안녕하세요</span></div><div class="who" style="color:rgba(238,240,255,.6);margin-top:4px">annyeonghaseyo 🐯</div></div></div>
+        <div class="center" style="top:1150px"><span class="mask"><span id="w-kor" class="d grad" style="font-size:84px">Koreyschasi</span></span></div>
+        <div class="center" style="top:1250px"><span class="mask"><span id="w-ayt" class="sub">men aytaman!</span></span></div>
+        <svg id="cursor" viewBox="0 0 24 24"><path d="M4 2l16 9-7 2-3 7z" fill="#fff" stroke="#0B0D24" stroke-width="1.4" stroke-linejoin="round"/></svg>
+      </div>
+
+      <!-- S8 logo -->
+      <div id="s8" class="clip full" data-start="20.35" data-duration="2.05" data-track-index="1">
+        <div class="center" style="top:640px"><img id="logo" src="assets/logo.png" /></div>
+        <div class="center" style="top:940px"><span id="s8t" class="d" style="font-size:96px;display:inline-block">Go Topic</span></div>
+        <div class="center" style="top:1070px"><span id="s8h" class="sub" style="display:inline-block">@gotopic.uz · havola profilda</span></div>
+      </div>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const X = 'expo.out', IN = 'power2.in';
+      const D = 22.4;
+      tl.fromTo('#g1', { x: 0, y: 0 }, { x: 240, y: 320, duration: D, ease: 'sine.inOut' }, 0);
+      tl.fromTo('#g2', { x: 0, y: 0 }, { x: -220, y: -280, duration: D, ease: 'sine.inOut' }, 0);
+      const up = (sel, t, d = 0.45) => tl.fromTo(sel, { yPercent: 135 }, { yPercent: 0, duration: d, ease: X }, t);
+      const leave = (sel, t) => tl.to(sel, { opacity: 0, y: -50, duration: 0.28, ease: IN, stagger: 0.015 }, t);
+      const face = (id, t) => { ['sad', 'think', 'cheer', 'happy'].forEach((m) => tl.set('#h-' + m, { opacity: m === id ? 1 : 0 }, t)); };
+
+      // sahna (spot) — S1 da, S2 da yo'qoladi, S3–S4 da qaytadi, S5 da ketadi
+      tl.fromTo('#beam', { opacity: 0, scaleY: 0.6, transformOrigin: '50% 0%' }, { opacity: 1, scaleY: 1, duration: 0.5, ease: X }, 0);
+      tl.fromTo('#floor', { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.5, ease: X }, 0.05);
+      tl.fromTo('#hori', { y: 140, opacity: 0, scale: 0.85 }, { y: 0, opacity: 1, scale: 1, duration: 0.55, ease: X }, 0.1);
+      tl.fromTo('#hori', { rotation: 0 }, { rotation: -3, duration: 2.6, ease: 'sine.inOut' }, 0.6);
+      tl.to('#stage', { opacity: 0, duration: 0.25, ease: IN }, 2.72);
+      tl.set('#stage', { opacity: 1 }, 4.65); face('think', 4.65);
+      tl.fromTo('#hori', { y: 120, rotation: 0 }, { y: 0, rotation: 0, duration: 0.5, ease: X }, 4.65);
+      tl.fromTo('#beam', { opacity: 0.2 }, { opacity: 1, duration: 0.4, ease: X }, 4.65);
+      face('cheer', 7.65);
+      tl.fromTo('#hori', { scale: 1 }, { scale: 1.08, duration: 0.35, ease: X }, 7.65);
+      tl.to('#stage', { opacity: 0, y: 200, duration: 0.3, ease: IN }, 9.15);
+      tl.set('#stage', { y: 0 }, 9.5);
+      ['#sp1', '#sp2', '#sp3'].forEach((s, i) => tl.fromTo(s, { y: 0, rotation: 0 }, { y: -90 - i * 30, rotation: i % 2 ? 40 : -40, duration: 9, ease: 'none' }, 0));
+
+      // bo'lim paneli
+      const sect = (n, a, b) => { tl.set('#p' + n, { className: 'p on' }, a); tl.fromTo('#p' + n + ' i', { scaleX: 0 }, { scaleX: 1, duration: b - a, ease: 'none' }, a); };
+      tl.fromTo('#prog', { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.4, ease: X }, 0.2);
+      sect(1, 0, 2.8); sect(2, 2.8, 7.65); sect(3, 7.65, 16.95); sect(4, 16.95, 20.3);
+      tl.to('#prog', { opacity: 0, duration: 0.25 }, 20.1);
+
+      // S1 ilmoq: YILLAB → JIM
+      tl.fromTo('#ring1', { rotation: 0, scale: 0.6, opacity: 0 }, { rotation: 90, scale: 1, opacity: 1, duration: 2.8, ease: 'power2.out' }, 0);
+      tl.fromTo('#ring1b', { rotation: 0, scale: 0.7, opacity: 0 }, { rotation: -60, scale: 1, opacity: 1, duration: 2.8, ease: 'power2.out' }, 0.05);
+      tl.fromTo('#s1 .corner', { scale: 0 }, { scale: 1, duration: 0.35, ease: X, stagger: 0.05 }, 0.15);
+      tl.fromTo('#w-yil', { yPercent: 135, scale: 1.4 }, { yPercent: 0, scale: 1, duration: 0.45, ease: X }, 0.0);
+      up('#w-oq', 0.5);
+      tl.to('#w-yil', { scaleX: 1.6, scaleY: 0.15, opacity: 0, duration: 0.22, ease: IN }, 1.2);
+      tl.to('#w-oq', { opacity: 0, duration: 0.2 }, 1.2);
+      tl.fromTo('#w-jim', { yPercent: 0, scale: 2.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: X }, 1.3);
+      up('#w-gap', 1.5);
+      tl.fromTo('#s1 .center', { scale: 1 }, { scale: 1.06, duration: 1.4, ease: 'none' }, 1.35);
+      leave('#s1 > *', 2.55);
+
+      // S2: SABABI [KITOB] — EMAS
+      tl.fromTo('#s2 .blob', { scale: 0, rotation: -30 }, { scale: 1, rotation: 0, duration: 0.45, ease: X, stagger: 0.05 }, 2.8);
+      tl.fromTo('#s2 .blob', { y: 0 }, { y: -60, duration: 1.8, ease: 'none' }, 2.8);
+      up('#w-sab', 2.84);
+      tl.fromTo('#w-kit', { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: X }, 3.5);
+      tl.fromTo('#strike', { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: X }, 3.98);
+      tl.to('#w-kit', { opacity: 0.45, duration: 0.2 }, 4.0);
+      tl.fromTo('#w-emas', { yPercent: 135, scale: 1.3 }, { yPercent: 0, scale: 1, duration: 0.4, ease: X }, 4.02);
+      leave('#s2 > *', 4.42);
+
+      // S3: YODLASH ✓  /  OVOZ ✕ (jim to'lqin)
+      const wv = document.getElementById('wave');
+      for (let i = 0; i < 18; i++) { const b = document.createElement('i'); wv.appendChild(b); tl.fromTo(b, { height: 12 + ((i * 37) % 50) }, { height: 10, duration: 0.5, ease: X }, 6.3 + i * 0.01); }
+      tl.fromTo('#c3a', { y: 260, opacity: 0, rotationY: -35, rotation: -6 }, { y: 0, opacity: 1, rotationY: -12, rotation: -4, duration: 0.5, ease: X }, 4.9);
+      tl.fromTo('#c3b', { y: 260, opacity: 0, rotationY: 35, rotation: 6 }, { y: 0, opacity: 1, rotationY: 12, rotation: 4, duration: 0.5, ease: X }, 6.2);
+      tl.fromTo('#c3a', { scale: 1 }, { scale: 0.92, opacity: 0.55, duration: 0.4, ease: X }, 6.2);
+      tl.fromTo('#c3b', { x: 0 }, { x: -6, duration: 0.06, yoyo: true, repeat: 3 }, 6.75);
+      leave('#s3 > *', 7.4);
+
+      // S4: bitta narsa (karta + stiker + halqa)
+      tl.fromTo('#ring4', { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: X }, 7.65);
+      tl.fromTo('#fc1', { x: 200, rotation: 0, opacity: 0 }, { x: 0, rotation: -10, opacity: 1, duration: 0.45, ease: X }, 7.7);
+      tl.fromTo('#fc2', { y: 300, rotation: 0, opacity: 0 }, { y: 0, rotation: 8, opacity: 1, duration: 0.5, ease: X }, 7.85);
+      tl.fromTo('#sticker', { scale: 2.2, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: X }, 8.1);
+      up('#w-ozg', 8.3);
+      tl.fromTo('#fx', { scale: 1 }, { scale: 1.06, duration: 1.6, ease: 'none' }, 7.7);
+      leave('#s4 > *', 9.12);
+
+      // S5: HAR KUNI · 5 DAQIQA · eshiting / takrorlang / yozing
+      up('#w-har', 9.4);
+      tl.fromTo('#timer', { scale: 0.3, opacity: 0, rotation: -40 }, { scale: 1, opacity: 1, rotation: 0, duration: 0.5, ease: X }, 9.5);
+      tl.fromTo('#tarc', { attr: { 'stroke-dashoffset': 276.5 } }, { attr: { 'stroke-dashoffset': 0 }, duration: 1.0, ease: 'power2.inOut' }, 10.0);
+      tl.fromTo('#t5', { scale: 1.8, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: X }, 9.6);
+      [['#r1', 11.05], ['#r2', 11.87], ['#r3', 12.73]].forEach(([r, t], i) => {
+        tl.fromTo(r, { x: 140, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, ease: X }, t);
+        if (i) tl.to(['#r1', '#r2', '#r3'][i - 1], { opacity: 0.32, duration: 0.25 }, t);
+        tl.fromTo('#dot', { top: [883, 1053, 1223][i] - (i ? 170 : 0), opacity: i ? 1 : 0 }, { top: [883, 1053, 1223][i], opacity: 1, duration: 0.3, ease: X, immediateRender: false }, t);
+      });
+      tl.fromTo('#timer', { y: 0 }, { y: -30, duration: 3.5, ease: 'none' }, 10);
+      leave('#s5 > *', 13.3);
+
+      // S6: 3D ekranlar + BEPUL
+      up('#w-gt', 13.6);
+      tl.fromTo('#ph1', { z: -600, rotationY: 40, rotation: -6, opacity: 0, x: -200 }, { z: -150, rotationY: 28, rotation: -6, opacity: 0.85, x: 0, duration: 0.6, ease: X }, 13.75);
+      tl.fromTo('#ph3', { z: -600, rotationY: -40, rotation: 6, opacity: 0, x: 200 }, { z: -150, rotationY: -28, rotation: 6, opacity: 0.85, x: 0, duration: 0.6, ease: X }, 13.9);
+      tl.fromTo('#ph2', { z: -400, rotationX: 30, opacity: 0, y: 300 }, { z: 0, rotationX: 10, opacity: 1, y: 0, duration: 0.6, ease: X }, 14.0);
+      tl.fromTo('#persp', { y: 0 }, { y: -60, duration: 3.3, ease: 'none' }, 13.6);
+      tl.fromTo('#ph2 .opt.ok', { scale: 1 }, { scale: 0.95, duration: 0.1, yoyo: true, repeat: 1 }, 14.95);
+      tl.fromTo('#w-bep', { yPercent: 135, scale: 1.5 }, { yPercent: 0, scale: 1, duration: 0.4, ease: X }, 16.1);
+      leave('#s6 > *', 16.7);
+
+      // S7: izoh yoziladi → javob
+      up('#w-izo', 16.95); up('#w-bit', 17.15);
+      tl.fromTo('#cb', { opacity: 0, y: 70 }, { opacity: 1, y: 0, duration: 0.4, ease: X }, 17.2);
+      const word = 'salom', ty = document.getElementById('typed');
+      for (let i = 1; i <= word.length; i++) tl.set(ty, { textContent: word.slice(0, i) }, 17.45 + i * 0.08);
+      tl.fromTo('#cursor', { x: 980, y: 1300, opacity: 0 }, { x: 860, y: 690, opacity: 1, duration: 0.45, ease: X }, 17.45);
+      tl.fromTo('#send', { scale: 1 }, { scale: 0.92, duration: 0.08, yoyo: true, repeat: 1 }, 17.98);
+      tl.fromTo('#cursor', { scale: 1 }, { scale: 0.85, duration: 0.08, yoyo: true, repeat: 1 }, 17.98);
+      tl.to('#cursor', { x: 1100, y: 1000, opacity: 0, duration: 0.35, ease: IN }, 18.2);
+      for (let k = 0; k < 4; k++) tl.fromTo('#car', { opacity: 1 }, { opacity: 0, duration: 0.15, yoyo: true, repeat: 1 }, 17.3 + k * 0.6);
+      tl.fromTo('#rep', { opacity: 0, y: 60, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: X }, 18.6);
+      up('#w-kor', 18.7); up('#w-ayt', 19.2);
+      tl.fromTo('#s7 .center, #cb, #rep', { scale: 1 }, { scale: 1.04, duration: 3, ease: 'none' }, 17.2);
+      leave('#s7 > *', 20.1);
+
+      // S8: Hori → logo
+      tl.fromTo('#logo', { scale: 0.4, opacity: 0, rotation: -10 }, { scale: 1, opacity: 1, rotation: 0, duration: 0.5, ease: X }, 20.36);
+      tl.fromTo('#s8t', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.4, ease: X }, 20.5);
+      tl.fromTo('#s8h', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: X }, 20.65);
+      tl.fromTo('#s8 .center', { scale: 1 }, { scale: 1.05, duration: 2, ease: 'none' }, 20.4);
+      tl.set({}, {}, D);
+      window.__timelines['main'] = tl;
+    </script>
+  </body>
+</html>
