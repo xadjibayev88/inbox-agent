@@ -14,7 +14,7 @@ from pathlib import Path
 
 import requests
 
-from . import brain, digest, hangul, posts, publish, store
+from . import tarjima, brain, digest, hangul, posts, publish, store
 from .instagram import Instagram
 from .telegram import Telegram
 from .youtube import YouTube
@@ -198,7 +198,7 @@ def run() -> int:
         batch = others[i:i + lim["batch_size"]]
         # Ism va viktorina postlari: bu izohlarga inbox.fast (har 5 daqiqa, modelsiz) javob beradi — bu yerda o'tkaziladi
         fast = [m for _, m in batch
-                if (m.get("ref") or {}).get("kind") == "comment" and hangul.fast_reply(m.get("context", ""), m["text"])]
+                if (m.get("ref") or {}).get("kind") == "comment" and (hangul.fast_reply(m.get("context", ""), m["text"]) or tarjima.is_post(m.get("context", "")))]
         for m in fast:
             store.mark_seen(state, m["key"])
         batch = [(s_, m) for s_, m in batch if m not in fast]

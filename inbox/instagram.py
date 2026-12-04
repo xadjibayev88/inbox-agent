@@ -127,7 +127,7 @@ class Instagram:
     def _collect_reengage(self, since) -> list[dict]:
         """Barcha postlar, barcha izohlar. Javobsiz izoh — oddiy javob; biz «from» dan oldin javob bergan izoh —
         bitta yangi, kulgili javob (ig:r: kaliti, 'seen' takrorlashni to'xtatadi). Ism/viktorina postlari inbox.fast'da."""
-        from . import hangul
+        from . import hangul, tarjima
         r = self.acc["reengage"]
         start = ts_parse(r["from"])
         me = self.me.get("username")
@@ -135,7 +135,7 @@ class Instagram:
         new, again = [], []
         for md in media:
             cap = md.get("caption") or ""
-            if hangul.fast_post(cap):
+            if hangul.fast_post(cap) or tarjima.is_post(cap):
                 continue
             for c in self._pages(f"{md['id']}/comments", {"fields": "id,text,username,timestamp,from,replies{username,timestamp}",
                                                           "limit": 100}, 3000):

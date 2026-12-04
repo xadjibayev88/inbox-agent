@@ -32,6 +32,14 @@ jobs:
           IG_TOKEN_APEXWEALTHS: ${{ secrets.IG_TOKEN_APEXWEALTHS }}
           IG_TOKEN_H6YOTIY: ${{ secrets.IG_TOKEN_H6YOTIY }}
           IG_TOKEN_APEXTRADER: ${{ secrets.IG_TOKEN_APEXTRADER }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          CEREBRAS_API_KEY: ${{ secrets.CEREBRAS_API_KEY }}
+          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          SAMBANOVA_API_KEY: ${{ secrets.SAMBANOVA_API_KEY }}
+          KIMI_API_KEY: ${{ secrets.KIMI_API_KEY }}
       - name: Keyingi navbatni ishga tushirish
         if: always()
         env:

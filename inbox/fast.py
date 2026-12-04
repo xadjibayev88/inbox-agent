@@ -12,7 +12,7 @@ import time
 from collections import Counter
 from pathlib import Path
 
-from . import hangul
+from . import hangul, tarjima
 from .instagram import Instagram
 
 log = logging.getLogger("inbox")
@@ -46,6 +46,54 @@ def all_comments(ig: Instagram, media_id: str, fields: str, cap: int = MAX_COMME
     return out
 
 
+TR_BATCH = 15
+
+
+def run_translate(ig: Instagram, media_id: str, me: str, budget: int) -> int:
+    """«Istalgan so'z» posti: javobsiz izohlar tarjima qilinadi (bitta model so'rovida 15 tagacha)."""
+    if budget <= 0 or hour_full():
+        return 0
+    comments = all_comments(ig, media_id, "id,text,username,replies{username}")
+    answered = Counter(c.get("username") for c in comments
+                       if any(r.get("username") == me for r in (c.get("replies") or {}).get("data", [])))
+    todo = []
+    for c in comments:
+        who = c.get("username")
+        if who == me or answered[who] >= MAX_PER_AUTHOR or not (c.get("text") or "").strip():
+            continue
+        if any(r.get("username") == me for r in (c.get("replies") or {}).get("data", [])):
+            continue
+        todo.append(c)
+        answered[who] += 1
+        if len(todo) >= min(TR_BATCH, budget):
+            break
+    if not todo:
+        return 0
+    words = {c["id"]: tarjima.word_of(c.get("text") or "") for c in todo}
+    tr = tarjima.translate({k: w for k, w in words.items() if w})
+    sent = 0
+    for c in todo:
+        t = tr.get(c["id"])
+        if t and t.get("ko"):
+            text = tarjima.compose(t["uz"], t["ko"])
+        elif words[c["id"]] and not t:
+            continue  # modellar band: keyingi aylanishda qayta urinamiz
+        else:
+            text = tarjima.nudge()
+        if DRY:
+            log.info("%s: [sinov] %r → %r", ig.acc["name"], (c.get("text") or "")[:60], text[:80])
+            continue
+        if hour_full():
+            break
+        try:
+            ig.reply({"ref": {"kind": "comment", "id": c["id"]}}, text)
+            sent += 1
+            _sent_at.append(time.time())
+        except Exception as e:  # noqa: BLE001
+            log.warning("%s: tarjima javobi yuborilmadi: %s", ig.acc["name"], str(e)[:200])
+    return sent
+
+
 def run_account(ig: Instagram) -> int:
     me = ig._req("GET", "me", params={"fields": "user_id,username"}).get("username")
     sent = 0
@@ -55,6 +103,9 @@ def run_account(ig: Instagram) -> int:
                  sum(1 for m in media if hangul.fast_post(m.get("caption") or "")))
     for md in media:
         cap = md.get("caption") or ""
+        if tarjima.is_post(cap):
+            sent += run_translate(ig, md["id"], me, MAX_PER_RUN - sent)
+            continue
         if not (hangul.quiz_for(cap) or hangul.is_trigger_post(cap) or hangul.is_kname_post(cap)):
             continue
         comments = all_comments(ig, md["id"], "id,text,username,replies{username}")

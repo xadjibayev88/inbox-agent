@@ -52,3 +52,23 @@ class Reengage(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Tarjima(unittest.TestCase):
+    def test_romanize_and_dict(self):
+        from inbox import tarjima
+        self.assertEqual(tarjima.romanize("감사합니다"), "gamsahamnida")
+        self.assertEqual(tarjima.romanize("안녕하세요"), "annyonghaseyo")
+        self.assertEqual(tarjima.lookup("rahmat"), "감사합니다")
+        self.assertTrue(tarjima.is_post("Istalgan so’zni izohga yozing!"))
+        self.assertEqual(tarjima.word_of("@ali Sevgi ❤️"), "sevgi")
+        self.assertEqual(tarjima.word_of("bu juda uzun gap bo'lib yetti so'zdan iborat"), "")
+
+    def test_translate_uses_model_only_for_missing(self):
+        from inbox import tarjima
+        with mock.patch("inbox.llm.ask_json", return_value={"items": [{"id": "b", "ko": "눈사람", "uz": "qorbobo", "ok": True}]}) as ask:
+            out = tarjima.translate({"a": "rahmat", "b": "qorbobo"})
+        self.assertEqual(out["a"]["ko"], "감사합니다")
+        self.assertEqual(out["b"]["ko"], "눈사람")
+        self.assertIn("qorbobo", ask.call_args[0][0])
+        self.assertNotIn("rahmat", ask.call_args[0][0])
