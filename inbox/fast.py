@@ -17,7 +17,7 @@ from .instagram import Instagram
 
 log = logging.getLogger("inbox")
 MAX_PER_RUN = 40
-MAX_PER_HOUR = 180   # Instagram spam deb bloklamasligi uchun (izohlar ko'paygan postda navbat soatlab tarqatiladi)
+MAX_PER_HOUR = 60    # 180/soatda gotopic.uz API'si bloklandi (2026-12-04) — sekinroq, lekin xavfsiz
 MAX_COMMENTS = 3000  # postdagi izohlar sahifalab o'qiladi (oldin faqat birinchi 100 tasi ko'rinardi)
 _sent_at: list[float] = []
 MAX_PER_AUTHOR = 3   # bitta odamning bitta postdagi izohlariga ko'pi bilan 3 javob (spam himoyasi)

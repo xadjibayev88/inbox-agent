@@ -67,16 +67,26 @@ class Instagram:
             since, first_run = now() - timedelta(days=int(os.environ["IG_BACKFILL_DAYS"])), False
         msgs: list[dict] = []
         seen = {"izoh": 0, "eski": 0, "o'zimiz": 0, "javob_bor": 0}
-        media = [] if self._reengage_active() else self._req("GET", "me/media", params={"fields": "id,caption,timestamp",
-                                                     "limit": self.media_to_scan}).get("data", [])
+        # scan_all (egasi buyrug'i 2026-12-04): barcha postlardagi javobsiz izohlar, vaqt oynasidan qat'i nazar
+        scan_all = (self.acc.get("scan_all") or {}) if not self._reengage_active() else {}
+        fields = "id,caption,timestamp,comments_count"
+        if self._reengage_active():
+            media = []
+        elif scan_all:
+            media = self._pages("me/media", {"fields": fields, "limit": 50}, int(scan_all.get("max_media", 200)))
+        else:
+            media = self._req("GET", "me/media", params={"fields": fields, "limit": self.media_to_scan}).get("data", [])
+        seen["hisob"] = sum(int(md.get("comments_count") or 0) for md in media)  # Instagram aytgan izohlar soni
         for md in media:
-            comments = self._req("GET", f"{md['id']}/comments",
-                                 params={"fields": "id,text,username,timestamp,from,replies{username}",
-                                         "limit": 50}).get("data", [])
+            if scan_all and not md.get("comments_count"):
+                continue
+            cfields = "id,text,username,timestamp,from,replies{username}"
+            comments = (self._pages(f"{md['id']}/comments", {"fields": cfields, "limit": 100}, 1000) if scan_all else
+                        self._req("GET", f"{md['id']}/comments", params={"fields": cfields, "limit": 50}).get("data", []))
             for c in comments:
                 seen["izoh"] += 1
                 ts = ts_parse(c["timestamp"])
-                if first_run or ts <= since:
+                if not scan_all and (first_run or ts <= since):
                     seen["eski"] += 1
                     continue
                 if c.get("username") == self.me.get("username"):

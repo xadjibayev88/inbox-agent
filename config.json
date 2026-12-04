@@ -32,26 +32,42 @@
       "name": "h6yotiy",
       "topic": "hikmatli so'zlar statuslari",
       "trading": false,
-      "token_env": "IG_TOKEN_H6YOTIY"
+      "token_env": "IG_TOKEN_H6YOTIY",
+      "scan_all": {
+        "_izoh": "Egasi buyrug'i 2026-12-04: eski videolardagi javobsiz izohlarga ham javob.",
+        "max_media": 200
+      }
     },
     {
       "name": "apex_wealths",
       "topic": "motivatsiya, biznes, tarix",
       "trading": false,
-      "token_env": "IG_TOKEN_APEXWEALTHS"
+      "token_env": "IG_TOKEN_APEXWEALTHS",
+      "scan_all": {
+        "_izoh": "Egasi buyrug'i 2026-12-04: eski videolardagi javobsiz izohlarga ham javob.",
+        "max_media": 200
+      }
     },
     {
       "name": "apextrader_uz",
       "topic": "trading yangiliklari, Forex maktabi",
       "trading": true,
-      "token_env": "IG_TOKEN_APEXTRADER"
+      "token_env": "IG_TOKEN_APEXTRADER",
+      "scan_all": {
+        "_izoh": "Egasi buyrug'i 2026-12-04: eski videolardagi javobsiz izohlarga ham javob.",
+        "max_media": 200
+      }
     },
     {
       "name": "voila_ai.uz",
       "topic": "Voila ilovasi: fransuz tilini o'zbek tilida o'rganish (Vivi AI ustoz)",
       "trading": false,
       "token_env": "IG_TOKEN_VOILA",
-      "backfill_hours": 48
+      "backfill_hours": 48,
+      "scan_all": {
+        "_izoh": "Egasi buyrug'i 2026-12-04: eski videolardagi javobsiz izohlarga ham javob.",
+        "max_media": 200
+      }
     },
     {
       "name": "gotopic.uz",
@@ -68,7 +84,7 @@
     }
   ],
   "limits": {
-    "max_replies_per_run": 40,
+    "max_replies_per_run": 25,
     "max_replies_per_author_per_day": 3,
     "batch_size": 20,
     "log_keep_days": 30,
