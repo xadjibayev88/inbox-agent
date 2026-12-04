@@ -61,7 +61,7 @@
       "backfill_hours": 48,
       "reengage": {
         "_izoh": "Egasi buyrug'i 2026-12-04: barcha postlardagi izohlarga qaytadan kulgili javob. Muddat tugagach o'zi o'chadi.",
-        "from": "2026-12-04T06:00:00Z",
+        "from": "2026-12-04T05:10:00Z",
         "until": "2026-12-09T00:00:00Z",
         "max_media": 200
       }
