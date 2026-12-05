@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="uz" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      /*FONTS*/
+      :root { --bg: #0B0D24; --card: #12153A; --vio: #B49CFF; --vio2: #7B5CF0; --pink: #FF8FD0; --pink2: #E0479E; --gold: #FFD23F; --ink: #EEF0FF; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); font-family: 'Onest', sans-serif; color: var(--ink); }
+      .full { position: absolute; inset: 0; }
+      .glow { position: absolute; border-radius: 50%; filter: blur(130px); opacity: .55; }
+      #g1 { width: 1000px; height: 1000px; left: -380px; top: -300px; background: radial-gradient(circle, #7B5CF0, transparent 65%); }
+      #g2 { width: 1000px; height: 1000px; right: -380px; bottom: -260px; background: radial-gradient(circle, #E0479E, transparent 65%); }
+      .d { white-space: nowrap; font-family: 'Unbounded', sans-serif; font-weight: 900; letter-spacing: -0.03em; line-height: 1; text-transform: uppercase; }
+      .grad { background: linear-gradient(90deg, var(--vio), var(--pink)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+      .gold { color: var(--gold); }
+      .center { position: absolute; left: 0; right: 0; text-align: center; }
+      .mask { display: block; overflow: hidden; padding: 0 12px 16px; }
+      .mask > span { display: inline-block; }
+      #s6 .center, #s7 .center, #s10 .center, #s4 .center { z-index: 10; }
+      .ko { font-family: 'Noto Sans KR'; font-weight: 900; }
+      .sub { font-family: 'Onest'; font-weight: 700; font-size: 48px; color: rgba(238,240,255,.9); }
+      .persp { position: absolute; inset: 0; perspective: 1800px; }
+      .phone { position: absolute; width: 540px; height: 1168px; border-radius: 76px; padding: 16px; background: linear-gradient(160deg, #23285e, #0d0f2c); border: 2px solid rgba(255,255,255,.22); box-shadow: 0 60px 140px rgba(0,0,0,.6), 0 0 0 1px rgba(180,156,255,.15) inset; }
+      .phone img { width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 60px; display: block; }
+      .phone .swap { position: absolute; left: 16px; top: 16px; width: calc(100% - 32px); height: calc(100% - 32px); opacity: 0; }
+      .chip { display: inline-flex; align-items: center; gap: 14px; padding: 18px 30px; border-radius: 999px; background: rgba(18,21,58,.78); border: 2px solid rgba(255,255,255,.18); font-family: 'Unbounded'; font-weight: 800; font-size: 40px; backdrop-filter: blur(14px); }
+      .chip b { color: var(--gold); }
+      #cursor { position: absolute; left: 0; top: 0; width: 84px; height: 84px; opacity: 0; z-index: 50; filter: drop-shadow(0 10px 18px rgba(0,0,0,.5)); }
+      .tapring { position: absolute; left: 0; top: 0; width: 120px; height: 120px; margin: -60px 0 0 -60px; border-radius: 50%; border: 6px solid var(--pink); opacity: 0; z-index: 49; }
+
+      /* bo'lim paneli */
+      #prog { position: absolute; left: 90px; right: 90px; top: 120px; display: flex; gap: 14px; z-index: 40; }
+      #prog .p { flex: 1; text-align: center; }
+      #prog .bar { height: 8px; border-radius: 8px; background: rgba(238,240,255,.16); overflow: hidden; }
+      #prog .bar i { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, var(--vio), var(--pink)); transform-origin: left; transform: scaleX(0); }
+      #prog .lb { margin-top: 12px; font-size: 30px; font-weight: 700; color: rgba(238,240,255,.45); }
+
+      /* S1 */
+      .vs-card { position: absolute; top: 1080px; width: 380px; height: 440px; border-radius: 44px; background: rgba(18,21,58,.85); border: 3px solid rgba(255,255,255,.18); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; box-shadow: 0 40px 100px rgba(0,0,0,.5); }
+      .vs-card .av { font-size: 170px; line-height: 1; }
+      .vs-card .nm { font-family: 'Unbounded'; font-weight: 800; font-size: 44px; }
+      .vs-card .sc { font-family: 'Unbounded'; font-weight: 900; font-size: 72px; color: var(--gold); font-variant-numeric: tabular-nums; }
+      #vsA { left: 70px; border-color: rgba(180,156,255,.7); }
+      #vsB { right: 70px; border-color: rgba(255,143,208,.7); }
+      #vsT { position: absolute; left: 440px; width: 200px; top: 1240px; text-align: center; font-size: 120px; }
+      #flash { position: absolute; inset: 0; background: radial-gradient(circle at 50% 66%, rgba(255,143,208,.55), transparent 55%); opacity: 0; }
+
+      /* S4 kod */
+      #code { position: absolute; left: 140px; right: 140px; top: 470px; height: 230px; border-radius: 120px; background: rgba(18,21,58,.7); border: 3px solid rgba(255,255,255,.25); display: flex; justify-content: center; align-items: center; gap: 34px; overflow: hidden; backdrop-filter: blur(20px); box-shadow: 0 0 120px rgba(180,156,255,.35); }
+      #code .dg { font-family: 'Unbounded'; font-weight: 900; font-size: 150px; height: 170px; overflow: hidden; line-height: 170px; }
+      #code .dg span { display: block; }
+      #code .orb { position: absolute; width: 300px; height: 300px; border-radius: 50%; background: radial-gradient(circle, rgba(255,143,208,.55), transparent 65%); filter: blur(20px); left: -40px; }
+      #arrow { position: absolute; left: 470px; top: 1230px; width: 140px; height: 140px; border-radius: 50%; display: grid; place-items: center; font-size: 70px; background: linear-gradient(135deg, var(--vio2), var(--pink2)); box-shadow: 0 0 60px rgba(255,143,208,.6); z-index: 5; }
+      #bigcount { position: absolute; left: 0; right: 0; top: 600px; text-align: center; font-size: 560px; }
+
+      /* S5 xarita */
+      #mapwrap { position: absolute; left: 0; top: 560px; width: 1080px; height: 1100px; overflow: hidden; border-radius: 0; }
+      #mapcam { position: absolute; left: 0; top: 0; width: 2800px; height: 1103px; transform-origin: 0 0; }
+      #mapcam svg { width: 100%; height: 100%; display: block; }
+      #mapfade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, var(--bg) 0%, transparent 12%, transparent 88%, var(--bg) 100%); }
+      .mpin { position: absolute; width: 90px; height: 120px; margin: -120px 0 0 -45px; }
+      .mpin svg { width: 100%; height: 100%; }
+      .mpin .em { position: absolute; left: 0; right: 0; top: 14px; text-align: center; font-size: 46px; }
+
+      /* S7 halqa */
+      #s7 .phone { width: 400px; height: 866px; border-radius: 60px; padding: 12px; }
+      #s7 .phone img { border-radius: 48px; }
+      #modecount { position: absolute; left: 0; right: 0; top: 1500px; text-align: center; }
+
+      /* S8 faol ro'yxat */
+      .row { position: absolute; left: 110px; right: 80px; height: 170px; display: flex; align-items: center; gap: 34px; opacity: .3; }
+      .row .f { font-size: 110px; line-height: 1; width: 140px; text-align: center; }
+      .row .t { display: flex; flex-direction: column; gap: 6px; }
+      .row .u { font-family: 'Unbounded'; font-weight: 900; font-size: 54px; text-transform: uppercase; }
+      .row .k { font-family: 'Noto Sans KR'; font-weight: 900; font-size: 58px; color: var(--pink); }
+      #dot { position: absolute; left: 66px; top: 549px; width: 30px; height: 30px; border-radius: 50%; background: var(--pink); box-shadow: 0 0 40px var(--pink); opacity: 0; }
+
+      /* S9 */
+      #xp { position: absolute; left: 0; right: 0; top: 560px; text-align: center; font-size: 330px; }
+      #xpring { position: absolute; left: 190px; top: 400px; width: 700px; height: 700px; border-radius: 50%; border: 24px solid rgba(255,210,63,.22); }
+      #trophy { position: absolute; left: 0; right: 0; top: 1150px; text-align: center; font-size: 200px; }
+
+      /* S11 */
+      #logo { width: 260px; height: 260px; border-radius: 66px; box-shadow: 0 30px 90px rgba(180,156,255,.45); }
+      .link { display: inline-block; padding: 16px 34px; border-radius: 999px; background: rgba(238,240,255,.1); border: 2px solid rgba(255,255,255,.2); font-weight: 700; font-size: 40px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="42" data-width="1080" data-height="1920">
+      <div id="bg" class="full"><div id="g1" class="glow"></div><div id="g2" class="glow"></div></div>
+
+      <div id="prog">
+        <div class="p" id="p1"><div class="bar"><i></i></div><div class="lb">Duel</div></div>
+        <div class="p" id="p2"><div class="bar"><i></i></div><div class="lb">Do'st</div></div>
+        <div class="p" id="p3"><div class="bar"><i></i></div><div class="lb">Geo</div></div>
+        <div class="p" id="p4"><div class="bar"><i></i></div><div class="lb">Boshlash</div></div>
+      </div>
+
+      <!-- S1 ilmoq -->
+      <div id="s1" class="clip full" data-start="0" data-duration="2.5" data-track-index="1" data-layout-allow-overlap>
+        <div id="flash"></div>
+        <div class="center" style="top:360px">
+          <span class="mask"><span class="d" id="w-dos" style="font-size:92px">Do'stingizni</span></span>
+          <span class="mask"><span class="d grad" id="w-bel" style="font-size:92px">bellashuvga</span></span>
+          <span class="mask"><span class="d" id="w-cha" style="font-size:92px">chaqiring!</span></span>
+        </div>
+        <div class="vs-card" id="vsA"><div class="av">🐼</div><div class="nm">Siz</div><div class="sc" id="scA">0</div></div>
+        <div class="vs-card" id="vsB"><div class="av">🐨</div><div class="nm">Do'st</div><div class="sc" id="scB">0</div></div>
+        <div id="vsT" class="d grad" style="z-index:5" data-layout-allow-occlusion>VS</div>
+      </div>
+
+      <!-- S2 jonli o'yinlar -->
+      <div id="s2" class="clip full" data-start="2.5" data-duration="2.75" data-track-index="1" data-layout-allow-overlap>
+        <div class="center" style="top:290px">
+          <span class="mask"><span class="d" id="w-end" style="font-size:80px">Endi Go Topic'da</span></span>
+          <span class="mask"><span class="d grad" id="w-jon" style="font-size:150px">jonli</span></span>
+          <span class="mask"><span class="d" id="w-oyi" style="font-size:150px">o'yinlar</span></span>
+        </div>
+        <div class="persp"><div class="phone" id="ph-games" style="left:270px;top:900px"><img src="assets/shots/games.jpg" /></div></div>
+      </div>
+
+      <!-- S3 tezkor duel -->
+      <div id="s3" class="clip full" data-start="5.25" data-duration="5.95" data-track-index="1" data-layout-allow-overlap>
+        <div class="center" style="top:250px"><span class="mask"><span class="d" id="w-tez" style="font-size:100px">⚔️ <span class="grad">Tezkor duel</span></span></span></div>
+        <div class="persp"><div class="phone" id="ph-duel" style="left:270px;top:500px"><img src="assets/shots/duel-q.jpg" /><img class="swap" id="duel-rev" src="assets/shots/duel-rev.jpg" /></div></div>
+        <div class="chip" id="ch1" style="position:absolute;left:90px;top:780px"><b>10</b> so'z</div>
+        <div class="chip" id="ch2" style="position:absolute;right:90px;top:1000px"><b>7</b> soniya</div>
+        <div class="chip" id="ch3" style="position:absolute;left:90px;top:1260px">🇰🇷 koreyscha</div>
+        <div class="center" style="top:1690px"><span class="mask"><span class="d" id="w-kim" style="font-size:60px">Kim tez — <span class="gold">o'sha yutadi</span></span></span></div>
+      </div>
+
+      <!-- S4 do'st kodi -->
+      <div id="s4" class="clip full" data-start="11.2" data-duration="5.9" data-track-index="1" data-layout-allow-overlap>
+        <div class="center" style="top:270px"><span class="mask"><span class="d" id="w-kod" style="font-size:84px">4 xonali <span class="grad">kod</span></span></span></div>
+        <div id="code"><div class="orb" id="orb"></div>
+          <div class="dg"><span id="d1">0<br>3<br>7</span></div><div class="dg"><span id="d2">0<br>5<br>2</span></div><div class="dg"><span id="d3">0<br>9<br>6</span></div><div class="dg"><span id="d4">0<br>1<br>8</span></div>
+        </div>
+        <div class="persp">
+          <div class="phone" id="ph-c1" style="left:30px;top:820px;width:460px;height:995px;border-radius:66px;padding:14px"><img src="assets/shots/duel-code.jpg" style="border-radius:52px" /></div>
+          <div class="phone" id="ph-c2" style="left:590px;top:820px;width:460px;height:995px;border-radius:66px;padding:14px"><img src="assets/shots/duel-codein.jpg" style="border-radius:52px" /></div>
+        </div>
+        <div id="arrow">➜</div>
+        <div id="bigcount" class="d grad">3</div>
+        <div class="center" style="top:1560px"><span class="mask"><span class="d" id="w-jang" style="font-size:74px">Jang <span class="gold">boshlandi!</span></span></span></div>
+        <div class="center" style="top:420px"><span class="mask"><span class="d" id="w-yok" style="font-size:66px">🎲 yoki tasodifiy</span></span><span class="mask"><span class="d grad" id="w-raq" style="font-size:110px">raqib</span></span></div>
+        <div class="persp"><div class="phone" id="ph-end" style="left:270px;top:830px"><img src="assets/shots/duel-end.jpg" /></div></div>
+      </div>
+
+      <!-- S5 geo-sayohat, xarita -->
+      <div id="s5" class="clip full" data-start="17.1" data-duration="3.75" data-track-index="1" data-layout-allow-overlap>
+        <div id="mapwrap"><div id="mapcam">{{map}}
+          <div class="mpin" id="pin1" style="left:1938px;top:331px"><svg viewBox="0 0 90 120"><path d="M45 118 C 8 70 2 50 2 40 A 43 43 0 0 1 88 40 C 88 50 82 70 45 118Z" fill="#7B5CF0" stroke="#fff" stroke-width="5"/></svg><div class="em">🐼</div></div>
+          <div class="mpin" id="pin2" style="left:2388px;top:360px"><svg viewBox="0 0 90 120"><path d="M45 118 C 8 70 2 50 2 40 A 43 43 0 0 1 88 40 C 88 50 82 70 45 118Z" fill="#E0479E" stroke="#fff" stroke-width="5"/></svg><div class="em">🐨</div></div>
+        </div><div id="mapfade"></div></div>
+        <div class="center" style="top:250px">
+          <span class="mask"><span class="d" id="w-esa" style="font-size:70px;color:rgba(238,240,255,.7)">Endi esa —</span></span>
+          <span class="mask"><span class="d grad" id="w-geo" style="font-size:112px">Geo-sayohat</span></span>
+        </div>
+        <div class="center" style="top:1700px"><span class="mask"><span class="d" id="w-but" style="font-size:66px">Butun dunyo xaritasi</span></span></div>
+      </div>
+
+      <!-- S6 uch amal -->
+      <div id="s6" class="clip full" data-start="20.85" data-duration="3.9" data-track-index="1" data-layout-allow-overlap>
+        <div class="center" style="top:250px;height:130px">
+          <span class="mask" style="position:absolute;left:0;right:0" data-layout-allow-occlusion><span class="d" id="a1" data-layout-allow-occlusion style="font-size:60px">🏳️ <span class="grad">Bayroqni</span> toping</span></span>
+          <span class="mask" style="position:absolute;left:0;right:0" data-layout-allow-occlusion><span class="d" id="a2" data-layout-allow-occlusion style="font-size:60px">🎯 <span class="grad">Xaritadan</span> bosing</span></span>
+          <span class="mask" style="position:absolute;left:0;right:0" data-layout-allow-occlusion><span class="d" id="a3" data-layout-allow-occlusion style="font-size:60px">📍 <span class="grad">Pin</span> qo'ying</span></span>
+        </div>
+        <div class="persp">
+          <div class="phone" id="ph-a1" style="left:270px;top:470px"><img src="assets/shots/flagpick.jpg" /><img class="swap" id="a1ok" src="assets/shots/flagpick-ok.jpg" /></div>
+          <div class="phone" id="ph-a2" style="left:270px;top:470px"><img src="assets/shots/findmap-q.jpg" /><img class="swap" id="a2ok" src="assets/shots/findmap-ok.jpg" /></div>
+          <div class="phone" id="ph-a3" style="left:270px;top:470px"><img src="assets/shots/gduel-pin.jpg" /></div>
+        </div>
+      </div>
+
+      <!-- S7 rejimlar halqasi -->
+      <div id="s7" class="clip full" data-start="24.75" data-duration="3.95" data-track-index="1" data-layout-allow-overlap>
+        <div class="persp">
+          <div class="phone" id="m1" style="left:340px;top:420px"><img src="assets/shots/shape.jpg" /></div>
+          <div class="phone" id="m2" style="left:340px;top:420px"><img src="assets/shots/sprint.jpg" /></div>
+          <div class="phone" id="m3" style="left:340px;top:420px"><img src="assets/shots/pin-rev.jpg" /></div>
+          <div class="phone" id="m4" style="left:340px;top:420px"><img src="assets/shots/hub.jpg" /></div>
+        </div>
+        <div class="center" style="top:250px;height:120px">
+          <span class="mask" style="position:absolute;left:0;right:0" data-layout-allow-occlusion><span class="d" id="l1" data-layout-allow-occlusion style="font-size:96px">✂️ Kontur</span></span>
+          <span class="mask" style="position:absolute;left:0;right:0" data-layout-allow-occlusion><span class="d" id="l2" data-layout-allow-occlusion style="font-size:96px">⏱️ <span class="grad">Sprint</span></span></span>
+          <span class="mask" style="position:absolute;left:0;right:0" data-layout-allow-occlusion><span class="d" id="l3" data-layout-allow-occlusion style="font-size:96px">📅 Kunlik</span></span>
+        </div>
+        <div id="modecount"><span class="mask"><span class="d" id="w-10" style="font-size:150px"><span class="gold" id="n10">10</span>+ rejim</span></span></div>
+      </div>
+
+      <!-- S8 koreyscha nomlar -->
+      <div id="s8" class="clip full" data-start="28.7" data-duration="3.6" data-track-index="1" data-layout-allow-overlap>
+        <div class="center" style="top:250px"><span class="mask"><span class="d" id="w-kor" style="font-size:46px">Davlat nomlari <span class="grad">koreyscha</span></span></span></div>
+        <div id="dot"></div>
+        <div class="row" id="r1" style="top:480px"><div class="f">🇺🇿</div><div class="t"><div class="u">O'zbekiston</div><div class="k">우즈베키스탄</div></div></div>
+        <div class="row" id="r2" style="top:690px"><div class="f">🇰🇷</div><div class="t"><div class="u">Janubiy Koreya</div><div class="k">대한민국</div></div></div>
+        <div class="row" id="r3" style="top:900px"><div class="f">🇯🇵</div><div class="t"><div class="u">Yaponiya</div><div class="k">일본</div></div></div>
+        <div class="row" id="r4" style="top:1110px"><div class="f">🇫🇷</div><div class="t"><div class="u">Fransiya</div><div class="k">프랑스</div></div></div>
+        <div class="row" id="r5" style="top:1320px"><div class="f">🇧🇷</div><div class="t"><div class="u">Braziliya</div><div class="k">브라질</div></div></div>
+        <div class="center" style="top:1620px"><span class="mask"><span class="d" id="w-oyn" style="font-size:80px">O'ynab <span class="gold">o'rganasiz</span></span></span></div>
+      </div>
+
+      <!-- S9 2x XP -->
+      <div id="s9" class="clip full" data-start="32.3" data-duration="2.4" data-track-index="1" data-layout-allow-overlap>
+        <div class="center" style="top:270px"><span class="mask"><span class="d" id="w-gal" style="font-size:90px">Har g'alaba</span></span></div>
+        <div id="xpring"></div>
+        <div id="xp" class="d gold">2x</div>
+        <div class="center" style="top:930px"><span class="mask"><span class="d" id="w-xp" style="font-size:120px">XP</span></span></div>
+        <div id="trophy">🏆</div>
+      </div>
+
+      <!-- S10 CTA -->
+      <div id="s10" class="clip full" data-start="34.7" data-duration="4.75" data-track-index="1" data-layout-allow-overlap>
+        <div class="center" style="top:250px">
+          <span class="mask"><span class="d" id="w-oy" style="font-size:76px">O'yinlar bo'limi</span></span>
+        </div>
+        <div class="persp"><div class="phone" id="ph-cta" style="left:270px;top:440px"><img src="assets/shots/games.jpg" /></div></div>
+        <div class="center" style="top:1650px;height:220px">
+          <span class="mask" style="position:absolute;left:0;right:0"><span class="d" id="w-dc" style="font-size:70px">Do'stingizni <span class="grad">chaqiring!</span></span></span>
+          <span class="mask" style="position:absolute;left:0;right:0"><span class="d" id="w-kk" style="font-size:74px">Kim <span class="gold">kuchliroq?</span> 👇</span></span>
+        </div>
+      </div>
+
+      <!-- S11 logo -->
+      <div id="s11" class="clip full" data-start="39.45" data-duration="2.55" data-track-index="1">
+        <div class="center" style="top:600px"><img id="logo" src="assets/logo.png" /></div>
+        <div class="center" style="top:930px"><span class="d" id="s11t" style="font-size:110px">Go <span class="grad">Topic</span></span></div>
+        <div class="center sub" id="s11s" style="top:1080px">Koreys tili — o'yin kabi</div>
+        <div class="center" style="top:1200px"><span class="link" id="s11l">gotopic.up.railway.app</span></div>
+      </div>
+
+      <svg id="cursor" viewBox="0 0 24 24"><path d="M4 2 L4 20 L9 15.5 L12.5 22 L15.5 20.6 L12 14 L19 14 Z" fill="#fff" stroke="#0B0D24" stroke-width="1.4" stroke-linejoin="round"/></svg>
+      <div class="tapring" id="tap"></div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const X = 'expo.out', IN = 'power2.in';
+      const D = 42, V = 0.3;
+      const w = (t) => t + V; // ovoz so'zi vaqti → video vaqti
+      tl.fromTo('#g1', { x: 0, y: 0 }, { x: 260, y: 360, duration: D, ease: 'sine.inOut' }, 0);
+      tl.fromTo('#g2', { x: 0, y: 0 }, { x: -240, y: -320, duration: D, ease: 'sine.inOut' }, 0);
+      const up = (sel, t, d = 0.45) => tl.fromTo(sel, { yPercent: 135 }, { yPercent: 0, duration: d, ease: X }, t);
+      const out = (sel, t) => tl.to(sel, { yPercent: -135, duration: 0.28, ease: IN }, t);
+      const leave = (sel, t) => tl.to(sel, { opacity: 0, y: -60, duration: 0.28, ease: IN, stagger: 0.015 }, t);
+      const phoneIn = (sel, t, from = {}) => tl.fromTo(sel, { y: 700, rotationX: 35, rotationY: -12, z: -300, opacity: 0, ...from }, { y: 0, rotationX: 8, rotationY: -8, z: 0, opacity: 1, duration: 0.6, ease: X }, t);
+      const drift = (sel, t, d) => tl.fromTo(sel, { rotationY: -8 }, { rotationY: 6, y: -40, duration: d, ease: 'none', immediateRender: false }, t + 0.6);
+      const tap = (x, y, t, arrive = 0.45) => {
+        tl.fromTo('#cursor', { x: x + 260, y: y + 380, opacity: 0 }, { x, y, opacity: 1, duration: arrive, ease: X, immediateRender: false }, t - arrive);
+        tl.to('#cursor', { scale: 0.82, duration: 0.08, yoyo: true, repeat: 1, transformOrigin: '10% 10%' }, t);
+        tl.fromTo('#tap', { x: x + 8, y: y + 8, scale: 0.3, opacity: 1 }, { scale: 1.5, opacity: 0, duration: 0.5, ease: X, immediateRender: false }, t);
+        tl.to('#cursor', { x: x + 300, y: y + 260, opacity: 0, duration: 0.35, ease: IN }, t + 0.35);
+      };
+      const prog = (i, t) => {
+        tl.fromTo(`#p${i} .bar i`, { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: X }, t);
+        tl.to(`#p${i} .lb`, { color: '#EEF0FF', duration: 0.2 }, t);
+      };
+      tl.set('#prog', { opacity: 0 }, 0);
+      tl.to('#prog', { opacity: 1, duration: 0.3 }, 5.25);
+      tl.to('#prog', { opacity: 0, duration: 0.3 }, 39.2);
+
+      // S1 ilmoq: so'zlar + VS urilishi
+      tl.fromTo('#w-dos', { scale: 1.12 }, { scale: 1, duration: 0.5, ease: X }, 0); up('#w-bel', w(0.84) - 0.05, 0.4); up('#w-cha', w(1.36) - 0.05, 0.4);
+      tl.fromTo('#vsA', { x: -120, rotation: -10 }, { x: 0, rotation: -4, duration: 0.5, ease: X }, 0);
+      tl.fromTo('#vsB', { x: 120, rotation: 10 }, { x: 0, rotation: 4, duration: 0.5, ease: X }, 0);
+      tl.fromTo('#vsT', { scale: 3, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: X }, 0.8);
+      tl.fromTo('#flash', { opacity: 0.9 }, { opacity: 0, duration: 0.6, ease: X }, 0.8);
+      tl.fromTo('#scA', { textContent: 0 }, { textContent: 514, duration: 1.4, ease: 'power2.out', snap: { textContent: 1 } }, 0.95);
+      tl.fromTo('#scB', { textContent: 0 }, { textContent: 486, duration: 1.4, ease: 'power2.out', snap: { textContent: 1 } }, 0.95);
+      tl.fromTo('#s1 .center', { scale: 1 }, { scale: 1.05, duration: 2.5, ease: 'none' }, 0);
+      leave('#s1 > *', 2.22);
+
+      // S2 jonli o'yinlar
+      up('#w-end', 2.5); up('#w-jon', w(3.2) - 0.08); up('#w-oyi', w(3.6) - 0.08);
+      phoneIn('#ph-games', 2.7); drift('#ph-games', 2.7, 2.2);
+      tap(560, 1230, 4.35);
+      leave('#s2 > *', 4.97);
+
+      // S3 tezkor duel
+      prog(1, 5.25);
+      up('#w-tez', w(4.56) + 0.05);
+      phoneIn('#ph-duel', 5.45); drift('#ph-duel', 5.45, 5.2);
+      [['#ch1', w(5.64)], ['#ch3', w(5.96)], ['#ch2', w(7.4)]].forEach(([s, t]) => tl.fromTo(s, { scale: 0.4, opacity: 0, y: 40 }, { scale: 1, opacity: 1, y: 0, duration: 0.45, ease: X }, t));
+      tl.to('#ch1, #ch2, #ch3', { y: '-=30', duration: 2.4, ease: 'none' }, w(8.0));
+      tap(400, 1130, w(8.5));
+      tl.to('#duel-rev', { opacity: 1, duration: 0.12 }, w(8.6));
+      tl.fromTo('#ph-duel', { scale: 1 }, { scale: 0.97, duration: 0.1, yoyo: true, repeat: 1 }, w(8.5));
+      up('#w-kim', w(8.44) + 0.2);
+      leave('#s3 > *, #s3 .phone', 10.92);
+
+      // S4 do'st kodi
+      prog(2, 11.2);
+      up('#w-kod', w(10.76) + 0.1);
+      tl.fromTo('#code', { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: X }, 11.25);
+      ['#d1', '#d2', '#d3', '#d4'].forEach((s, i) => tl.fromTo(s, { y: 0 }, { y: -340, duration: 0.7 + i * 0.12, ease: 'expo.out' }, 11.4 + i * 0.06));
+      tl.fromTo('#orb', { x: 0 }, { x: 640, duration: 2.2, ease: 'sine.inOut' }, 11.4);
+      tl.fromTo('#ph-c1', { x: -500, opacity: 0, rotationY: 30 }, { x: 0, opacity: 1, rotationY: 14, duration: 0.55, ease: X }, w(11.68));
+      tl.fromTo('#ph-c2', { x: 500, opacity: 0, rotationY: -30 }, { x: 0, opacity: 1, rotationY: -14, duration: 0.55, ease: X }, w(11.68) + 0.12);
+      tl.fromTo('#arrow', { scale: 0, rotation: -90 }, { scale: 1, rotation: 0, duration: 0.4, ease: X }, w(12.28));
+      tl.fromTo('#arrow', { x: 0 }, { x: 30, duration: 0.25, yoyo: true, repeat: 3, ease: 'sine.inOut' }, w(12.28) + 0.4);
+      // jang boshlandi: hammasi ketadi, 3-2-1
+      tl.to('#code, #ph-c1, #ph-c2, #arrow, #w-kod', { opacity: 0, scale: 0.9, duration: 0.25, ease: IN }, w(13.04) - 0.1);
+      ['3', '2', '1'].forEach((n, i) => {
+        const t = w(13.04) + 0.12 + i * 0.32;
+        tl.set('#bigcount', { textContent: n }, t);
+        tl.fromTo('#bigcount', { scale: 1.8, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.22, ease: X }, t);
+      });
+      tl.to('#bigcount', { opacity: 0, scale: 0.6, duration: 0.2, ease: IN }, w(14.3));
+      up('#w-jang', w(13.28));
+      out('#w-jang', w(14.4));
+      up('#w-yok', w(14.52) + 0.05); up('#w-raq', w(15.52) - 0.08);
+      phoneIn('#ph-end', w(14.6)); drift('#ph-end', w(14.6), 1.6);
+      leave('#s4 .center, #ph-end', 16.84);
+
+      // S5 geo-sayohat xaritasi
+      prog(3, 17.1);
+      up('#w-esa', w(16.76) + 0.05); up('#w-geo', w(17.68) - 0.08);
+      tl.fromTo('#mapwrap', { opacity: 0 }, { opacity: 1, duration: 0.4, ease: X }, 17.15);
+      // kamera: butun dunyo → Markaziy Osiyo/Koreya
+      tl.fromTo('#mapcam', { scale: 0.3857, x: 0, y: 330 }, { scale: 0.3857, x: 0, y: 330, duration: 0.01 }, 17.1);
+      tl.to('#mapcam', { scale: 0.62, x: -560, y: 120, duration: 2.6, ease: 'power2.inOut' }, w(18.72) - 0.4);
+      const lights = ['860', '410', '392', '250', '076', '840', '156', '643', '036', '818', '356', '724'];
+      lights.forEach((id, i) => tl.to('#c' + id, { fill: i < 2 ? '#ff5a1f' : '#B49CFF', duration: 0.18, ease: 'none' }, w(18.72) + i * 0.1));
+      tl.fromTo('#pin1', { y: -300, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: X }, w(19.6));
+      tl.fromTo('#pin2', { y: -300, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: X }, w(19.6) + 0.15);
+      up('#w-but', w(18.72));
+      leave('#s5 .center, #mapwrap', 20.6);
+
+      // S6 uch amal — har biri o'z so'zida
+      const act = [['#a1', '#ph-a1', w(20.48)], ['#a2', '#ph-a2', w(21.96)], ['#a3', '#ph-a3', w(23.25)]];
+      act.forEach(([lb, ph, t], i) => {
+        up(lb, t);
+        tl.fromTo(ph, { x: 900, rotationY: -40, opacity: 0 }, { x: 0, rotationY: -8, opacity: 1, duration: 0.5, ease: X }, t);
+        if (i < 2) { out(lb, act[i + 1][2] - 0.25); tl.to(ph, { x: -900, rotationY: 40, opacity: 0, duration: 0.35, ease: IN }, act[i + 1][2] - 0.3); }
+      });
+      tap(620, 1140, w(20.48) + 0.7); tl.to('#a1ok', { opacity: 1, duration: 0.1 }, w(20.48) + 0.75);
+      tap(560, 1060, w(21.96) + 0.6); tl.to('#a2ok', { opacity: 1, duration: 0.1 }, w(21.96) + 0.65);
+      tl.fromTo('#ph-a3', { scale: 1 }, { scale: 1.08, duration: 1.2, ease: 'none' }, w(23.25) + 0.3);
+      leave('#s6 .center, #ph-a3', 24.5);
+
+      // S7 rejimlar karuseli
+      const ms = ['#m1', '#m2', '#m3'], mt = [w(24.44), w(25.04), w(25.96)];
+      ms.forEach((s, i) => {
+        tl.fromTo(s, { x: 700, z: -400, rotationY: -50, opacity: 0 }, { x: 0, z: 0, rotationY: -10, opacity: 1, duration: 0.5, ease: X }, mt[i]);
+        up('#l' + (i + 1), mt[i]);
+        if (i < 2) { out('#l' + (i + 1), mt[i + 1] - 0.22); tl.to(s, { x: -420, z: -500, rotationY: 40, opacity: 0.0, duration: 0.45, ease: 'power2.inOut' }, mt[i + 1] - 0.15); }
+      });
+      out('#l3', w(27.0));
+      tl.to('#m3', { x: -300, z: -300, rotationY: 30, opacity: 0.5, duration: 0.45, ease: 'power2.inOut' }, w(26.9));
+      tl.fromTo('#m4', { x: 600, z: -400, rotationY: -40, opacity: 0 }, { x: 0, z: 100, rotationY: -6, opacity: 1, duration: 0.5, ease: X }, w(26.95));
+      up('#w-10', w(27.09));
+      tl.fromTo('#n10', { textContent: 1 }, { textContent: 10, duration: 0.7, ease: 'power2.out', snap: { textContent: 1 } }, w(27.09));
+      leave('#s7 .phone, #modecount', 28.45);
+
+      // S8 koreyscha nomlar — faol nuqta
+      up('#w-kor', w(28.48));
+      const rows = ['#r1', '#r2', '#r3', '#r4', '#r5'];
+      rows.forEach((r, i) => tl.fromTo(r, { x: 200, opacity: 0 }, { x: 0, opacity: 0.3, duration: 0.4, ease: X }, 28.8 + i * 0.06));
+      tl.set('#dot', { opacity: 1, y: 0 }, 29.2);
+      rows.forEach((r, i) => {
+        const t = 29.2 + i * 0.42;
+        tl.to('#dot', { y: i * 210, duration: 0.3, ease: X }, t);
+        tl.to(r, { opacity: 1, scale: 1.04, duration: 0.25, ease: X }, t);
+        if (i) tl.to(rows[i - 1], { opacity: 0.3, scale: 1, duration: 0.25 }, t);
+      });
+      up('#w-oyn', w(30.76));
+      leave('#s8 > *', 32.05);
+
+      // S9 2x XP
+      up('#w-gal', w(32.0));
+      tl.fromTo('#xp', { scale: 3, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: X }, w(32.72));
+      tl.fromTo('#xpring', { scale: 0.3, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.6, ease: X }, w(32.72));
+      tl.fromTo('#xpring', { rotation: 0 }, { rotation: 90, duration: 2, ease: 'none' }, w(32.72));
+      up('#w-xp', w(33.6) - 0.1);
+      tl.fromTo('#trophy', { y: 300, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: X }, w(33.3));
+      leave('#s9 > *', 34.45);
+
+      // S10 CTA
+      prog(4, 34.7);
+      up('#w-oy', w(34.36));
+      phoneIn('#ph-cta', 34.75); drift('#ph-cta', 34.75, 4.0);
+      tap(560, 760, w(35.24) + 0.1);
+      tl.fromTo('#ph-cta', { scale: 1 }, { scale: 0.97, duration: 0.1, yoyo: true, repeat: 1 }, w(35.24) + 0.1);
+      up('#w-dc', w(35.76));
+      out('#w-dc', w(37.04) - 0.2);
+      up('#w-kk', w(37.04));
+      leave('#s10 .center, #ph-cta', 39.2);
+
+      // S11 logo
+      tl.fromTo('#logo', { scale: 0.4, opacity: 0, rotation: -10 }, { scale: 1, opacity: 1, rotation: 0, duration: 0.5, ease: X }, 39.5);
+      tl.fromTo('#s11t', { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.45, ease: X }, 39.65);
+      tl.fromTo('#s11s', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.4, ease: X }, 39.8);
+      tl.fromTo('#s11l', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: X }, 39.95);
+      tl.fromTo('#s11 .center', { scale: 1 }, { scale: 1.05, duration: 2.5, ease: 'none' }, 39.45);
+      tl.set({}, {}, D);
+      window.__timelines['main'] = tl;
+    </script>
+  </body>
+</html>

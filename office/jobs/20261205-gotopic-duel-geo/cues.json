@@ -1,0 +1,242 @@
+{
+ "duration": 42,
+ "music": "/tmp/claude-0/geovid/music.wav",
+ "music_gain": 0.4,
+ "cues": [
+  {
+   "t": 0.02,
+   "sfx": "pop/creatorshome-sharp-pop-328170.mp3",
+   "gain": 0.7
+  },
+  {
+   "t": 0.5,
+   "sfx": "pop/marimba-bloop-2-188149.mp3",
+   "gain": 0.5
+  },
+  {
+   "t": 1.2,
+   "sfx": "click/ui-sound-270349.mp3",
+   "gain": 0.35
+  },
+  {
+   "t": 2.3,
+   "sfx": "whoosh/swoosh-015-383769.mp3",
+   "gain": 0.45
+  },
+  {
+   "t": 2.7,
+   "sfx": "pop/creatorshome-sharp-pop-328170.mp3",
+   "gain": 0.5
+  },
+  {
+   "t": 4.7,
+   "sfx": "whoosh/simple-whoosh-382724.mp3",
+   "gain": 0.45
+  },
+  {
+   "t": 5.0,
+   "sfx": "pop/creatorshome-sharp-pop-328170.mp3",
+   "gain": 0.5
+  },
+  {
+   "t": 6.2,
+   "sfx": "pop/marimba-bloop-2-188149.mp3",
+   "gain": 0.45
+  },
+  {
+   "t": 7.0,
+   "sfx": "pop/marimba-bloop-2-188149.mp3",
+   "gain": 0.45
+  },
+  {
+   "t": 7.6,
+   "sfx": "pop/marimba-bloop-2-188149.mp3",
+   "gain": 0.45
+  },
+  {
+   "t": 8.2,
+   "sfx": "click/confirm-tap-394001.mp3",
+   "gain": 0.6
+  },
+  {
+   "t": 8.9,
+   "sfx": "success/success-340660.mp3",
+   "gain": 0.45
+  },
+  {
+   "t": 11.0,
+   "sfx": "whoosh/swoosh-015-383769.mp3",
+   "gain": 0.45
+  },
+  {
+   "t": 11.4,
+   "sfx": "typing/phone-typing-333292.mp3",
+   "gain": 0.35
+  },
+  {
+   "t": 12.6,
+   "sfx": "notify/bright-notification-352449.mp3",
+   "gain": 0.5
+  },
+  {
+   "t": 13.0,
+   "sfx": "click/app-click-1.wav",
+   "gain": 0.5
+  },
+  {
+   "t": 13.3,
+   "sfx": "click/app-click-1.wav",
+   "gain": 0.5
+  },
+  {
+   "t": 13.55,
+   "sfx": "success/game-start-317318.mp3",
+   "gain": 0.6
+  },
+  {
+   "t": 14.8,
+   "sfx": "whoosh/simple-whoosh-382724.mp3",
+   "gain": 0.4
+  },
+  {
+   "t": 15.4,
+   "sfx": "pop/creatorshome-sharp-pop-328170.mp3",
+   "gain": 0.5
+  },
+  {
+   "t": 17.0,
+   "sfx": "whoosh/swoosh-015-383769.mp3",
+   "gain": 0.5
+  },
+  {
+   "t": 18.0,
+   "sfx": "scifi/benkirb-shine-1-268902.mp3",
+   "gain": 0.5
+  },
+  {
+   "t": 19.2,
+   "sfx": "pop/creatorshome-sharp-pop-328170.mp3",
+   "gain": 0.45
+  },
+  {
+   "t": 19.5,
+   "sfx": "pop/creatorshome-sharp-pop-328170.mp3",
+   "gain": 0.45
+  },
+  {
+   "t": 20.8,
+   "sfx": "click/confirm-tap-394001.mp3",
+   "gain": 0.55
+  },
+  {
+   "t": 21.2,
+   "sfx": "success/success-340660.mp3",
+   "gain": 0.35
+  },
+  {
+   "t": 22.3,
+   "sfx": "click/confirm-tap-394001.mp3",
+   "gain": 0.55
+  },
+  {
+   "t": 22.7,
+   "sfx": "pop/creatorshome-sharp-pop-328170.mp3",
+   "gain": 0.45
+  },
+  {
+   "t": 23.55,
+   "sfx": "pop/pop-402324.mp3",
+   "gain": 0.6
+  },
+  {
+   "t": 24.7,
+   "sfx": "whoosh/swoosh-015-383769.mp3",
+   "gain": 0.45
+  },
+  {
+   "t": 25.6,
+   "sfx": "whoosh/simple-whoosh-382724.mp3",
+   "gain": 0.35
+  },
+  {
+   "t": 26.5,
+   "sfx": "whoosh/simple-whoosh-382724.mp3",
+   "gain": 0.35
+  },
+  {
+   "t": 27.4,
+   "sfx": "pop/creatorshome-sharp-pop-328170.mp3",
+   "gain": 0.5
+  },
+  {
+   "t": 28.8,
+   "sfx": "whoosh/swoosh-015-383769.mp3",
+   "gain": 0.4
+  },
+  {
+   "t": 29.4,
+   "sfx": "pop/marimba-bloop-2-188149.mp3",
+   "gain": 0.45
+  },
+  {
+   "t": 30.0,
+   "sfx": "pop/marimba-bloop-2-188149.mp3",
+   "gain": 0.45
+  },
+  {
+   "t": 30.6,
+   "sfx": "pop/marimba-bloop-2-188149.mp3",
+   "gain": 0.45
+  },
+  {
+   "t": 31.2,
+   "sfx": "pop/marimba-bloop-2-188149.mp3",
+   "gain": 0.45
+  },
+  {
+   "t": 32.3,
+   "sfx": "whoosh/swoosh-015-383769.mp3",
+   "gain": 0.45
+  },
+  {
+   "t": 32.9,
+   "sfx": "scifi/benkirb-shine-1-268902.mp3",
+   "gain": 0.55
+  },
+  {
+   "t": 33.3,
+   "sfx": "success/success-340660.mp3",
+   "gain": 0.4
+  },
+  {
+   "t": 34.7,
+   "sfx": "whoosh/swoosh-015-383769.mp3",
+   "gain": 0.45
+  },
+  {
+   "t": 35.6,
+   "sfx": "click/confirm-tap-394001.mp3",
+   "gain": 0.6
+  },
+  {
+   "t": 36.2,
+   "sfx": "pop/creatorshome-sharp-pop-328170.mp3",
+   "gain": 0.5
+  },
+  {
+   "t": 37.4,
+   "sfx": "notify/bright-notification-352449.mp3",
+   "gain": 0.45
+  },
+  {
+   "t": 39.45,
+   "sfx": "whoosh/swoosh-015-383769.mp3",
+   "gain": 0.5
+  },
+  {
+   "t": 39.8,
+   "sfx": "scifi/benkirb-shine-1-268902.mp3",
+   "gain": 0.5
+  }
+ ]
+}

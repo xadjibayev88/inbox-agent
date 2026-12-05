@@ -1,0 +1,7 @@
+{
+ "id": "20261205-gotopic-duel-geo",
+ "app": "gotopic",
+ "engine": "hyperframes 0.10.11",
+ "duration": 42,
+ "platforms": ["instagram", "youtube", "telegram"]
+}
