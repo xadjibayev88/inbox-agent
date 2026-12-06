@@ -1,0 +1,10 @@
+{
+ "id": "20261206-gotopic-kun",
+ "app": "gotopic",
+ "idea": "Remotion: «Tug'ilgan kuningiz — koreyscha laqabingiz» — eng ko'p ko'rilgan reel'lar formulasi (Koreyscha ismingiz 93k, TO'XTANG 42k): shaxsiy savol + to'xtatish + izoh; 31 kunlik kalendar, Yusufxon ovozi",
+ "techniques": ["Sarlavha atrofidagi halqa", "Kursor bilan UI", "Faol nuqtali ro'yxat", "Niqobli va kinetik matn", "Shisha pill va nur", "Logo morfi"],
+ "duration": 16.8,
+ "engine": "remotion 4.0.242",
+ "platforms": ["instagram"],
+ "note": "Instagram API bloklangan (2026-12-06) — egasi qo'lda joylaydi; ready'ga qo'yilmagan"
+}

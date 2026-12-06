@@ -1,0 +1,57 @@
+{
+ "duration": 16.8,
+ "music": "/tmp/claude-0/rem/music_kun.wav",
+ "music_gain": 0.45,
+ "cues": [
+  {
+   "t": 0.1,
+   "sfx": "pop/creatorshome-sharp-pop-328170.mp3",
+   "gain": 0.7
+  },
+  {
+   "t": 2.02,
+   "sfx": "whoosh/swoosh-015-383769.mp3",
+   "gain": 0.45
+  },
+  {
+   "t": 4.15,
+   "sfx": "whoosh/swoosh-015-383769.mp3",
+   "gain": 0.5
+  },
+  {
+   "t": 4.75,
+   "sfx": "click/app-click-1.wav",
+   "gain": 0.6
+  },
+  {
+   "t": 5.1,
+   "sfx": "pop/creatorshome-sharp-pop-328170.mp3",
+   "gain": 0.55
+  },
+  {
+   "t": 7.2,
+   "sfx": "pop/creatorshome-sharp-pop-328170.mp3",
+   "gain": 0.55
+  },
+  {
+   "t": 9.15,
+   "sfx": "pop/creatorshome-sharp-pop-328170.mp3",
+   "gain": 0.55
+  },
+  {
+   "t": 11.35,
+   "sfx": "whoosh/swoosh-015-383769.mp3",
+   "gain": 0.45
+  },
+  {
+   "t": 13.3,
+   "sfx": "click/app-click-1.wav",
+   "gain": 0.6
+  },
+  {
+   "t": 13.9,
+   "sfx": "whoosh/swoosh-015-383769.mp3",
+   "gain": 0.45
+  }
+ ]
+}
