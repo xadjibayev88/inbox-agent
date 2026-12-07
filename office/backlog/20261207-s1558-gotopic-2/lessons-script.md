@@ -1,0 +1,2 @@
+- 20261207: Plan/job g'oyasidagi K-drama iboralaridan 남주, 미안해, 사랑해 lug'atda yo'q — ssenariydan oldin har iborani course.ts / korean-dictionary-source.jsonl da grep qil, topilmasa almashtir.
+- 20261207: Lug'at jsonl da romanizatsiya bo'sh va tarjima inglizcha — o'qilishi course.ts uslubida (defissiz) yoziladi va brief'da «o'zimiz yozdik» deb belgilanadi.

@@ -1,0 +1,6 @@
+{"id": "20261207-s1558-voila-1", "app": "voila",
+ "idea": "Interaktiv «o'zingni top», fransuzcha varianti (5 019 ko'rishli «tug'ilgan oy» formati): «Tug'ilgan oyingizga mos fransuzcha so'z». 1-soniyada «Oyingizni tanlang» — 12 oy to'r bo'lib turadi, kursor bitta oyni bosadi, shisha kartada fransuzcha so'z (o'qilishi + o'zbekcha ma'no, Vivi aytadi), keyingi 2 oy tez ko'rinadi. Oxiri: «Izohda oyingizni yozing», Vivi + logo. So'zlar faqat ilova kursi ma'lumotidan (course.ts) tekshiriladi.",
+ "feature": "Vivi AI ustoz + A1 so'zlar mashqi",
+ "source": "prompt: 1stnoel-c20a89 + brain/memory.md MAQSAD (Voilà: tug'ilgan oy formatining fransuzcha varianti) + trend: A.1/A.2 (oy → izoh) + reference: ref-14 + brain/prompts.md U13/U18",
+ "techniques": ["Kursor bilan UI", "Faol nuqtali ro'yxat", "Niqobli va kinetik matn", "Shisha pill va nur", "Logo morfi"],
+ "duration": 18, "publish_at": "2026-12-08 12:30", "platforms": ["instagram", "youtube", "telegram"]}

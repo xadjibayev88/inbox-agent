@@ -1,0 +1,6 @@
+{"id": "20261207-s1558-gotopic-2", "app": "gotopic",
+ "idea": "Interaktiv «o'zingni top» (ism varianti): «Ismingizning birinchi harfi — K-dramadagi rolingiz». Katta harflar qatori (guruhlar), kursor harfni tanlaydi, 3D shisha kartada drama roli (bosh qahramon / birinchi sevgi / yaqin do'st / boy vorislik) va shu rolning mashhur iborasi Hangul + o'qilishi + ma'no. Drama kadrlari, aktyor rasmlari va audiosi yo'q. Oxiri: «Izohda harfingizni yozing», Hori + logo. Barcha koreyscha so'zlar kurs/lug'at ma'lumotidan tekshiriladi.",
+ "feature": "Hori AI + K-drama iboralari lug'ati",
+ "source": "prompt: 1stnoel-c20a89 + brain/memory.md MAQSAD (K-drama + interaktiv) + trend: A.1/A.2 + brain/hooks.md Go Topic #4 + reference: ref-5 + brain/prompts.md U13/U18",
+ "techniques": ["Kursor bilan UI", "Faol nuqtali ro'yxat", "3D perspektivadagi suzuvchi ekranlar", "Niqobli va kinetik matn", "Logo morfi"],
+ "duration": 20, "publish_at": "2026-12-08 20:00", "platforms": ["instagram", "youtube", "telegram"]}

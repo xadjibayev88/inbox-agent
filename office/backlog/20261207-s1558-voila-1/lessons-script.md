@@ -1,0 +1,2 @@
+- 20261207: Voilà! kursida oy nomlari artikl bilan («le mars», «l'août») — reklamada artiklsiz yozilsa, brief'da «ixchamlashtirish» deb belgila.
+- 20261207: «Interaktiv o'yin» videolarida tavsifga ilovada yo'q funksiya («oyingizni tanlang») yozma — tavsif kursdagi haqiqiy kontentni (oy nomlari) aytsin.
