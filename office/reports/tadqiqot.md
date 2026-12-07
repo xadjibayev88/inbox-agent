@@ -1,5 +1,6 @@
-# Tadqiqot hisoboti — 2026-11-29
-1. **Xeshteg ≤5 va Reel 16–19 s:** xeshteg soni ko'rishga ta'sir qilmaydi, Instagram 5 tagacha ruxsat beradi; Shorts 1 daqiqadan uzun bo'lsa 0,81x ko'rish oladi. Xotiradagi «6–10 xeshteg» qoidasini ≤5 ga o'tkazish (Voilà!, Go Topic, barcha Reels). Manba: vendor tadqiqoti, yo'nalish sifatida.
-2. **Natijani ko'rsatish hook'i + to'g'ridan-to'g'ri ilova demosi:** Voilà! uchun «Vivi bir gapni 10 soniyada tuzatdi», Go Topic uchun «Hangulda atigi 24 ta harf bor»; video bitta timeline'li ref-14 uslubida (U13: «Seriyani saqla» 364→365; so'z plitalari javobga uchadi) yoki kesishsiz morf zanjirida (U14: chat → galochka → olov → logo).
-3. **Kanallar:** apex_wealths — «sotuvda xato: gapirish emas, tinglash» mavzusiga yaqin 2–3 videoda takrorlashni sinash (bitta g'alaba, hali isbotlanmagan). Bilarmidingiz — «Bilarmidingiz? 8336 metr chuqurlikda» kabi raqamli tog'/chuqurlik hook'lari.
-Eslatma: `prompts_new.json` bo'sh, prompt-motion.com yangilari tekshirilmadi; hook foizlari vendor blog ma'lumoti. `brain/trends.md` ~95 qatorga o'sdi (chegara 80).
+# Tadqiqot hisoboti — 2026-12-07
+
+1. **Go Topic — «Oyingni izohga yoz → senga koreys so'zing»** («Comment December to Manifest», 1,1 mln Reel, SocialPilot): 5 019 ko'rishli «tug'ilgan oy» formatining izohga yo'naltirilgan varianti. Kuniga 1 ta: oy, ism, yil bo'yicha.
+2. **Go Topic / Voilà! — «yolg'on do'st» so'zlar va «5 bosqich» skiti** (Virlo, Later): til nishasida «relatable struggle» va «false friends» o'smoqda, challenge-meme tushmoqda. Hori va Vivi bilan 2 replikali skit; «5 bosqich: K-pop so'zini tushuna boshlash».
+3. **Go Topic, apex_wealths, @h6yotiy — yil yakuni formati** («2026: yanvar — 사랑, fevral — …», «27 yoshda bilganlarim»): dekabrda tabiiy qiziqish. Reklama va quruq fakt haftasiga 1 tadan ko'p emas.
+4. Ishonch past: ko'p manba vendor blog, Virlo dekabr va fransuz bandlari ochilmadi, `office/prompts_new.json` bo'sh edi. Instagram natijalari `stats.md` ga tushmayotgani uchun bu g'oyalarning natijasi hozircha o'lchanmaydi.
