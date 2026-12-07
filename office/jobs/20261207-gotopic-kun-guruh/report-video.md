@@ -1,0 +1,3 @@
+20 s, 9:16, 13 sahna, 7 usul: kinetik matn, sarlavha halqasi (kalendar atrofida 4 chip), kursor bilan UI (1–8…25–31) + 3D aylanuvchi rol kartalari, 3D suzuvchi kartalar, lug'at kartasi, 30 000 hisoblagich, Hori AI + shisha mikrofon, logo morfi (oxiri 1-kadrga ulanadi).
+Ovoz YO'Q: ELEVENLABS_API_KEY bo'sh, voice.mp3 yaratilmadi (voice.txt tayyor; kalit qo'shilgach `python3 office/voice.py <JOB>` va qayta final kerak). Faqat musiqa + SFX (gain 0.35).
+Kesishlar brief jadvalidan 0.5–1 s farq qiladi (100 BPM zarbga moslangan). Ilova ekran yozuvi (Playwright) qo'yilmadi, ilova UI'si HTML'da chizildi. 2 ta sifat tekshiruvi, 6 ta tuzatish.

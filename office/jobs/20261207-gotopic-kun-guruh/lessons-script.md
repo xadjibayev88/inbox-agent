@@ -1,0 +1,2 @@
+- 20261207: Rol/laqab ro'yxatidagi koreyscha so'zlarni lug'atdan (frequency.json/catalog.json) tekshir; topilmagan o'zlashmaga (보컬, 래퍼) tarjima yozma, faqat o'qilishi.
+- 20261207: Hook'da savol (3 so'z) va variantlar (Hangul chiplar) alohida sahnaga bo'linadi — shunda ≤4 so'z saqlanadi va 1-soniyada savol o'qiladi.

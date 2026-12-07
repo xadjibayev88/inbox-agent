@@ -1,0 +1,3 @@
+- 20261207: 3D kartalar kirish bosqichida preview kadrida «bo'sh fon» bo'lib ko'rinadi: nazoratchiga sahna o'rtasidagi (11.6 s) kadrni alohida ber yoki kirishni 0.4 s ga qisqartir.
+- 20261207: Ketma-ket ikki matn sahnasida chiqish/kirish oynalari kesishsa matnlar ustma-ust tushadi: oldingisi tugagach keyingisini och.
+- 20261207: Sanagich oraliq raqami («29 880») preview'da qoladi: sanashni sahna oxiridan ≥0.4 s oldin tugat; loop uchun fon nuri davrini video uzunligiga teng qil (sin(2πt/T)).

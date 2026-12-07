@@ -1,0 +1,21 @@
+{
+ "id": "20261207-gotopic-kun-guruh",
+ "app": "gotopic",
+ "idea": "Interaktiv «o'zingni top» (5 019 ko'rishli «tug'ilgan oy» formatining 1-varianti, boshqa mavzu): «Tug'ilgan KUNingiz — K-pop guruhdagi rolingiz». 1-soniyada katta «Tug'ilgan kuningiz nechanchi?» + 4 ta koreyscha rol (보컬 vokal, 래퍼 reper, 센터 markaz, 막내 maknae); kursor kun raqamini tanlaydi (1-8, 9-16, 17-24, 25-31), shisha kartalar 3D aylanib rolni ochadi, har rol uchun Hangul + o'qilishi + ma'no. Qo'shiq audiosi va guruh logotiplari yo'q. Oxiri: «Izohda kuningizni yozing — rolingizni aytamiz», logo.",
+ "feature": "Hori AI + 30 000 so'zlik lug'at (K-pop so'zlari)",
+ "source": "prompt-library: 1stnoel-c20a89 + brain/memory.md MAQSAD (eng yaxshi format «tug'ilgan oy», 5 019) + brain/hooks.md Go Topic #12/#2 + reference: ref-3 + brain/prompts.md U18",
+ "techniques": [
+  "Kursor bilan UI",
+  "3D perspektivadagi suzuvchi ekranlar",
+  "Sarlavha atrofidagi halqa",
+  "Niqobli va kinetik matn",
+  "Logo morfi"
+ ],
+ "duration": 20,
+ "publish_at": "2026-12-07 20:30",
+ "platforms": [
+  "instagram",
+  "youtube",
+  "telegram"
+ ]
+}
