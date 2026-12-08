@@ -1,5 +1,5 @@
 # Tadqiqot hisoboti — 2026-12-08
-1. **Dekabr sarhisobi + «oyingni toping»**: yil/oy recap formati TikTok va Instagram'da ko'tarilgan; Go Topic'ning 5 019 ko'rgan interaktiv formati bilan birlashtirib sinash (@gotopic.uz, kuniga 1 ta). Ishonch past: manbalar vendor bloglar.
-2. **Yangi usullar (prompts.md U22–U24)**: beat-by-beat prompt (har element 5 slotda), iris/halqa o'tishlari va chiqishda burilish (harflar doimiy qimirlamaydi), render-keyin-tekshir sikli. Go Topic va Voilà videolari uchun.
-3. **Hook'lar (hooks.md, 5 ta «sinov»)**: Go Topic — darslikda yo'q koreys so'zi; Bilarmidingiz — raqamli ro'yxat; apex_wealths — kam aytiladigan odat; Voilà — fransuz slengi (meuf, chelou), 1-soniyada natija ko'rsatiladi.
-4. Hammasi o'lchanmagan: Instagram raqamlari stats.md ga tushmayapti, `prompts_new.json` bo'sh. Joylangach 48 soatlik natijani yozib borish kerak.
+1. **«Give Me a Sign»** (3 kartadan birini tanlash, javob ochiladi): Go Topic'da javob koreyscha so'z, Voilà!'da fransuzcha so'z. «Izohda yozing» chaqiruvi bilan — bu mavjud eng kuchli «o'zingni top» formatiga mos.
+2. **«This right here? 10/10»** va 15 soniyalik mikro-dars: Go Topic (K-pop/K-drama iborasi baholanadi) va Voilà! uchun; «3 ta xatom» apex_wealths uchun, «30 kun Hangul» sinov-challenge Go Topic uchun.
+3. Prompt'lar: motion'ni beat-by-beat 5 slotga bo'lish (U22), bitta timeline (U13), screencast birinchi (U17); kinetik matnni 2–3 renderda ovozga moslab tuzatish. Hook'lar: `brain/hooks.md` dagi ≤7 so'zli variantlar.
+Ishonch: manbalar asosan vendor bloglari, ko'rish soni yo'q; Instagram natijasi stats.md'ga tushmagani uchun yangi formatlar natijasi o'lchanmaydi. `office/prompts_new.json` bo'sh edi.

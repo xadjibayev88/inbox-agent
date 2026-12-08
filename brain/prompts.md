@@ -1,8 +1,8 @@
-# Yangi motion promptlar va usullar (prompt-ovchi yozadi) — yangilangan: 2026-12-08 (U22-U24 qo'shildi)
+# Yangi motion promptlar va usullar (prompt-ovchi yozadi) — yangilangan: 2026-12-08 (U22-U26 qo'shildi)
 
 Qamrov: Voilà! (fransuz) va Go Topic (koreys). Faqat g'oya/usul olinadi, birovning tayyor videosi emas. Matnlar o'zimizniki.
 `office/prompts_new.json`: yana `[]` — prompt-motion.com dan yangi yozuv kelmagan; 12-08 qidiruvida sayt indeksda chiqmadi (tasdiqlanmadi).
-2026-12-08: 3 qidiruv + 2 sahifa to'liq o'qildi (HyperFrames qo'llanma, Remotion "kinetic marketing"). Oldingilar (12-07) faqat snippet.
+2026-12-08 (2-o'tish): +3 qidiruv snippet (U25-U26), prompt-motion.com indeksda yo'q. Birinchi o'tish: 3 qidiruv + 2 sahifa to'liq o'qildi (HyperFrames qo'llanma, Remotion "kinetic marketing"). Oldingilar (12-07) faqat snippet.
 
 ## ENG YAXSHI 3 TA (2026-12-08)
 1. **U22 Beat-by-beat prompt: 5 slot + aniq tartib (to'liq o'qilgan)** — bizning HTML+GSAP/seek(t) ga to'g'ridan-to'g'ri mos; brief.md shabloni sifatida darhol qo'llanadi.
@@ -22,6 +22,12 @@ Qamrov: Voilà! (fransuz) va Go Topic (koreys). Faqat g'oya/usul olinadi, birovn
 - Tavsif: agent stillarni oladi, ko'zdan kechiradi, kadrlar orasidagi sakrashni o'lchaydi, keyin ko'rsatadi (yuv.ai, 2026-10). "Claude xavfsiz, umumiy effekt beradi, dizayn atributlarini nomla" (uxplanet). 2026 ilova dizaynida sokin, past-stimul harakat va reduced-motion zaxirasi (vendor bloglari, isbotsiz).
 - Moslash: `sifat-nazoratchi` 0/mid/oxirgi kadr + kesim kadrlarini solishtirishi; ekran matni statik kadrda ham o'qilsin (U18).
 - Manba: https://yuv.ai/blog/motion-in-code-claude-launch-films , https://www.moburst.com/blog/top-mobile-web-design-trends/
+### U25. Kinetik tipografiya: 2-3 render o'tishi, harf-so'z vaqti ovozga (YANGI, snippet)
+- Tavsif: Claude piksel emas, har kadrni chizadigan kod yozadi; kinetik matn promptiga odatda 2-3 render-tuzatish o'tishi kerak (roo.beehiiv, vendor). Har harf/so'z vaqti ovozga bog'lanadi; shrift/o'lcham/rang bir qatorda o'zgaradi.
+- Moslash: matn, vaqt, rang `brief.md` o'zgaruvchilarida; birinchi render -> stillar -> tuzat (U24). Manba: https://roo.beehiiv.com/p/claude-motion-graphics-prompts , https://autoae.online/blog/claude-text-animation
+### U26. Motion spec prompti: timing tokenlari + easing + reduced-motion (YANGI, snippet)
+- Tavsif: avval vaqt lug'ati (150/300/500 ms), easing nomlari, komponent animatsiyalari va statik zaxira so'raladi, keyin sahna. Bizda `motion.js` ga o'xshash yagona qiymatlar jadvali.
+- Moslash: ikkala ilova uchun bitta token jadvali (U5, U15 raqamlari). Manba: https://www.taskade.com/prompts/design/motion-design-prompt
 ### U13. Bitta timeline + nomlangan label'lar (ssenariy ma'lumot sifatida)
 - Tavsif: sahna/kursor yo'li/vaqtlar alohida ma'lumot faylida; bitta `gsap.timeline()`; label'lar foydalanuvchi harakatidan ("click Add"), qolgani offset bilan. Kursor 0.4-0.6 s qisqa, 0.7-1.0 s uzun yo'l, decel ease; bosish = kichrayish + to'lqin + overshoot; stagger ≈70 ms; muhim harakatdan keyin ~1.4 s pauza; 0 pozitsiyada reset bloki; 2-siklni tekshir.
 - Moslash: `motion.js` sahna qurilishi; 15 s reklama. Manba: https://dev.to/vein05/professional-scripted-product-demos-with-gsap-with-claude-32bf
@@ -49,7 +55,6 @@ Qamrov: Voilà! (fransuz) va Go Topic (koreys). Faqat g'oya/usul olinadi, birovn
 - U3 so'zlar 0.12 s oraliqda niqobdan, asosiy so'z nur bilan: digitalsilk (yuqoridagi). U4 Playwright+FFmpeg: https://developers.heygen.com/motion-graphics.md
 - U5 GSAP kirish 0.35-0.5 s power3.out, oraliq 0.06-0.12 s: https://uxplanet.org/want-to-create-animations-with-claude-code-try-these-5-github-repositories-8f5c5bb24908
 - U6 mute-birinchi, 1080x1920 H.264: https://autoae.online/blog/how-to-make-a-mobile-app-launch-video-without-after-effects . U7 logo mikro-harakat: https://www.renderforest.com/blog/logo-animation-trends . U8 brauzer eskizi (sifat past): https://dev.to/whitefoxx/skip-remotion-setup-generate-videos-in-browser-with-just-a-prompt-4pnl
-
 ## Kuzatuv
 - prompt-motion.com yozuvlari `office/prompts_new.json` ga tushsa qo'shiladi. Vendor bloglari yo'nalish uchun, isbot emas.
 - Mualliflik: usul o'zimizniki qilib qayta yoziladi; litsenziya noaniq bo'lsa so'zma-so'z nusxa olinmaydi.

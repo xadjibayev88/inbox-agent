@@ -15,7 +15,7 @@ Eslatma: quyidagi foizlar vendor/muallif hisobi, tasdiqlangan benchmark emas (20
 - Reels'ni ~1 kundan, TikTok'ni ~1 haftadan keyin baholang (vendor, ~150 ming juft). [viral.app, 2026-10](https://viral.app/en/blog/insights/tiktok-hooks-vs-instagram-hooks)
 - YANGI: Instagram signallari — ko'rish vaqti, sends per reach, likes per reach (Mosseri, 2025-01, ikkinchi qo'l). Saqlash/yuborishga arziydigan hook. [dev.to](https://dev.to/fermainpariz/instagram-reels-strategy-2026-what-actually-works-data-backed-guide-11hn)
 - YANGI: izohga javob uslubi ("kimdir so'radi...") reklama emas, tabiiy ko'rinadi (vendor). [Zeely](https://zeely.ai/blog/hooks-for-tiktok-video-ads/)
-- YANGI (2026-12-08 qidiruv): rasmiy platforma retention raqami yana topilmadi; vendor raqamlari bir-biriga zid. O'lchov: YouTube Studio "ko'rildi vs o'tkazib yuborildi" (birinchi qo'l, [VidIQ](https://vidiq.com/blog/post/viral-video-hooks-youtube-shorts/)); K-pop/fan-edit uchun maxsus hook tadqiqoti topilmadi.
+- YANGI (2026-12-08, 3 qidiruv): rasmiy retention raqami yana yo'q; vendor raqamlari zid (VVSA 70%+, "3 s da 50-60% ketadi" tasdiqlanmagan). O'lchov: YouTube Studio Reach > "Viewed vs swiped away" ([VidIQ](https://vidiq.com/blog/post/viral-video-hooks-youtube-shorts/)). Ilova/fakt/iqtibos hooklari bo'yicha maxsus tadqiqot topilmadi; salomlashuvni kesish (vendor). [Opus](https://www.opus.pro/blog/youtube-shorts-hook-formulas)
 - Re-hook: pasayish joyiga kichik ochilish ("uchinchisi esa..."). [Kompozy](https://kompozy.io/how-to/youtube-shorts-optimization-tips)
 
 ## Ilova reklamasi — Go Topic (koreys) — 70% interaktiv / K-pop / K-drama
@@ -46,8 +46,8 @@ Eslatma: quyidagi foizlar vendor/muallif hisobi, tasdiqlangan benchmark emas (20
 4. List tease: "3 facts, the third..." -> "3 fakt; uchinchisi kutilmaganda" — micro-cliffhanger. [Opus](https://www.opus.pro/blog/youtube-shorts-hook-formulas)
 5. Mid-action: "Start on the visual" -> "Mana, bu rasmga qarang" + kuchli kadr — kirishsiz. [Opus](https://www.opus.pro/blog/youtube-shorts-hook-formulas)
 6. Hikoyaviy 30-50 s, kadr <=3 s: faceless 500 video tahlili (vendor, 2026-05). [easyviral](https://easyviral.ai/api/blog-md/we-analyzed-500-viral-faceless-shorts)
-8. YANGI (sinov): "[N] surprising facts about X" -> "Okean haqida 3 ta g'alati fakt" — raqam + ro'yxat; har fakt tekshirilgan bo'lsin (vendor). [Faceless.so](https://faceless.so/blog/25-short-video-hook-formulas-to-boost-watch-time)
-7. Tana/qush savollari 4-9 ko'rish — shu mavzularda hookni o'zgartirib sinang, mavzuni emas (past ishonch). [learnings](brain/learnings.md)
+7. YANGI (sinov): "[N] surprising facts about X" -> "Okean haqida 3 ta g'alati fakt" — raqam + ro'yxat; har fakt tekshirilgan bo'lsin (vendor). [Faceless.so](https://faceless.so/blog/25-short-video-hook-formulas-to-boost-watch-time)
+8. Tana/qush savollari 4-9 ko'rish — shu mavzularda hookni o'zgartirib sinang, mavzuni emas (past ishonch). [learnings](brain/learnings.md)
 
 ## Motivatsiya/biznes (apex_wealths) — savdo maslahati va va'da yo'q
 1. Mistake + contrarian (BIZNING 1697, takrorlanmagan): "Biggest mistake isn't X, it's Y" -> "Katta xato: gapirish emas, tinglash" — yangi mavzuda qayta sinang. [learnings](brain/learnings.md)

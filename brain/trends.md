@@ -1,4 +1,4 @@
-# Trendlar (viral-ovchi yozadi) — yangilangan: 2026-12-08 (yangi: G bo'limi, oxirida)
+# Trendlar (viral-ovchi yozadi) — yangilangan: 2026-12-08 (yangi: G va H bo'limlari, oxirida)
 
 Qamrov: Voilà! (fransuz), Go Topic (koreys), Bilarmidingiz, apex_wealths, @h6yotiy. Faqat ochilgan, sanali manbalar; raqam faqat manba bergan bo'lsa. Vendor blog da'volari = past ishonch. Mualliflik: faqat format/g'oya; birovning videosi, musiqasi, personaji, brendi olinmaydi (trend audiolari litsenziyali, faqat tuzilma olinadi).
 Kontekst (learnings 2026-12-07): Go Topic'da interaktiv «o'zingni top» (5 019) va K-pop so'zlari (1 811..3 340) ishladi; funksiya reklamasi va quruq fakt 161..173. Maqsad: 31-dekabrgacha 1000 obunachi (24 kun qoldi). Instagram natijalari stats.md ga tushmayapti — quyidagi formatlar natijasi o'lchanmagan.
@@ -68,3 +68,10 @@ Kontekst (learnings 2026-12-07): Go Topic'da interaktiv «o'zingni top» (5 019)
 ### G. Bo'shliqlar (halol)
 - 2026-12 uchun koreys/fransuz so'zlariga aniq TikTok/Shorts format hisoboti topilmadi (qidiruv 2 marta); virlo.ai/trends/2026-12 yana ochilmadi (30 s). Instagram/TikTok sahifalari ochilmadi. History/biznes (apex_wealths) uchun nishaga xos sanali ma'lumot yo'q — faqat umumiy ilmoq tadqiqotlari.
 - Bugungi eng ishonchli signal: dekabrda "yil sarhisobi" (29) + izoh/saqlash chaqiruvi. Bizning 5 019 formati bilan birlashib, bitta sinovga aylanadi (F.1+F.2).
+
+## H. Qo'shimcha (2026-12-08, SocialPilot 2-10 dek va MEAN CEO YouTube 2026-12-01 ochildi; ko'rish soni berilmagan)
+39. **"Give Me a Sign" — "belgi so'ra, javob ekranda"** — savol, so'ng javob ochiladi; savdo/bron uchun ham ishlatiladi (SocialPilot). Kanal: Go Topic, Voilà!. Moslash: "Bugun senga koreyscha belgi: ..." — 3 kartadan birini tanla (izohga 1/2/3), javob = so'z; audio olinmaydi. Manba: https://www.socialpilot.co/blog/instagram-reels-trends (2-10 dek 2026).
+40. **"This right here? 10/10" — bitta narsa, baho** — tez, takrorlanuvchi tuzilma. Kanal: Go Topic, Bilarmidingiz. Moslash: "Bu koreys so'zi: 10/10 chiroyli" / "Bu fakt: 10/10 g'alati". Manba: xuddi shu sahifa.
+41. **Mikro-qo'llanma Short (<15 s, bitta muammo) va "3 ta xatom" (asoschi mulohazasi)** — qiymat tez beriladi; halol xato ishonchliroq (vendor). Kanal: Voilà!, Go Topic (mikro-dars), apex_wealths ("biznesda 3 xato"). Manba: https://blog.mean.ceo/viral-youtube-video-trends-december-2026/ (2026-12-01).
+42. **Sinov-challenge ("72 soat sinadim") va Short -> uzun video voronkasi** — dalil ko'rsatadi. Kanal: apex_wealths, Bilarmidingiz. Moslash: "30 kun Hangul" kundalik sinov; ayni manba. Eslatma: Shorts feed ko'rishning 61%+ i (Metricool namunasi, vendor orqali).
+- Bo'shliq: TikTok/Instagram sahifalari yana ochilmadi; 2026-12 koreys/K-pop formati bo'yicha mustaqil hisobot topilmadi; ilova reklamasida faqat vendor xulosalar (UGC skit + kinetik matn overlay: RevenueCat 2025-12, Rocketship HQ) — "motion overlay hook rate'ni oshiradi" tasdiqlanmagan da'vo.
