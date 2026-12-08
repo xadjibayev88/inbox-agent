@@ -1,0 +1,3 @@
+- 20261208: Preview qadami (dur−0.3)/11 = 1.79 s (20 s videoda), 1.6455 emas: nazoratchiga kadr vaqtlarini shu formula bilan ber, aks holda u sahnalarni noto'g'ri (masalan «Hori sahnasi yo'q») deb topadi.
+- 20261208: Kengligi 1080 ga yaqin Unbounded sarlavha (≥130 px, 13 harf) chetdan chiqib ketadi — 112 px dan oshirma; halqa plitalari markazdagi yozuv ustidan o'tmasin (radiusni doimiy tut).
+- 20261208: Loop: xira Hangul «arvoh» matni 0 s va oxirida bir xil, logo/nom esa 19.4 s da so'nsin — shunda 0 s va 19.97 s kadrlari mos tushadi.

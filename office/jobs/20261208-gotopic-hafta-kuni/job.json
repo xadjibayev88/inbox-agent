@@ -1,0 +1,20 @@
+{
+ "id": "20261208-gotopic-hafta-kuni",
+ "app": "gotopic",
+ "idea": "Interaktiv «o'zingni top» (5 019 ko'rishli oy formatining yangi varianti): «Qaysi kuni tug'ilgansiz? Dushanba — 사랑해, Seshanba — 보고 싶어 ...» 7 ta K-pop so'zi, izohga hafta kuningizni yozing. 1-soniyada katta «Qaysi kuni tug'ilgansiz?» + Hangul, oxirida izoh/saqlash chaqiruvi. Faqat so'z va ma'no, qo'shiq audiosi yo'q.",
+ "feature": "Hori AI ustoz va 30 000 so'zlik lug'at: K-pop so'zlarining ma'nosi ilovada",
+ "source": "tadqiqot 2026-12-07 #1 «Comment December to Manifest» (SocialPilot) + hooks Go Topic #1 + prompt-library: 1stnoel-c20a89 + reference: ref-3",
+ "techniques": [
+  "Kursor bilan UI",
+  "Faol nuqtali ro'yxat",
+  "Niqobli va kinetik matn",
+  "Logo morfi"
+ ],
+ "duration": 20,
+ "publish_at": "2026-12-08 20:30",
+ "platforms": [
+  "instagram",
+  "youtube",
+  "telegram"
+ ]
+}

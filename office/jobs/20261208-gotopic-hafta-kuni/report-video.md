@@ -1,0 +1,3 @@
+20 s, 9:16, 12 sahna, 6 usul: niqobli kinetik savol, 7 kunlik faol nuqtali ro'yxat + 3D aylanuvchi so'z kartalari, kursor bilan UI (bosish + izohga «Dushanba» yozish), 7 so'z halqasi, 30 000 hisoblagich, Hori AI + shisha mikrofon shar, shar → logo morfi (oxiri 1-kadrga ulanadi).
+Ovoz YO'Q: ELEVENLABS_API_KEY bo'sh (voice.txt tayyor; kalit qo'shilgach `python3 office/voice.py <JOB>` va qayta final kerak). Musiqa + SFX (gain 0.35). Ilova ekran yozuvi (Playwright) qo'yilmadi, UI HTML'da chizildi.
+2 ta tekshiruv (1 tasi sifat-nazoratchi), 4 ta tuzatish: loop kadri, halqa sahnasi, savol sig'ishi, logo kirishi.

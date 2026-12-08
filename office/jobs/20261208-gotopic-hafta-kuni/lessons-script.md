@@ -1,0 +1,1 @@
+- 20261208: Gap shaklidagi so'zni (사랑해, 보고 싶어) lug'atda asosiy shakl bo'yicha tekshir (사랑, 싶다); 화이팅 lug'atda yo'q, to'g'ri yozilishi 파이팅.
