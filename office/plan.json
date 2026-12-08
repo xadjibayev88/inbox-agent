@@ -1,22 +1,61 @@
 {
- "date": "2026-12-07",
- "note": "Maqsad (1000+ obunachi): eng yaxshi format «tug'ilgan oy»ning 2 ta yangi varianti (kun→K-pop rol, ism harfi→K-drama rol) + fransuzcha varianti; 1 ta saqlab qolish videosi (K-drama + haqiqiy ekran); hammasi 70% yo'nalishida.",
+ "date": "2026-12-08",
+ "note": "5 ta video: eng kuchli «tug'ilgan oy» formatining yangi variantlari (hafta kuni→K-pop so'z, yil raqami→K-drama ibora), K-pop/K-drama ulushi 70%+, 1 ta saqlab qolish (haqiqiy ekran) va Voilà'da Vivi-skit hamda «5 bosqich».",
  "jobs": [
   {
-   "id": "20261207-gotopic-kun-guruh",
+   "id": "20261208-gotopic-hafta-kuni",
    "app": "gotopic",
-   "idea": "Interaktiv «o'zingni top» (5 019 ko'rishli «tug'ilgan oy» formatining 1-varianti, boshqa mavzu): «Tug'ilgan KUNingiz — K-pop guruhdagi rolingiz». 1-soniyada katta «Tug'ilgan kuningiz nechanchi?» + 4 ta koreyscha rol (보컬 vokal, 래퍼 reper, 센터 markaz, 막내 maknae); kursor kun raqamini tanlaydi (1-8, 9-16, 17-24, 25-31), shisha kartalar 3D aylanib rolni ochadi, har rol uchun Hangul + o'qilishi + ma'no. Qo'shiq audiosi va guruh logotiplari yo'q. Oxiri: «Izohda kuningizni yozing — rolingizni aytamiz», logo.",
-   "feature": "Hori AI + 30 000 so'zlik lug'at (K-pop so'zlari)",
-   "source": "prompt-library: 1stnoel-c20a89 + brain/memory.md MAQSAD (eng yaxshi format «tug'ilgan oy», 5 019) + brain/hooks.md Go Topic #12/#2 + reference: ref-3 + brain/prompts.md U18",
+   "idea": "Interaktiv «o'zingni top» (5 019 ko'rishli oy formatining yangi varianti): «Qaysi kuni tug'ilgansiz? Dushanba — 사랑해, Seshanba — 보고 싶어 ...» 7 ta K-pop so'zi, izohga hafta kuningizni yozing. 1-soniyada katta «Qaysi kuni tug'ilgansiz?» + Hangul, oxirida izoh/saqlash chaqiruvi. Faqat so'z va ma'no, qo'shiq audiosi yo'q.",
+   "feature": "Hori AI ustoz va 30 000 so'zlik lug'at: K-pop so'zlarining ma'nosi ilovada",
+   "source": "tadqiqot 2026-12-07 #1 «Comment December to Manifest» (SocialPilot) + hooks Go Topic #1 + prompt-library: 1stnoel-c20a89 + reference: ref-3",
    "techniques": [
     "Kursor bilan UI",
-    "3D perspektivadagi suzuvchi ekranlar",
+    "Faol nuqtali ro'yxat",
+    "Niqobli va kinetik matn",
+    "Logo morfi"
+   ],
+   "duration": 20,
+   "publish_at": "2026-12-08 20:30",
+   "platforms": [
+    "instagram",
+    "youtube",
+    "telegram"
+   ]
+  },
+  {
+   "id": "20261208-voila-vivi-kuladi",
+   "app": "voila",
+   "idea": "«Vivi talaffuzimga kulib yubordi»: 2 replikali skit — foydalanuvchi «écureuil» (olma/sincap) so'zini o'qiydi, Vivi 3 bosqichda to'g'rilaydi; «Sizniki qanday chiqdi? Izohga yozing». Faqat tekshirilgan so'z va ma'no.",
+   "feature": "Vivi AI ustoz talaffuzni tekshiradi va to'g'rilaydi",
+   "source": "hooks Voilà #5 «My tutor is roasting me» (UGCmaxx, mediana 299 508) + trends A.6 relatable struggle + prompt-library: adamdesgns-478d6d + reference: ref-14",
+   "techniques": [
+    "Kursor bilan UI",
+    "Shisha pill va nur",
+    "Niqobli va kinetik matn",
+    "3D perspektivadagi suzuvchi ekranlar"
+   ],
+   "duration": 20,
+   "publish_at": "2026-12-08 20:30",
+   "platforms": [
+    "instagram",
+    "youtube",
+    "telegram"
+   ]
+  },
+  {
+   "id": "20261209-gotopic-yil-kdrama",
+   "app": "gotopic",
+   "idea": "Interaktiv «o'zingni top» (2-variant): «Tug'ilgan yilingiz oxirgi raqami — K-dramadagi iborangiz». 0–9 uchun 10 ta K-drama iborasi (대박, 어떡해, 미안해, 진짜? ...), katta Hangul 1-kadrda, izohga raqamni yozing. Drama kadri va aktyor yo'q.",
+   "feature": "Hori AI ustoz: K-drama iboralari ma'nosi va talaffuzi",
+   "source": "tadqiqot 2026-12-07 #1 (izoh orqali interaktiv) + hooks Go Topic #4 + prompt-library: 1stnoel-c20a89 + reference: ref-5",
+   "techniques": [
+    "Kursor bilan UI",
     "Sarlavha atrofidagi halqa",
     "Niqobli va kinetik matn",
-    "Logo morfi"
+    "Shisha pill va nur"
    ],
    "duration": 20,
-   "publish_at": "2026-12-07 20:30",
+   "publish_at": "2026-12-09 12:30",
    "platforms": [
     "instagram",
     "youtube",
@@ -24,83 +63,39 @@
    ]
   },
   {
-   "id": "20261207-voila-oy-soz",
+   "id": "20261209-voila-5-bosqich",
    "app": "voila",
-   "idea": "Interaktiv «o'zingni top» fransuzcha varianti: «Tug'ilgan oyingizga mos fransuzcha so'z». 1-soniyada «Oyingizni tanlang» — 12 oy to'r bo'lib turadi, kursor bitta oyni bosadi, kartada fransuzcha so'z (Vivi talaffuzi, o'qilishi, o'zbekcha ma'no), keyingi 2 oy tez ko'rinadi. Oxiri: «Izohda oyingizni yozing», Vivi + logo. So'zlar faqat tekshirilgan lug'atdan.",
-   "feature": "Vivi AI ustoz + A1 so'zlar mashqi",
-   "source": "prompt-library: 1stnoel-c20a89 + brain/memory.md MAQSAD (Voilà: tug'ilgan oy formatining fransuzcha varianti) + brain/trends.md B.16 «Zoom in» + reference: ref-14 + brain/prompts.md U13",
+   "idea": "«5 bosqich: fransuz qo'shig'ini tushuna boshlash» — sevinchdan «hammasini tushunyapman»gacha, matn tezlashadi, 5 ta oddiy ibora (Je t'aime, ça va, merci ...). Audio yo'q, faqat so'z va ma'no; oxirida «Siz nechanchi bosqichdasiz?».",
+   "feature": "Vivi AI ustoz: A1 dan iboralar va kundalik dars",
+   "source": "tadqiqot 2026-12-07 #2 + trends A.4 «5 stages of being» (Later, 2026-11-13) + hooks Go Topic #6 (fransuzcha moslama) + prompt-library: 1stnoel-c20a89 + reference: ref-14",
    "techniques": [
-    "Kursor bilan UI",
-    "Faol nuqtali ro'yxat",
-    "Niqobli va kinetik matn",
-    "Shisha pill va nur",
-    "Logo morfi"
-   ],
-   "duration": 18,
-   "publish_at": "2026-12-07 20:30",
-   "platforms": [
-    "instagram",
-    "youtube",
-    "telegram"
-   ]
-  },
-  {
-   "id": "20261208-gotopic-ism-kdrama",
-   "app": "gotopic",
-   "idea": "Interaktiv «o'zingni top» (2-variant): «Ismingizning birinchi harfi — K-dramadagi rolingiz». Katta o'zbekcha harflar qatori (A…Z guruhlari), kursor harfni tanlaydi, kartada koreyscha harf, drama roli (남주 bosh qahramon, 재벌 boy vorislik, 첫사랑 birinchi sevgi, 절친 yaqin do'st) va shu rolning mashhur iborasi (대박, 오빠, 미안해, 사랑해) Hangul + o'qilishi + ma'no. Drama kadrlari va aktyor rasmlari yo'q. Oxiri: «Izohda harfingizni yozing», logo.",
-   "feature": "Hori AI + K-drama iboralari lug'ati",
-   "source": "prompt-library: 1stnoel-c20a89 + brain/memory.md MAQSAD (K-drama + interaktiv) + brain/hooks.md Go Topic #2 + reference: ref-5 + brain/prompts.md U13/U18",
-   "techniques": [
-    "Kursor bilan UI",
-    "Faol nuqtali ro'yxat",
-    "3D perspektivadagi suzuvchi ekranlar",
-    "Niqobli va kinetik matn",
-    "Logo morfi"
-   ],
-   "duration": 20,
-   "publish_at": "2026-12-08 12:30",
-   "platforms": [
-    "instagram",
-    "youtube",
-    "telegram"
-   ]
-  },
-  {
-   "id": "20261208-voila-kino-ibora",
-   "app": "voila",
-   "idea": "Fransuz film/qo'shiqlaridagi 3 ibora (faqat so'z va ma'no, audio/kadr yo'q): «Fransuz kinosida eng ko'p eshitiladigan 3 ibora». 1-soniyada «Film ko'rasiz-u, tushunmaysizmi?», har ibora alohida kadr: fransuzcha yozuv, Vivi o'qiydi, o'zbekcha ma'no, SFX; oxirida «saqlab qo'ying» va Vivi bilan logo.",
-   "feature": "Vivi AI ustoz + ibora lug'ati",
-   "source": "prompt-library: 1stnoel-c20a89 + brain/memory.md MAQSAD (K-drama/K-pop formatining fransuzcha varianti) + brain/hooks.md Voilà #6 + reference: ref-14 + brain/prompts.md U18",
-   "techniques": [
-    "Niqobli va kinetik matn",
-    "Faol nuqtali ro'yxat",
-    "Kursor bilan UI",
-    "Shisha pill va nur",
-    "Logo morfi"
-   ],
-   "duration": 18,
-   "publish_at": "2026-12-08 12:30",
-   "platforms": [
-    "instagram",
-    "youtube",
-    "telegram"
-   ]
-  },
-  {
-   "id": "20261208-gotopic-serial-10",
-   "app": "gotopic",
-   "idea": "SAQLAB QOLISH + K-drama: «Hamma serial ko'radi — men koreyscha 10 daqiqa». Ilova ichidagi HAQIQIY ekran yozuvi telefon maketida: bugungi K-drama iboralari darsi (대박, 미안해, 사랑해), kursor javobni bosadi, XP va seriya olovi +1 («seriyani saqla»), Hori «ertaga davom etamiz» deydi; usti yengil motion (zoom 1.15x, callout). Mavjud foydalanuvchilarni qaytaradi. Oxiri: «Seriyangiz nechanchi kunda? Izohda yozing».",
-   "feature": "Seriya (olov) + K-drama iboralari darsi + Hori AI",
-   "source": "brain/trends.md B.18 «hamma kechqurun… men» (oyna yopilmoqda) + brain/prompts.md U17 (screencast-birinchi) + prompt-library: adamdesgns-478d6d + reference: ref-14",
-   "techniques": [
-    "Kursor bilan UI",
     "Bo'lim paneli",
-    "Shisha pill va nur",
+    "Faol nuqtali ro'yxat",
     "Niqobli va kinetik matn",
     "Logo morfi"
    ],
    "duration": 20,
-   "publish_at": "2026-12-08 17:00",
+   "publish_at": "2026-12-09 12:30",
+   "platforms": [
+    "instagram",
+    "youtube",
+    "telegram"
+   ]
+  },
+  {
+   "id": "20261209-gotopic-yil-sarhisob",
+   "app": "gotopic",
+   "idea": "SAQLAB QOLISH: «2026 tugayapti — seriyangizni uzmang». Ilovaning haqiqiy ekran yozuvi: kunlik seriya olovi, bugungi dars, XP; «22 kun qoldi, har kuni 10 daqiqa» — mavjud foydalanuvchini qaytarish; oxirida «seriyangiz necha kun? izohga yozing». Faqat ilovada mavjud ekranlar.",
+   "feature": "Kunlik seriya va XP, bugungi dars (haqiqiy ekran)",
+   "source": "tadqiqot 2026-12-07 #3 yil yakuni (Later, 2026-11-20) + hooks Go Topic #5 + prompts U17 screencast-birinchi + prompt-library: adamdesgns-478d6d + reference: ref-14",
+   "techniques": [
+    "Kursor bilan UI",
+    "3D perspektivadagi suzuvchi ekranlar",
+    "Shisha pill va nur",
+    "Bo'lim paneli"
+   ],
+   "duration": 20,
+   "publish_at": "2026-12-09 17:00",
    "platforms": [
     "instagram",
     "youtube",

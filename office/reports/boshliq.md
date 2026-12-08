@@ -37,3 +37,23 @@
 **Xavf:** Instagram statistikasi stats.md ga tushmayapti (o'lchov yo'q), Tuzatuvchi ❌ va status-agent yiqilgan — texnik-nazoratchi tekshiradi.
 
 **Dushanba:** saqlab-qolish ishchisi: brain/retention.md ni yangilash kerak
+
+---
+# Boshliq hisoboti — 2026-12-08 (17:22)
+
+**Reja (office/plan.json):** 5 ta video. Bugun 20:30 ikkita, qolgani ertaga (hozirdan ≥2 soat; bugungi 12:30 va 17:00 o'tdi).
+1. **Go Topic** 12-08 20:30 — «Qaysi kuni tug'ilgansiz?» → 7 ta K-pop so'zi (interaktiv, 5 019 ko'rishli «oy» formatining yangi varianti).
+2. **Voilà!** 12-08 20:30 — «Vivi talaffuzimga kulib yubordi» (skit, «écureuil»).
+3. **Go Topic** 12-09 12:30 — «Tug'ilgan yil oxirgi raqami → K-drama iborangiz» (interaktiv, 2-variant).
+4. **Voilà!** 12-09 12:30 — «5 bosqich: fransuz qo'shig'ini tushuna boshlash».
+5. **Go Topic** 12-09 17:00 — saqlab qolish: «2026 tugayapti — seriyangizni uzmang», ilovaning haqiqiy ekrani (seriya, XP, bugungi dars).
+
+**Nega shunday:** maqsad 31-dekabrgacha 1000+ obunachi. Go Topic'ning 3 tasi ham interaktiv / K-pop / K-drama / saqlab qolish (talab 70%: bajarildi); har kuni interaktiv bor. Takrorlanmadi: oy, ism, ismim, kun-guruh, ism-kdrama, 3 so'z, 고마워, 안녕, serial-10, oiseau, librairie, bonjour, merci, ils-parlent. Manba: tadqiqot 12-07 (#1 izoh orqali interaktiv, #2 «5 bosqich», #3 yil yakuni), hooks #1/#4/#5/#6, Voilà #5.
+**Eslatma:** 12-09 20:30 slotlari (Go Topic, Voilà) bu rejada yo'q — ertangi reja to'ldiradi. brain/retention.md hali yo'q; saqlab qolish videosi faqat memory.md va ilovaning haqiqiy ekranlariga tayanadi. Bugun seshanba — retention eslatmasi kerak emas.
+
+**Topshiriqlar:**
+- ✍️ ssenariychi: brief, caption (≤5 xeshteg), title; K-pop/K-drama so'zlari va fransuzcha so'zlar faqat tekshirilgan (fakt-tekshiruvchi); audio, guruh logotipi, drama kadri yo'q; oxirida izoh/saqlash chaqiruvi. #5 da faqat ilovada mavjud ekranlar.
+- 🎬 motion-dizayner: MOTION.md dan ≥3 usul, Hangul xavfsiz zona 12%, ovoz — Yusufxon; #5 da haqiqiy ekran yozuvi. sifat-nazoratchi kontakt varag'ini tekshiradi.
+- 📤 nashr: avtomatik joylanadi (egasining qarori 2026-11-28).
+
+**Xavf:** Instagram natijalari stats.md ga tushmayapti (o'lchov yo'q), 16 ta joylanmagan yozuv; texnik-nazoratchi tekshiradi.

@@ -1,6 +1,5 @@
-📤 Nashr hisoboti (2026-12-07)
-- Joylandi: stats.md da 59 ta ofis videosi, shundan 8 tasi joylanmagan ("—"); bittasi (20261206-gotopic-duel-geo-ig) ilova va g'oyasiz, buzilgan.
-- Instagram ko'rish/layk/izoh raqamlari stats.md da bo'sh — statistika yig'ilmayapti, shuning uchun yangi eng yaxshi/eng yomon yo'q. Oxirgi o'lchov (2-dekabr): eng yaxshi «Tug'ilgan oyingizni toping» — 5 019; eng yomon funksiya reklamasi «Hori AI qo'ng'iroq» — 161.
-- YouTube: bilarmidingiz 8 video ≈174 ko'rish (oxirgi 3 kunda 4–9), apex_wealths 8 video ≈42 ko'rish (1–4) — juda past.
-- Tavsiya: (1) Instagram statistika yig'ishni tuzatish; (2) Go Topic'da «o'zingni top» va K-pop formatlarini kuniga kamida 1 ta; (3) YouTube'da mavzu/sarlavhani sinash; (4) joylanmagan 8 yozuvni tekshirish.
-- Avtomatlar: status-agent «Status joylash» 9/9 yiqilgan, «Kunlik xulosa» hech ishlamagan.
+# Nashr hisoboti — 2026-12-08
+- Joylandi: 51 ta video (Instagram), 12 tasi Telegram'ga ham. Joylanmagan: 16 ta — 12-05..12-08 yozuvlarining hammasi.
+- Instagram natijalari stats.md da bo'sh (ko'rish/layk yo'q), shuning uchun eng yaxshi/yomonni aniqlab bo'lmadi. Eski o'lchov (2-dekabr): eng yaxshi «tug'ilgan oy» 5 019, eng yomon «Hori AI qo'ng'iroq» 161.
+- YouTube (8 kun): eng yaxshi — bilarmidingiz «asalari» 40 ko'rish; eng yomon — apex_wealths «muzokara» 1 ko'rish.
+- Boshliqqa tavsiya: avval Instagram statistikasi nega yig'ilmayotganini va 16 ta joylanmagan video sababini (kalit/platforma) tekshirtiring; shundan so'ng «o'zingni top»/K-pop formatiga qayting.

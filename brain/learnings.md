@@ -1,41 +1,31 @@
 # Xulosalar (analitik yozadi)
 
-## 2026-12-07
-Manba: `office/stats.md` (59 ofis yozuvi, 11-28..12-06; YouTube oxirgi 8 kun), `office/plan.json` (faqat 12-01 rejasi, eskirgan), `brain/memory.md` (2-dekabr Instagram natijalari).
-Eslatma: oldingi (12-01) xulosa almashtirildi; undagi 6 ta raqamli intro natijalari stats.md da endi yo'q, shuning uchun qayta keltirilmadi.
+## 2026-12-08
+Manba: `office/stats.md` (67 ofis yozuvi, 11-28..12-08; YouTube oxirgi 8 kun), `office/plan.json` (12-07 va 12-08 rejasi, 5 ta ish), `brain/memory.md` MAQSAD.
+Eslatma: 12-07 xulosa almashtirildi; undagi raqamlar bu yerda qayta keltirilmadi, faqat o'zgarganlari yozildi.
 
 ### Instagram: halol holat
-- stats.md da Instagram ustunlari (ko'rish, layk, izoh, saqlash, ulashish) 59 yozuvning HAMMASIDA bo'sh yoki 'None'. Bu hafta uchun ilova/funksiya/usul/prompt/vaqt bo'yicha raqamli xulosa chiqarib bo'lmaydi. Taxmin qilinmaydi.
-- 59 yozuvdan 8 tasida joylash platformasi '—' (joylanmagan): gotopic-neon, -soxta, -gapir, -duel-geo, apextrader-20x-xabar, voila-oiseau-gol, gotopic-gap-retsepti, gotopic-duel-geo-ig (bu oxirgisida ilova va g'oya ham bo'sh: yozuv buzilgan). 12-05 va 12-06 yozuvlarining deyarli hammasi joylanmagan.
-- Ilovalar bo'yicha yozuv soni: gotopic ~34, voila 14, apextrader 10. Ular ishlab chiqarish hajmi, natija emas.
-- Yagona raqamli asos: memory.md, 2-dekabr holati (Go Topic, ko'rish):
-  - «Tug'ilgan oyingizni toping» (interaktiv «o'zingni top») 5 019
-  - «K-POP tinglaysiz-u, so'zlarini tushunmaysizmi?» 3 340
-  - K-pop so'zlari (사랑 · 괜찮아) 1 811
-  - K-drama hikoya «Seul 23:47» 352
-  - «Hangulda atigi 24 harf» (o'quv fakt) 173
-  - «Hori AI qo'ng'iroq» (funksiya reklamasi) 161
-- Shundan: interaktiv va K-pop formatlari 1 811..5 019, funksiya reklamasi va quruq fakt 161..173 (~10-30 baravar kam). Har format bitta video, 2-dekabr bir lahzalik o'lchov; ishonch o'rtacha-past. Maqsad (10 000/video) ga hech biri yetmagan.
-- Bu formatlarning keyingi variantlari (gotopic-oy 12-03, kpop-sozlar, ismim, 3soz, kdrama) stats.md da raqamsiz: tasdiq/rad yo'q.
-- Voila va apextrader uchun raqamli natija umuman yo'q.
+- 67 yozuvning HAMMASIDA ko'rish, layk, izoh, saqlash, ulashish bo'sh yoki 'None'. Eng yaxshi/eng yomon Instagram videosini, ilova/funksiya/usul/prompt/vaqt bo'yicha farqni raqam bilan aniqlab bo'lmaydi. Taxmin qilinmaydi.
+- Joylangan: 51 ta (instagram; 12 tasi telegramga ham). Joylanmagan ('—'): 16 ta. Hammasi 12-03 dan keyin: gotopic-neon, -soxta, -gapir, -duel-geo, -duel-geo-ig (ilova va g'oya bo'sh, buzilgan), -gap-retsepti, -kun-guruh, -eun-neun, -koz-yogadi, apextrader-20x-xabar, -bir-foiz, -kech-signal, voila-oiseau-gol, -bonjour, -merci, -ils-parlent. 12-05..12-08 yozuvlarining barchasi joylanmagan.
+- plan.json (12-07/12-08, 5 ish): stats.md da faqat gotopic-kun-guruh bor (joylanmagan, raqamsiz). voila-oy-soz, gotopic-ism-kdrama, voila-kino-ibora, gotopic-serial-10 stats.md da umuman yo'q. Reja bajarilganini tasdiqlab bo'lmaydi; 70% yo'nalishi (memory.md) natijasi o'lchanmagan.
+- Yagona raqamli asos eskirmagan: memory.md 2-dekabr holati (Go Topic): interaktiv «tug'ilgan oy» 5 019; K-pop 3 340 va 1 811; K-drama hikoya 352; quruq fakt 173; funksiya reklamasi 161. Bitta lahzalik o'lchov, har format 1 video: ishonch past. Maqsad 10 000/video ga hech biri yetmagan.
+- Ilova bo'yicha yozuvlar (ishlab chiqarish hajmi, natija emas): gotopic ~40, voila ~17, apextrader ~11.
 
 ### YouTube (oxirgi 8 kun)
-- bilarmidingiz (7 obunachi, 5391 ko'rish, 66 video): 8 video = 174 ko'rish, 2 layk, o'rtacha ~22. 11-28..12-03: 27-40 (o'rtacha ~31); 12-04..06: 4, 4, 9 (o'rtacha ~6). Keskin pasayish.
-  - Eng yaxshi: 11-28 chuqur ko'l 40 (2 layk); 11-30 asalari 33.
-  - Eng yomon: 12-04 qon hujayrasi va 12-05 jirafa, 4 dan.
-  - Oldingi hafta 5080 -> 5391 (+311) ko'rish, 5 ta yangi video.
-- apex_wealths (13 obunachi, 13642 ko'rish, 74 video): 8 video = 42 ko'rish, 1 layk, o'rtacha ~5. 11-27 tadbirkor 19 (1 layk) va 12-01 vaqt boshqarish 7 dan boshqasi 1-4.
-  - 12-03..12-06: 4, 3, 3, 1; pasayish davom etmoqda.
-  - 5 ta yangi videoga +98 ko'rish.
-- Mavzu xulosasi (past ishonch, 8 ta namuna): bilarmidingizda jonzot/tabiat savollari 27-40, tanadagi/qush savollari 4-9; vaqt farqi bilan chalkashadi (so'nggi videolar yosh, ko'rish hali yig'ilmagan bo'lishi mumkin).
+- bilarmidingiz: 5391 -> 5445 ko'rish (+54), 66 -> 67 video, 7 obunachi (o'zgarmagan). 8 video = 162 ko'rish, o'rtacha ~20, 1 layk (12-07).
+  - Eng yaxshi: 11-30 asalari 40; 12-03 yog' qatlami 36. Eng yomon: 12-07 elektr baliq 4.
+  - 11-29..12-03 (4 video) o'rtacha 34; 12-04..12-07 (4 video) o'rtacha 6.5. Pasayish davom etmoqda, yangi videolarda ko'rish hali yig'ilmagan bo'lishi mumkin.
+- apex_wealths: 13642 -> 13661 (+19), 74 -> 75 video, 14 obunachi (+1). 8 video = 29 ko'rish, o'rtacha ~3.6, 0 layk.
+  - Eng yaxshi: 12-01 vaqtni boshqarish 10. Eng yomon: 12-06 muzokara 1.
+- Kanalga ta'sir: 8 kunda ikkala kanalda ham o'sish ahamiyatsiz (+54 va +19); namuna 8 ta, mavzu bo'yicha xulosa chiqarilmaydi.
 
 ### Tizim (stats.md)
-- status-agent / Status joylash: 24 soatda 9/9 yiqildi; Kunlik xulosa hech qachon muvaffaqiyatli ishlamagan; Tuzatuvchi ❌ (45 ishga tushish, 0 xato).
-- Instagram natijalari stats.md ga tushmayotgani, ehtimol, shu yig'ish qadamining nosozligi. Tekshirilmadi.
+- status-agent / Status joylash: 24 soatda 9/9 yiqildi; Kunlik xulosa hech qachon muvaffaqiyatli ishlamagan; Tuzatuvchi ❌ (45 ishga tushish, 1 xato).
+- Instagram natijalari stats.md ga tushmasligi sababi tekshirilmadi.
 
 ### Tavsiyalar (keyingi hafta)
-1. Birinchi navbatda o'lchovni tuzatish: stats.md ga Instagram ko'rish/layk/izoh/saqlash ni haqiqiy to'ldirish, 'None' o'rniga «joylanmagan»/«o'lchanmagan», va usul, prompt, nashr vaqti ustunlarini qo'shish. Busiz analitika ishlamaydi.
-2. Go Topic: 70% ulushni interaktiv «o'zingni top» va K-pop (memory.md qarori) da saqlash; funksiya reklamasi va quruq fakt haftasiga 1 tadan ko'p emas (161-173 ko'rish).
-3. Kuniga 1 ta «o'zingni top» (oy/ism/yil) — 5 019 ko'rishli formatning 2 ta yangi variantini boshqa so'z/mavzu bilan; 48 soatdan keyin raqamini yozib borish.
-4. Joylanmagan 8 yozuvni (12-05, 12-06) tekshirish: nega platforma '—'; buzilgan gotopic-duel-geo-ig yozuvini tuzatish.
-5. YouTube: bilarmidingizda 11-28..12-03 davridagi jonzot/tabiat mavzusiga qaytish; apex_wealths (o'rtacha ~5 ko'rish) uchun mavzu/sarlavhani o'zgartirib 5-7 videoda sinash, o'zgarmasa formatni qayta ko'rish.
+1. O'lchovni tuzatish (hali ham eng muhimi): stats.md ga Instagram ko'rish/layk/izoh/saqlashni haqiqiy yig'ish; 'None' o'rniga «o'lchanmagan»; usul, prompt, nashr vaqti ustunlarini qo'shish. Busiz 48 soatlik 1 000 ko'rish qoidasini qo'llab bo'lmaydi.
+2. 16 ta joylanmagan yozuvni tekshirish (nega '—'), avval 12-05..12-08 va kun-guruh; buzilgan gotopic-duel-geo-ig yozuvini tuzatish.
+3. Go Topic: 70% ulushni interaktiv «o'zingni top», K-pop, K-drama da saqlash; funksiya reklamasi va quruq fakt haftasiga 1 tadan ko'p emas (161-173 ko'rish).
+4. Joylangach har videoning 48 soatlik raqamini yozib borish; faqat shunda eng yaxshi 3 ta video va ularning 2 tadan variantini tanlash mumkin.
+5. YouTube: bilarmidingizda 11-29..12-03 (o'rtacha 34) mavzulariga qaytib sinash; apex_wealths (o'rtacha ~3.6) da mavzu/sarlavhani o'zgartirib 5 videoda sinash, o'zgarmasa formatni qayta ko'rish.
