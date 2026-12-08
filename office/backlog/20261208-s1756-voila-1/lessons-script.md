@@ -1,0 +1,2 @@
+- 20261208: Hookda karta/sanagich raqamlari ekran so'zi hisobiga kiradi — raqamsiz hook tanlab, 1/2/3 ni keyingi sahnaga qo'y.
+- 20261208: «Belgi/taqdir» o'yinlari brief'da «hazil» deb belgilanadi; hook va'dasi «hech qachon unutmaysiz» kabi xotira kafolatiga aylanmasin (Aqlli takrorlash faqat kuch chizig'i).

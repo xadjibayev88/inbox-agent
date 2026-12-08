@@ -1,0 +1,6 @@
+{"id": "20261208-s1756-gotopic-2", "app": "gotopic",
+ "idea": "Mini-test «3 savol — nechta topasiz?» (TOPIK uslubidagi grammatika): har savol bo'sh joyli koreyscha gap + 4 ta Hangul variant, kursor javobni belgilaydi, 3-2-1 dan keyin to'g'ri javob yonadi. Savollar topik.ts GRAMMAR dan aynan: '선생님___ 한국 사람이에요' (은), '친구___ 와요' (가), '저는 커피___ 좋아해요' (를). Oxiri: 'Nechta topdingiz? Izohga yozing', Hori + logo. Rasmiy TOPIK deb aytilmaydi.",
+ "feature": "TOPIK uslubidagi mashqlar: grammatika savollari izoh bilan (96 savol)",
+ "source": "trend: A.35 (mini-test, izohga javob) + A.12 quiz + hooks Go Topic #3 + prompt: U22 beat-by-beat + reference: ref-4",
+ "techniques": ["Kursor bilan UI", "Bo'lim paneli", "Sarlavha atrofidagi halqa", "Niqobli va kinetik matn", "Shisha pill va nur"],
+ "duration": 20, "publish_at": "2026-12-11 12:30", "platforms": ["instagram", "youtube", "telegram"]}

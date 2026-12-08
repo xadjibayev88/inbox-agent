@@ -1,0 +1,2 @@
+- 20261208: Mashq savollarida topik.ts da to'g'ri javob har doim birinchi variant — videoda variantlar tartibini aralashtir (spoyler bo'lmasin) va izohni (why) aynan o'sha savoldan ol.
+- 20261208: Hangul gap + chiplar qatori bor sahnalarda ekran so'zi hisobini brief boshida belgila (gap=1 blok, chiplar=1 blok, sanagich=1).

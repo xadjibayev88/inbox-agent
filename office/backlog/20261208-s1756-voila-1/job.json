@@ -1,0 +1,6 @@
+{"id": "20261208-s1756-voila-1", "app": "voila",
+ "idea": "«Bugun senga fransuzcha belgi» — 'Give me a sign' formati: 3 ta yopiq shisha karta (1, 2, 3), 'Birini tanlang'. Kursor 2-kartani bosadi, karta 3D aylanib fransuzcha so'zni ochadi (la pomme — olma), keyin 1 va 3 ham tez ochiladi (le café — qahva, le pain — non). Funksiya: so'z kuchi susayadi va ilova takrorlashga qaytaradi (Aqlli takrorlash) — so'z ostida kuch chizig'i kamayib, 'Takrorla' pill'i uni to'ldiradi. Oxiri: 'Izohga 1, 2 yoki 3 yozing', Vivi + logo. So'zlar faqat course.ts dan (le pain, la pomme, le café).",
+ "feature": "Aqlli takrorlash: so'z kuchi vaqt o'tishi bilan susayadi (spaced repetition); oxirida Vivi maskoti",
+ "source": "trend: H.39 «Give Me a Sign» (SocialPilot, 2-10 dek 2026) + A.1 (izoh orqali interaktiv) + hooks Voilà #5/#6 + prompt: U13 kursor vaqtlari + reference: ref-3",
+ "techniques": ["Kursor bilan UI", "3D perspektivadagi suzuvchi ekranlar", "Shisha pill va nur", "Niqobli va kinetik matn", "Logo morfi"],
+ "duration": 18, "publish_at": "2026-12-10 20:00", "platforms": ["instagram", "youtube", "telegram"]}
