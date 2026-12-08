@@ -1,4 +1,4 @@
-# Hook banki (hook-ovchi yozadi) — yangilangan: 2026-12-07
+# Hook banki (hook-ovchi yozadi) — yangilangan: 2026-12-08
 
 Format: EN shablon -> UZ variant (lotin, <=7 so'z) -> nega ishlaydi -> manba.
 Ustuvorlik: `brain/learnings.md` (2026-12-07). Go Topic (IG, 2-dek, 1 video/format, ishonch o'rtacha-past): interaktiv «o'zingni top» 5 019; K-pop savol 3 340; K-pop so'zlari 1 811; K-drama hikoya 352; quruq fakt 173; funksiya reklamasi 161. Keyingi variantlar raqamsiz (stats.md buzuq).
@@ -15,6 +15,7 @@ Eslatma: quyidagi foizlar vendor/muallif hisobi, tasdiqlangan benchmark emas (20
 - Reels'ni ~1 kundan, TikTok'ni ~1 haftadan keyin baholang (vendor, ~150 ming juft). [viral.app, 2026-10](https://viral.app/en/blog/insights/tiktok-hooks-vs-instagram-hooks)
 - YANGI: Instagram signallari — ko'rish vaqti, sends per reach, likes per reach (Mosseri, 2025-01, ikkinchi qo'l). Saqlash/yuborishga arziydigan hook. [dev.to](https://dev.to/fermainpariz/instagram-reels-strategy-2026-what-actually-works-data-backed-guide-11hn)
 - YANGI: izohga javob uslubi ("kimdir so'radi...") reklama emas, tabiiy ko'rinadi (vendor). [Zeely](https://zeely.ai/blog/hooks-for-tiktok-video-ads/)
+- YANGI (2026-12-08 qidiruv): rasmiy platforma retention raqami yana topilmadi; vendor raqamlari bir-biriga zid. O'lchov: YouTube Studio "ko'rildi vs o'tkazib yuborildi" (birinchi qo'l, [VidIQ](https://vidiq.com/blog/post/viral-video-hooks-youtube-shorts/)); K-pop/fan-edit uchun maxsus hook tadqiqoti topilmadi.
 - Re-hook: pasayish joyiga kichik ochilish ("uchinchisi esa..."). [Kompozy](https://kompozy.io/how-to/youtube-shorts-optimization-tips)
 
 ## Ilova reklamasi — Go Topic (koreys) — 70% interaktiv / K-pop / K-drama
@@ -27,6 +28,7 @@ Eslatma: quyidagi foizlar vendor/muallif hisobi, tasdiqlangan benchmark emas (20
 7. Why is X hard: "Why is Korean so hard?" -> "Koreyscha nega bunchalik qiyin?" — javob = bitta qoida; mediana 321 657 (14 video, vendor). [UGCmaxx](https://ugcmaxx.com/blog/tiktok-formats-for-apps-fall-2026/)
 8. Seriya: "Day 1 of learning X" -> "Hangul 30 kunda: 1-kun" — kutish hosil qiladi. [Epidemic Sound, 2026-12-01](https://www.epidemicsound.com/blog/youtube-trends-2026/)
 9. Funksiya/quruq fakt (161-173 ko'rish): faqat haftasiga 1 ta, "Hangulda atigi 24 ta harf" kabi. [learnings](brain/learnings.md)
+10. YANGI (sinov): "Nobody talks about this, but..." -> "Darslikda yozilmagan koreys so'zi" — haqiqiy so'z + ma'no; vendor shablon, natija yo'q. [DEV](https://dev.to/wedgemethoddev/tiktok-hook-formulas-for-more-views-25-proven-patterns-that-stop-the-scroll-1ifn)
 
 ## Ilova reklamasi — Voilà! (fransuz) — natija yo'q, Go Topic g'olib formatlari ko'chiriladi
 1. Interaktiv: "Birth month -> your French word" -> "Oyingni yoz — fransuzcha so'zing" — Go Topic 5 019 formatining varianti. [memory.md](brain/memory.md)
@@ -44,6 +46,7 @@ Eslatma: quyidagi foizlar vendor/muallif hisobi, tasdiqlangan benchmark emas (20
 4. List tease: "3 facts, the third..." -> "3 fakt; uchinchisi kutilmaganda" — micro-cliffhanger. [Opus](https://www.opus.pro/blog/youtube-shorts-hook-formulas)
 5. Mid-action: "Start on the visual" -> "Mana, bu rasmga qarang" + kuchli kadr — kirishsiz. [Opus](https://www.opus.pro/blog/youtube-shorts-hook-formulas)
 6. Hikoyaviy 30-50 s, kadr <=3 s: faceless 500 video tahlili (vendor, 2026-05). [easyviral](https://easyviral.ai/api/blog-md/we-analyzed-500-viral-faceless-shorts)
+8. YANGI (sinov): "[N] surprising facts about X" -> "Okean haqida 3 ta g'alati fakt" — raqam + ro'yxat; har fakt tekshirilgan bo'lsin (vendor). [Faceless.so](https://faceless.so/blog/25-short-video-hook-formulas-to-boost-watch-time)
 7. Tana/qush savollari 4-9 ko'rish — shu mavzularda hookni o'zgartirib sinang, mavzuni emas (past ishonch). [learnings](brain/learnings.md)
 
 ## Motivatsiya/biznes (apex_wealths) — savdo maslahati va va'da yo'q
@@ -53,6 +56,7 @@ Eslatma: quyidagi foizlar vendor/muallif hisobi, tasdiqlangan benchmark emas (20
 4. Result-first hikoya: "He started with nothing..." -> "U noldan boshladi. Mana qanday" — tekshirilgan shaxs. [CapCut](https://www.capcut.com/create/short-form-video-hooks-first-3-second-patterns)
 5. Stop-doing: "Stop doing X" -> "Buni to'xtating: vaqtni yeydi" — bitta anekdot. [HookConfessions](https://t.me/s/HookConfessions/11)
 6. Viewer callout: "If you're starting a business" -> "Biznes boshlayotganlar uchun bitta odat" — aniq auditoriya. [Kompozy](https://kompozy.io/how-to/youtube-shorts-optimization-tips)
+7. YANGI (sinov): hikoya + sabab: "Nobody talks about this" -> "Kam aytiladigan odat: kunni yozib borish" — natija/sabab 1-kadrda; apex ~5 ko'rish, mavzu ham almashsin. [Revid](https://www.revid.ai/blog/the-anatomy-of-a-viral-short-2026)
 
 ## Iqtiboslar (@h6yotiy)
 1. Question: "Ever feel like X?" -> "Hech charchaganmisiz, lekin aytolmadingiz?" — o'zini taniydi. [Jelly](https://jellymarketing.ca/blog/stop-the-scroll-in-3-seconds-secrets-to-high-performing-short-form-video-hooks/)
@@ -60,6 +64,7 @@ Eslatma: quyidagi foizlar vendor/muallif hisobi, tasdiqlangan benchmark emas (20
 3. Send prompt: "Send this to someone" -> "Kerakli odamga yuboring" — sends Instagram signali. [dev.to](https://dev.to/fermainpariz/instagram-reels-strategy-2026-what-actually-works-data-backed-guide-11hn)
 4. Line-by-line reveal: "Birinchi qator. Keyin ikkinchisi" — ovozsiz satr ketidan boradi. [Kompozy](https://kompozy.io/how-to/youtube-shorts-optimization-tips)
 5. Loop: oxirgi kadr birinchisiga ulanadi — qayta ko'rish. [Kompozy](https://kompozy.io/how-to/youtube-shorts-optimization-tips)
+6. YANGI (sinov): "I" -> "you": "Siz ham shuni his qildingizmi?" — kundalik "men" skroll qilinadi, "siz" to'xtatadi (bitta hikoya, past ishonch). [HookConfessions](https://t.me/s/HookConfessions)
 
 ## Tekshirilmagan (faqat sinov g'oyasi, va'da emas)
 - "3 s ushlab turish 68%" (dev.to), "pain-point +23%" (Opus-ga nisbat), "CTR +15%", "62% -> 84%" (Telegram), "loop 2x", "curiosity +42%", "85% ovozsiz" (manbasiz), Instagram "Skip Rate" (2025-08, tasdiqlanmadi).
