@@ -23,9 +23,6 @@ Har video oldidan to'liq o'qiladi. Har video tugagach 2-menejer «Darslar» bo'l
 - Bitta shisha shakl sahnadan sahnaga morf bo'lib o'tishi — o'tishlarni bog'laydi.
 
 ## Darslar
-- 2026-11-28: sifat nazoratini kamida 2 marta o'tkaz; 3-tekshiruvni tashlab ketma.
-- 20261129: Preview kadrlari t = 0.15 + i·(dur−0.3)/11 da olinadi (18 s da oxirgisi 17.85, 18.0 emas): nazoratchiga aniq vaqtlarni ber, aks holda loop morfi o'rtasini «yakun kartasi» deb xato topadi.
-- 20261129: Shaffoflik/scale animatsiyasi bor elementga katta box-shadow qo'yma — qatlam chegarasida to'rtburchak qirra chiqadi; o'rniga element ichida ::before radial-gradient halo ishlat.
 - 20261129: Musiqa BPM ni kadr-rejissyoridan OLDIN o'lcha (bu trek nightfall-future-bass = 100 BPM, zarb 0.6 s); taxminiy 120 BPM to'ri kesishlarni musiqadan ajratib qo'ydi.
 - 20261129: Canvas'da oldindan chiziladigan kartalar (offscreen sheet) faqat `document.fonts.load` dan keyin yasalsin, aks holda fallback shrift muhrlanib qoladi.
 - 20261129: Ichki chizish funksiyalari (orb, glow) ota qatlamning shaffofligiga ko'paytirilsin — aks holda so'nib ketgan karta ichidagi shar «arvoh» bo'lib qoladi.
@@ -48,3 +45,6 @@ Har video oldidan to'liq o'qiladi. Har video tugagach 2-menejer «Darslar» bo'l
 - 20261207: 20261207: 3D kartalar kirish bosqichida preview kadrida «bo'sh fon» bo'lib ko'rinadi: nazoratchiga sahna o'rtasidagi (11.6 s) kadrni alohida ber yoki kirishni 0.4 s ga qisqartir.
 - 20261207: 20261207: Ketma-ket ikki matn sahnasida chiqish/kirish oynalari kesishsa matnlar ustma-ust tushadi: oldingisi tugagach keyingisini och.
 - 20261207: 20261207: Sanagich oraliq raqami («29 880») preview'da qoladi: sanashni sahna oxiridan ≥0.4 s oldin tugat; loop uchun fon nuri davrini video uzunligiga teng qil (sin(2πt/T)).
+- 20261208: 20261208: Preview qadami (dur−0.3)/11 = 1.79 s (20 s videoda), 1.6455 emas: nazoratchiga kadr vaqtlarini shu formula bilan ber, aks holda u sahnalarni noto'g'ri (masalan «Hori sahnasi yo'q») deb topadi.
+- 20261208: 20261208: Kengligi 1080 ga yaqin Unbounded sarlavha (≥130 px, 13 harf) chetdan chiqib ketadi — 112 px dan oshirma; halqa plitalari markazdagi yozuv ustidan o'tmasin (radiusni doimiy tut).
+- 20261208: 20261208: Loop: xira Hangul «arvoh» matni 0 s va oxirida bir xil, logo/nom esa 19.4 s da so'nsin — shunda 0 s va 19.97 s kadrlari mos tushadi.

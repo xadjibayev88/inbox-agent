@@ -41,3 +41,4 @@ Har ssenariydan oldin o'qiladi. Har ssenariy tugagach «Darslar» bo'limiga 1–
 - 20261201: 20261201: «+XP» miqdori brand.md/README da yo'q — ekranga raqam yozma, faqat «+XP» belgisi.
 - 20261207: 20261207: Rol/laqab ro'yxatidagi koreyscha so'zlarni lug'atdan (frequency.json/catalog.json) tekshir; topilmagan o'zlashmaga (보컬, 래퍼) tarjima yozma, faqat o'qilishi.
 - 20261207: 20261207: Hook'da savol (3 so'z) va variantlar (Hangul chiplar) alohida sahnaga bo'linadi — shunda ≤4 so'z saqlanadi va 1-soniyada savol o'qiladi.
+- 20261208: 20261208: Gap shaklidagi so'zni (사랑해, 보고 싶어) lug'atda asosiy shakl bo'yicha tekshir (사랑, 싶다); 화이팅 lug'atda yo'q, to'g'ri yozilishi 파이팅.
