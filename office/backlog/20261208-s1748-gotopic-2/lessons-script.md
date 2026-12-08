@@ -1,0 +1,1 @@
+- 20261208: «Tarjima qilib bo'lmaydi» kabi da'voni lug'at izohi tasdiqlamaydi — ilmoqni savolga («bu nima?») qur, da'vo qilma.

@@ -1,0 +1,6 @@
+{"id": "20261208-s1748-voila-1", "app": "voila",
+ "idea": "Curiosity-gap «Yozilganidek o'qilmaydi»: 3 ta kurs so'zi (sept, beaucoup, huit) yoziladi, kursor so'zni bosadi — jim harf (p, p, h) chizilib o'chadi, ilovaning tinglash tugmasi so'zni o'qiydi. Oxiri: «Qaysi so'zda adashgandingiz? Izohga yozing». Faqat so'z, jim harf va ma'no; transkripsiya ekranga yozilmaydi.",
+ "feature": "Talaffuz: so'z ustiga bosib tinglash va sekin tinglash rejimi; oxirida Vivi maskoti",
+ "source": "trend: G.33 (fransuz so'zlari) + hooks Voilà #6 «Spelled nothing like it sounds» + prompt: U13 bitta timeline/kursor vaqtlari + U18 o'qilish + reference: ref-14",
+ "techniques": ["Kursor bilan UI", "Niqobli va kinetik matn", "Faol nuqtali ro'yxat", "Shisha pill va nur", "Logo morfi"],
+ "duration": 18, "publish_at": "2026-12-09 20:00", "platforms": ["instagram", "youtube", "telegram"]}

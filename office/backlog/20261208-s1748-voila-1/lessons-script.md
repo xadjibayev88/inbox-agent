@@ -1,0 +1,1 @@
+- 20261208: Jim harf haqidagi videoda kursda yozilmagan «sabab» va transkripsiyani va'da qilma — faqat kursdagi so'zni ko'rsat, jim harfni chiz, ovozni ilovaning tinglash tugmasiga qoldir.
