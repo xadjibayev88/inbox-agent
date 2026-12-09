@@ -1,0 +1,1 @@
+- 20261210: 12 elementli ro'yxatda har biri 1.2 s dan kam bo'lib qolmasligi uchun 3 tadan guruhlab (4 sahna × 2.4 s) ko'rsat; belgilar (♈…) so'zsiz, faol karta ≤3 so'z.

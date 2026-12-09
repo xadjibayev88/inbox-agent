@@ -1,0 +1,3 @@
+- 20261210: Zodiak belgilari (♈) Chromium'da rangli emoji bo'lib chiqadi — DejaVu Sans + U+FE0E (matn varianti) ber; 12 elementli ro'yxat o'rniga 3×4 to'r ishlat va nomni faqat faol plitkada ko'rsat (kadrda ≤4 so'z).
+- 20261210: 3D karta aylanishi nuqta sakrashidan kech qolsa faol plitka va karta mos kelmaydi — aylanish ≤0.3 s qil.
+- 20261210: Bo'sh shisha shar ichiga SVG ikonka (mikrofon) qo'y; bo'lim almashishida oldingi sahnani halqa boshlanishidan oldin so'ndir.

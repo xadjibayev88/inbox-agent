@@ -1,0 +1,3 @@
+20 s, 9:16: niqobli savol «Burjingiz?», 12 burjli 3×4 to'r (faol nuqta 0.8 s zarbda, kursor bosadi, 3D karta aylanadi), 12 ibora halqasi, 30 000 hisoblagich, Hori AI + mikrofon shar, izohga «Burjingiz» yozish + saqlang, shar → logo morfi (oxiri 1-kadrga ulanadi). 6 usul.
+Ovoz YO'Q: ELEVENLABS_API_KEY yo'q (voice.txt tayyor; kalit qo'shilgach `python3 office/voice.py <JOB>` va qayta final kerak). Musiqa + SFX. Ilova ekran yozuvi qo'yilmadi (UI HTML'da chizildi).
+2 ta sifat-nazoratchi tekshiruvi, ~9 ta tuzatish: emoji belgi, nomlar faqat faol plitkada, karta aylanishi 0.28 s, kursor burchakda, Hori bloki/mikrofon, saqlang kechikishi, logo morfi tezlashtirildi.

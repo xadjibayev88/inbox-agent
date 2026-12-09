@@ -1,0 +1,20 @@
+{
+ "id": "20261210-gotopic-burj",
+ "app": "gotopic",
+ "idea": "Interaktiv «o'zingni top» (5 019 ko'rishli «tug'ilgan oy» formatining 1-yangi varianti): «Burjingiz qaysi? Sizning K-pop iboraingiz» — 12 burj, har biriga bitta ibora (사랑해, 보고 싶어, 괜찮아, 화이팅, 고마워...). 1-soniyada katta «Burjingiz?» + Hangul; izohga burjingizni yozing, oxirida «saqlab qo'ying». Faqat so'z va ma'no, qo'shiq audiosi va guruh logotipi yo'q.",
+ "feature": "Hori AI ustoz va 30 000 so'zlik lug'at: K-pop iboralarining ma'nosi va talaffuzi",
+ "source": "tadqiqot 2026-12-07 #1 «Comment December to Manifest» + #2 «Your birth month, your…» (trends A.1-A.2) + hooks Go Topic #1 + prompt-library: 1stnoel-c20a89 + reference: ref-3",
+ "techniques": [
+  "Kursor bilan UI",
+  "Faol nuqtali ro'yxat",
+  "Niqobli va kinetik matn",
+  "Logo morfi"
+ ],
+ "duration": 20,
+ "publish_at": "2026-12-10 12:30",
+ "platforms": [
+  "instagram",
+  "youtube",
+  "telegram"
+ ]
+}
