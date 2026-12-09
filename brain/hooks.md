@@ -1,4 +1,4 @@
-# Hook banki (hook-ovchi yozadi) — yangilangan: 2026-12-08
+# Hook banki (hook-ovchi yozadi) — yangilangan: 2026-12-09
 
 Format: EN shablon -> UZ variant (lotin, <=7 so'z) -> nega ishlaydi -> manba.
 Ustuvorlik: `brain/learnings.md` (2026-12-07). Go Topic (IG, 2-dek, 1 video/format, ishonch o'rtacha-past): interaktiv «o'zingni top» 5 019; K-pop savol 3 340; K-pop so'zlari 1 811; K-drama hikoya 352; quruq fakt 173; funksiya reklamasi 161. Keyingi variantlar raqamsiz (stats.md buzuq).
@@ -15,7 +15,7 @@ Eslatma: quyidagi foizlar vendor/muallif hisobi, tasdiqlangan benchmark emas (20
 - Reels'ni ~1 kundan, TikTok'ni ~1 haftadan keyin baholang (vendor, ~150 ming juft). [viral.app, 2026-10](https://viral.app/en/blog/insights/tiktok-hooks-vs-instagram-hooks)
 - YANGI: Instagram signallari — ko'rish vaqti, sends per reach, likes per reach (Mosseri, 2025-01, ikkinchi qo'l). Saqlash/yuborishga arziydigan hook. [dev.to](https://dev.to/fermainpariz/instagram-reels-strategy-2026-what-actually-works-data-backed-guide-11hn)
 - YANGI: izohga javob uslubi ("kimdir so'radi...") reklama emas, tabiiy ko'rinadi (vendor). [Zeely](https://zeely.ai/blog/hooks-for-tiktok-video-ads/)
-- YANGI (2026-12-08, 3 qidiruv): rasmiy retention raqami yana yo'q; vendor raqamlari zid (VVSA 70%+, "3 s da 50-60% ketadi" tasdiqlanmagan). O'lchov: YouTube Studio Reach > "Viewed vs swiped away" ([VidIQ](https://vidiq.com/blog/post/viral-video-hooks-youtube-shorts/)). Ilova/fakt/iqtibos hooklari bo'yicha maxsus tadqiqot topilmadi; salomlashuvni kesish (vendor). [Opus](https://www.opus.pro/blog/youtube-shorts-hook-formulas)
+- YANGI (2026-12-09, 4 qidiruv): rasmiy retention raqami yana yo'q; vendor raqamlari zid (VVSA 70%+, "3 s da 50-60% ketadi" tasdiqlanmagan). Ilova reklamasi: ilova/dars ekrani 1-3 s da ko'rinsin, va'da ilova ichida bajarilsin (to'lov = ekranda) [RevenueCat](https://www.revenuecat.com/blog/growth/ugc-ads-apps); ovoz hooki 5-10 so'z, ekran matni 3-7 so'z (vendor). O'lchov: YouTube Studio Reach > "Viewed vs swiped away" ([VidIQ](https://vidiq.com/blog/post/viral-video-hooks-youtube-shorts/)). Ilova/fakt/iqtibos hooklari bo'yicha maxsus tadqiqot topilmadi; salomlashuvni kesish (vendor). [Opus](https://www.opus.pro/blog/youtube-shorts-hook-formulas)
 - Re-hook: pasayish joyiga kichik ochilish ("uchinchisi esa..."). [Kompozy](https://kompozy.io/how-to/youtube-shorts-optimization-tips)
 
 ## Ilova reklamasi — Go Topic (koreys) — 70% interaktiv / K-pop / K-drama
@@ -37,7 +37,7 @@ Eslatma: quyidagi foizlar vendor/muallif hisobi, tasdiqlangan benchmark emas (20
 4. POV: "POV: can't read the menu in Paris" -> "POV: Parijda menyuni o'qiy olmaysiz" — relatable. [RevenueCat](https://www.revenuecat.com/blog/growth/ugc-ads-apps)
 5. Tutor roasts me: "My tutor is roasting me" -> "Vivi talaffuzimga kulib yubordi" — mediana 299 508 (15 video, vendor). [UGCmaxx](https://ugcmaxx.com/blog/tiktok-formats-for-apps-fall-2026/)
 6. Curiosity gap: "Spelled nothing like it sounds" -> "Bu so'z yozilganidek o'qilmaydi" — javob videoda shart. [dev.to](https://dev.to/bulkdl/hook-engineering-the-science-of-the-first-3-seconds-in-short-form-video-2026-2jp9)
-7. Quiz: "Trip to X? 5 phrases" -> "Parijga ketsangiz: 5 ta jumla" — maqsadga bog'liq (past ishonch). [Motion](https://motionapp.com/library/preply)
+7. Quiz: "Trip to X? 5 phrases" -> "Parijga ketsangiz: 5 ta jumla" — safar/imtihon maqsadi relatable (past ishonch). [Motion](https://motionapp.com/library/preply)
 
 ## Faktlar (Bilarmidingiz) — faqat fakt-tekshiruvchidan o'tgan mavzular
 1. Curiosity gap: "Why does X happen?" -> "Nega bu hayvon shunday qiladi?" — jonzot/tabiat bizda 27-40 ko'rish. [dev.to](https://dev.to/bulkdl/hook-engineering-the-science-of-the-first-3-seconds-in-short-form-video-2026-2jp9)
