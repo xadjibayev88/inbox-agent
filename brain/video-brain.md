@@ -23,9 +23,6 @@ Har video oldidan to'liq o'qiladi. Har video tugagach 2-menejer «Darslar» bo'l
 - Bitta shisha shakl sahnadan sahnaga morf bo'lib o'tishi — o'tishlarni bog'laydi.
 
 ## Darslar
-- 20261129: Musiqa BPM ni kadr-rejissyoridan OLDIN o'lcha (bu trek nightfall-future-bass = 100 BPM, zarb 0.6 s); taxminiy 120 BPM to'ri kesishlarni musiqadan ajratib qo'ydi.
-- 20261129: Canvas'da oldindan chiziladigan kartalar (offscreen sheet) faqat `document.fonts.load` dan keyin yasalsin, aks holda fallback shrift muhrlanib qoladi.
-- 20261129: Ichki chizish funksiyalari (orb, glow) ota qatlamning shaffofligiga ko'paytirilsin — aks holda so'nib ketgan karta ichidagi shar «arvoh» bo'lib qoladi.
 - 20261129: SFX vaqtini fayl boshi emas, eng baland nuqtasi (peak) hodisaga tushadigan qilib qo'y; 3 s dan uzun success/whoosh keyingi sahnaga oshib ketadi.
 - 20261129: 20261129: Shaffofligi 0 ga tushgan elementning backdrop-filter blur'i so'nmaydi va «arvoh» to'rtburchak qoladi — blur radiusini ham kirish progressiga ko'paytir.
 - 20261129: 20261129: Preview 12 kadri (qadam ≈1.61 s) yakuniy logo kartasini (16.8–17.7) o'tkazib yuboradi — nazoratdan oldin final renderdan logo kartasi kadrini (masalan 17.15) alohida chiqarib ko'r.
@@ -48,3 +45,6 @@ Har video oldidan to'liq o'qiladi. Har video tugagach 2-menejer «Darslar» bo'l
 - 20261208: 20261208: Preview qadami (dur−0.3)/11 = 1.79 s (20 s videoda), 1.6455 emas: nazoratchiga kadr vaqtlarini shu formula bilan ber, aks holda u sahnalarni noto'g'ri (masalan «Hori sahnasi yo'q») deb topadi.
 - 20261208: 20261208: Kengligi 1080 ga yaqin Unbounded sarlavha (≥130 px, 13 harf) chetdan chiqib ketadi — 112 px dan oshirma; halqa plitalari markazdagi yozuv ustidan o'tmasin (radiusni doimiy tut).
 - 20261208: 20261208: Loop: xira Hangul «arvoh» matni 0 s va oxirida bir xil, logo/nom esa 19.4 s da so'nsin — shunda 0 s va 19.97 s kadrlari mos tushadi.
+- 20261210: 20261210: Zodiak belgilari (♈) Chromium'da rangli emoji bo'lib chiqadi — DejaVu Sans + U+FE0E (matn varianti) ber; 12 elementli ro'yxat o'rniga 3×4 to'r ishlat va nomni faqat faol plitkada ko'rsat (kadrda ≤4 so'z).
+- 20261210: 20261210: 3D karta aylanishi nuqta sakrashidan kech qolsa faol plitka va karta mos kelmaydi — aylanish ≤0.3 s qil.
+- 20261210: 20261210: Bo'sh shisha shar ichiga SVG ikonka (mikrofon) qo'y; bo'lim almashishida oldingi sahnani halqa boshlanishidan oldin so'ndir.
