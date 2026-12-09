@@ -57,3 +57,24 @@
 - 📤 nashr: avtomatik joylanadi (egasining qarori 2026-11-28).
 
 **Xavf:** Instagram natijalari stats.md ga tushmayapti (o'lchov yo'q), 16 ta joylanmagan yozuv; texnik-nazoratchi tekshiradi.
+
+---
+# Boshliq hisoboti — 2026-12-09 (18:38)
+
+**Reja (office/plan.json):** 5 ta video, hammasi 12-10 ga (bugungi 20:30 ga 2 soatdan kam qoldi, 12:30 va 17:00 o'tdi).
+1. **Go Topic** 12-10 12:30 — «Burjingiz → K-pop iboraingiz» (interaktiv, 5 019 ko'rishli oy formatining 1-yangi varianti).
+2. **Go Topic** 12-10 17:00 — saqlab qolish: «7 kun kirmadingizmi? Hori kutyapti», haqiqiy ekran + bugungi K-pop so'zi (화이팅).
+3. **Go Topic** 12-10 20:30 — «Kayfiyat emoji → K-drama iborangiz» (interaktiv, 2-variant).
+4. **Voilà!** 12-10 12:30 — «Tug'ilgan oyingiz → fransuzcha ibora» (interaktiv).
+5. **Voilà!** 12-10 20:30 — «Fransuz filmlaridagi 4 ibora» (Tant pis, Allez, Mon Dieu, C'est la vie).
+
+**Nega shunday:** maqsad 31-dekabrgacha 1000+ obunachi. Go Topic 3 tasi ham interaktiv/K-pop/K-drama (100%), har kuni interaktiv bor, saqlab qolish videosi ham K-pop so'zi bilan. Takrorlanmadi: oy, hafta-kuni, yil, ism, kun-guruh, skrinshot (눈치...), karta (인연/대박/꽃길), oui-si, le-la, bonjour, merci, oiseau, librairie, 5-bosqich, vivi-kuladi. Manba: tadqiqot trends A.1-A.4, hooks #1/#4, prompts U17.
+
+**Eslatma:** 12-10 uchun navbatda tayyor 20261210-gotopic-karta (17:00) va voila-le-la (15:00) bor — 17:00 da Go Topic'dan ikkitasi chiqishi mumkin. brain/retention.md hali yo'q (bugun chorshanba, eslatma kerak emas; payshanba yoziladi).
+
+**Topshiriqlar:**
+- ✍️ ssenariychi: brief, caption (≤5 xeshteg), title; so'z/iboralar faqat tekshirilgan (fakt-tekshiruvchi); audio, logotip, drama/film kadri yo'q; oxirida izoh/saqlash chaqiruvi; #2 da faqat ilovada mavjud ekranlar.
+- 🎬 motion-dizayner: MOTION.md dan ≥3 usul, Hangul xavfsiz zona 12%, ovoz — Yusufxon; #2 da haqiqiy ekran yozuvi; sifat-nazoratchi kontakt varag'ini tekshiradi.
+- 📤 nashr: avtomatik joylanadi (egasining qarori 2026-11-28).
+
+**Xavf:** stats.md da Instagram ko'rish yo'q (o'lchov yo'q), 12-04 dan beri joylanish to'xtagan ko'rinadi (21 ta navbatda); status-agent, Tuzatuvchi, Kunlik xulosa ❌ — texnik-nazoratchi tekshiradi.

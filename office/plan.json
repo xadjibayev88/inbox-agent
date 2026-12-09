@@ -1,13 +1,13 @@
 {
- "date": "2026-12-08",
- "note": "5 ta video: eng kuchli «tug'ilgan oy» formatining yangi variantlari (hafta kuni→K-pop so'z, yil raqami→K-drama ibora), K-pop/K-drama ulushi 70%+, 1 ta saqlab qolish (haqiqiy ekran) va Voilà'da Vivi-skit hamda «5 bosqich».",
+ "date": "2026-12-09",
+ "note": "Bugungi 20:30 ga 2 soat yetmaydi, shuning uchun hammasi ertaga (12-10): «tug'ilgan oy» formatining 2 ta yangi varianti (burj→K-pop, kayfiyat→K-drama) + Voilà'da oy→ibora, 1 ta saqlab qolish (K-pop so'zi bilan haqiqiy ekran).",
  "jobs": [
   {
-   "id": "20261208-gotopic-hafta-kuni",
+   "id": "20261210-gotopic-burj",
    "app": "gotopic",
-   "idea": "Interaktiv «o'zingni top» (5 019 ko'rishli oy formatining yangi varianti): «Qaysi kuni tug'ilgansiz? Dushanba — 사랑해, Seshanba — 보고 싶어 ...» 7 ta K-pop so'zi, izohga hafta kuningizni yozing. 1-soniyada katta «Qaysi kuni tug'ilgansiz?» + Hangul, oxirida izoh/saqlash chaqiruvi. Faqat so'z va ma'no, qo'shiq audiosi yo'q.",
-   "feature": "Hori AI ustoz va 30 000 so'zlik lug'at: K-pop so'zlarining ma'nosi ilovada",
-   "source": "tadqiqot 2026-12-07 #1 «Comment December to Manifest» (SocialPilot) + hooks Go Topic #1 + prompt-library: 1stnoel-c20a89 + reference: ref-3",
+   "idea": "Interaktiv «o'zingni top» (5 019 ko'rishli «tug'ilgan oy» formatining 1-yangi varianti): «Burjingiz qaysi? Sizning K-pop iboraingiz» — 12 burj, har biriga bitta ibora (사랑해, 보고 싶어, 괜찮아, 화이팅, 고마워...). 1-soniyada katta «Burjingiz?» + Hangul; izohga burjingizni yozing, oxirida «saqlab qo'ying». Faqat so'z va ma'no, qo'shiq audiosi va guruh logotipi yo'q.",
+   "feature": "Hori AI ustoz va 30 000 so'zlik lug'at: K-pop iboralarining ma'nosi va talaffuzi",
+   "source": "tadqiqot 2026-12-07 #1 «Comment December to Manifest» + #2 «Your birth month, your…» (trends A.1-A.2) + hooks Go Topic #1 + prompt-library: 1stnoel-c20a89 + reference: ref-3",
    "techniques": [
     "Kursor bilan UI",
     "Faol nuqtali ro'yxat",
@@ -15,7 +15,7 @@
     "Logo morfi"
    ],
    "duration": 20,
-   "publish_at": "2026-12-08 20:30",
+   "publish_at": "2026-12-10 12:30",
    "platforms": [
     "instagram",
     "youtube",
@@ -23,31 +23,11 @@
    ]
   },
   {
-   "id": "20261208-voila-vivi-kuladi",
-   "app": "voila",
-   "idea": "«Vivi talaffuzimga kulib yubordi»: 2 replikali skit — foydalanuvchi «écureuil» (olma/sincap) so'zini o'qiydi, Vivi 3 bosqichda to'g'rilaydi; «Sizniki qanday chiqdi? Izohga yozing». Faqat tekshirilgan so'z va ma'no.",
-   "feature": "Vivi AI ustoz talaffuzni tekshiradi va to'g'rilaydi",
-   "source": "hooks Voilà #5 «My tutor is roasting me» (UGCmaxx, mediana 299 508) + trends A.6 relatable struggle + prompt-library: adamdesgns-478d6d + reference: ref-14",
-   "techniques": [
-    "Kursor bilan UI",
-    "Shisha pill va nur",
-    "Niqobli va kinetik matn",
-    "3D perspektivadagi suzuvchi ekranlar"
-   ],
-   "duration": 20,
-   "publish_at": "2026-12-08 20:30",
-   "platforms": [
-    "instagram",
-    "youtube",
-    "telegram"
-   ]
-  },
-  {
-   "id": "20261209-gotopic-yil-kdrama",
+   "id": "20261210-gotopic-kayfiyat",
    "app": "gotopic",
-   "idea": "Interaktiv «o'zingni top» (2-variant): «Tug'ilgan yilingiz oxirgi raqami — K-dramadagi iborangiz». 0–9 uchun 10 ta K-drama iborasi (대박, 어떡해, 미안해, 진짜? ...), katta Hangul 1-kadrda, izohga raqamni yozing. Drama kadri va aktyor yo'q.",
-   "feature": "Hori AI ustoz: K-drama iboralari ma'nosi va talaffuzi",
-   "source": "tadqiqot 2026-12-07 #1 (izoh orqali interaktiv) + hooks Go Topic #4 + prompt-library: 1stnoel-c20a89 + reference: ref-5",
+   "idea": "Interaktiv «o'zingni top» (5 019 ko'rishli formatning 2-yangi varianti): «Bugungi kayfiyatingiz qaysi emoji? Sizning K-drama iboraingiz» — 😭 어떡해, 😂 대박, 😡 진짜?, 😴 피곤해, 🥰 좋아해 (ma'nolari bilan). Katta Hangul 1-kadrda, izohga emojingizni yozing. Drama kadri va aktyor yo'q.",
+   "feature": "Hori AI ustoz: K-drama iboralarining ma'nosi va talaffuzi",
+   "source": "tadqiqot 2026-12-07 #1 (izoh orqali interaktiv) + #4 «5 stages» kayfiyat kadrlari (trends A.4) + hooks Go Topic #4 + prompt-library: 1stnoel-c20a89 + reference: ref-5",
    "techniques": [
     "Kursor bilan UI",
     "Sarlavha atrofidagi halqa",
@@ -55,7 +35,7 @@
     "Shisha pill va nur"
    ],
    "duration": 20,
-   "publish_at": "2026-12-09 12:30",
+   "publish_at": "2026-12-10 20:30",
    "platforms": [
     "instagram",
     "youtube",
@@ -63,31 +43,11 @@
    ]
   },
   {
-   "id": "20261209-voila-5-bosqich",
-   "app": "voila",
-   "idea": "«5 bosqich: fransuz qo'shig'ini tushuna boshlash» — sevinchdan «hammasini tushunyapman»gacha, matn tezlashadi, 5 ta oddiy ibora (Je t'aime, ça va, merci ...). Audio yo'q, faqat so'z va ma'no; oxirida «Siz nechanchi bosqichdasiz?».",
-   "feature": "Vivi AI ustoz: A1 dan iboralar va kundalik dars",
-   "source": "tadqiqot 2026-12-07 #2 + trends A.4 «5 stages of being» (Later, 2026-11-13) + hooks Go Topic #6 (fransuzcha moslama) + prompt-library: 1stnoel-c20a89 + reference: ref-14",
-   "techniques": [
-    "Bo'lim paneli",
-    "Faol nuqtali ro'yxat",
-    "Niqobli va kinetik matn",
-    "Logo morfi"
-   ],
-   "duration": 20,
-   "publish_at": "2026-12-09 12:30",
-   "platforms": [
-    "instagram",
-    "youtube",
-    "telegram"
-   ]
-  },
-  {
-   "id": "20261209-gotopic-yil-sarhisob",
+   "id": "20261210-gotopic-qaytish",
    "app": "gotopic",
-   "idea": "SAQLAB QOLISH: «2026 tugayapti — seriyangizni uzmang». Ilovaning haqiqiy ekran yozuvi: kunlik seriya olovi, bugungi dars, XP; «22 kun qoldi, har kuni 10 daqiqa» — mavjud foydalanuvchini qaytarish; oxirida «seriyangiz necha kun? izohga yozing». Faqat ilovada mavjud ekranlar.",
-   "feature": "Kunlik seriya va XP, bugungi dars (haqiqiy ekran)",
-   "source": "tadqiqot 2026-12-07 #3 yil yakuni (Later, 2026-11-20) + hooks Go Topic #5 + prompts U17 screencast-birinchi + prompt-library: adamdesgns-478d6d + reference: ref-14",
+   "idea": "SAQLAB QOLISH (mavjud foydalanuvchilarga): «7 kundan beri kirmadingizmi? Hori sizni kutyapti». Ilovaning haqiqiy ekran yozuvi: darsni qolgan joydan davom ettirish, kunlik seriya va XP, bugungi K-pop so'zi (화이팅 — «olg'a!»). Oxirida «bugungi so'zni izohga yozing». Faqat ilovada mavjud ekranlar (ssenariychi tekshiradi).",
+   "feature": "Darsni qolgan joydan davom ettirish, kunlik seriya va XP, bugungi so'z (haqiqiy ekran)",
+   "source": "tadqiqot 2026-12-07 #3 yil yakuni/qaytish (trends A.3, A.10 «Get up» motivatsiyasi) + memory.md saqlab qolish + prompts U17 screencast-birinchi + prompt-library: adamdesgns-478d6d + reference: ref-14",
    "techniques": [
     "Kursor bilan UI",
     "3D perspektivadagi suzuvchi ekranlar",
@@ -95,7 +55,47 @@
     "Bo'lim paneli"
    ],
    "duration": 20,
-   "publish_at": "2026-12-09 17:00",
+   "publish_at": "2026-12-10 17:00",
+   "platforms": [
+    "instagram",
+    "youtube",
+    "telegram"
+   ]
+  },
+  {
+   "id": "20261210-voila-oy-ibora",
+   "app": "voila",
+   "idea": "Interaktiv «o'zingni top» (Go Topic'ning 5 019 formatining fransuzcha varianti): «Tug'ilgan oyingiz — fransuzcha iboraingiz». 12 oy, har biriga bitta tekshirilgan ibora (Bonjour, Merci, Ça va?, À bientôt, Santé, Bravo...). Katta so'z 1-kadrda, izohga oyingizni yozing, oxirida «saqlab qo'ying».",
+   "feature": "Vivi AI ustoz: A1 iboralar va talaffuz",
+   "source": "tadqiqot 2026-12-07 #1-#2 (oy kartochkalari, trends A.1-A.2) + memory.md «Voilà: tug'ilgan oyingizga mos fransuzcha so'z» + hooks Go Topic #1 (moslama) + prompt-library: 1stnoel-c20a89 + reference: ref-14",
+   "techniques": [
+    "Kursor bilan UI",
+    "Niqobli va kinetik matn",
+    "Faol nuqtali ro'yxat",
+    "Logo morfi"
+   ],
+   "duration": 20,
+   "publish_at": "2026-12-10 12:30",
+   "platforms": [
+    "instagram",
+    "youtube",
+    "telegram"
+   ]
+  },
+  {
+   "id": "20261210-voila-kino-ibora",
+   "app": "voila",
+   "idea": "«Fransuz filmlarida eng ko'p eshitiladigan 4 ibora»: Tant pis (mayli, afsus), Allez ! (qani, ketdik), Mon Dieu (Xudoyim), C'est la vie (hayot shunaqa). Har biri ovoz zarbida plitada chiqadi, oxirida «Qaysi birini bilardingiz? Izohga yozing». Film kadri, qo'shiq audiosi yo'q.",
+   "feature": "Vivi AI ustoz: kundalik iboralar va kundalik dars",
+   "source": "tadqiqot trends A.6 «relatable struggle» + A.7 (fransuz) + memory.md «fransuz qo'shiqlari/filmlaridagi iboralar» + prompt-library: adamdesgns-478d6d + reference: ref-5",
+   "techniques": [
+    "Niqobli va kinetik matn",
+    "Faol nuqtali ro'yxat",
+    "Shisha pill va nur",
+    "3D perspektivadagi suzuvchi ekranlar"
+   ],
+   "duration": 20,
+   "publish_at": "2026-12-10 20:30",
    "platforms": [
     "instagram",
     "youtube",
