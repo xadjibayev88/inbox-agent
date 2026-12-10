@@ -1,6 +1,6 @@
 # Yangi motion promptlar va usullar (prompt-ovchi yozadi) — yangilangan: 2026-12-10 (U29-U30 qo'shildi)
 Qamrov: Voilà! (fransuz) va Go Topic (koreys). Faqat g'oya/usul olinadi, birovning tayyor videosi emas. Matnlar o'zimizniki.
-`office/prompts_new.json`: hamon `[]` (2 bayt, bo'sh) — prompt-motion.com dan yozuv kelmagan. 12-10: 4 qidiruv + 1 sahifa o'qildi (U29). Oldingilar: 12-09 (U27 o'qilgan), 12-08 (U22, U23 o'qilgan).
+`office/prompts_new.json`: hamon `[]` (2 bayt, bo'sh) — prompt-motion.com dan yozuv kelmagan. 12-10: 4 qidiruv + 1 sahifa o'qildi (U29); kech: yana 3 qidiruv (U31, yangi usul yo'q). Oldingilar: 12-09 (U27 o'qilgan), 12-08 (U22, U23 o'qilgan).
 ## ENG YAXSHI 3 TA (2026-12-10)
 1. **U29 "Art-direktor" prompti: brif -> shotlist -> seek(t) -> 3x contact-sheet sikli (YANGI, o'qilgan)** — bizning HTML+seek(t) ofisga bevosita mos; `office/prompts/video.md` tekshiruv ro'yxatiga qo'shiladi.
 2. **U22 Beat-by-beat prompt: 5 slot + aniq tartib (o'qilgan)** — `brief.md` sahna shabloni.
@@ -14,6 +14,7 @@ Qamrov: Voilà! (fransuz) va Go Topic (koreys). Faqat g'oya/usul olinadi, birovn
 ### U30. Claude Motion (Anthropic, beta) va umumiy xulosa (YANGI, snippet)
 - Tavsif: 2026-10-08 beta; kod yozadi, video-model emas, MP4 eksport; faqat Team/Enterprise. Ikkilamchi manbalar, Anthropic sahifasi ochilmadi. Qidiruv ham tasdiqlaydi: Claude piksel emas, kod yozadi; Remotion hujjatlari eng ishonchli.
 - Moslash: tarif pullik bo'lishi mumkin — qo'llanmaydi (pul sarflanmaydi); faqat "kod orqali harakat" tamoyili tasdiqlanadi. Manba: https://www.neoteo.com/en/claude-motion-what-it-makes-and-how-the-animation-tool-works , https://www.remotion.dev/docs/ai/coding-agents
+- **U31. [12-10 kech, snippet] Tayyor skill/kutubxonalar:** Open Design "motion-graphics" skill (kinetik matn, raqam sanash, logo, <10 s), YouMind Opus motion promptlari, Fliki/AutoAE ro'yxatlari. Yangi usul yo'q, U29/U22 tasdiqlanadi; prompt-motion.com qidiruvda topilmadi. Moslash: faqat "raqam sanash" (seriya 364->365) va logo-sting g'oyasi. Manba: https://open-design.ai/skills/motion-graphics/ , https://youmind.com/opus-5-5-prompts
 ### U27. Ikki harakat qiyosi: tanlash (tanish) -> eslab aytish (yangi), xato qaytadi (YANGI, o'qilgan)
 - Tavsif: Open Design til-ilova namunasi tuzilmasi: (1) tanish asos: 4 javob plitasi + "Tanlaysanmi, eslab qolasanmi?" (2) yangi vazifa: bitta aniq predmetli katta kartochka + ko'rsatma + mikrofon; (3) xato: o'tkazilgan kartochka to'plamga qaytadi, ajratib ko'rsatiladi; (4) yopilish: ilova identiteti. Qoidalar: bitta tekshirilgan so'z; qizil faqat xatoga; yozuv ovozsiz ham o'qilsin; "o'rganish natijasi" va'dasi yo'q; animatsiyadan oldin storyboard + matn + 3 asosiy still.
 - Moslash: Go Topic: 4 ta hangul plita -> "달" rasmli kartochka + mikrofon -> xato so'z qaytadi -> logo (15 s, 9:16). Voilà!: "pomme" xuddi shunday. Hangul/diakritikani ona tilli tekshirsin (sahifa ham shuni aytadi). Ilovada bo'lmagan funksiyani ko'rsatma.

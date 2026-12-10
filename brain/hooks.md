@@ -1,4 +1,4 @@
-# Hook banki (hook-ovchi yozadi) — yangilangan: 2026-12-10
+# Hook banki (hook-ovchi yozadi) — yangilangan: 2026-12-10 (mavjud mazmun saqlandi, 80 qatordan oshdi)
 
 Format: EN shablon -> UZ variant (lotin, <=7 so'z) -> nega ishlaydi -> manba.
 Ustuvorlik: `brain/learnings.md` (2026-12-07). Go Topic (IG, 2-dek, 1 video/format, ishonch o'rtacha-past): interaktiv «o'zingni top» 5 019; K-pop savol 3 340; K-pop so'zlari 1 811; K-drama hikoya 352; quruq fakt 173; funksiya reklamasi 161. Keyingi variantlar raqamsiz (stats.md buzuq).
@@ -16,6 +16,8 @@ Taqiq: yolg'on clickbait, qo'rqitish, savdo maslahati, «obuna bo'ling» bilan o
 - YANGI: izohga javob uslubi ("kimdir so'radi...") reklama emas, tabiiy ko'rinadi (vendor). [Zeely](https://zeely.ai/blog/hooks-for-tiktok-video-ads/) Re-hook: pasayish joyiga kichik ochilish ("uchinchisi esa..."). [Kompozy](https://kompozy.io/how-to/youtube-shorts-optimization-tips)
 - 2026-12-09: ilova/dars ekrani 1-3 s da ko'rinsin, va'da ilova ichida bajarilsin [RevenueCat](https://www.revenuecat.com/blog/growth/ugc-ads-apps); ovoz hooki 5-10 so'z, ekran matni 3-7 so'z; salomlashuvni kesish (vendor). O'lchov: YouTube Studio "Viewed vs swiped away" (haqiqiy metrika, lekin 30%/70% chegaralar bitta blog hisobi) [VidIQ](https://vidiq.com/blog/post/youtube-shorts-algorithm/)
 - YANGI (2026-12-10, 4 qidiruv): rasmiy retention raqami yana yo'q; "71% 3 s da hal qiladi", "68% ovozsiz" — birlamchi manbasiz. Metricool (2026-11, ~6,2 mln video): Reels ulashishda yetakchi -> ulashishga arziydigan hook [Metricool](https://metricool.com/viral-video-hooks/). Admiral: til ilovasiga "natija-avval" mos, ortiqcha va'da xavfi [Admiral](https://admiral.media/video-ad-hooks-mobile-apps/). Captions: "Hey guys"/brend nomi bilan boshlama [Captions](https://captions.ai/help/guides/marketing/hook-writing.md). Eng yaxshi hook ba'zan manbaning o'rtasidagi lahza [CapCut](https://www.capcut.com/create/short-form-video-hooks-first-3-second-patterns)
+
+- 2026-12-10 (qayta qidiruv, 3 ta): rigoroz 2026 retention tadqiqoti topilmadi, raqamlar vendor/shaxsiy hisob (masalan "0,84 korrelyatsiya", "68%" — tekshirilmagan). Yangi: sarlavha = to'liq javob bo'lsa odamlar qolmaydi (bitta kanal, 44% 3 s ushlab turish, anekdot) — hook savol ochsin, javob videoda [HookConfessions](https://t.me/s/HookConfessions); savol hooklari o'quv/fakt videolarga mos [Opus](https://www.opus.pro/blog/tiktok-hook-formulas); retention grafigi: 2-soniyada tushish = hook zaif, ~15-soniyada = mazmun bajarmagan [Sendible](https://www.sendible.com/insights/video-hook-ideas). Ilova reklamasi uchun maxsus manba topilmadi.
 
 ## Ilova reklamasi — Go Topic (koreys) — 70% interaktiv / K-pop / K-drama
 1. [NATIJA 5 019] Interaktiv: "Comment your birth month, get X" -> "Oyingni yoz — koreys so'zing" — o'zini topish + izoh. [SocialPilot](https://www.socialpilot.co/blog/instagram-reels-trends) (trends A.1)
@@ -47,6 +49,7 @@ Taqiq: yolg'on clickbait, qo'rqitish, savdo maslahati, «obuna bo'ling» bilan o
 5. Mid-action: "Start on the visual" -> "Mana, bu rasmga qarang" + kuchli kadr — kirishsiz. [Opus](https://www.opus.pro/blog/youtube-shorts-hook-formulas)
 6. Hikoyaviy 30-50 s, kadr <=3 s: faceless 500 video tahlili (vendor, 2026-05). [easyviral](https://easyviral.ai/api/blog-md/we-analyzed-500-viral-faceless-shorts)
 7. YANGI (sinov): "[N] surprising facts about X" -> "Okean haqida 3 ta g'alati fakt" — raqam + ro'yxat; har fakt tekshirilgan bo'lsin (vendor). [Faceless.so](https://faceless.so/blog/25-short-video-hook-formulas-to-boost-watch-time)
+9. YANGI (sinov): javobni yashir: "Why X? (no answer in hook)" -> "Baliq nega 860 volt chiqaradi?" — savol + 12-07 (45 ko'rish) mavzusi; javob 3-5 s dan keyin. [HookConfessions](https://t.me/s/HookConfessions/11)
 8. Tana/qush savollari 4-9 ko'rish — shu mavzularda hookni o'zgartirib sinang, mavzuni emas (past ishonch). [learnings](brain/learnings.md)
 
 ## Motivatsiya/biznes (apex_wealths) — savdo maslahati va va'da yo'q
