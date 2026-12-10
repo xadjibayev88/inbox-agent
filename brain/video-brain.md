@@ -23,9 +23,6 @@ Har video oldidan to'liq o'qiladi. Har video tugagach 2-menejer «Darslar» bo'l
 - Bitta shisha shakl sahnadan sahnaga morf bo'lib o'tishi — o'tishlarni bog'laydi.
 
 ## Darslar
-- 20261129: SFX vaqtini fayl boshi emas, eng baland nuqtasi (peak) hodisaga tushadigan qilib qo'y; 3 s dan uzun success/whoosh keyingi sahnaga oshib ketadi.
-- 20261129: 20261129: Shaffofligi 0 ga tushgan elementning backdrop-filter blur'i so'nmaydi va «arvoh» to'rtburchak qoladi — blur radiusini ham kirish progressiga ko'paytir.
-- 20261129: 20261129: Preview 12 kadri (qadam ≈1.61 s) yakuniy logo kartasini (16.8–17.7) o'tkazib yuboradi — nazoratdan oldin final renderdan logo kartasi kadrini (masalan 17.15) alohida chiqarib ko'r.
 - 20261129: 20261129: Shar→logo morfida shar 0.4 s davomida ≥700 px bo'lib tursin va yakun matni morf bilan birga chiqsin, aks holda o'tish kadri >60% bo'sh fon bo'ladi.
 - 20261129: Kursor bosishidan chiqadigan ovoz halqasi shisha pill orqali ko'rinib, matnni kesadi: ring() ga matn/pill to'rtburchaklarini evenodd clip bilan kesib tashlash parametrini ber.
 - 20261129: Chat sahnasida javob pufagi kech chiqsa kadrning pastki yarmi bo'sh qoladi: pufak skeletini (ikonka + «gapirmoqda» ustunchalari) oldindan qo'y, matnni zarbda yoz; oldingi javobni tepada chat tarixi qilib qoldir.
@@ -48,3 +45,6 @@ Har video oldidan to'liq o'qiladi. Har video tugagach 2-menejer «Darslar» bo'l
 - 20261210: 20261210: Zodiak belgilari (♈) Chromium'da rangli emoji bo'lib chiqadi — DejaVu Sans + U+FE0E (matn varianti) ber; 12 elementli ro'yxat o'rniga 3×4 to'r ishlat va nomni faqat faol plitkada ko'rsat (kadrda ≤4 so'z).
 - 20261210: 20261210: 3D karta aylanishi nuqta sakrashidan kech qolsa faol plitka va karta mos kelmaydi — aylanish ≤0.3 s qil.
 - 20261210: 20261210: Bo'sh shisha shar ichiga SVG ikonka (mikrofon) qo'y; bo'lim almashishida oldingi sahnani halqa boshlanishidan oldin so'ndir.
+- 20261211: 20261211: Sanagich/halqa sahnasidan keyingi sahna kirishini chiqish oynasi bilan 0.1 s ustma-ust qo'y — aks holda preview'da 10.75 s kabi «bo'sh» kadr chiqadi.
+- 20261211: 20261211: Shar logoga morf bo'layotganda (≥700 px) nom matnini morf tugagach (+0.4 s) chiqar, aks holda matn shar ustida o'qilmaydi.
+- 20261211: 20261211: Kichik pill (≤160 px) bilan yakuniy bosish sahnasi yarim bo'sh qoladi: bosiladigan elementni ≥200 px va kadr o'rtasiga qo'y.

@@ -18,8 +18,6 @@ Har ssenariydan oldin o'qiladi. Har ssenariy tugagach «Darslar» bo'limiga 1–
 - 1-qator ilmoq (≤ 8 so'z) → 2–4 qator foyda (✅) → chaqiruv «havola profilda» → 6–10 xeshteg (#fransuztili / #koreystili, #tilorganish, #uzbekistan ...).
 
 ## Darslar
-- 2026-11-28: egasi eng ko'p ref-14 uslubini (bitta funksiya, 15 s, kuchli ovoz) yoqtirgan — haftada kamida bir marta shu formatda.
-- 20261128: Koreyscha gap, romanizatsiya va tarjima har doim kurs ma'lumotidan (`scripts/korean-course-data.py`) olinadi va manba qatori brief'ga yoziladi.
 - 20261128: Hook va'dasini job.json dagi g'oyadan qat'iy emas, ilovaning haqiqiy funksiyasiga moslab (README) tekshir: tasdiqlanmagan funksiya (masalan «Hori talaffuzi») olib tashlanadi.
 - 20261128: Voilà! narxi README.md (49 000) va brand.md (69 000) da zid: tavsifga narx yozilmaydi, brand.md/egasi tasdiqlamaguncha.
 - 20261128: Ilovada yo'q harakatni (masalan «buyurtma») skit hazili sifatida ishlatsang, brief'da «hazil» deb belgila — funksiya va'dasi bo'lib qolmasin.
@@ -43,3 +41,5 @@ Har ssenariydan oldin o'qiladi. Har ssenariy tugagach «Darslar» bo'limiga 1–
 - 20261207: 20261207: Hook'da savol (3 so'z) va variantlar (Hangul chiplar) alohida sahnaga bo'linadi — shunda ≤4 so'z saqlanadi va 1-soniyada savol o'qiladi.
 - 20261208: 20261208: Gap shaklidagi so'zni (사랑해, 보고 싶어) lug'atda asosiy shakl bo'yicha tekshir (사랑, 싶다); 화이팅 lug'atda yo'q, to'g'ri yozilishi 파이팅.
 - 20261210: 20261210: 12 elementli ro'yxatda har biri 1.2 s dan kam bo'lib qolmasligi uchun 3 tadan guruhlab (4 sahna × 2.4 s) ko'rsat; belgilar (♈…) so'zsiz, faol karta ≤3 so'z.
+- 20261211: 20261211: 6 ta ibora × 1.2 s: 2 tadan guruhlab (3 sahna × 2.4 s) ko'rsat, shunda har lahzada ekranda ≤2 so'z qoladi va 20 s ga hook, Hori, izoh, logo ham sig'adi.
+- 20261211: 20261211: Ibora lug'atda butun holda bo'lmasa (잘 자) qismlari bilan (잘 + 자다) tekshir va brief manbasiga «butun ibora lug'atda yo'q» deb yoz.
