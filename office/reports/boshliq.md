@@ -78,3 +78,24 @@
 - 📤 nashr: avtomatik joylanadi (egasining qarori 2026-11-28).
 
 **Xavf:** stats.md da Instagram ko'rish yo'q (o'lchov yo'q), 12-04 dan beri joylanish to'xtagan ko'rinadi (21 ta navbatda); status-agent, Tuzatuvchi, Kunlik xulosa ❌ — texnik-nazoratchi tekshiradi.
+
+---
+# Boshliq hisoboti — 2026-12-10 (21:01)
+
+**Reja (office/plan.json):** 5 ta video, hammasi 12-11 ga (hozirdan 2 soatdan kam vaqt qolgan slot yo'q, bugungi hammasi o'tdi).
+1. **Go Topic** 12-11 12:30 — «Sevimli rangingiz → K-pop iboraingiz» (interaktiv, 5 019 ko'rishli formatning 1-yangi varianti).
+2. **Go Topic** 12-11 17:00 — saqlab qolish: «Bu hafta turnirda o'rningiz?» haqiqiy ekran (XP jadvali, o'yinlar 2x) + K-pop so'zi 힘내.
+3. **Go Topic** 12-11 20:30 — «Sevimli taomingiz → K-drama iboraingiz» (interaktiv, 2-variant).
+4. **Voilà!** 12-11 12:30 — «Bugun qaysi eshik? 1/2/3» → fransuzcha ibora (interaktiv).
+5. **Voilà!** 12-11 20:30 — «Yolg'on do'st» 4 so'z: attendre, demander, rester, blesser.
+
+**Nega shunday:** maqsad 31-dekabrgacha 1000+ obunachi. Go Topic 3 tasi ham interaktiv/K-pop/K-drama/saqlab qolish (100%, talab 70%); eng yaxshi format (5 019) ning 2 ta yangi varianti, har kuni interaktiv bor. Takrorlanmadi: oy, burj, kayfiyat, ism, kun-guruh, hafta-kuni, karta, qaytish (12-10), 12-10 va oldingi Voilà so'zlari (oy-ibora, kino-ibora, bonjour, merci, librairie). Manba: tadqiqot trends B.5, A.1, C.10, D.15; hooks Go Topic #1/#4, Voilà #1/#2; prompts U17.
+
+**Topshiriqlar:**
+- ✍️ ssenariychi: brief, caption (≤5 xeshteg), title; ibora va so'zlar faqat tekshirilgan (fakt-tekshiruvchi, ayniqsa 힘내, 건배, blesser/attendre); audio, logotip, drama kadri yo'q; oxirida izoh/saqlash chaqiruvi; #2 da faqat ilovada mavjud ekranlar (turnir jadvali bo'lmasa — seriya/XP ekrani).
+- 🎬 motion-dizayner: MOTION.md dan ≥3 usul, Hangul xavfsiz zona 12%, harflar qimirlamaydi, ovoz — Yusufxon; #2 da haqiqiy ekran yozuvi; sifat-nazoratchi kontakt varag'ini tekshiradi.
+- 📤 nashr: avtomatik joylanadi (egasining qarori 2026-11-28).
+
+**Saqlab-qolish ishchisi: brain/retention.md ni yangilash kerak** (brain/retention.md hali yo'q; bugun payshanba).
+
+**Xavf:** Instagram natijalari stats.md ga tushmayapti (o'lchov yo'q); 12-04 dan beri joylanish to'xtagan ko'rinadi, 12-10 videolari ham navbatda — 12-11 slotlarida ikki kunlik video to'planishi mumkin; status-agent, Tuzatuvchi, Kunlik xulosa ❌ — texnik-nazoratchi tekshiradi.
