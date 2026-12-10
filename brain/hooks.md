@@ -1,10 +1,9 @@
-# Hook banki (hook-ovchi yozadi) — yangilangan: 2026-12-09
+# Hook banki (hook-ovchi yozadi) — yangilangan: 2026-12-10
 
 Format: EN shablon -> UZ variant (lotin, <=7 so'z) -> nega ishlaydi -> manba.
 Ustuvorlik: `brain/learnings.md` (2026-12-07). Go Topic (IG, 2-dek, 1 video/format, ishonch o'rtacha-past): interaktiv «o'zingni top» 5 019; K-pop savol 3 340; K-pop so'zlari 1 811; K-drama hikoya 352; quruq fakt 173; funksiya reklamasi 161. Keyingi variantlar raqamsiz (stats.md buzuq).
 YouTube: Bilarmidingiz jonzot/tabiat 27-40 > tana/qush 4-9; apex_wealths ~5 (eski «tinglash» 1697 takrorlanmadi). Voila/apex: raqamli natija yo'q.
 Taqiq: yolg'on clickbait, qo'rqitish, savdo maslahati, «obuna bo'ling» bilan ochish. Raqamlar faqat brand.md dan.
-Eslatma: quyidagi foizlar vendor/muallif hisobi, tasdiqlangan benchmark emas (2026-12-07 qidiruvda rasmiy platforma raqami topilmadi).
 
 ## Qoidalar (manbalardan)
 - 0-3 s hook, 3-5 s aniq va'da; ovozsiz ham tushunarli (ekranda matn >=2 s). [CapCut](https://www.capcut.com/create/short-form-video-hooks)
@@ -14,9 +13,9 @@ Eslatma: quyidagi foizlar vendor/muallif hisobi, tasdiqlangan benchmark emas (20
 - Opus, 34 635 TikTok klip: "natija ko'rsatish" hook o'rtacha 6 037 ko'rish, eng yuqori (vendor). [Opus, 2026-04-17](https://www.opus.pro/blog/tiktok-hooks-that-go-viral-2026)
 - Reels'ni ~1 kundan, TikTok'ni ~1 haftadan keyin baholang (vendor, ~150 ming juft). [viral.app, 2026-10](https://viral.app/en/blog/insights/tiktok-hooks-vs-instagram-hooks)
 - YANGI: Instagram signallari — ko'rish vaqti, sends per reach, likes per reach (Mosseri, 2025-01, ikkinchi qo'l). Saqlash/yuborishga arziydigan hook. [dev.to](https://dev.to/fermainpariz/instagram-reels-strategy-2026-what-actually-works-data-backed-guide-11hn)
-- YANGI: izohga javob uslubi ("kimdir so'radi...") reklama emas, tabiiy ko'rinadi (vendor). [Zeely](https://zeely.ai/blog/hooks-for-tiktok-video-ads/)
-- YANGI (2026-12-09, 4 qidiruv): rasmiy retention raqami yana yo'q; vendor raqamlari zid (VVSA 70%+, "3 s da 50-60% ketadi" tasdiqlanmagan). Ilova reklamasi: ilova/dars ekrani 1-3 s da ko'rinsin, va'da ilova ichida bajarilsin (to'lov = ekranda) [RevenueCat](https://www.revenuecat.com/blog/growth/ugc-ads-apps); ovoz hooki 5-10 so'z, ekran matni 3-7 so'z (vendor). O'lchov: YouTube Studio Reach > "Viewed vs swiped away" ([VidIQ](https://vidiq.com/blog/post/viral-video-hooks-youtube-shorts/)). Ilova/fakt/iqtibos hooklari bo'yicha maxsus tadqiqot topilmadi; salomlashuvni kesish (vendor). [Opus](https://www.opus.pro/blog/youtube-shorts-hook-formulas)
-- Re-hook: pasayish joyiga kichik ochilish ("uchinchisi esa..."). [Kompozy](https://kompozy.io/how-to/youtube-shorts-optimization-tips)
+- YANGI: izohga javob uslubi ("kimdir so'radi...") reklama emas, tabiiy ko'rinadi (vendor). [Zeely](https://zeely.ai/blog/hooks-for-tiktok-video-ads/) Re-hook: pasayish joyiga kichik ochilish ("uchinchisi esa..."). [Kompozy](https://kompozy.io/how-to/youtube-shorts-optimization-tips)
+- 2026-12-09: ilova/dars ekrani 1-3 s da ko'rinsin, va'da ilova ichida bajarilsin [RevenueCat](https://www.revenuecat.com/blog/growth/ugc-ads-apps); ovoz hooki 5-10 so'z, ekran matni 3-7 so'z; salomlashuvni kesish (vendor). O'lchov: YouTube Studio "Viewed vs swiped away" (haqiqiy metrika, lekin 30%/70% chegaralar bitta blog hisobi) [VidIQ](https://vidiq.com/blog/post/youtube-shorts-algorithm/)
+- YANGI (2026-12-10, 4 qidiruv): rasmiy retention raqami yana yo'q; "71% 3 s da hal qiladi", "68% ovozsiz" — birlamchi manbasiz. Metricool (2026-11, ~6,2 mln video): Reels ulashishda yetakchi -> ulashishga arziydigan hook [Metricool](https://metricool.com/viral-video-hooks/). Admiral: til ilovasiga "natija-avval" mos, ortiqcha va'da xavfi [Admiral](https://admiral.media/video-ad-hooks-mobile-apps/). Captions: "Hey guys"/brend nomi bilan boshlama [Captions](https://captions.ai/help/guides/marketing/hook-writing.md). Eng yaxshi hook ba'zan manbaning o'rtasidagi lahza [CapCut](https://www.capcut.com/create/short-form-video-hooks-first-3-second-patterns)
 
 ## Ilova reklamasi — Go Topic (koreys) — 70% interaktiv / K-pop / K-drama
 1. [NATIJA 5 019] Interaktiv: "Comment your birth month, get X" -> "Oyingni yoz — koreys so'zing" — o'zini topish + izoh. [SocialPilot](https://www.socialpilot.co/blog/instagram-reels-trends) (trends A.1)
@@ -38,6 +37,7 @@ Eslatma: quyidagi foizlar vendor/muallif hisobi, tasdiqlangan benchmark emas (20
 5. Tutor roasts me: "My tutor is roasting me" -> "Vivi talaffuzimga kulib yubordi" — mediana 299 508 (15 video, vendor). [UGCmaxx](https://ugcmaxx.com/blog/tiktok-formats-for-apps-fall-2026/)
 6. Curiosity gap: "Spelled nothing like it sounds" -> "Bu so'z yozilganidek o'qilmaydi" — javob videoda shart. [dev.to](https://dev.to/bulkdl/hook-engineering-the-science-of-the-first-3-seconds-in-short-form-video-2026-2jp9)
 7. Quiz: "Trip to X? 5 phrases" -> "Parijga ketsangiz: 5 ta jumla" — safar/imtihon maqsadi relatable (past ishonch). [Motion](https://motionapp.com/library/preply)
+8. YANGI (sinov): outcome-first: "Result first, then how" -> "Bugun fransuzcha buyurtma berdim. Mana qanday" — haqiqiy ekran yozuvi bilan, ortiqcha va'dasiz. [Admiral](https://admiral.media/video-ad-hooks-mobile-apps/)
 
 ## Faktlar (Bilarmidingiz) — faqat fakt-tekshiruvchidan o'tgan mavzular
 1. Curiosity gap: "Why does X happen?" -> "Nega bu hayvon shunday qiladi?" — jonzot/tabiat bizda 27-40 ko'rish. [dev.to](https://dev.to/bulkdl/hook-engineering-the-science-of-the-first-3-seconds-in-short-form-video-2026-2jp9)

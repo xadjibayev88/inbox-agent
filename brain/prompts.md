@@ -1,14 +1,19 @@
-# Yangi motion promptlar va usullar (prompt-ovchi yozadi) — yangilangan: 2026-12-09 (U27-U28 qo'shildi)
-
+# Yangi motion promptlar va usullar (prompt-ovchi yozadi) — yangilangan: 2026-12-10 (U29-U30 qo'shildi)
 Qamrov: Voilà! (fransuz) va Go Topic (koreys). Faqat g'oya/usul olinadi, birovning tayyor videosi emas. Matnlar o'zimizniki.
-`office/prompts_new.json`: hamon `[]` — prompt-motion.com dan yozuv kelmagan; 12-09 qidiruvida sayt indeksda yo'q (tasdiqlanmadi). 12-09: 3 qidiruv + 1 sahifa o'qildi (U27); U28 snippet. Eskilari: 12-08 (U22, U23 o'qilgan), 12-07 snippet.
-
-## ENG YAXSHI 3 TA (2026-12-09)
-1. **U22 Beat-by-beat prompt: 5 slot + aniq tartib (to'liq o'qilgan)** — HTML+GSAP/seek(t) ga mos; brief.md shabloni sifatida darhol qo'llanadi.
-2. **U27 "Ikki harakat qiyosi" + storyboard-birinchi (YANGI, o'qilgan)** — til ilovasi reklamasiga eng mos tuzilma; Go Topic/Voilà! uchun ikkalasiga tayyor.
-3. **U13 bitta timeline + label'lar + kursor vaqtlari** — ref-14 (15 s) uslubi. (U17 screencast-birinchi, U14, U3+U10 hook, U18 o'qilish — qo'shimcha.)
-
+`office/prompts_new.json`: hamon `[]` (2 bayt, bo'sh) — prompt-motion.com dan yozuv kelmagan. 12-10: 4 qidiruv + 1 sahifa o'qildi (U29). Oldingilar: 12-09 (U27 o'qilgan), 12-08 (U22, U23 o'qilgan).
+## ENG YAXSHI 3 TA (2026-12-10)
+1. **U29 "Art-direktor" prompti: brif -> shotlist -> seek(t) -> 3x contact-sheet sikli (YANGI, o'qilgan)** — bizning HTML+seek(t) ofisga bevosita mos; `office/prompts/video.md` tekshiruv ro'yxatiga qo'shiladi.
+2. **U22 Beat-by-beat prompt: 5 slot + aniq tartib (o'qilgan)** — `brief.md` sahna shabloni.
+3. **U27 "Ikki harakat qiyosi" + storyboard-birinchi (o'qilgan)** — til-ilova reklamasi tuzilmasi (Go Topic va Voilà!).
+(Qo'shimcha: U13 timeline+label, U17 screencast-birinchi, U14, U3+U10 hook, U18 o'qilish.)
 ## Usullar va promptlar
+### U29. "Art-direktor" prompti: 10 bo'limli tuzilma (YANGI, o'qilgan)
+- Tavsif (o'zimcha qayta yozilgan): rol = motion-dizayner + render muhandisi, natija tayyor video. Bo'limlar: (1) brif: mavzu, tomoshabin nimani olib ketadi, 15-30 s, format, 60 fps; (2) uslub: "generik AI" belgilari ta'qiqlanadi (gradient ustida markaziy matn, cheksiz fade, ortiqcha nur, tasodifiy zarralar, bir xil zoom); har 2-4 s ma'noli o'zgarish, 2 s ichida ilmoq; (3) `refs/` kadrlaridan grammatika olinadi, mazmun emas; (4) kod oldidan shotlist: vaqt, ko'rinish, matn, harakat, o'tish, kamera, ovoz; kontrast ritmi (tez/sekin, katta/kichik); (5) spring easing, elementga qarab "og'irlik", o'tish mavjud obyektdan o'sib chiqadi; (6) har kadr vaqtning deterministik funksiyasi `window.seek(t)`, timer/Math.random/CSS transition yo'q; (7) musiqa bo'lsa BPM-ga kesish; (8) sikl: contact-sheet -> 8 mezon bo'yicha ball (ilmoq, kompozitsiya, o'qilish, harakat, o'tish, xilma-xillik, izchillik, ovoz) -> 3 eng yomon muammo -> qayta render, kamida 3 marta; kesilgan matn, o'lik joy, mayda matn tekshiriladi; (9) natija: final.mp4, poster, contact.png; boshqa nisbat uchun qayta kompozitsiya, kesish emas.
+- Moslash: Go Topic - Hangul kesilmasin, ovoz Yusufxon (memory.md); Voilà! - diakritika. Sikl `sifat-nazoratchi` ga to'g'ri keladi. Bizda matn qimirlamaydi qoidasi (spring faqat kirish/chiqishda).
+- Manba: https://www.journaldunet.com/intelligence-artificielle/guide-de-l-intelligence-artificielle/1556051-le-prompt-a-utiliser-pour-creer-from-scratch-une-video-de-motion-design-avec-claude-code/
+### U30. Claude Motion (Anthropic, beta) va umumiy xulosa (YANGI, snippet)
+- Tavsif: 2026-10-08 beta; kod yozadi, video-model emas, MP4 eksport; faqat Team/Enterprise. Ikkilamchi manbalar, Anthropic sahifasi ochilmadi. Qidiruv ham tasdiqlaydi: Claude piksel emas, kod yozadi; Remotion hujjatlari eng ishonchli.
+- Moslash: tarif pullik bo'lishi mumkin — qo'llanmaydi (pul sarflanmaydi); faqat "kod orqali harakat" tamoyili tasdiqlanadi. Manba: https://www.neoteo.com/en/claude-motion-what-it-makes-and-how-the-animation-tool-works , https://www.remotion.dev/docs/ai/coding-agents
 ### U27. Ikki harakat qiyosi: tanlash (tanish) -> eslab aytish (yangi), xato qaytadi (YANGI, o'qilgan)
 - Tavsif: Open Design til-ilova namunasi tuzilmasi: (1) tanish asos: 4 javob plitasi + "Tanlaysanmi, eslab qolasanmi?" (2) yangi vazifa: bitta aniq predmetli katta kartochka + ko'rsatma + mikrofon; (3) xato: o'tkazilgan kartochka to'plamga qaytadi, ajratib ko'rsatiladi; (4) yopilish: ilova identiteti. Qoidalar: bitta tekshirilgan so'z; qizil faqat xatoga; yozuv ovozsiz ham o'qilsin; "o'rganish natijasi" va'dasi yo'q; animatsiyadan oldin storyboard + matn + 3 asosiy still.
 - Moslash: Go Topic: 4 ta hangul plita -> "달" rasmli kartochka + mikrofon -> xato so'z qaytadi -> logo (15 s, 9:16). Voilà!: "pomme" xuddi shunday. Hangul/diakritikani ona tilli tekshirsin (sahifa ham shuni aytadi). Ilovada bo'lmagan funksiyani ko'rsatma.
@@ -47,12 +52,8 @@ Qamrov: Voilà! (fransuz) va Go Topic (koreys). Faqat g'oya/usul olinadi, birovn
 ### U14. Bitta uzluksiz kadr: tugma -> chat -> pleyer -> logo, loop yopiladi
 - Kesishsiz take; morf ~0.8 s eased; pill -> spinner -> galochka -> yozish nuqtalari -> bubble; oxirida logo birinchi kadrga qaytadi. 1 palitra, 1 aksent. Moslash: Vivi/Hori pufagi -> galochka -> olov -> logo. Manba: https://youmind.com/video-prompts/product-launch-motion-template-11604
 - **U15. Kutubxonalar (kuzatuv)** YouMind, AutoAE, Taskade, Open Design (430 prompt): https://open-design.ai/prompts/ , https://www.taskade.com/prompts/design/motion-design-prompt . Spring: stiffness 170/damping 26; tugma scale ≈0.97, 150-200 ms.
-- **U9. Modal kinetik tipografiya** harf konturini 2-3 sine bilan bukish (g'oya; kod tekshirilmagan): https://arxiv.org/abs/2609.38325
-- **U10. Hook 0-3 s** 40-50% tomoshabin 3 s da qaror qiladi; kontraryan da'vo/savol, 10-14 so'z; 3-5 s va'da, oxirida CTA. Manba aniq emas.
-- **U11. GSAP qoidalari** transform/opacity, reduced-motion, tween kill; `motion.js` tekshiruvi hali qilinmagan: https://webflow.com/blog/animating-with-claude-and-gsap
-- **U12. Tekstura** grain 4-8%, biroz overshoot: https://lummi.ai/blog/animation-trends-2026
-- U1 sahna rejasi (0-2 bildirishnoma; 4-9 dars; 9-12 olov; 12-15 maskot+logo): https://advids.co/blog/ui-animation-motion-design-trends
-- U3 so'zlar 0.12 s oraliqda niqobdan, asosiy so'z nur bilan: digitalsilk (yuqoridagi). U4 Playwright+FFmpeg: https://developers.heygen.com/motion-graphics.md
-- U5 GSAP kirish 0.35-0.5 s power3.out, oraliq 0.06-0.12 s: https://uxplanet.org/want-to-create-animations-with-claude-code-try-these-5-github-repositories-8f5c5bb24908
+- **U9. Modal kinetik tipografiya** harf konturini 2-3 sine bilan bukish (g'oya; kod tekshirilmagan): https://arxiv.org/abs/2609.38325 **U10. Hook 0-3 s** 40-50% tomoshabin 3 s da qaror qiladi; kontraryan da'vo/savol, 10-14 so'z; 3-5 s va'da, oxirida CTA. Manba aniq emas.
+- **U11. GSAP qoidalari** transform/opacity, reduced-motion, tween kill; `motion.js` tekshiruvi hali qilinmagan: https://webflow.com/blog/animating-with-claude-and-gsap **U12. Tekstura** grain 4-8%, biroz overshoot: https://lummi.ai/blog/animation-trends-2026
+- U1 sahna rejasi (0-2 bildirishnoma; 4-9 dars; 9-12 olov; 12-15 maskot+logo): https://advids.co/blog/ui-animation-motion-design-trends U3 so'zlar 0.12 s oraliqda niqobdan, asosiy so'z nur bilan: digitalsilk (yuqoridagi). U4 Playwright+FFmpeg: https://developers.heygen.com/motion-graphics.md U5 GSAP kirish 0.35-0.5 s power3.out, oraliq 0.06-0.12 s: https://uxplanet.org/want-to-create-animations-with-claude-code-try-these-5-github-repositories-8f5c5bb24908
 - U6 mute-birinchi, 1080x1920 H.264: https://autoae.online/blog/how-to-make-a-mobile-app-launch-video-without-after-effects . U7 logo mikro-harakat: https://www.renderforest.com/blog/logo-animation-trends . U8 brauzer eskizi (sifat past): https://dev.to/whitefoxx/skip-remotion-setup-generate-videos-in-browser-with-just-a-prompt-4pnl
 ## Kuzatuv: prompt-motion.com yozuvlari `office/prompts_new.json` ga tushsa qo'shiladi. Vendor bloglari yo'nalish uchun, isbot emas. Mualliflik: usul o'zimizniki qilib qayta yoziladi, so'zma-so'z nusxa olinmaydi.
