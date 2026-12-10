@@ -1,0 +1,2 @@
+# Kadrlar (BPM 100, zarb 0.6 s; ro'yxat 1.2 s = 2 zarb) — brief.md jadvali bo'yicha
+0–1.4 «Rangingiz?» (niqob) + xira 사랑해 | 1.4–8.6 6 rang qatori, faol qator har 1.2 s da almashadi, kursor bosadi, 3D karta (rang + Hangul + ma'no) aylanadi | 8.6–10.8 6 ibora halqasi + 30 000 sanagich | 10.8–13.2 Hori AI + mikrofon shar + Super | 13.2–15.8 izohga «Rangingiz» yozish | 15.8–18.4 saqlang (yurak to'ladi) | 18.4–20 logo morfi, loop

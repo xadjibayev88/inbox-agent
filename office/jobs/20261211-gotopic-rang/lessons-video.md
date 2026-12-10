@@ -1,0 +1,3 @@
+- 20261211: Sanagich/halqa sahnasidan keyingi sahna kirishini chiqish oynasi bilan 0.1 s ustma-ust qo'y — aks holda preview'da 10.75 s kabi «bo'sh» kadr chiqadi.
+- 20261211: Shar logoga morf bo'layotganda (≥700 px) nom matnini morf tugagach (+0.4 s) chiqar, aks holda matn shar ustida o'qilmaydi.
+- 20261211: Kichik pill (≤160 px) bilan yakuniy bosish sahnasi yarim bo'sh qoladi: bosiladigan elementni ≥200 px va kadr o'rtasiga qo'y.

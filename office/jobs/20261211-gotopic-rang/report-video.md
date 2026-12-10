@@ -1,0 +1,3 @@
+20 s, 9:16: niqobli «Rangingiz?», 6 rang qatori (faol qator har 1.2 s, kursor bosadi, 3D karta: rang+Hangul+ma'no), 6 ibora halqasi + 30 000 sanagich, Hori AI + mikrofon shar, izohga «Rangingiz» yozish, saqlang (yurak to'ladi), shar → logo morfi (loop). 6 usul.
+Ovoz YO'Q: ELEVENLABS_API_KEY muhitda bo'sh (voice.txt tayyor; kalit qo'shilgach `python3 office/voice.py <JOB>` va qayta final kerak). Musiqa + SFX bor. Ilova ekran yozuvi qo'yilmadi (UI HTML'da chizildi).
+1 ta sifat-nazoratchi tekshiruvi (2-si o'rniga final kadrlarini o'zim ko'rdim), 5 ta tuzatish: sanagich→Hori o'tishi, saqlang pill kattalashdi, kursor joyi, logo nomi kechiktirildi.
