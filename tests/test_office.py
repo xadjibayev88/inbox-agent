@@ -136,3 +136,40 @@ class LessonsTest(unittest.TestCase):
             self.assertIn("eski dars", (tmp / "brain" / "video-brain.md").read_text())
         finally:
             os.chdir(cwd); shutil.rmtree(tmp)
+
+
+class PublishPriorityAndDeadTokenTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        for vid, at, pr in (("old", "2026-11-01T00:00:00Z", 0), ("promo", "2026-11-29T15:00:00Z", 1)):
+            (self.tmp / f"{vid}.json").write_text(json.dumps({"id": vid, "app": "gotopic", "url": "u", "publish_at": at,
+                                                               "platforms": ["instagram"], "priority": pr}))
+        self.p = [mock.patch.object(publish, "READY", self.tmp), mock.patch.object(store, "now", return_value=NOW)]
+        for p in self.p:
+            p.start()
+
+    def tearDown(self):
+        for p in self.p:
+            p.stop()
+        shutil.rmtree(self.tmp)
+
+    def test_priority_item_goes_first(self):
+        ig = mock.Mock(return_value="m")
+        with mock.patch.dict(publish.PLATFORMS, {"instagram": ig}):
+            publish.publish_due({})
+        self.assertEqual([c.args[0]["id"] for c in ig.call_args_list], ["promo"])
+
+    def test_dead_token_waits_without_spending_tries(self):
+        bad = mock.Mock(ok=False, status_code=400,
+                        text='{"error":{"message":"Error validating access token: session invalidated","code":190}}')
+        state = {}
+        with mock.patch.dict("os.environ", {"IG_TOKEN_GOTOPIC": "t"}), \
+                mock.patch.object(publish.igapi, "url", return_value="x"), \
+                mock.patch.object(publish.requests, "post", return_value=bad), \
+                mock.patch.object(publish, "_live_url", return_value="u"):
+            for _ in range(publish.MAX_TRIES + 2):
+                publish.publish_due(state)
+        st = state["videos"]["promo"]["instagram"]
+        self.assertFalse(st.get("done"))
+        self.assertEqual(st.get("tries", 0), 0)
+        self.assertTrue(st.get("missing_reported"))

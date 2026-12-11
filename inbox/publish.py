@@ -87,6 +87,15 @@ def cap_hashtags(text: str, cap: int = IG_HASHTAG_CAP) -> str:
 
 
 # ---------------- platformalar ----------------
+# Token bekor qilingan (parol o'zgargan, 190) yoki API bloklangan: bu urinish xatosi emas, kalit yo'qligi kabi.
+# LookupError sifatida qaytariladi — urinishlar sarflanmaydi, token yangilangach video o'zi joylanadi (2026-12-11).
+_DEAD_AUTH = ("Error validating access token", "\"code\":190", "API access blocked", "Unauthorized")
+
+
+def _auth_dead(text: str) -> bool:
+    return any(k in (text or "") for k in _DEAD_AUTH)
+
+
 def _instagram(item: dict) -> str:
     token = _env(f"IG_TOKEN_{item['app'].upper()}")
     if not token:
@@ -96,6 +105,8 @@ def _instagram(item: dict) -> str:
         "caption": cap_hashtags(item.get("caption", ""))[:2200], "share_to_feed": "true",
         **({"cover_url": item["cover"]} if item.get("cover") else {})})   # hook yozilgan muqova (grid'da ko'rinadi)
     if not r.ok:
+        if _auth_dead(r.text):
+            raise LookupError(f"IG_TOKEN_{item['app'].upper()} yaroqsiz yoki API bloklangan (token yangilansa o'zi joylanadi)")
         raise RuntimeError(f"Instagram {r.status_code}: {r.text[:300]}")
     cid = r.json()["id"]
     for _ in range(60):
@@ -152,6 +163,8 @@ def _telegram(item: dict) -> str:
                       files={"video": (f"{item['id']}.mp4", _download(item), "video/mp4")})
     data = r.json()
     if not data.get("ok"):
+        if _auth_dead(str(data.get("description"))):
+            raise LookupError("INBOX_BOT_TOKEN yaroqsiz (bot tokeni yangilansa o'zi joylanadi)")
         raise RuntimeError(f"Telegram: {data.get('description')}")
     return str(data["result"]["message_id"])
 
@@ -196,7 +209,7 @@ def publish_due(state: dict) -> list[str]:
     vids = state.setdefault("videos", {})
     now = store.now()
     busy: set[str] = set()   # bir ishga tushishda har ilovaga ko'pi bilan bitta video — navbatma-navbat chiqadi
-    for item in sorted(ready_items(), key=lambda i: (i["publish_at"], i["id"])):
+    for item in sorted(ready_items(), key=lambda i: (-int(i.get("priority", 0)), i["publish_at"], i["id"])):
         if store.parse(item["publish_at"]) > now or item["app"] in busy:
             continue
         st = vids.setdefault(item["id"], {})
