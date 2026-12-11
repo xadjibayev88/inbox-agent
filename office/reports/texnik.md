@@ -1,15 +1,13 @@
-# Texnik hisobot (2026-12-07)
+# Texnik hisobot
 
-Kod o'zgartirilmadi. Ikkala muammo ham kod xatosi emas, kalit (token) muammosi. Kalitni egasi yangilashi kerak.
+## 1. status-agent / Status joylash (9/9 yiqilgan)
+- Holat: yiqilgan, kod to'g'ri (video yasaladi, joylashda yiqiladi).
+- Sabab: Instagram API 401 / OAuthException 190 - IG_ACCESS_TOKEN bekor qilingan (parol o'zgargan yoki Facebook sessiyani yopgan).
+- Qilindi: kodda o'zgartirish yo'q (kod xatosi emas).
+- Egasi: Meta'dan yangi uzoq muddatli IG token olib, status-agent repo secret IG_ACCESS_TOKEN ni yangilasin (apex_wealths/Apex_Agent_Gemini tokenlari ishlayapti, ularniki bilan adashtirmang).
 
-## Muammolar
-1. **status-agent / Status joylash** (24 soatda 9/9 yiqilgan, 35 soat muvaffaqiyatsiz): Instagram API 401 qaytardi, `OAuthException code 190` ("session has been invalidated"). Instagram access token bekor bo'lgan. Video yaratish va artifact yuklash o'tadi, faqat joylash yiqiladi.
-   - Yechim: @h6yotiy uchun Meta'da yangi long-lived token oling va status-agent repo secret'ida yangilang. Tokenni hech qaysi faylga yozmang.
-2. **inbox-agent / Kunlik xulosa** (hech qachon muvaffaqiyatli ishlamagan): `inbox/digest.py` Telegram `sendMessage` da `Unauthorized` oladi. `INBOX_BOT_TOKEN` secret'i yaroqsiz yoki noto'g'ri. Workflow (`digest.yml`) to'g'ri.
-   - Yechim: @BotFather'dan joriy tokenni oling (kerak bo'lsa `/revoke`), inbox-agent repo secret'i `INBOX_BOT_TOKEN` ni yangilang, `TELEGRAM_OWNER_ID` ni tekshiring.
-
-## Tekshirilmadi
-"Inbox" va "Ofis" workflow'laridagi bittadan xato. "Inbox" xatosi shu bot tokeni bilan bog'liq bo'lishi mumkin.
-
-## Xulosa
-Ikki token yangilansa (Instagram va `INBOX_BOT_TOKEN`), avtomatlar tiklanadi.
+## 2. inbox-agent / Kunlik xulosa (hech qachon muvaffaqiyatli emas)
+- Holat: yiqilgan, har run.
+- Sabab: inbox/digest.py -> telegram.notify_owner: "Telegram sendMessage: Unauthorized" - INBOX_BOT_TOKEN secret yaroqsiz/bo'sh (BRAIN_KEY o'qish o'tgan).
+- Qilindi: kodda o'zgartirish yo'q.
+- Egasi: @BotFather'dan bot tokenini tekshirib (/token), inbox-agent secret INBOX_BOT_TOKEN ni yangilasin; inbox.yml ishlayotgan bo'lsa, o'sha workflow ishlatadigan secret nomi bilan solishtirsin.
