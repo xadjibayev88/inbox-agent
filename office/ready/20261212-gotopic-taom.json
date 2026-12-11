@@ -1,0 +1,16 @@
+{
+ "id": "20261212-gotopic-taom",
+ "app": "gotopic",
+ "idea": "Interaktiv «o'zingni top» (5 019 ko'rishli «tug'ilgan oy» formatining 1-yangi varianti, K-drama): «Sevimli taomingiz — sizning K-drama iboraingiz». 5 taom, har biriga drama iborasi: 라면 맛있다 (mazali), 치킨 최고 (eng zo'r), 김밥 배고파 (qornim och), 떡볶이 같이 먹자 (birga yeymiz), 삼겹살 건배 (sog'lig'ingizga). 1-kadrda katta «Taomingiz?» + Hangul; izohga taomingizni yozing, oxirida «saqlab qo'ying». Drama kadri va aktyor yo'q; harflar qimirlamaydi. (12-11 rejadagi, lekin ishlab chiqarilmagan g'oya.)",
+ "url": "https://cdn.jsdelivr.net/gh/xadjibayev88/inbox-agent@bb39d305f0573cf2274f593b84606ba5ccb7f908/20261212-gotopic-taom.mp4",
+ "url_alt": "https://raw.githubusercontent.com/xadjibayev88/inbox-agent/media/20261212-gotopic-taom.mp4",
+ "caption": "Sevimli taomingiz — sizning K-drama uslubidagi iboraingiz 🍜🇰🇷\n\n라면 맛있다 mazali · 치킨 최고 eng zo'r\n김밥 배고파 qornim och · 떡볶이 같이 먹자 birga yeymiz\n삼겹살 건배 sog'lig'ingizga\n\nTaomingizni izohga yozing 👇\nSaqlab qo'ying va do'stingizga yuboring: uniki qaysi ibora?\n\nMa'nolarini Go Topic'da o'rganing: 30 000 so'zlik lug'at va Hori AI ustoz. Darslar bepul, havola profilda.\n\n#koreystili #kdrama #hangul #gotopic #koreys",
+ "title": "Taomingiz? K-drama iboraingizni toping 🍜🇰🇷 #shorts",
+ "publish_at": "2026-12-12T07:30:00Z",
+ "platforms": [
+  "instagram",
+  "youtube",
+  "telegram"
+ ],
+ "source": "tadqiqot trends B.6 «Comment '[word]'» + A.2 «5 stages» ritmi + hooks Go Topic #1 + prompt-library: 1stnoel-c20a89 + reference: ref-3"
+}
