@@ -1,0 +1,2 @@
+- Sanagich sahnasi bilan Hori sahnasi chiqish/kirish oynalari ustma-ust tushsa halqa elementlari mikrofon ustida ko'rinadi: oldingi sahnani keyingisi boshlanishidan ≥0.1 s oldin so'ndir.
+- 5 ta uzun Hangul iborasi uchun karta shrifti ibora uzunligidan hisoblansin (min(170, 760/(uzunlik·0.95))) — hammasi bir qatorga sig'adi.

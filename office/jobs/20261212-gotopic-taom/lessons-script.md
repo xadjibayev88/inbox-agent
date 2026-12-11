@@ -1,0 +1,2 @@
+- 20261212: «K-drama iborasi» deb va'da qilma — serialdan olinganligi tasdiqlanmagan; «K-drama uslubidagi ibora» deb yoz.
+- 20261212: Taom nomlari (라면, 김밥, 떡볶이, 삼겹살) lug'atda bor, lekin «맛있다/최고» kabi gap qismlari alohida tekshiriladi va brief manbasiga «butun ibora yo'q» deb yoziladi.

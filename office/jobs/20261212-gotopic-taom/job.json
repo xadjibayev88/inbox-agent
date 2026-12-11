@@ -1,0 +1,20 @@
+{
+ "id": "20261212-gotopic-taom",
+ "app": "gotopic",
+ "idea": "Interaktiv «o'zingni top» (5 019 ko'rishli «tug'ilgan oy» formatining 1-yangi varianti, K-drama): «Sevimli taomingiz — sizning K-drama iboraingiz». 5 taom, har biriga drama iborasi: 라면 맛있다 (mazali), 치킨 최고 (eng zo'r), 김밥 배고파 (qornim och), 떡볶이 같이 먹자 (birga yeymiz), 삼겹살 건배 (sog'lig'ingizga). 1-kadrda katta «Taomingiz?» + Hangul; izohga taomingizni yozing, oxirida «saqlab qo'ying». Drama kadri va aktyor yo'q; harflar qimirlamaydi. (12-11 rejadagi, lekin ishlab chiqarilmagan g'oya.)",
+ "feature": "Hori AI ustoz: K-drama iboralarining ma'nosi va talaffuzi",
+ "source": "tadqiqot trends B.6 «Comment '[word]'» + A.2 «5 stages» ritmi + hooks Go Topic #1 + prompt-library: 1stnoel-c20a89 + reference: ref-3",
+ "techniques": [
+  "Kursor bilan UI",
+  "Sarlavha atrofidagi halqa",
+  "Niqobli va kinetik matn",
+  "Logo morfi"
+ ],
+ "duration": 20,
+ "publish_at": "2026-12-12 12:30",
+ "platforms": [
+  "instagram",
+  "youtube",
+  "telegram"
+ ]
+}
