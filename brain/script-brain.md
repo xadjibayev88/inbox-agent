@@ -18,8 +18,6 @@ Har ssenariydan oldin o'qiladi. Har ssenariy tugagach «Darslar» bo'limiga 1–
 - 1-qator ilmoq (≤ 8 so'z) → 2–4 qator foyda (✅) → chaqiruv «havola profilda» → 6–10 xeshteg (#fransuztili / #koreystili, #tilorganish, #uzbekistan ...).
 
 ## Darslar
-- 20261128: Hook va'dasini job.json dagi g'oyadan qat'iy emas, ilovaning haqiqiy funksiyasiga moslab (README) tekshir: tasdiqlanmagan funksiya (masalan «Hori talaffuzi») olib tashlanadi.
-- 20261128: Voilà! narxi README.md (49 000) va brand.md (69 000) da zid: tavsifga narx yozilmaydi, brand.md/egasi tasdiqlamaguncha.
 - 20261128: Ilovada yo'q harakatni (masalan «buyurtma») skit hazili sifatida ishlatsang, brief'da «hazil» deb belgila — funksiya va'dasi bo'lib qolmasin.
 - 20261129: 20261129: job.json g'oyasidagi koreyscha so'z ham kurs ma'lumotida bormi — boshliq bosqichida tekshirilsin (bu safar «그래» yo'q edi, almashtirildi).
 - 20261129: 20261129: Super-only funksiya (Hori suhbati) ko'rsatilganda ekranda «Super» belgisi turishi shart — bepul deb tushunilmasin.
@@ -43,3 +41,5 @@ Har ssenariydan oldin o'qiladi. Har ssenariy tugagach «Darslar» bo'limiga 1–
 - 20261210: 20261210: 12 elementli ro'yxatda har biri 1.2 s dan kam bo'lib qolmasligi uchun 3 tadan guruhlab (4 sahna × 2.4 s) ko'rsat; belgilar (♈…) so'zsiz, faol karta ≤3 so'z.
 - 20261211: 20261211: 6 ta ibora × 1.2 s: 2 tadan guruhlab (3 sahna × 2.4 s) ko'rsat, shunda har lahzada ekranda ≤2 so'z qoladi va 20 s ga hook, Hori, izoh, logo ham sig'adi.
 - 20261211: 20261211: Ibora lug'atda butun holda bo'lmasa (잘 자) qismlari bilan (잘 + 자다) tekshir va brief manbasiga «butun ibora lug'atda yo'q» deb yoz.
+- 20261212: 20261212: «K-drama iborasi» deb va'da qilma — serialdan olinganligi tasdiqlanmagan; «K-drama uslubidagi ibora» deb yoz.
+- 20261212: 20261212: Taom nomlari (라면, 김밥, 떡볶이, 삼겹살) lug'atda bor, lekin «맛있다/최고» kabi gap qismlari alohida tekshiriladi va brief manbasiga «butun ibora yo'q» deb yoziladi.

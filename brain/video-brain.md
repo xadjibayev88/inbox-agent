@@ -23,8 +23,6 @@ Har video oldidan to'liq o'qiladi. Har video tugagach 2-menejer «Darslar» bo'l
 - Bitta shisha shakl sahnadan sahnaga morf bo'lib o'tishi — o'tishlarni bog'laydi.
 
 ## Darslar
-- 20261129: 20261129: Shar→logo morfida shar 0.4 s davomida ≥700 px bo'lib tursin va yakun matni morf bilan birga chiqsin, aks holda o'tish kadri >60% bo'sh fon bo'ladi.
-- 20261129: Kursor bosishidan chiqadigan ovoz halqasi shisha pill orqali ko'rinib, matnni kesadi: ring() ga matn/pill to'rtburchaklarini evenodd clip bilan kesib tashlash parametrini ber.
 - 20261129: Chat sahnasida javob pufagi kech chiqsa kadrning pastki yarmi bo'sh qoladi: pufak skeletini (ikonka + «gapirmoqda» ustunchalari) oldindan qo'y, matnni zarbda yoz; oldingi javobni tepada chat tarixi qilib qoldir.
 - 20261129: office/mix.py SFX ni qirqmaydi va fade bermaydi: uzun fayllar (typing 24 s, success 3 s) kerakli joydan oshib ketadi — qisqa fayl tanla yoki mix.py ga trim qo'shilsin.
 - 20261201: 20261201: trek boshi kicksiz ambient bo'lishi mumkin — kadr-rejissyoridan oldin drop vaqtini o'lchab, cues.json ga `music_ss` yoz (mix.py endi qo'llaydi).
@@ -48,3 +46,5 @@ Har video oldidan to'liq o'qiladi. Har video tugagach 2-menejer «Darslar» bo'l
 - 20261211: 20261211: Sanagich/halqa sahnasidan keyingi sahna kirishini chiqish oynasi bilan 0.1 s ustma-ust qo'y — aks holda preview'da 10.75 s kabi «bo'sh» kadr chiqadi.
 - 20261211: 20261211: Shar logoga morf bo'layotganda (≥700 px) nom matnini morf tugagach (+0.4 s) chiqar, aks holda matn shar ustida o'qilmaydi.
 - 20261211: 20261211: Kichik pill (≤160 px) bilan yakuniy bosish sahnasi yarim bo'sh qoladi: bosiladigan elementni ≥200 px va kadr o'rtasiga qo'y.
+- 20261212: Sanagich sahnasi bilan Hori sahnasi chiqish/kirish oynalari ustma-ust tushsa halqa elementlari mikrofon ustida ko'rinadi: oldingi sahnani keyingisi boshlanishidan ≥0.1 s oldin so'ndir.
+- 20261212: 5 ta uzun Hangul iborasi uchun karta shrifti ibora uzunligidan hisoblansin (min(170, 760/(uzunlik·0.95))) — hammasi bir qatorga sig'adi.
