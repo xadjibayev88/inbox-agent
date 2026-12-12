@@ -1,0 +1,16 @@
+{
+ "id": "20261213-gotopic-kayfiyat",
+ "app": "gotopic",
+ "idea": "Interaktiv «o'zingni top» (5 019 ko'rishli «tug'ilgan oy» formatining 1-yangi varianti, K-pop): «Bugungi kayfiyatingiz — sizning K-pop iboraingiz». 5 kayfiyat: charchagan 힘내 (ruhingni tushirma), sevinchli 화이팅 (olg'a!), sog'ingan 보고 싶어 (sog'indim), xotirjam 괜찮아 (hammasi joyida), uyqusiz 잘 자 (xayrli tun). 1-kadrda katta «Kayfiyatingiz?» + Hangul; izohga kayfiyatingizni yozing; oxirida «do'stingizga yuboring». Qo'shiq audiosi, guruh logotipi yo'q; harflar qimirlamaydi. (12-11 va 12-12 rejadagi, ishlab chiqarilmagan g'oya.)",
+ "url": "https://cdn.jsdelivr.net/gh/xadjibayev88/inbox-agent@ca43a072bcb29e423b266217224990fd64d3c82c/20261213-gotopic-kayfiyat.mp4",
+ "url_alt": "https://raw.githubusercontent.com/xadjibayev88/inbox-agent/media/20261213-gotopic-kayfiyat.mp4",
+ "caption": "Bugungi kayfiyatingiz — sizning K-pop uslubidagi iboraingiz 🎧🇰🇷\n\ncharchagan 힘내 ruhingni tushirma · sevinchli 파이팅 olg'a!\nsog'ingan 보고 싶어 sog'indim · xotirjam 괜찮아 hammasi joyida\nuyqusiz 잘 자 xayrli tun\n\nKayfiyatingizni izohga yozing 👇\nDo'stingizga yuboring: uning kayfiyati qaysi ibora?\n\nMa'nolarini Go Topic'da o'rganing: 30 000 so'zlik lug'at va Hori AI ustoz. Darslar bepul, havola profilda.\n\n#koreystili #kpop #hangul #gotopic #koreys",
+ "title": "Kayfiyatingiz? K-pop iboraingizni toping 🎧🇰🇷 #shorts",
+ "publish_at": "2026-12-13T07:30:00Z",
+ "platforms": [
+  "instagram",
+  "youtube",
+  "telegram"
+ ],
+ "source": "tadqiqot trends B.6 «Give Me a Sign» + B.9 (variant: kayfiyat) + 27d (oxirida ulashish) + hooks Go Topic #1 va #3 + prompt-library: 1stnoel-c20a89 + reference: ref-5"
+}
