@@ -23,8 +23,6 @@ Har video oldidan to'liq o'qiladi. Har video tugagach 2-menejer «Darslar» bo'l
 - Bitta shisha shakl sahnadan sahnaga morf bo'lib o'tishi — o'tishlarni bog'laydi.
 
 ## Darslar
-- 20261129: Chat sahnasida javob pufagi kech chiqsa kadrning pastki yarmi bo'sh qoladi: pufak skeletini (ikonka + «gapirmoqda» ustunchalari) oldindan qo'y, matnni zarbda yoz; oldingi javobni tepada chat tarixi qilib qoldir.
-- 20261129: office/mix.py SFX ni qirqmaydi va fade bermaydi: uzun fayllar (typing 24 s, success 3 s) kerakli joydan oshib ketadi — qisqa fayl tanla yoki mix.py ga trim qo'shilsin.
 - 20261201: 20261201: trek boshi kicksiz ambient bo'lishi mumkin — kadr-rejissyoridan oldin drop vaqtini o'lchab, cues.json ga `music_ss` yoz (mix.py endi qo'llaydi).
 - 20261201: 20261201: «arvoh kvadrat» sababi blur emas, fondagi deko Hangul harfi (ㅁ) bo'lishi mumkin — avval deko elementlarni tekshir.
 - 20261201: 20261201: ro'yxat sahnasida bandlarni boshidan katta (balandlik ≥130, shrift ≥60) va vertikal markazda qo'y — aks holda 3 tekshiruvda ham «bo'sh fon» chiqadi.
@@ -48,3 +46,5 @@ Har video oldidan to'liq o'qiladi. Har video tugagach 2-menejer «Darslar» bo'l
 - 20261211: 20261211: Kichik pill (≤160 px) bilan yakuniy bosish sahnasi yarim bo'sh qoladi: bosiladigan elementni ≥200 px va kadr o'rtasiga qo'y.
 - 20261212: Sanagich sahnasi bilan Hori sahnasi chiqish/kirish oynalari ustma-ust tushsa halqa elementlari mikrofon ustida ko'rinadi: oldingi sahnani keyingisi boshlanishidan ≥0.1 s oldin so'ndir.
 - 20261212: 5 ta uzun Hangul iborasi uchun karta shrifti ibora uzunligidan hisoblansin (min(170, 760/(uzunlik·0.95))) — hammasi bir qatorga sig'adi.
+- 20261213: 20261213: 15 harfli «Kayfiyatingizni» Unbounded'da 112 px da sig'maydi — uzun so'zni 84 px qil, qisqalarini 112 px qoldir.
+- 20261213: 20261213: Tayyor o'xshash ish (taom) scene.html ni nusxalab ma'lumot va vaqtni almashtirish tez va xavfsiz: preview birinchi urinishda o'tdi.
