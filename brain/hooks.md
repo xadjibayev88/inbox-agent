@@ -1,4 +1,4 @@
-# Hook banki (hook-ovchi yozadi) — yangilangan: 2026-12-11 (<=80 qator)
+# Hook banki (hook-ovchi yozadi) — yangilangan: 2026-12-12 (<=80 qator)
 
 Format: EN shablon -> UZ variant (lotin, <=7 so'z) -> nega ishlaydi -> manba.
 Ustuvorlik: `brain/learnings.md`. Go Topic (IG, 2-dek, 1 video/format, ishonch o'rtacha-past): «o'zingni top» 5 019; K-pop savol 3 340; K-pop so'zlari 1 811; K-drama hikoya 352; quruq fakt 173; funksiya reklamasi 161. Keyingi natijalar o'lchanmagan (stats.md bo'sh).
@@ -13,7 +13,9 @@ Taqiq: yolg'on clickbait, qo'rqitish, savdo maslahati, «obuna bo'ling» bilan o
 - Instagram: saqlash/yuborish/ko'rish vaqti muhim; Reels ulashishda yetakchi (Metricool, ~6,2 mln video). [Metricool](https://metricool.com/viral-video-hooks/)
 - Hook savol ochsin, javob videoda; sarlavhada to'liq javob = qolmaydi (anekdot). [HookConfessions](https://t.me/s/HookConfessions)
 - O'lchov: YouTube Studio "Viewed vs swiped away"; retention grafigida 2-soniya tushishi = hook zaif. [Sendible](https://www.sendible.com/insights/video-hook-ideas) Reels ~1 kundan, TikTok ~1 haftadan baholansin. [viral.app](https://viral.app/en/blog/insights/tiktok-hooks-vs-instagram-hooks)
-- 2026-12-11 (3 qidiruv): rasmiy/rigoroz 2026 retention yoki swipe-away tadqiqoti TOPILMADI; yangi sanali hook hisoboti yo'q. Hamma raqam vendor/ikkilamchi.
+- 2026-12-12 (4 qidiruv): rasmiy/rigoroz retention yoki swipe-away tadqiqoti TOPILMADI; hamma raqam vendor/ikkilamchi. Iqtibos/ekran matni bo'yicha maxsus ma'lumot yo'q (A/B bilan sinang).
+- Hook faqat ~3 s sotib oladi, qolgani video ichida ushlab turilsin (TikTok umumiy ko'rish vaqtini ham hisobga oladi, anekdot). [Airbridge](https://www.airbridge.io/en/resources/handbook/ugc/04-hooks-and-soft-cta)
+- Hook odamdek gapirsin, reklama matnidek emas (vendor). [ImagineArt](https://www.imagine.art/blogs/best-hooks-for-video-ads-2026)
 
 ## Faktlar (Bilarmidingiz) — faqat fakt-tekshiruvchidan o'tgan mavzular
 1. "Why does X happen?" -> "Nega bu hayvon shunday qiladi?" — jonzot/tabiat bizda eng yaxshi (58). [dev.to](https://dev.to/bulkdl/hook-engineering-the-science-of-the-first-3-seconds-in-short-form-video-2026-2jp9)
@@ -44,7 +46,8 @@ Taqiq: yolg'on clickbait, qo'rqitish, savdo maslahati, «obuna bo'ling» bilan o
 6. "Day 1 of learning X" -> "Hangul 30 kunda: 1-kun" — seriya, qaytish sababi. [Epidemic Sound](https://www.epidemicsound.com/blog/youtube-trends-2026/)
 7. "5 stages of..." -> "K-pop so'zini tushunishning 5 bosqichi" — oxirigacha ko'rish. [New Engen](https://newengen.com/insights/instagram-trends/)
 8. (sinov) "Nobody talks about this" -> "Darslikda yozilmagan koreys so'zi" — haqiqiy so'z + ma'no. [DEV](https://dev.to/wedgemethoddev/tiktok-hook-formulas-for-more-views-25-proven-patterns-that-stop-the-scroll-1ifn)
-9. Funksiya/quruq fakt (161-173): haftasiga 1 tadan ko'p emas. [learnings](brain/learnings.md)
+9. (sinov) "Demo-first: show the result" -> "Hori'ga so'z aytdim. Mana javob" — ilova ekrani 1-kadrda (vendor). [ImagineArt](https://www.imagine.art/blogs/best-hooks-for-video-ads-2026)
+10. Funksiya/quruq fakt (161-173): haftasiga 1 tadan ko'p emas. [learnings](brain/learnings.md)
 
 ## Ilova reklamasi — Voilà! (fransuz): Go Topic g'olib formatlari ko'chiriladi
 1. "Birth month -> your French word" -> "Oyingni yoz — fransuzcha so'zing" — 5 019 formatining varianti. [memory.md](brain/memory.md)

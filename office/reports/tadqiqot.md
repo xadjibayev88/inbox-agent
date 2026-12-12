@@ -1,5 +1,5 @@
-# Tadqiqot hisoboti — 2026-12-11
-1. **Interaktiv «oyingni/rangingni izohga yoz → so'zing»** — hamon eng kuchli (ichki 5 019 ko'rish, 2-dekabr). Go Topic'da kuniga 1 ta (K-pop/K-drama iborasi), Voilà'da fransuzcha variant; hook: 1-soniyada savol + katta so'z, oxirida izoh/saqlash chaqiruvi.
-2. **«2026 Wrapped» / oy-oy «12 so'z» karuseli va ochiladigan «reveal»** (New Engen, 12-04) — saqlash va ulashishga qulay. Go Topic, Voilà, Bilarmidingiz va apex_wealths uchun sinov sifatida; audio litsenziyali bo'lgani uchun olinmaydi.
-3. **Prompt usullari U29/U22/U27 (+ kuchsiz U32)** — art-direktor tekshiruv sikli, beat-by-beat brif, ikki harakat qiyosi. `brief.md` shabloni va `sifat-nazoratchi` ga; `prompts_new.json` hamon bo'sh.
-4. Halol holat: 12-10 dan keyingi yangi sanali format hisoboti topilmadi; New Engen sahifasi dushanba 12-14 da yangilanadi. 12-04 dan beri joylanish yo'q va Instagram statistikasi bo'sh, shuning uchun yangi formatlar tasdiqlanmagan. Avval nashrni tiklash kerak.
+# Tadqiqot hisoboti — 2026-12-12
+1. **Interaktiv «o'zingni top»** (ichki 5 019) va K-pop so'zlari (3 340, 1 811) hamon eng kuchli. Go Topic: kuniga 1 ta (oy/ism harfi → koreyscha ism), 1-soniyada savol + katta so'z, oxirida izoh/saqlash chaqiruvi; Voilà: fransuzcha variant.
+2. **Yangi formatlar** (trends.md): qisqa «A Study I Just Made Up» (5–10 s), yil-yakuni recap va quiz-dars. Go Topic/Voilà: «2026 da eng ko'p o'rgangan 5 so'zing» recap-Reels sifatida sinash; Bilarmidingiz uchun qisqa «bilasizmi» savol-javob.
+3. **Motion va hook:** «Art-direktor» prompti (brif → shotlist → seek(t) → 3 marta contact-sheet sikli) HTML+seek(t) ofisga mos — `video.md` tekshiruviga; U33: bitta reklamada 2 mini-vazifa. Hook odamdek gapirsin, ~3 soniyada ushlasin: «Hori'ga so'z aytdim. Mana javob» (sinov).
+4. Halol holat: Instagram statistikasi hamon bo'sh, ko'rishlar vendor manbalaridan (bizda tasdiqlanmagan); `prompts_new.json` bo'sh; 12-04 dan beri joylanish yo'q — avval nashrni tiklash kerak.
