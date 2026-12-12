@@ -1,51 +1,11 @@
 {
- "date": "2026-12-11",
- "note": "Hozir 22:08 — hamma vaqt ertaga (12-12, shanba): 12-11 da ishlab chiqarilmagan 5 019 ko'rishli interaktiv formatning 2 ta varianti (taom→K-drama, kayfiyat→K-pop), 1 ta saqlab qolish (turnir/XP haqiqiy ekran), Voilà'da eshik-interaktiv va «yolg'on do'st».",
+ "date": "2026-12-12",
+ "note": "Hozir 21:05 — bugun slot yo'q, hammasi ertaga (12-13, yakshanba): 5 019 ko'rishli interaktiv formatning 2 ta yangi varianti (kayfiyat→K-pop, fasl→K-drama), 1 ta saqlab qolish (turnir haqiqiy ekran + Dekabr kalendari), Voilà'da eshik-interaktiv va «yolg'on do'st».",
  "jobs": [
   {
-   "id": "20261212-gotopic-taom",
+   "id": "20261213-gotopic-kayfiyat",
    "app": "gotopic",
-   "idea": "Interaktiv «o'zingni top» (5 019 ko'rishli «tug'ilgan oy» formatining 1-yangi varianti, K-drama): «Sevimli taomingiz — sizning K-drama iboraingiz». 5 taom, har biriga drama iborasi: 라면 맛있다 (mazali), 치킨 최고 (eng zo'r), 김밥 배고파 (qornim och), 떡볶이 같이 먹자 (birga yeymiz), 삼겹살 건배 (sog'lig'ingizga). 1-kadrda katta «Taomingiz?» + Hangul; izohga taomingizni yozing, oxirida «saqlab qo'ying». Drama kadri va aktyor yo'q; harflar qimirlamaydi. (12-11 rejadagi, lekin ishlab chiqarilmagan g'oya.)",
-   "feature": "Hori AI ustoz: K-drama iboralarining ma'nosi va talaffuzi",
-   "source": "tadqiqot trends B.6 «Comment '[word]'» + A.2 «5 stages» ritmi + hooks Go Topic #1 + prompt-library: 1stnoel-c20a89 + reference: ref-3",
-   "techniques": [
-    "Kursor bilan UI",
-    "Sarlavha atrofidagi halqa",
-    "Niqobli va kinetik matn",
-    "Logo morfi"
-   ],
-   "duration": 20,
-   "publish_at": "2026-12-12 12:30",
-   "platforms": [
-    "instagram",
-    "youtube",
-    "telegram"
-   ]
-  },
-  {
-   "id": "20261212-gotopic-turnir-jadval",
-   "app": "gotopic",
-   "idea": "SAQLAB QOLISH (mavjud foydalanuvchilarga): «Bu hafta o'rningiz qaysi?» Ilovaning haqiqiy ekran yozuvi: turnir XP jadvali, o'yinlar bo'limi (2x XP), kunlik so'z (K-pop: 힘내 — «ruhingni tushirma»). Ilmoq: «Do'stingiz sizdan oldinga o'tib ketdimi?» Oxirida «bugungi so'zni izohga yozing». Faqat ilovada mavjud ekranlar (ssenariychi tekshiradi; yo'q bo'lsa — kunlik seriya/XP ekrani). (12-11 rejadagi, ishlab chiqarilmagan.)",
-   "feature": "Turnir/XP jadvali, o'yinlar bo'limi (2x XP), kunlik so'z (haqiqiy ekran)",
-   "source": "memory.md saqlab qolish (seriya, liga) + trends D.17 (haqiqiy ekran + kinetik matn qatlami) + prompts U17 screencast-birinchi + prompt-library: adamdesgns-478d6d + reference: ref-14",
-   "techniques": [
-    "Kursor bilan UI",
-    "3D perspektivadagi suzuvchi ekranlar",
-    "Shisha pill va nur",
-    "Bo'lim paneli"
-   ],
-   "duration": 20,
-   "publish_at": "2026-12-12 17:00",
-   "platforms": [
-    "instagram",
-    "youtube",
-    "telegram"
-   ]
-  },
-  {
-   "id": "20261212-gotopic-kayfiyat",
-   "app": "gotopic",
-   "idea": "Interaktiv «o'zingni top» (5 019 ko'rishli formatning 2-yangi varianti, K-pop): «Bugungi kayfiyatingiz — sizning K-pop iboraingiz». 5 kayfiyat: charchagan 힘내 (ruhingni tushirma), sevinchli 화이팅 (olg'a!), sog'ingan 보고 싶어 (sog'indim), xotirjam 괜찮아 (hammasi joyida), uyqusiz 잘 자 (xayrli tun). 1-kadrda «Kayfiyatingiz?» + Hangul; izohga kayfiyatingizni yozing; oxirida «do'stingizga yuboring». Qo'shiq audiosi, guruh logotipi yo'q; harflar qimirlamaydi.",
+   "idea": "Interaktiv «o'zingni top» (5 019 ko'rishli «tug'ilgan oy» formatining 1-yangi varianti, K-pop): «Bugungi kayfiyatingiz — sizning K-pop iboraingiz». 5 kayfiyat: charchagan 힘내 (ruhingni tushirma), sevinchli 화이팅 (olg'a!), sog'ingan 보고 싶어 (sog'indim), xotirjam 괜찮아 (hammasi joyida), uyqusiz 잘 자 (xayrli tun). 1-kadrda katta «Kayfiyatingiz?» + Hangul; izohga kayfiyatingizni yozing; oxirida «do'stingizga yuboring». Qo'shiq audiosi, guruh logotipi yo'q; harflar qimirlamaydi. (12-11 va 12-12 rejadagi, ishlab chiqarilmagan g'oya.)",
    "feature": "Hori AI ustoz va 30 000 so'zlik lug'at: K-pop iboralari",
    "source": "tadqiqot trends B.6 «Give Me a Sign» + B.9 (variant: kayfiyat) + 27d (oxirida ulashish) + hooks Go Topic #1 va #3 + prompt-library: 1stnoel-c20a89 + reference: ref-5",
    "techniques": [
@@ -55,7 +15,7 @@
     "Shisha pill va nur"
    ],
    "duration": 20,
-   "publish_at": "2026-12-12 20:30",
+   "publish_at": "2026-12-13 12:30",
    "platforms": [
     "instagram",
     "youtube",
@@ -63,9 +23,49 @@
    ]
   },
   {
-   "id": "20261212-voila-eshik",
+   "id": "20261213-gotopic-turnir-jadval",
+   "app": "gotopic",
+   "idea": "SAQLAB QOLISH (mavjud foydalanuvchilarga) + «Dekabr kalendari: 13-kun»: «Bu hafta o'rningiz qaysi?» Ilovaning haqiqiy ekran yozuvi: turnir XP jadvali, o'yinlar bo'limi (2x XP), kunlik so'z (K-pop: 힘내 — «ruhingni tushirma»). Ilmoq: «Do'stingiz sizdan oldinga o'tib ketdimi?» Oxirida «bugungi so'zni izohga yozing». Faqat ilovada mavjud ekranlar (ssenariychi tekshiradi; yo'q bo'lsa — kunlik seriya/XP ekrani). (12-11 va 12-12 rejadagi, ishlab chiqarilmagan.)",
+   "feature": "Turnir/XP jadvali, o'yinlar bo'limi (2x XP), kunlik so'z (haqiqiy ekran)",
+   "source": "memory.md saqlab qolish (seriya, liga) + trends 27b «Advent / kunlik sanash seriyasi» + D.17 (haqiqiy ekran + kinetik matn qatlami) + prompts U17 screencast-birinchi + prompt-library: adamdesgns-478d6d + reference: ref-14",
+   "techniques": [
+    "Kursor bilan UI",
+    "3D perspektivadagi suzuvchi ekranlar",
+    "Shisha pill va nur",
+    "Bo'lim paneli"
+   ],
+   "duration": 20,
+   "publish_at": "2026-12-13 17:00",
+   "platforms": [
+    "instagram",
+    "youtube",
+    "telegram"
+   ]
+  },
+  {
+   "id": "20261213-gotopic-fasl",
+   "app": "gotopic",
+   "idea": "Interaktiv «o'zingni top» (5 019 ko'rishli formatning 2-yangi varianti, K-drama): «Sevimli faslingiz — sizning K-drama iboraingiz». 4 fasl: bahor 설레요 (yuragim hayajonda), yoz 대박 (voy-bu!), kuz 미안해 (kechir), qish 사랑해 (seni sevaman). 1-kadrda katta «Faslingiz?» + Hangul; izohga faslingizni yozing; oxirida «saqlab qo'ying». Drama kadri va aktyor yo'q; harflar qimirlamaydi. Iboralarni fakt-tekshiruvchi tasdiqlasin.",
+   "feature": "Hori AI ustoz: K-drama iboralarining ma'nosi va talaffuzi",
+   "source": "tadqiqot trends B.6 «Comment '[word]'» + B.9 (variant: fasl) + A.4 «yopiq narsa ochiladi» ritmi + hooks Go Topic #1 + prompt-library: 1stnoel-c20a89 + reference: ref-3",
+   "techniques": [
+    "Kursor bilan UI",
+    "Sarlavha atrofidagi halqa",
+    "Niqobli va kinetik matn",
+    "Logo morfi"
+   ],
+   "duration": 20,
+   "publish_at": "2026-12-13 20:30",
+   "platforms": [
+    "instagram",
+    "youtube",
+    "telegram"
+   ]
+  },
+  {
+   "id": "20261213-voila-eshik",
    "app": "voila",
-   "idea": "Interaktiv (Go Topic interaktiv formatining fransuzcha varianti): «Bugun sizga qaysi eshik ochiladi? 1, 2 yoki 3» — 1: Bonne chance ! (omad), 2: Tu me manques (sizni sog'indim), 3: Ça va aller (hammasi yaxshi bo'ladi). Katta fransuzcha ibora 1-kadrda, izohga raqamni yozing, oxirida «saqlab qo'ying». (12-11 rejadagi, ishlab chiqarilmagan.)",
+   "idea": "Interaktiv (Go Topic interaktiv formatining fransuzcha varianti): «Bugun sizga qaysi eshik ochiladi? 1, 2 yoki 3» — 1: Bonne chance ! (omad), 2: Tu me manques (sizni sog'indim), 3: Ça va aller (hammasi yaxshi bo'ladi). Katta fransuzcha ibora 1-kadrda, izohga raqamni yozing, oxirida «saqlab qo'ying». (12-11 va 12-12 rejadagi, ishlab chiqarilmagan.)",
    "feature": "Vivi AI ustoz: A1 iboralar va talaffuz",
    "source": "tadqiqot trends B.6 «Give Me a Sign» + hooks Voilà #1 + memory.md (Voilà: Go Topic formatlarining fransuzcha varianti) + prompt-library: 1stnoel-c20a89 + reference: ref-14",
    "techniques": [
@@ -75,7 +75,7 @@
     "Logo morfi"
    ],
    "duration": 20,
-   "publish_at": "2026-12-12 12:30",
+   "publish_at": "2026-12-13 12:30",
    "platforms": [
     "instagram",
     "youtube",
@@ -83,9 +83,9 @@
    ]
   },
   {
-   "id": "20261212-voila-faux-amis",
+   "id": "20261213-voila-faux-amis",
    "app": "voila",
-   "idea": "«Yolg'on do'st» so'zlar (tuzoq): attendre (kutmoq, «attend» emas), demander (so'ramoq, «demand» emas), rester (qolmoq, «rest» emas), blesser (jarohatlamoq, «bless» emas). Har biri zarbda plitada, so'ng haqiqiy ma'no. Oxirida «Qaysi birida adashgandingiz? Izohga yozing». (12-11 rejadagi, ishlab chiqarilmagan.)",
+   "idea": "«Yolg'on do'st» so'zlar (tuzoq): attendre (kutmoq, «attend» emas), demander (so'ramoq, «demand» emas), rester (qolmoq, «rest» emas), blesser (jarohatlamoq, «bless» emas). Har biri zarbda plitada, so'ng haqiqiy ma'no. Oxirida «Qaysi birida adashgandingiz? Izohga yozing». (12-11 va 12-12 rejadagi, ishlab chiqarilmagan.)",
    "feature": "Vivi AI ustoz: so'zlar va viktorina",
    "source": "tadqiqot trends C.11 «false friends / tuzoq» (Virlo, 2026-12-07) + hooks Voilà #2 + prompt-library: adamdesgns-478d6d + reference: ref-5",
    "techniques": [
@@ -95,7 +95,7 @@
     "3D perspektivadagi suzuvchi ekranlar"
    ],
    "duration": 20,
-   "publish_at": "2026-12-12 20:30",
+   "publish_at": "2026-12-13 20:30",
    "platforms": [
     "instagram",
     "youtube",

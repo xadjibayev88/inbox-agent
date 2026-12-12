@@ -120,3 +120,24 @@
 **Saqlab-qolish ishchisi:** bugun juma, chaqirilmadi. brain/retention.md hali yo'q; dushanba (12-14) da yaratilsin.
 
 **Xavf:** Instagram ko'rsatkichlari stats.md ga tushmayapti; 12-04 dan beri joylanish to'xtagan ko'rinadi, navbat uzayib bormoqda; status-agent, Tuzatuvchi, Kunlik xulosa ❌ — texnik-nazoratchi tekshiradi.
+
+---
+# Boshliq hisoboti — 2026-12-12 (21:05)
+
+**Reja (office/plan.json):** 5 ta video, hammasi 12-13 (yakshanba) ga (bugun hozirdan 2 soatdan keyin slot yo'q).
+1. **Go Topic** 12:30 — «Bugungi kayfiyatingiz → K-pop iboraingiz» (interaktiv, 5 019 ko'rishli format, 1-variant).
+2. **Go Topic** 17:00 — saqlab qolish: «Bu hafta turnirda o'rningiz?» haqiqiy ekran (XP jadvali, o'yinlar 2x) + «Dekabr kalendari: 13-kun» (힘내).
+3. **Go Topic** 20:30 — «Sevimli faslingiz → K-drama iboraingiz» (interaktiv, 2-variant; yangi mavzu).
+4. **Voilà!** 12:30 — «Qaysi eshik? 1/2/3» → fransuzcha ibora (interaktiv).
+5. **Voilà!** 20:30 — «Yolg'on do'st»: attendre, demander, rester, blesser.
+
+**Nega shunday:** maqsad 31-dekabrgacha 1000+ obunachi. Go Topic 3 tasi ham interaktiv/K-pop/K-drama/saqlab qolish (talab 70%); har kuni interaktiv bor; eng yaxshi format (5 019) ning 2 ta yangi varianti (kayfiyat, fasl). Kayfiyat, turnir, eshik, faux-amis 12-11 va 12-12 rejalarida bor edi, lekin ishlab chiqarilmagan — ko'chirildi; taom 12-12 da yasalgan. Takrorlanmadi: oy, burj, rang, taom, ism, karta, kun-guruh, hafta-kuni, rahmat, xayrlashuv, bonjour, merci, au-revoir, silvuple. Manba: trends B.6, B.9, 27b, C.11; hooks Go Topic #1/#3, Voilà #1/#2; prompt-library 1stnoel-c20a89, adamdesgns-478d6d.
+
+**Topshiriqlar:**
+- ✍️ ssenariychi: brief, caption (≤5 xeshteg), title; iboralar faqat tekshirilgan (fakt-tekshiruvchi: 힘내, 설레요, 대박, 미안해, blesser/attendre); audio, logotip, drama kadri yo'q; oxirida izoh/saqlash/ulashish chaqiruvi; #2 da faqat ilovada mavjud ekranlar (turnir bo'lmasa — seriya/XP).
+- 🎬 motion-dizayner: MOTION.md dan ≥3 usul, Hangul xavfsiz zona 12%, harflar qimirlamaydi, ovoz — Yusufxon; #2 da haqiqiy ekran yozuvi; sifat-nazoratchi kontakt varag'ini tekshiradi.
+- 📤 nashr: avtomatik joylanadi (egasining qarori 2026-11-28).
+
+**Saqlab-qolish ishchisi:** bugun shanba, chaqirilmadi. brain/retention.md hali yo'q; dushanba (12-14) da yaratilsin.
+
+**Xavf:** Instagram ko'rsatkichlari stats.md ga tushmayapti; 12-04 dan beri joylanish to'xtagan ko'rinadi, navbatda 36+ video; ishlab chiqarilmagan rejalar uch kun ketma-ket ko'chirilmoqda; status-agent, Tuzatuvchi, Kunlik xulosa ❌ — texnik-nazoratchi tekshiradi.
