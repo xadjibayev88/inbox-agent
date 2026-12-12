@@ -1,0 +1,1 @@
+- 20261213: job.json dagi 화이팅 lug'atda yo'q — ekranda 파이팅 yoz va brief'da imlo almashtirilganini qayd et (20261208 darsi takrori: avval lug'atni tekshir).

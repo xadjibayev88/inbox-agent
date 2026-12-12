@@ -1,0 +1,2 @@
+- 20261213: 15 harfli «Kayfiyatingizni» Unbounded'da 112 px da sig'maydi — uzun so'zni 84 px qil, qisqalarini 112 px qoldir.
+- 20261213: Tayyor o'xshash ish (taom) scene.html ni nusxalab ma'lumot va vaqtni almashtirish tez va xavfsiz: preview birinchi urinishda o'tdi.
