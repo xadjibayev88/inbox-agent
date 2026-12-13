@@ -1,0 +1,16 @@
+{
+ "id": "20261213-gotopic-fasl",
+ "app": "gotopic",
+ "idea": "Interaktiv «o'zingni top» (5 019 ko'rishli formatning 2-yangi varianti, K-drama): «Sevimli faslingiz — sizning K-drama iboraingiz». 4 fasl: bahor 설레요 (yuragim hayajonda), yoz 대박 (voy-bu!), kuz 미안해 (kechir), qish 사랑해 (seni sevaman). 1-kadrda katta «Faslingiz?» + Hangul; izohga faslingizni yozing; oxirida «saqlab qo'ying». Drama kadri va aktyor yo'q; harflar qimirlamaydi. Iboralarni fakt-tekshiruvchi tasdiqlasin.",
+ "url": "https://cdn.jsdelivr.net/gh/xadjibayev88/inbox-agent@b1b6ce6e3e1d0096cd44f78434bc09fba3ed4e24/20261213-gotopic-fasl.mp4",
+ "url_alt": "https://raw.githubusercontent.com/xadjibayev88/inbox-agent/media/20261213-gotopic-fasl.mp4",
+ "caption": "Sevimli faslingiz — sizning K-drama uslubidagi iboraingiz 🌸☀️🍂❄️\n\n봄 설레요 yuragim hayajonda · 여름 대박 voy-bu!\n가을 미안해 kechir · 겨울 사랑해 seni sevaman\n\nFaslingizni izohga yozing 👇\nSaqlab qo'ying va do'stingizga yuboring: uniki qaysi ibora?\n\nMa'nolarini Go Topic'da o'rganing: 30 000 so'zlik lug'at va Hori AI ustoz. Darslar bepul, havola profilda.\n\n#koreystili #kdrama #hangul #gotopic #koreys",
+ "title": "Faslingiz? K-drama iboraingizni toping 🌸❄️ #shorts",
+ "publish_at": "2026-12-14T07:30:00Z",
+ "platforms": [
+  "instagram",
+  "youtube",
+  "telegram"
+ ],
+ "source": "tadqiqot trends B.6 «Comment '[word]'» + B.9 (variant: fasl) + A.4 «yopiq narsa ochiladi» ritmi + hooks Go Topic #1 + prompt-library: 1stnoel-c20a89 + reference: ref-3"
+}
