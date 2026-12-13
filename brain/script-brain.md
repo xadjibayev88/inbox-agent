@@ -18,7 +18,6 @@ Har ssenariydan oldin o'qiladi. Har ssenariy tugagach «Darslar» bo'limiga 1–
 - 1-qator ilmoq (≤ 8 so'z) → 2–4 qator foyda (✅) → chaqiruv «havola profilda» → 6–10 xeshteg (#fransuztili / #koreystili, #tilorganish, #uzbekistan ...).
 
 ## Darslar
-- 20261129: 20261129: job.json g'oyasidagi koreyscha so'z ham kurs ma'lumotida bormi — boshliq bosqichida tekshirilsin (bu safar «그래» yo'q edi, almashtirildi).
 - 20261129: 20261129: Super-only funksiya (Hori suhbati) ko'rsatilganda ekranda «Super» belgisi turishi shart — bepul deb tushunilmasin.
 - 20261129: 20261129: «N bosqich» formatida har bosqichni 2.5 s dan oshirma — 5 bosqich + hook + logo 20 s ga sig'ishi uchun kulminatsiya alohida qisqa sahna bo'lsin.
 - 20261129: 20261129: job.json «talaffuz» desa ham Hori faqat imlo/kelishik/hurmatni tekshiradi — hook va ekran matnida faqat «xato/imlo» deb yoz; «24/7» kabi tasdiqlanmagan so'zlarni ekranga qo'yma.
@@ -43,3 +42,4 @@ Har ssenariydan oldin o'qiladi. Har ssenariy tugagach «Darslar» bo'limiga 1–
 - 20261212: 20261212: «K-drama iborasi» deb va'da qilma — serialdan olinganligi tasdiqlanmagan; «K-drama uslubidagi ibora» deb yoz.
 - 20261212: 20261212: Taom nomlari (라면, 김밥, 떡볶이, 삼겹살) lug'atda bor, lekin «맛있다/최고» kabi gap qismlari alohida tekshiriladi va brief manbasiga «butun ibora yo'q» deb yoziladi.
 - 20261213: 20261213: job.json dagi 화이팅 lug'atda yo'q — ekranda 파이팅 yoz va brief'da imlo almashtirilganini qayd et (20261208 darsi takrori: avval lug'atni tekshir).
+- 20261213: 20261213: Gap shaklidagi iboralar (설레요, 미안해, 사랑해) lug'atda butun holda yo'q — asosiy shakl (설레다, 미안하다, 사랑하다) bilan tekshirib brief manbasiga yoz; 미안해 norasmiy, shuning uchun «kechir» deb ber.

@@ -23,9 +23,6 @@ Har video oldidan to'liq o'qiladi. Har video tugagach 2-menejer «Darslar» bo'l
 - Bitta shisha shakl sahnadan sahnaga morf bo'lib o'tishi — o'tishlarni bog'laydi.
 
 ## Darslar
-- 20261201: 20261201: trek boshi kicksiz ambient bo'lishi mumkin — kadr-rejissyoridan oldin drop vaqtini o'lchab, cues.json ga `music_ss` yoz (mix.py endi qo'llaydi).
-- 20261201: 20261201: «arvoh kvadrat» sababi blur emas, fondagi deko Hangul harfi (ㅁ) bo'lishi mumkin — avval deko elementlarni tekshir.
-- 20261201: 20261201: ro'yxat sahnasida bandlarni boshidan katta (balandlik ≥130, shrift ≥60) va vertikal markazda qo'y — aks holda 3 tekshiruvda ham «bo'sh fon» chiqadi.
 - **HyperFrames** (`hyperframes`, `hyperframes-registry` ~450 tayyor blok: o'tishlar, kinetik matn, sarlavhalar, grafiklar, 3D) — HTML'dan video. Yangi motion reel uchun birinchi tanlov. CLI: `npm i -g hyperframes@0.10.11`; render: `PRODUCER_HEADLESS_SHELL_PATH=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell DO_NOT_TRACK=1 hyperframes render -q looks -w 4 -o out.mp4` (portret: `init --resolution portrait`). Mavjud Remotion ishini ko'chirish: `remotion-to-hyperframes`.
 - **Remotion** (`remotion-*` rasmiy skill'lar) — mavjud `/tmp/claude-0/rem` loyihasi, karaoke titrlar (`remotion-captions`), tayyor Elements.
 - **Claude Video** (`video`, `video-edit`, `video-audio`, `video-caption`, `video-export`, `video-analyze`...) — FFmpeg ishlari: kesish, ovoz LUFS, titr, platforma eksporti.
@@ -48,3 +45,6 @@ Har video oldidan to'liq o'qiladi. Har video tugagach 2-menejer «Darslar» bo'l
 - 20261212: 5 ta uzun Hangul iborasi uchun karta shrifti ibora uzunligidan hisoblansin (min(170, 760/(uzunlik·0.95))) — hammasi bir qatorga sig'adi.
 - 20261213: 20261213: 15 harfli «Kayfiyatingizni» Unbounded'da 112 px da sig'maydi — uzun so'zni 84 px qil, qisqalarini 112 px qoldir.
 - 20261213: 20261213: Tayyor o'xshash ish (taom) scene.html ni nusxalab ma'lumot va vaqtni almashtirish tez va xavfsiz: preview birinchi urinishda o'tdi.
+- 20261213: Ro'yxat qatorlarida nofaol bandlar nomini 0.5 xiraligida doim ko'rsat — nomsiz shisha qator «bo'sh panel» deb rad etiladi.
+- 20261213: Halqa plitkalari kamida 420×150 px, Hangul ≥54 px bo'lsin — kichik plitkalar bilan sanagich sahnasi bo'sh ko'rinadi.
+- 20261213: Kontakt varaq qadami (1.79 s) 1.2 s lik kartalarni o'tkazib yuboradi: nazoratchiga 4.4 s va 19.0 s kadrlarini alohida ber.
