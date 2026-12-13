@@ -1,0 +1,3 @@
+- Ro'yxat qatorlarida nofaol bandlar nomini 0.5 xiraligida doim ko'rsat — nomsiz shisha qator «bo'sh panel» deb rad etiladi.
+- Halqa plitkalari kamida 420×150 px, Hangul ≥54 px bo'lsin — kichik plitkalar bilan sanagich sahnasi bo'sh ko'rinadi.
+- Kontakt varaq qadami (1.79 s) 1.2 s lik kartalarni o'tkazib yuboradi: nazoratchiga 4.4 s va 19.0 s kadrlarini alohida ber.

@@ -1,0 +1,3 @@
+20 s, 9:16 video tayyor (video.mp4, 5.4 MB): 7 sahna — niqobli savol, faol nuqtali fasl ro'yxati + 3D karta, sarlavha atrofidagi halqa + 30 000 sanagich, Hori AI shisha pill, kursor bilan izoh yozish, saqlash, logo morfi (loop).
+Ovoz: ELEVENLABS_API_KEY yo'qligi sababli voice.mp3 yaratilmadi — video faqat musiqa + sfx bilan; kalit qo'shilgach `python3 office/voice.py` va qayta render kerak (voice.txt tayyor).
+Sifat nazorati 1 marta: bo'sh qatorlar (nomlar qo'shildi), kichik halqa plitkalari (kattalashtirildi), kursor yozuvni yopishi tuzatildi. 2-tekshiruv o'tkazilmadi; logo havolasi 19.2 s dan ko'rinadi.

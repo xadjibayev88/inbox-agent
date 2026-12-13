@@ -1,0 +1,20 @@
+{
+ "id": "20261213-gotopic-fasl",
+ "app": "gotopic",
+ "idea": "Interaktiv «o'zingni top» (5 019 ko'rishli formatning 2-yangi varianti, K-drama): «Sevimli faslingiz — sizning K-drama iboraingiz». 4 fasl: bahor 설레요 (yuragim hayajonda), yoz 대박 (voy-bu!), kuz 미안해 (kechir), qish 사랑해 (seni sevaman). 1-kadrda katta «Faslingiz?» + Hangul; izohga faslingizni yozing; oxirida «saqlab qo'ying». Drama kadri va aktyor yo'q; harflar qimirlamaydi. Iboralarni fakt-tekshiruvchi tasdiqlasin.",
+ "feature": "Hori AI ustoz: K-drama iboralarining ma'nosi va talaffuzi",
+ "source": "tadqiqot trends B.6 «Comment '[word]'» + B.9 (variant: fasl) + A.4 «yopiq narsa ochiladi» ritmi + hooks Go Topic #1 + prompt-library: 1stnoel-c20a89 + reference: ref-3",
+ "techniques": [
+  "Kursor bilan UI",
+  "Sarlavha atrofidagi halqa",
+  "Niqobli va kinetik matn",
+  "Logo morfi"
+ ],
+ "duration": 20,
+ "publish_at": "2026-12-14 12:30",
+ "platforms": [
+  "instagram",
+  "youtube",
+  "telegram"
+ ]
+}

@@ -1,0 +1,1 @@
+- 20261213: Gap shaklidagi iboralar (설레요, 미안해, 사랑해) lug'atda butun holda yo'q — asosiy shakl (설레다, 미안하다, 사랑하다) bilan tekshirib brief manbasiga yoz; 미안해 norasmiy, shuning uchun «kechir» deb ber.

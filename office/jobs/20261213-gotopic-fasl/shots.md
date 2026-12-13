@@ -1,0 +1,2 @@
+# Kadrlar (BPM 100, zarb 0.6 s; ro'yxat 1.2 s = 2 zarb) — brief.md jadvali bo'yicha
+0–1.4 «Faslingiz?» (niqob) + xira 봄 여름 가을 겨울 | 1.4–6.2 4 fasl qatori, faol qator har 1.2 s da almashadi, kursor bosadi, 3D karta (Hangul + ma'no) aylanadi | 6.2–8.6 4 ibora halqasi + 30 000 sanagich | 8.6–11.4 Hori AI + mikrofon shar + Super | 11.4–14.6 izohga «Faslingiz» yozish | 14.6–18.4 saqlang (yurak to'ladi) | 18.4–20 logo morfi, loop
