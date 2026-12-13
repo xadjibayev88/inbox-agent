@@ -1,21 +1,21 @@
 {
- "date": "2026-12-12",
- "note": "Hozir 21:05 — bugun slot yo'q, hammasi ertaga (12-13, yakshanba): 5 019 ko'rishli interaktiv formatning 2 ta yangi varianti (kayfiyat→K-pop, fasl→K-drama), 1 ta saqlab qolish (turnir haqiqiy ekran + Dekabr kalendari), Voilà'da eshik-interaktiv va «yolg'on do'st».",
+ "date": "2026-12-13",
+ "note": "Hozir 20:01 — bugun 2 soatdan keyin slot yo'q, hammasi ertaga (12-14): 5 019 ko'rishli interaktiv formatning 2 ta yangi varianti (fasl→K-drama, 2026 oylari→K-pop), 1 ta saqlab qolish (turnir haqiqiy ekran), Voilà'da eshik-interaktiv va «yolg'on do'st».",
  "jobs": [
   {
-   "id": "20261213-gotopic-kayfiyat",
+   "id": "20261213-gotopic-fasl",
    "app": "gotopic",
-   "idea": "Interaktiv «o'zingni top» (5 019 ko'rishli «tug'ilgan oy» formatining 1-yangi varianti, K-pop): «Bugungi kayfiyatingiz — sizning K-pop iboraingiz». 5 kayfiyat: charchagan 힘내 (ruhingni tushirma), sevinchli 화이팅 (olg'a!), sog'ingan 보고 싶어 (sog'indim), xotirjam 괜찮아 (hammasi joyida), uyqusiz 잘 자 (xayrli tun). 1-kadrda katta «Kayfiyatingiz?» + Hangul; izohga kayfiyatingizni yozing; oxirida «do'stingizga yuboring». Qo'shiq audiosi, guruh logotipi yo'q; harflar qimirlamaydi. (12-11 va 12-12 rejadagi, ishlab chiqarilmagan g'oya.)",
-   "feature": "Hori AI ustoz va 30 000 so'zlik lug'at: K-pop iboralari",
-   "source": "tadqiqot trends B.6 «Give Me a Sign» + B.9 (variant: kayfiyat) + 27d (oxirida ulashish) + hooks Go Topic #1 va #3 + prompt-library: 1stnoel-c20a89 + reference: ref-5",
+   "idea": "Interaktiv «o'zingni top» (5 019 ko'rishli formatning 2-yangi varianti, K-drama): «Sevimli faslingiz — sizning K-drama iboraingiz». 4 fasl: bahor 설레요 (yuragim hayajonda), yoz 대박 (voy-bu!), kuz 미안해 (kechir), qish 사랑해 (seni sevaman). 1-kadrda katta «Faslingiz?» + Hangul; izohga faslingizni yozing; oxirida «saqlab qo'ying». Drama kadri va aktyor yo'q; harflar qimirlamaydi. Iboralarni fakt-tekshiruvchi tasdiqlasin.",
+   "feature": "Hori AI ustoz: K-drama iboralarining ma'nosi va talaffuzi",
+   "source": "tadqiqot trends B.6 «Comment '[word]'» + B.9 (variant: fasl) + A.4 «yopiq narsa ochiladi» ritmi + hooks Go Topic #1 + prompt-library: 1stnoel-c20a89 + reference: ref-3",
    "techniques": [
     "Kursor bilan UI",
-    "Faol nuqtali ro'yxat",
+    "Sarlavha atrofidagi halqa",
     "Niqobli va kinetik matn",
-    "Shisha pill va nur"
+    "Logo morfi"
    ],
    "duration": 20,
-   "publish_at": "2026-12-13 12:30",
+   "publish_at": "2026-12-14 12:30",
    "platforms": [
     "instagram",
     "youtube",
@@ -35,7 +35,7 @@
     "Bo'lim paneli"
    ],
    "duration": 20,
-   "publish_at": "2026-12-13 17:00",
+   "publish_at": "2026-12-14 17:00",
    "platforms": [
     "instagram",
     "youtube",
@@ -43,19 +43,19 @@
    ]
   },
   {
-   "id": "20261213-gotopic-fasl",
+   "id": "20261213-gotopic-yil-12-soz",
    "app": "gotopic",
-   "idea": "Interaktiv «o'zingni top» (5 019 ko'rishli formatning 2-yangi varianti, K-drama): «Sevimli faslingiz — sizning K-drama iboraingiz». 4 fasl: bahor 설레요 (yuragim hayajonda), yoz 대박 (voy-bu!), kuz 미안해 (kechir), qish 사랑해 (seni sevaman). 1-kadrda katta «Faslingiz?» + Hangul; izohga faslingizni yozing; oxirida «saqlab qo'ying». Drama kadri va aktyor yo'q; harflar qimirlamaydi. Iboralarni fakt-tekshiruvchi tasdiqlasin.",
-   "feature": "Hori AI ustoz: K-drama iboralarining ma'nosi va talaffuzi",
-   "source": "tadqiqot trends B.6 «Comment '[word]'» + B.9 (variant: fasl) + A.4 «yopiq narsa ochiladi» ritmi + hooks Go Topic #1 + prompt-library: 1stnoel-c20a89 + reference: ref-3",
+   "idea": "Interaktiv «o'zingni top» (5 019 ko'rishli «tug'ilgan oy» formatining 2-yangi varianti, K-pop): «2026 da eng yaxshi oyingiz — sizning K-pop iboraingiz». 12 oy = 12 ta ibora (yil oxiri sarhisobi), ekranda 3-4 tasi zarbda almashadi, qolgani karusel kabi tez o'tadi: 1-kadrda katta «Oyingiz?» + Hangul (화이팅, 힘내, 보고 싶어, 괜찮아…); izohga oyingizni yozing; oxirida «do'stingizga yuboring». Qo'shiq audiosi, guruh logotipi yo'q; harflar qimirlamaydi. Iboralarni fakt-tekshiruvchi tasdiqlasin.",
+   "feature": "Hori AI ustoz va 30 000 so'zlik lug'at: K-pop iboralari",
+   "source": "tadqiqot trends A.1 «I Feel Like I Haven't Done Much This Year» (oy-oy montaj, 2026-12-11) + A.4 «2026 Wrapped» + B.9 (variant: oy→ibora) + hooks Go Topic #1 + prompt-library: 1stnoel-c20a89 + reference: ref-5",
    "techniques": [
     "Kursor bilan UI",
-    "Sarlavha atrofidagi halqa",
+    "Faol nuqtali ro'yxat",
     "Niqobli va kinetik matn",
-    "Logo morfi"
+    "Shisha pill va nur"
    ],
    "duration": 20,
-   "publish_at": "2026-12-13 20:30",
+   "publish_at": "2026-12-14 20:30",
    "platforms": [
     "instagram",
     "youtube",
@@ -75,7 +75,7 @@
     "Logo morfi"
    ],
    "duration": 20,
-   "publish_at": "2026-12-13 12:30",
+   "publish_at": "2026-12-14 12:30",
    "platforms": [
     "instagram",
     "youtube",
@@ -95,7 +95,7 @@
     "3D perspektivadagi suzuvchi ekranlar"
    ],
    "duration": 20,
-   "publish_at": "2026-12-13 20:30",
+   "publish_at": "2026-12-14 20:30",
    "platforms": [
     "instagram",
     "youtube",

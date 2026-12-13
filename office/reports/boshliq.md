@@ -141,3 +141,24 @@
 **Saqlab-qolish ishchisi:** bugun shanba, chaqirilmadi. brain/retention.md hali yo'q; dushanba (12-14) da yaratilsin.
 
 **Xavf:** Instagram ko'rsatkichlari stats.md ga tushmayapti; 12-04 dan beri joylanish to'xtagan ko'rinadi, navbatda 36+ video; ishlab chiqarilmagan rejalar uch kun ketma-ket ko'chirilmoqda; status-agent, Tuzatuvchi, Kunlik xulosa ❌ — texnik-nazoratchi tekshiradi.
+
+---
+# Boshliq hisoboti — 2026-12-13 (20:01)
+
+**Reja (office/plan.json):** 5 ta video, hammasi ertaga 12-14 (dushanba); bugun hozirdan 2 soatdan keyin slot ishlatilmadi.
+1. **Go Topic** 12:30 — «Sevimli faslingiz → K-drama iboraingiz» (interaktiv, 5 019 ko'rishli format, 1-variant).
+2. **Go Topic** 17:00 — saqlab qolish: «Bu hafta turnirda o'rningiz?» ilovaning haqiqiy ekrani (XP jadvali, o'yinlar 2x, kunlik so'z 힘내).
+3. **Go Topic** 20:30 — «2026 da eng yaxshi oyingiz → K-pop iboraingiz» (interaktiv, 2-variant; trend A.1 «yil sarhisobi» dan).
+4. **Voilà!** 12:30 — «Qaysi eshik? 1/2/3» → fransuzcha ibora (interaktiv).
+5. **Voilà!** 20:30 — «Yolg'on do'st»: attendre, demander, rester, blesser.
+
+**Nega shunday:** maqsad 31-dekabrgacha 1000+ obunachi. Go Topic 3 tasi ham interaktiv/K-pop/K-drama/saqlab qolish (talab 70%), 2 ta interaktiv; eng yaxshi format (5 019) ning 2 yangi varianti. Fasl, turnir, eshik, faux-amis 12-11..12-13 rejalarida bor edi, ishlab chiqarilmagan — ko'chirildi. Kayfiyat bugun yasaldi, takrorlanmadi. Takrorlanmagan: oy, ism, burj, rang, taom, kun, hafta-kuni, karta.
+
+**Topshiriqlar:**
+- ✍️ ssenariychi: brief, caption (≤5 xeshteg), title; iboralar faqat tekshirilgan (fakt-tekshiruvchi: 설레요, 대박, 미안해, 사랑해, 12 oy iboralari, blesser/attendre); audio, logotip, drama kadri yo'q; oxirida izoh/saqlash/ulashish chaqiruvi; #2 da faqat ilovada mavjud ekranlar (turnir bo'lmasa — seriya/XP).
+- 🎬 motion-dizayner: MOTION.md dan ≥3 usul, Hangul xavfsiz zona, harflar qimirlamaydi, ovoz — Yusufxon; #2 da haqiqiy ekran yozuvi; sifat-nazoratchi kontakt varag'ini tekshiradi.
+- 📤 nashr: avtomatik joylanadi (egasining qarori 2026-11-28).
+
+**Saqlab-qolish ishchisi:** bugun yakshanba, chaqirilmadi. brain/retention.md hali yo'q; dushanba (12-14) da yaratilsin.
+
+**Xavf:** Instagram ko'rsatkichlari stats.md ga tushmayapti; 12-04 dan beri joylanish to'xtagan ko'rinadi, navbat uzayib bormoqda; status-agent, Tuzatuvchi, Kunlik xulosa ❌ — texnik-nazoratchi tekshiradi.
