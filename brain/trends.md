@@ -1,4 +1,4 @@
-# Trendlar (viral-ovchi yozadi) — yangilangan: 2026-12-12
+# Trendlar (viral-ovchi yozadi) — yangilangan: 2026-12-13
 
 Qamrov: Go Topic, Voilà!, ilova reklama motion, Bilarmidingiz, apex_wealths, @h6yotiy. Faqat ochilgan yoki qidiruvda ko'ringan sanali manbalar; raqam faqat manba bergan bo'lsa. Vendor blog = past-o'rta ishonch. Mualliflik: faqat format/g'oya; birovning videosi, trend audiosi (litsenziyali), personaji, brendi, idol/drama kadrlari olinmaydi.
 Kontekst: Go Topic ichki baza (12-02): «o'zingni top» 5 019, K-pop 3 340/1 811, reklama/quruq fakt 161..173. Instagram natijasi o'lchanmagan, 12-04 dan beri joylanish yo'q (learnings 12-12). Quyidagi formatlarning bizdagi natijasi noma'lum. Maqsad: 31-dekabrgacha 1000 obunachi.
@@ -44,7 +44,9 @@ Kontekst: Go Topic ichki baza (12-02): «o'zingni top» 5 019, K-pop 3 340/1 811
 ## F. Umumiy
 29. Reel mediana 18 s, Short 19 s; hashtag ≤5 (viral.app 2026-10-01); til o'rganish Shorts mediana 37 s (veedio.co 2026-11); trend umri: audio 7-10 kun, format 3-4 hafta (virlo.ai 2026-11-28). Instagram: ulashish/saqlash muhim (Later, Buffer); "layk ~0 og'irlik" va "3-5x" birlamchi manbasiz — ishlatma.
 30. Advent/kunlik sanash seriyasi (SocialPilot, 12-dek): "Dekabr kalendari: har kuni bitta so'z/fakt" — 31-dekabr maqsadiga mos. Manba: https://www.socialpilot.co/blog/instagram-reels-trends .
-31. Ochilish "xira → artilgan toza" (SocialPilot TikTok, 12-10): xira so'z artiladi → ma'no (matn qimirlamaydi, tiniqlik o'zgaradi). Manba: https://www.socialpilot.co/blog/tiktok-trends .
+31. Ochilish "xira → artilgan toza" (SocialPilot TikTok, 12-10; "Wait, Let Me Wipe the Lens" reveal, 12-01..12-10 oynasi, qayta ochildi 12-13): xira so'z artiladi → ma'no (matn qimirlamaydi, tiniqlik o'zgaradi). Kanal: Go Topic, Voilà!. Manba: https://www.socialpilot.co/blog/tiktok-trends .
+32. **[YANGI 12-13] "Lunch in [city]" — qidiruv-natija formati (SocialPilot TikTok, 12-01..12-10)** — "[shahar] da tushlik" qidiriladi, birinchi natija sharhlanadi. Nega: tanish takrorlanuvchi shablon. Kanal: Go Topic, Voilà!. Moslash: "Koreyscha 'salom' deb qidirsam, birinchi so'z nima chiqadi?" — ilovadan haqiqiy qidiruv ekrani (audio olinmaydi). Manba: shu sahifa.
+33. **[YANGI 12-13] Shorts: tez izoh (1 savol, 1 javob, 1 xulosa), mikro-kontent, ommaviy test/isbot, kunlik seriya (MEAN CEO Shorts, 2026-12-09; startap yo'nalishi, o'lchov emas)** — Kanal: Bilarmidingiz, apex_wealths. Moslash: "1 savol-1 javob" fakt; kunlik "Fakt #n" seriyasi; 5-10 ta partiyalab yozish, haftasiga 2-4 yaxshi. "61%+" raqami birlamchi tekshirilmadi. Manba: https://blog.mean.ceo/youtube-shorts-trends-december-2026/ .
 
 ## G. Birinchi sinovlar (48 soatdan keyin natijani yoz; avval nashrni tiklash)
 - 1: "Oyingni izohga yoz → koreys so'zing" (B.6+B.9) va burj/kayfiyat varianti.
@@ -54,5 +56,6 @@ Kontekst: Go Topic ichki baza (12-02): «o'zingni top» 5 019, K-pop 3 340/1 811
 
 ## H. Bo'shliqlar (halol)
 - TikTok Creative Center, Instagram/TikTok sahifalari ochilmadi; Virlo trends/2026-12 sahifasi ochilmadi (30 s javob yo'q) — faqat qidiruv xulosasi (17 trend, mashhuri "My moon my man", til trendi yo'q).
+- 12-13 qidiruvi: yangi katta format topilmadi, asosan 12-09..12-11 manbalari takrorlandi. TikTok til o'rganish uchun dekabr hisoboti yo'q (eng yangisi CGTN 2026-10-28: #LearnChinese >5 mlrd ko'rish, kontent interaktiv/o'yin-kulgiga burilmoqda — bir manba, ko'rish hisobi tekshirilmagan). Ilova reklama: 2026-12 hisobot topilmadi (Motion 2026-07: haftada 2 ilhom × 2 yozma + 2 vizual hook varianti, kichik byudjet uchun).
 - Shorts uchun 12-09 dan keyingi yangi format hisoboti topilmadi; ilova reklama qidiruvi dekabr 2026 ma'lumotini bermadi (2025/2026 boshi manbalari).
 - Koreys/K-drama/fransuz uchun aniq 2026-12 TikTok/Shorts hisoboti yo'q; hech bir format bizning kanallarda o'lchanmagan. Keyingi tekshiruv: New Engen 12-14/12-18.

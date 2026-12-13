@@ -1,4 +1,4 @@
-# Hook banki (hook-ovchi yozadi) — yangilangan: 2026-12-12 (<=80 qator)
+# Hook banki (hook-ovchi yozadi) — yangilangan: 2026-12-13 (<=80 qator)
 
 Format: EN shablon -> UZ variant (lotin, <=7 so'z) -> nega ishlaydi -> manba.
 Ustuvorlik: `brain/learnings.md`. Go Topic (IG, 2-dek, 1 video/format, ishonch o'rtacha-past): «o'zingni top» 5 019; K-pop savol 3 340; K-pop so'zlari 1 811; K-drama hikoya 352; quruq fakt 173; funksiya reklamasi 161. Keyingi natijalar o'lchanmagan (stats.md bo'sh).
@@ -13,7 +13,8 @@ Taqiq: yolg'on clickbait, qo'rqitish, savdo maslahati, «obuna bo'ling» bilan o
 - Instagram: saqlash/yuborish/ko'rish vaqti muhim; Reels ulashishda yetakchi (Metricool, ~6,2 mln video). [Metricool](https://metricool.com/viral-video-hooks/)
 - Hook savol ochsin, javob videoda; sarlavhada to'liq javob = qolmaydi (anekdot). [HookConfessions](https://t.me/s/HookConfessions)
 - O'lchov: YouTube Studio "Viewed vs swiped away"; retention grafigida 2-soniya tushishi = hook zaif. [Sendible](https://www.sendible.com/insights/video-hook-ideas) Reels ~1 kundan, TikTok ~1 haftadan baholansin. [viral.app](https://viral.app/en/blog/insights/tiktok-hooks-vs-instagram-hooks)
-- 2026-12-12 (4 qidiruv): rasmiy/rigoroz retention yoki swipe-away tadqiqoti TOPILMADI; hamma raqam vendor/ikkilamchi. Iqtibos/ekran matni bo'yicha maxsus ma'lumot yo'q (A/B bilan sinang).
+- 2026-12-12 va 12-13 (7 qidiruv): rasmiy/rigoroz retention yoki swipe-away tadqiqoti TOPILMADI; hamma raqam vendor/ikkilamchi. Faqat mexanizm izchil: Shorts'da "Viewed vs swiped away" ko'rsatkichi erta soniyalarga bog'liq (raqamlar tasdiqlanmagan). [vidIQ](https://vidiq.com/tr/blog/post/youtube-shorts-algorithm)
+- Til ilovasi: "5 ta so'z bilishingiz kerak" ochilishi haddan tashqari ko'p ishlatilgan (vendor) — boshqacha burchak qidiring; hook bitta turdan 3-5 variant bilan sinalsin, bittadan hukm qilmang. [gen.pro](https://gen.pro/blog/top-10-hooks-language-learning-creators/)
 - Hook faqat ~3 s sotib oladi, qolgani video ichida ushlab turilsin (TikTok umumiy ko'rish vaqtini ham hisobga oladi, anekdot). [Airbridge](https://www.airbridge.io/en/resources/handbook/ugc/04-hooks-and-soft-cta)
 - Hook odamdek gapirsin, reklama matnidek emas (vendor). [ImagineArt](https://www.imagine.art/blogs/best-hooks-for-video-ads-2026)
 
