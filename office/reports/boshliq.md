@@ -162,3 +162,24 @@
 **Saqlab-qolish ishchisi:** bugun yakshanba, chaqirilmadi. brain/retention.md hali yo'q; dushanba (12-14) da yaratilsin.
 
 **Xavf:** Instagram ko'rsatkichlari stats.md ga tushmayapti; 12-04 dan beri joylanish to'xtagan ko'rinadi, navbat uzayib bormoqda; status-agent, Tuzatuvchi, Kunlik xulosa ❌ — texnik-nazoratchi tekshiradi.
+
+---
+# Boshliq hisoboti — 2026-12-14 (21:21)
+
+**Reja (office/plan.json):** 5 ta video, hammasi ertaga 12-15 (bugun hozirdan 2 soatdan keyin slot yo'q).
+1. **Go Topic** 12:30 — «2026 da eng yaxshi oyingiz → K-pop iboraingiz» (interaktiv, 5 019 ko'rishli format 1-varianti; trend A.1 «yil sarhisobi»).
+2. **Go Topic** 17:00 — saqlab qolish: «Bu hafta o'rningiz?» turnir/XP, o'yinlar 2x, kunlik so'z 힘내 (haqiqiy ilova ekrani; «Dekabr kalendari 15-kun»).
+3. **Go Topic** 20:30 — «Ismingiz bosh harfi → K-drama iboraingiz» (interaktiv, 2-variant).
+4. **Voilà!** 12:30 — «Qaysi eshik? 1/2/3» → fransuzcha ibora (interaktiv).
+5. **Voilà!** 20:30 — «Yolg'on do'st»: attendre, demander, rester, blesser.
+
+**Nega shunday:** maqsad 31-dekabrgacha 1000+ obunachi. Go Topic 3 tasi ham interaktiv/K-pop/K-drama/saqlab qolish (70% talabdan ortiq); eng yaxshi format (5 019) ning 2 yangi varianti (oy→K-pop, ism harfi→K-drama). 4 ish 12-11..12-13 rejalarida bor edi, hali ishlab chiqarilmagan — ko'chirildi; ism harfi yangi. Instagram natijalari o'lchanmayapti va 12-04 dan beri joylanish to'xtagan — shuning uchun yangi mavzu o'rniga ishlab chiqarish va joylanishni tiklash ustuvor.
+
+**Topshiriqlar:**
+- ✍️ ssenariychi: brief, caption (≤5 xeshteg), title; iboralar faqat tekshirilgan (fakt-tekshiruvchi: 화이팅, 힘내, 보고 싶어, 괜찮아, 대박, 미안해, 사랑해, 고마워, attendre/demander/rester/blesser); audio, logotip, drama kadri yo'q; oxirida izoh/saqlash/ulashish chaqiruvi; #2 da faqat ilovada mavjud ekranlar (turnir bo'lmasa — seriya/XP).
+- 🎬 motion-dizayner: MOTION.md dan ≥3 usul, Hangul xavfsiz zona 12%, harflar qimirlamaydi, ovoz — Yusufxon; #2 da haqiqiy ekran yozuvi; sifat-nazoratchi kontakt varag'ini tekshiradi.
+- 📤 nashr: avtomatik joylanadi (egasining qarori 2026-11-28).
+
+**Saqlab-qolish ishchisi:** brain/retention.md ni yangilash kerak (dushanba). Fayl yaratildi; ishchi ogohlantirdi: liga raqiblari kodda bot, shuning uchun #2 ilmog‘i «Seriyangiz necha kunga yetdi?» ga almashtirildi. Iboralarni fakt-tekshiruvchi hali ko‘rmagan.
+
+**Xavf:** Instagram ko'rsatkichlari stats.md ga tushmayapti; navbatda 48 ta joylanmagan video; status-agent va Kunlik xulosa ❌ — texnik-nazoratchi tekshiradi.
