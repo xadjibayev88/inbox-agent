@@ -1,0 +1,3 @@
+- Qator ichidagi `.a` (absolute) elementga `right` bersang `left:auto` ham yoz, aks holda Hangul nom ustiga tushadi.
+- Halqa plitkalari ro'yxat sahnasi so'nishidan keyin (≥10.75 s) boshlansin va gorizontal radius ≤270 px (plita 420 px) — aks holda chetdan chiqadi va qator ustidan o'tadi.
+- 12 elementni 4 guruh × 3 qator qilib, 3 ta qator elementini qayta ishlatish — kontakt varaqda o'qiladi va tez quriladi.

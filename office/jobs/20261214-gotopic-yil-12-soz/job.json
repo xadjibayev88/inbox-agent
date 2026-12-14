@@ -1,0 +1,20 @@
+{
+ "id": "20261214-gotopic-yil-12-soz",
+ "app": "gotopic",
+ "idea": "Interaktiv «o'zingni top» (5 019 ko'rishli «tug'ilgan oy» formatining 1-yangi varianti, K-pop): «2026 da eng yaxshi oyingiz — sizning K-pop iboraingiz». 12 oy = 12 ibora, ekranda 3-4 tasi zarbda almashadi, qolgani karusel kabi tez o'tadi. 1-kadrda katta «Oyingiz?» + Hangul (화이팅, 힘내, 보고 싶어, 괜찮아…); izohga oyingizni yozing; oxirida «do'stingizga yuboring». Qo'shiq audiosi, guruh logotipi yo'q; harflar qimirlamaydi. Iboralarni fakt-tekshiruvchi tasdiqlasin. (12-13 rejadagi, ishlab chiqarilmagan — ko'chirildi.)",
+ "feature": "Hori AI ustoz va 30 000 so'zlik lug'at: K-pop iboralari",
+ "source": "tadqiqot trends A.1 «I Feel Like I Haven't Done Much This Year» (oy-oy montaj, 2026-12-11) + A.4 «2026 Wrapped» + B.9 + hooks Go Topic #1 + prompt-library: 1stnoel-c20a89 + reference: ref-5",
+ "techniques": [
+  "Kursor bilan UI",
+  "Faol nuqtali ro'yxat",
+  "Niqobli va kinetik matn",
+  "Shisha pill va nur"
+ ],
+ "duration": 20,
+ "publish_at": "2026-12-15 12:30",
+ "platforms": [
+  "instagram",
+  "youtube",
+  "telegram"
+ ]
+}

@@ -1,0 +1,2 @@
+- 12 ibora uchun faqat faol karta matnli bo'lsin, qolgan kartalar so'zsiz nuqta — shunda ekranda ≤4 so'z saqlanadi.
+- 보고 싶어 «sog'indim» emas, «sog'inaman» (hozirgi zamon); 힘내 «ruhingni tushirma» — erkin tarjima, lug'at ta'rifi deb yozma.

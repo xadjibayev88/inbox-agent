@@ -1,0 +1,3 @@
+Video tayyor (20 s, 9:16): «Oyingiz?» + xira 파이팅 → 12 oy × 0.8 s (4 guruh, faol qator + 3D karta, kursor bosadi) → 6 plitkali halqa + 30 000 sanagich → Hori AI + Super → izohga «Oyingiz» yozish → «yuborish» tugmasi → logo morfi (loop).
+Usullar: faol nuqtali ro'yxat, kursor bilan UI, niqobli matn, sarlavha atrofidagi halqa, shisha pill, logo morfi. 1 ta tuzatish (Hangul joylashuvi, halqa vaqti/kengligi).
+Ogohlantirish: ELEVENLABS_API_KEY yo'qligi uchun ovoz (voice.mp3) YO'Q — video faqat musiqa va effektlar bilan; sifat-nazoratchi agenti chaqirilmadi (sheet.jpg ni o'zim tekshirdim); fakt-tekshiruvchi tasdig'i hali yo'q.
