@@ -23,9 +23,6 @@ Har video oldidan to'liq o'qiladi. Har video tugagach 2-menejer «Darslar» bo'l
 - Bitta shisha shakl sahnadan sahnaga morf bo'lib o'tishi — o'tishlarni bog'laydi.
 
 ## Darslar
-- **HyperFrames** (`hyperframes`, `hyperframes-registry` ~450 tayyor blok: o'tishlar, kinetik matn, sarlavhalar, grafiklar, 3D) — HTML'dan video. Yangi motion reel uchun birinchi tanlov. CLI: `npm i -g hyperframes@0.10.11`; render: `PRODUCER_HEADLESS_SHELL_PATH=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell DO_NOT_TRACK=1 hyperframes render -q looks -w 4 -o out.mp4` (portret: `init --resolution portrait`). Mavjud Remotion ishini ko'chirish: `remotion-to-hyperframes`.
-- **Remotion** (`remotion-*` rasmiy skill'lar) — mavjud `/tmp/claude-0/rem` loyihasi, karaoke titrlar (`remotion-captions`), tayyor Elements.
-- **Claude Video** (`video`, `video-edit`, `video-audio`, `video-caption`, `video-export`, `video-analyze`...) — FFmpeg ishlari: kesish, ovoz LUFS, titr, platforma eksporti.
 - **Claude Shorts** (`claude-shorts`, `video-shorts`) — uzun videodan qisqa kliplar. Python: `/root/.shorts-skill` (faster-whisper CPU, mediapipe, opencv).
 - **Motion Skills** (iart: `short-form-video`, `caption-animation`, `explainer-video`, `chart-animation`, `animated-infographic`, `countdown-video`, `ad-creative-video`, `ad-launch-video`...; Charlie Hills: `motion-effects`, `title-sequence-3d`, `vox-explainer`...).
 - TAQIQ: pullik API'li qismlar (`video-generate` Veo/Runway, `video-image` Gemini/OpenAI, HeyGen avatar/TTS) ishlatilmaydi — pul sarflanmaydi. Ovoz har doim ElevenLabs "Qo'qonlik smmchi Yusufxon". MOTION.md avval o'qiladi.
@@ -48,3 +45,6 @@ Har video oldidan to'liq o'qiladi. Har video tugagach 2-menejer «Darslar» bo'l
 - 20261213: Ro'yxat qatorlarida nofaol bandlar nomini 0.5 xiraligida doim ko'rsat — nomsiz shisha qator «bo'sh panel» deb rad etiladi.
 - 20261213: Halqa plitkalari kamida 420×150 px, Hangul ≥54 px bo'lsin — kichik plitkalar bilan sanagich sahnasi bo'sh ko'rinadi.
 - 20261213: Kontakt varaq qadami (1.79 s) 1.2 s lik kartalarni o'tkazib yuboradi: nazoratchiga 4.4 s va 19.0 s kadrlarini alohida ber.
+- 20261214: Qator ichidagi `.a` (absolute) elementga `right` bersang `left:auto` ham yoz, aks holda Hangul nom ustiga tushadi.
+- 20261214: Halqa plitkalari ro'yxat sahnasi so'nishidan keyin (≥10.75 s) boshlansin va gorizontal radius ≤270 px (plita 420 px) — aks holda chetdan chiqadi va qator ustidan o'tadi.
+- 20261214: 12 elementni 4 guruh × 3 qator qilib, 3 ta qator elementini qayta ishlatish — kontakt varaqda o'qiladi va tez quriladi.
