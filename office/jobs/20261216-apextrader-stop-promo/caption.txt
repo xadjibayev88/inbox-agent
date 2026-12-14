@@ -1,0 +1,14 @@
+$100 → $0. Stopsiz savdoda shunday bo'lishi mumkin ⚠️
+
+Yelkali futures savdosida bitta xato pozitsiya butun balansni olib ketishi mumkin. Stop qo'yilsa, yo'qotish oldindan ma'lum bo'ladi: 100$ balans va 2% xavfda bu atigi 2$.
+
+ApexTrader kalkulyatori balans, xavf foizi va stop narxidan pozitsiya hajmini hisoblaydi. Har signal tayyor reja bilan keladi: kirish narxi, 3 ta maqsad (TP) va Stop Loss. Signallar Telegram'ga darhol keladi.
+
+Ilova havolasi profilda 👆
+Telegram kanal: @Apex_Trader_Uz · bot: @ApexTrade_Uz_bot
+
+Siz har savdoda balansning necha foizini xavfga qo'yasiz? Izohga yozing 👇
+
+⚠️ Futures savdosi yuqori xavfli, mablag'ning hammasini yo'qotish mumkin. Bu moliyaviy maslahat emas.
+
+#apextrader #kripto #futures #riskmanagement #treyding
