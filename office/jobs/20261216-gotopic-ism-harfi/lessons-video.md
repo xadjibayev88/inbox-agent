@@ -1,0 +1,2 @@
+- 5 plitkali halqada plitka ≤340 px va gorizontal radius 300 px bo'lsin — pastki ikki plitka (54°/126°) aks holda bir-biriga tegadi; halqani deyarli aylantirma (0.04 rad/s), sanagichni markazdan 60 px pastga tushir.
+- Tayyor o'xshash ish (yil-12-soz) scene.html ni nusxalab ma'lumot va vaqtni almashtirish yana tez ishladi: preview 1 tuzatishdan keyin o'tdi.

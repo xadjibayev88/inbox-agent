@@ -1,0 +1,2 @@
+- Harf oralig'i (A–D) ham ekran so'zi hisobiga kiradi: karta = harf + Hangul + ma'no ≤4, kartalar ketma-ket 1.2 s.
+- Harf bo'yicha o'yinda guruhlar 26 harfni to'liq qoplashini brief'da sanab yoz (4+6+5+5+6).

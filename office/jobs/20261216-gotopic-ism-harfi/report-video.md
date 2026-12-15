@@ -1,0 +1,3 @@
+Video tayyor (20 s, 9:16, 5.5 MB): «Ismingiz harfi?» + xira 대박/미안해/사랑해 → 5 ibora × 1.2 s (faol qator + 3D karta, kursor bosadi) → 5 plitkali halqa + 30 000 sanagich → Hori AI + Super → izohga «K» yozish → «saqlash» belgisi → logo morfi (loop).
+Usullar: faol nuqtali ro'yxat, kursor bilan UI, niqobli matn, sarlavha atrofidagi halqa, shisha pill, logo morfi. 1 ta tuzatish (halqa plitalari bir-biriga tegib turgan edi).
+Ogohlantirish: ELEVENLABS_API_KEY yo'qligi uchun ovoz YO'Q — voice.txt tayyor, kalit qo'shilgach `python3 office/voice.py` bilan qayta yig'ish kerak; sifat-nazoratchi chaqirilmadi (sheet.jpg ni o'zim tekshirdim); fakt-tekshiruvchi tasdig'i hali yo'q.

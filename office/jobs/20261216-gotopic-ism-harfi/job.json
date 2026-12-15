@@ -1,0 +1,20 @@
+{
+ "id": "20261216-gotopic-ism-harfi",
+ "app": "gotopic",
+ "idea": "Interaktiv «o'zingni top» (5 019 ko'rishli «tug'ilgan oy» formatining K-drama varianti): «Ismingiz bosh harfi — sizning K-drama iboraingiz». A-D 대박 (voy-bu!), E-J 미안해 (kechir), K-O 사랑해 (seni sevaman), P-T 괜찮아 (hammasi joyida), U-Z 고마워 (rahmat). 1-kadrda katta «Ismingiz harfi?» + Hangul; 3 s dan keyin javoblar ochiladi; izohga harfingizni yozing; oxirida «saqlab qo'ying». Drama kadri, aktyor, audio yo'q; harflar qimirlamaydi. Iboralarni fakt-tekshiruvchi tasdiqlasin. (12-14 rejadan ko'chirildi, ishlab chiqarilmagan.)",
+ "feature": "Hori AI ustoz: K-drama iboralarining ma'nosi va talaffuzi",
+ "source": "tadqiqot trends B.6 «Comment '[word]'» + B.7 yashirin xabar ochiladi + B.9 (variant: ism harfi) + hooks Go Topic #1 + prompt-library: 1stnoel-c20a89 + reference: ref-3",
+ "techniques": [
+  "Kursor bilan UI",
+  "Sarlavha atrofidagi halqa",
+  "Niqobli va kinetik matn",
+  "Logo morfi"
+ ],
+ "duration": 20,
+ "publish_at": "2026-12-16 12:30",
+ "platforms": [
+  "instagram",
+  "youtube",
+  "telegram"
+ ]
+}
