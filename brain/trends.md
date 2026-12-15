@@ -1,4 +1,4 @@
-# Trendlar (viral-ovchi yozadi) — yangilangan: 2026-12-14
+# Trendlar (viral-ovchi yozadi) — yangilangan: 2026-12-15
 
 Qamrov: Go Topic, Voilà!, ilova reklama motion, Bilarmidingiz, apex_wealths, @h6yotiy. Faqat ochilgan yoki qidiruvda ko'ringan sanali manbalar; raqam faqat manba bergan bo'lsa. Vendor blog = past-o'rta ishonch. Mualliflik: faqat format/g'oya; birovning videosi, trend audiosi (litsenziyali), personaji, brendi, idol/drama kadrlari olinmaydi.
 Kontekst: Go Topic ichki baza (12-02): «o'zingni top» 5 019, K-pop 3 340/1 811, reklama/quruq fakt 161..173. Instagram natijasi o'lchanmagan, 12-04 dan beri joylanish yo'q (learnings 12-12). Quyidagi formatlarning bizdagi natijasi noma'lum. Maqsad: 31-dekabrgacha 1000 obunachi.
@@ -61,4 +61,5 @@ Kontekst: Go Topic ichki baza (12-02): «o'zingni top» 5 019, K-pop 3 340/1 811
 - 12-13 qidiruvi: yangi katta format topilmadi, asosan 12-09..12-11 manbalari takrorlandi. TikTok til o'rganish uchun dekabr hisoboti yo'q (eng yangisi CGTN 2026-10-28: #LearnChinese >5 mlrd ko'rish, kontent interaktiv/o'yin-kulgiga burilmoqda — bir manba, ko'rish hisobi tekshirilmagan). Ilova reklama: 2026-12 hisobot topilmadi (Motion 2026-07: haftada 2 ilhom × 2 yozma + 2 vizual hook varianti, kichik byudjet uchun).
 - Shorts uchun 12-09 dan keyingi yangi format hisoboti topilmadi; ilova reklama qidiruvi dekabr 2026 ma'lumotini bermadi (2025/2026 boshi manbalari).
 - Koreys/K-drama/fransuz uchun aniq 2026-12 TikTok/Shorts hisoboti yo'q; hech bir format bizning kanallarda o'lchanmagan. Keyingi tekshiruv: New Engen 12-14/12-18.
+- 12-15 qidiruvi (Reels, TikTok til/K-drama, Shorts): New Engen sahifasi qayta ochildi, hali "12-11" versiya (jadval o'zgarmagan; ko'rishlar = audio ishlatgan Reels soni, alohida video ko'rishi emas). Til/K-drama uchun dekabr 2026 TikTok manbasi yo'q (topilganlar 2023-24, eskirgan — olinmadi). Shorts: yangi format hisoboti yo'q (3 daqiqa/rasm-post/monetizatsiya yangiliklari bitta manbali, tekshirilmagan). Yangi topilma qo'shilmadi. Keyingi tekshiruv: New Engen 12-18.
 - 12-14 qidiruvi: New Engen hali 12-11 versiyada (yangi Reels formati yo'q); Shorts bo'yicha 12-09 dan keyingi yangi hisobot yo'q; til o'rganish/K-drama uchun dekabr TikTok formati topilmadi. Litsenziyali audio formatlari (Housewife, My Moon My Man, Paid Me No Mind lip-sync) mos emas. Yangi haqiqiy topilma kam — to'qilmadi.

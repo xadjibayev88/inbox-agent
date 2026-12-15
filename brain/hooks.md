@@ -1,27 +1,27 @@
-# Hook banki (hook-ovchi yozadi) — yangilangan: 2026-12-14 (<=80 qator)
+# Hook banki (hook-ovchi yozadi) — yangilangan: 2026-12-15 (<=80 qator)
 
 Format: EN shablon -> UZ variant (lotin, <=7 so'z) -> nega ishlaydi -> manba.
 Ustuvorlik: `brain/learnings.md`. Go Topic (IG, 2-dek, 1 video/format, ishonch o'rtacha-past): «o'zingni top» 5 019; K-pop savol 3 340; K-pop so'zlari 1 811; K-drama hikoya 352; quruq fakt 173; funksiya reklamasi 161. Keyingi natijalar o'lchanmagan (stats.md bo'sh).
-YouTube (12-06..12-13, 8 video/kanal): Bilarmidingiz o'rtacha 19.8, eng yaxshi baliq 860 volt 100, qolgan 4..15 (1 ta chiqish, xulosa yo'q); apex_wealths o'rtacha 3, eng yaxshi 5. Voila: raqam yo'q.
+YouTube (12-07..12-14, 8 video/kanal): Bilarmidingiz o'rtacha 24.4, eng yaxshi baliq 860 volt 125, qolgan 6..16 (1 ta chiqish, xulosa yo'q); apex_wealths o'rtacha 3.9, eng yaxshi 6 (farq ahamiyatsiz). Instagram raqami 103 yozuvda yo'q; Voila: raqam yo'q.
 Taqiq: yolg'on clickbait, qo'rqitish, savdo maslahati, «obuna bo'ling» bilan ochish. Raqamlar faqat brand.md dan.
 
 ## Qoidalar (manbalardan)
 - 0-3 s hook, 3-5 s aniq va'da; ovozsiz ham tushunarli (ekran matni >=2 s). Uzun kirish, logo, salomlashuv, "Hey guys" kesiladi. [CapCut](https://www.capcut.com/create/short-form-video-hooks-first-3-second-patterns)
 - Ilova/dars ekrani 1-3 s da ko'rinsin, va'da ilova ichida bajarilsin. [RevenueCat](https://www.revenuecat.com/blog/growth/ugc-ads-apps)
-- A/B: tana o'sha, faqat birinchi ~3 s almashadi. [VidIQ](https://vidiq.com/blog/post/viral-video-hooks-youtube-shorts/)
 - Harakat/natija o'rtasidan boshlash; Opus (34 635 TikTok klip): "natija ko'rsatish" hook eng yuqori, o'rtacha 6 037 ko'rish (vendor). [Opus](https://www.opus.pro/blog/tiktok-hooks-that-go-viral-2026)
 - Instagram: saqlash/yuborish/ko'rish vaqti muhim; Reels ulashishda yetakchi (Metricool, ~6,2 mln video). [Metricool](https://metricool.com/viral-video-hooks/)
 - Hook savol ochsin, javob videoda; sarlavhada to'liq javob = qolmaydi (anekdot). [HookConfessions](https://t.me/s/HookConfessions)
 - O'lchov: YouTube Studio "Viewed vs swiped away"; retention grafigida 2-soniya tushishi = hook zaif. [Sendible](https://www.sendible.com/insights/video-hook-ideas) Reels ~1 kundan, TikTok ~1 haftadan baholansin. [viral.app](https://viral.app/en/blog/insights/tiktok-hooks-vs-instagram-hooks)
 - 12-12..12-14 (10 qidiruv): rasmiy/rigoroz retention yoki swipe-away tadqiqoti TOPILMADI; raqamlar (70%+, 1,7 s, 1,3-1,8x "stop doing") vendor va bir-biriga zid. Izchil: natijani darhol ko'rsat, sekin kirish yo'q, o'z retention grafigingda sina. [vidIQ](https://vidiq.com/tr/blog/post/youtube-shorts-algorithm) [Opus](https://www.opus.pro/blog/tiktok-hook-formulas)
 - Til ilovasi: "5 ta so'z bilishingiz kerak" ochilishi haddan tashqari ko'p ishlatilgan (vendor) — boshqacha burchak qidiring; hook bitta turdan 3-5 variant bilan sinalsin, bittadan hukm qilmang. [gen.pro](https://gen.pro/blog/top-10-hooks-language-learning-creators/)
-- Hook faqat ~3 s sotib oladi, qolgani video ichida ushlab turilsin (TikTok umumiy ko'rish vaqtini ham hisobga oladi, anekdot). [Airbridge](https://www.airbridge.io/en/resources/handbook/ugc/04-hooks-and-soft-cta)
-- Hook odamdek gapirsin, reklama matnidek emas (vendor). [ImagineArt](https://www.imagine.art/blogs/best-hooks-for-video-ads-2026)
+- Hook ~3 s sotib oladi, qolgani video ichida ushlansin; odamdek gapirsin, reklamadek emas (vendor). [Airbridge](https://www.airbridge.io/en/resources/handbook/ugc/04-hooks-and-soft-cta) [ImagineArt](https://www.imagine.art/blogs/best-hooks-for-video-ads-2026)
+- 12-15 (4 qidiruv, yana birlamchi tadqiqot yo'q): Fanpage Karma 700+ Reels — qiziqish uyg'otuvchi hook ~55% ko'proq qamrov; "hayratlanarli" ochilish engagement oshirdi, qamrovni tushirdi; tez kesishlar foyda bermadi. [FPK](https://blog.fanpagekarma.com/?p=23611) Emplifi (Facebook Reels): 3 s ichida inson ovozi musiqadan yaxshi ushlaydi. [Emplifi](https://emplifi.io/?p=23678)
+- Shorts oxirini "to'liq videoga o'ting" bilan yopish ushlashni tushirishi mumkin (SME, vendor); A/B: tana/demo o'sha, faqat birinchi ~3 s almashadi. [VidIQ](https://vidiq.com/blog/post/viral-video-hooks-youtube-shorts/) [SME](https://www.socialmediaexaminer.com/youtube-shorts-hooks-and-curiosity-loops-that-explode-your-views/) [Blitzcut](https://blitzcutai.com/blog/ugc-hooks-saas-apps)
 
 ## Faktlar (Bilarmidingiz) — faqat fakt-tekshiruvchidan o'tgan mavzular
-1. "Why does X happen?" -> "Nega bu hayvon shunday qiladi?" — jonzot/tabiat bizda eng yaxshi (100, bitta video). [dev.to](https://dev.to/bulkdl/hook-engineering-the-science-of-the-first-3-seconds-in-short-form-video-2026-2jp9)
+1. "Why does X happen?" -> "Nega bu hayvon shunday qiladi?" — jonzot/tabiat bizda eng yaxshi (125, bitta video). [dev.to](https://dev.to/bulkdl/hook-engineering-the-science-of-the-first-3-seconds-in-short-form-video-2026-2jp9)
 2. "Did you know + odd number" -> "Bilarmidingiz? Bu 8336 metr chuqurlikda" — g'alati raqam 1-kadrda. [VidIQ](https://vidiq.com/blog/post/viral-video-hooks-youtube-shorts/)
-3. Answer hidden: "Why X? (no answer)" -> "Baliq nega 860 volt chiqaradi?" — 12-07 mavzusi (100 ko'rish, bizning eng yaxshi); javob 3-5 s dan keyin. [HookConfessions](https://t.me/s/HookConfessions/11)
+3. Answer hidden: "Why X? (no answer)" -> "Baliq nega 860 volt chiqaradi?" — 12-07 mavzusi (125 ko'rish, bizning eng yaxshi); javob 3-5 s dan keyin. [HookConfessions](https://t.me/s/HookConfessions/11)
 4. "X is bigger than Y" -> "Bu Yerdan ham katta" (haqiqiy fakt) — kutilmagan taqqos. [Jelly](https://jellymarketing.ca/blog/stop-the-scroll-in-3-seconds-secrets-to-high-performing-short-form-video-hooks/)
 5. "3 facts, the third..." -> "3 fakt; uchinchisi kutilmaganda" — micro-cliffhanger. [Opus](https://www.opus.pro/blog/youtube-shorts-hook-formulas)
 6. Mid-action: "Mana, bu rasmga qarang" + kuchli kadr — kirishsiz. [Opus](https://www.opus.pro/blog/youtube-shorts-hook-formulas)
