@@ -18,8 +18,6 @@ Har ssenariydan oldin o'qiladi. Har ssenariy tugagach «Darslar» bo'limiga 1–
 - 1-qator ilmoq (≤ 8 so'z) → 2–4 qator foyda (✅) → chaqiruv «havola profilda» → 6–10 xeshteg (#fransuztili / #koreystili, #tilorganish, #uzbekistan ...).
 
 ## Darslar
-- 20261129: 20261129: job.json «talaffuz» desa ham Hori faqat imlo/kelishik/hurmatni tekshiradi — hook va ekran matnida faqat «xato/imlo» deb yoz; «24/7» kabi tasdiqlanmagan so'zlarni ekranga qo'yma.
-- 20261129: 20261129: Vivi ovozli suhbat bepulda cheklangan bo'lishi mumkin — «bepul» va'dasini faqat darslarga bog'la, Vivi ostiga qo'yma.
 - 20261129: 20261129: Hook variantida raqam va'dasi («10 soniya», «5 bosqich») videoda isbotlanmasa tanlama — bu safar shuning uchun rad etildi.
 - 20261129: Hook'da to'liq gap 4 so'zdan uzun bo'lsa, ekranga raqam + bitta so'z qo'y («24 ta harf»), to'liq gapni tavsif/sarlavhaga ko'chir.
 - 20261129: Hangul bo'g'in misollari faqat course.ts dagi tasdiqlangan juftlardan (ㄴ+ㅏ=나, ㅁ+ㅜ=무); o'zing so'z (masalan 나무) qo'shma.
@@ -43,3 +41,5 @@ Har ssenariydan oldin o'qiladi. Har ssenariy tugagach «Darslar» bo'limiga 1–
 - 20261213: 20261213: Gap shaklidagi iboralar (설레요, 미안해, 사랑해) lug'atda butun holda yo'q — asosiy shakl (설레다, 미안하다, 사랑하다) bilan tekshirib brief manbasiga yoz; 미안해 norasmiy, shuning uchun «kechir» deb ber.
 - 20261214: 12 ibora uchun faqat faol karta matnli bo'lsin, qolgan kartalar so'zsiz nuqta — shunda ekranda ≤4 so'z saqlanadi.
 - 20261214: 보고 싶어 «sog'indim» emas, «sog'inaman» (hozirgi zamon); 힘내 «ruhingni tushirma» — erkin tarjima, lug'at ta'rifi deb yozma.
+- 20261216: Harf oralig'i (A–D) ham ekran so'zi hisobiga kiradi: karta = harf + Hangul + ma'no ≤4, kartalar ketma-ket 1.2 s.
+- 20261216: Harf bo'yicha o'yinda guruhlar 26 harfni to'liq qoplashini brief'da sanab yoz (4+6+5+5+6).

@@ -23,8 +23,6 @@ Har video oldidan to'liq o'qiladi. Har video tugagach 2-menejer «Darslar» bo'l
 - Bitta shisha shakl sahnadan sahnaga morf bo'lib o'tishi — o'tishlarni bog'laydi.
 
 ## Darslar
-- **Claude Shorts** (`claude-shorts`, `video-shorts`) — uzun videodan qisqa kliplar. Python: `/root/.shorts-skill` (faster-whisper CPU, mediapipe, opencv).
-- **Motion Skills** (iart: `short-form-video`, `caption-animation`, `explainer-video`, `chart-animation`, `animated-infographic`, `countdown-video`, `ad-creative-video`, `ad-launch-video`...; Charlie Hills: `motion-effects`, `title-sequence-3d`, `vox-explainer`...).
 - TAQIQ: pullik API'li qismlar (`video-generate` Veo/Runway, `video-image` Gemini/OpenAI, HeyGen avatar/TTS) ishlatilmaydi — pul sarflanmaydi. Ovoz har doim ElevenLabs "Qo'qonlik smmchi Yusufxon". MOTION.md avval o'qiladi.
 - 20261207: 20261207: 3D kartalar kirish bosqichida preview kadrida «bo'sh fon» bo'lib ko'rinadi: nazoratchiga sahna o'rtasidagi (11.6 s) kadrni alohida ber yoki kirishni 0.4 s ga qisqartir.
 - 20261207: 20261207: Ketma-ket ikki matn sahnasida chiqish/kirish oynalari kesishsa matnlar ustma-ust tushadi: oldingisi tugagach keyingisini och.
@@ -48,3 +46,5 @@ Har video oldidan to'liq o'qiladi. Har video tugagach 2-menejer «Darslar» bo'l
 - 20261214: Qator ichidagi `.a` (absolute) elementga `right` bersang `left:auto` ham yoz, aks holda Hangul nom ustiga tushadi.
 - 20261214: Halqa plitkalari ro'yxat sahnasi so'nishidan keyin (≥10.75 s) boshlansin va gorizontal radius ≤270 px (plita 420 px) — aks holda chetdan chiqadi va qator ustidan o'tadi.
 - 20261214: 12 elementni 4 guruh × 3 qator qilib, 3 ta qator elementini qayta ishlatish — kontakt varaqda o'qiladi va tez quriladi.
+- 20261216: 5 plitkali halqada plitka ≤340 px va gorizontal radius 300 px bo'lsin — pastki ikki plitka (54°/126°) aks holda bir-biriga tegadi; halqani deyarli aylantirma (0.04 rad/s), sanagichni markazdan 60 px pastga tushir.
+- 20261216: Tayyor o'xshash ish (yil-12-soz) scene.html ni nusxalab ma'lumot va vaqtni almashtirish yana tez ishladi: preview 1 tuzatishdan keyin o'tdi.
