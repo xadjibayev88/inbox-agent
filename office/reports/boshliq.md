@@ -183,3 +183,22 @@
 **Saqlab-qolish ishchisi:** brain/retention.md ni yangilash kerak (dushanba). Fayl yaratildi; ishchi ogohlantirdi: liga raqiblari kodda bot, shuning uchun #2 ilmog‘i «Seriyangiz necha kunga yetdi?» ga almashtirildi. Iboralarni fakt-tekshiruvchi hali ko‘rmagan.
 
 **Xavf:** Instagram ko'rsatkichlari stats.md ga tushmayapti; navbatda 48 ta joylanmagan video; status-agent va Kunlik xulosa ❌ — texnik-nazoratchi tekshiradi.
+
+---
+# Boshliq hisoboti — 2026-12-16 (01:53)
+
+**Reja (office/plan.json):** 5 ta video, hammasi bugun 12-16.
+1. **Go Topic** 12:30 — «Ismingiz bosh harfi → K-drama iboraingiz» (interaktiv, 5 019 ko'rishli format varianti).
+2. **Go Topic** 17:00 — saqlab qolish: «Seriyangiz necha kunga yetdi?» haqiqiy ilova ekrani (seriya/XP/liga, 2x XP o'yinlar, kunlik so'z 힘내).
+3. **Go Topic** 20:30 — «Telefon raqamingizning oxirgi raqami → K-pop iboraingiz» (interaktiv, 2-yangi variant).
+4. **Voilà!** 12:30 — «Qaysi eshik? 1/2/3» → fransuzcha ibora (interaktiv).
+5. **Voilà!** 20:30 — «Yolg'on do'st»: attendre, demander, rester, blesser.
+
+**Nega shunday:** maqsad 31-dekabrgacha 1000+ obunachi. Go Topic 3/3 interaktiv/K-pop/K-drama (70% talabdan ortiq), har kuni 1 interaktiv va 1 saqlab qolish. 12-14 rejadagi 4 ish ishlab chiqarilmay qolgan edi — takror emas, ko'chirildi; yangisi — telefon raqami varianti (10 ibora, izohga faqat bitta raqam yoziladi, butun raqam so'ralmaydi). Instagram ko'rsatkichlari hamon o'lchanmayapti, shuning uchun yangi mavzudan ko'ra ishlab chiqarish va joylanish ustuvor.
+
+**Topshiriqlar:**
+- ✍️ ssenariychi: brief/caption (≤5 xeshteg)/title; iboralar faqat tekshirilgan (fakt-tekshiruvchi: 대박, 미안해, 사랑해, 괜찮아, 고마워, 힘내, 화이팅, 보고 싶어, 잘 자, Bonne chance, Tu me manques, Ça va aller, attendre/demander/rester/blesser); audio, logotip, drama kadri yo'q; #2 da faqat ilovada mavjud ekranlar.
+- 🎬 motion-dizayner: MOTION.md dan ≥3 usul, Hangul xavfsiz zona, harflar qimirlamaydi, ovoz — Yusufxon; sifat-nazoratchi kontakt varag'ini tekshiradi.
+- 📤 nashr: avtomatik joylanadi (egasining qarori 2026-11-28).
+
+**Eslatma:** brain/retention.md bu nusxada yo'q (kecha yaratilgan deb yozilgan edi) — bugun dushanba/payshanba emas, ishchi chaqirilmadi; #2 ilmog'i kechagi ogohlantirishga amal qiladi. **Xavf:** status-agent 8/8 va Kunlik xulosa ❌, Signal Reels 7/13 xato — texnik-nazoratchi.
