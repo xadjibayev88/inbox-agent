@@ -1,0 +1,16 @@
+{
+ "id": "20261216-gotopic-ism-harfi",
+ "app": "gotopic",
+ "idea": "Interaktiv «o'zingni top» (5 019 ko'rishli «tug'ilgan oy» formatining K-drama varianti): «Ismingiz bosh harfi — sizning K-drama iboraingiz». A-D 대박 (voy-bu!), E-J 미안해 (kechir), K-O 사랑해 (seni sevaman), P-T 괜찮아 (hammasi joyida), U-Z 고마워 (rahmat). 1-kadrda katta «Ismingiz harfi?» + Hangul; 3 s dan keyin javoblar ochiladi; izohga harfingizni yozing; oxirida «saqlab qo'ying». Drama kadri, aktyor, audio yo'q; harflar qimirlamaydi. Iboralarni fakt-tekshiruvchi tasdiqlasin. (12-14 rejadan ko'chirildi, ishlab chiqarilmagan.)",
+ "url": "https://cdn.jsdelivr.net/gh/xadjibayev88/inbox-agent@79e108caea2bf14a5746261895b2e7d63a42197b/20261216-gotopic-ism-harfi.mp4",
+ "url_alt": "https://raw.githubusercontent.com/xadjibayev88/inbox-agent/media/20261216-gotopic-ism-harfi.mp4",
+ "caption": "Ismingiz bosh harfi — sizning K-drama uslubidagi iboraingiz 🎬🇰🇷\n\nA–D 대박 voy-bu! · E–J 미안해 kechir\nK–O 사랑해 seni sevaman · P–T 괜찮아 hammasi joyida\nU–Z 고마워 rahmat\n\nHarfingizni izohga yozing 👇\nSaqlab qo'ying va do'stingizga yuboring: uniki qaysi ibora?\n\nMa'nolarini Go Topic'da o'rganing: 30 000 so'zlik lug'at va Hori AI ustoz. Darslar bepul, havola profilda.\n\n#koreystili #kdrama #hangul #gotopic #koreys",
+ "title": "Ismingiz harfi? K-drama iboraingizni toping 🎬🇰🇷 #shorts",
+ "publish_at": "2026-12-16T07:30:00Z",
+ "platforms": [
+  "instagram",
+  "youtube",
+  "telegram"
+ ],
+ "source": "tadqiqot trends B.6 «Comment '[word]'» + B.7 yashirin xabar ochiladi + B.9 (variant: ism harfi) + hooks Go Topic #1 + prompt-library: 1stnoel-c20a89 + reference: ref-3"
+}
