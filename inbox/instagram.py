@@ -96,8 +96,10 @@ class Instagram:
                 if any(x.get("username") == self.me.get("username") for x in replies):
                     seen["javob_bor"] += 1
                     continue  # status-agent/faollik.py yoki o'zimiz allaqachon javob berganmiz
+                # Live tokenda «from»/username kelmaydi: hamma bitta «?» muallif bo'lib, kunlik 3 javob limiti barchaga
+                # umumiy bo'lib qolardi (2026-12-16) — shuning uchun muallif o'rniga izoh id'si
                 msgs.append({**self._base(), "key": f"ig:c:{c['id']}", "source": "instagram",
-                             "author": c.get("username", "?"), "author_id": (c.get("from") or {}).get("id", ""),
+                             "author": c.get("username", "?"), "author_id": (c.get("from") or {}).get("id") or f"c{c['id']}",
                              "text": (c.get("text") or "")[:2000],
                              "context": (md.get("caption") or "")[:300],
                              "private": False, "addressed": True,
@@ -154,7 +156,7 @@ class Instagram:
                 mine = [x for x in (c.get("replies") or {}).get("data", []) if x.get("username") == me]
                 if mine and any(ts_parse(x["timestamp"]) >= start for x in mine if x.get("timestamp")):
                     continue  # qayta jonlantirish davrida allaqachon javob berilgan
-                base = {**self._base(), "author": c.get("username", "?"), "author_id": (c.get("from") or {}).get("id", ""),
+                base = {**self._base(), "author": c.get("username", "?"), "author_id": (c.get("from") or {}).get("id") or f"c{c['id']}",
                         "text": (c.get("text") or "")[:2000], "context": cap[:300], "private": False, "addressed": True,
                         "ref": {"kind": "comment", "id": c["id"]}}
                 if mine:

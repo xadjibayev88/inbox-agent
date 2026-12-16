@@ -36,6 +36,8 @@ class Reengage(unittest.TestCase):
             msgs = ig._collect_reengage(None)
         self.assertEqual([m["key"] for m in msgs], ["ig:c:a", "ig:r:b"])
         self.assertTrue(msgs[1]["reengage"])
+        # «from» kelmasa har izoh alohida muallif — kunlik limit hammaga umumiy bo'lib qolmasin
+        self.assertEqual(len({m["author_id"] for m in msgs}), len(msgs))
 
     def test_kname_fallback_always_answers(self):
         cap = "Koreyada tug'ilganingizda ismingiz nima bo'lardi?"
