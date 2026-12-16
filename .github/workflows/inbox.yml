@@ -119,6 +119,19 @@ jobs:
           TG_CHANNEL_VOILA: ${{ secrets.TG_CHANNEL_VOILA }}
           TG_CHANNEL_GOTOPIC: ${{ secrets.TG_CHANNEL_GOTOPIC }}
           TG_CHANNEL_APEXTRADER: ${{ secrets.TG_CHANNEL_APEXTRADER || '@Apex_Trader_Uz' }}
+      - name: izoh-tez qorovuli (to'xtab qolgan bo'lsa qayta ishga tushirish)
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          n=$(gh run list --workflow izoh-tez.yml --limit 10 --json status --jq '[.[] | select(.status=="in_progress" or .status=="queued" or .status=="waiting" or .status=="pending")] | length')
+          if [ "${n:-0}" = "0" ]; then
+            echo "izoh-tez ishlamayapti — qayta ishga tushiryapman"
+            gh workflow run izoh-tez.yml --ref "${{ github.ref_name }}"
+          else
+            echo "izoh-tez ishlayapti ($n)"
+          fi
       - name: Holat va jurnalni saqlash
         if: always()
         run: |

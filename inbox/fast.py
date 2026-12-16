@@ -135,8 +135,13 @@ def run_account(ig: Instagram) -> int:
     return sent
 
 
+MAX_DEAD_ROUNDS = 15  # hamma akkaunt shuncha aylanish ketma-ket xato bersa — ish tugaydi, zanjir yangi sirlar bilan qayta boshlaydi
+_failed = [0]  # oxirgi aylanishda xato bergan akkauntlar soni
+
+
 def run_once(accounts: list[Instagram]) -> int:
     total = 0
+    _failed[0] = 0
     for ig in accounts:
         try:
             n = run_account(ig)
@@ -144,6 +149,7 @@ def run_once(accounts: list[Instagram]) -> int:
             if n:
                 log.info("%s: %d ta tezkor javob", ig.acc["name"], n)
         except Exception as e:  # noqa: BLE001
+            _failed[0] += 1
             log.warning("%s: %s", ig.acc["name"], str(e)[:200])
     return total
 
@@ -166,10 +172,15 @@ def main(argv: list[str] | None = None) -> int:
     cfg = json.loads(Path("config.json").read_text(encoding="utf-8"))
     accounts = [ig for ig in (Instagram(acc) for acc in cfg["instagram"]) if ig.enabled]
     end = time.time() + a.minutes * 60
-    rounds = sent = 0
+    rounds = sent = dead = 0
     while True:
         sent += run_once(accounts)
         rounds += 1
+        # 2026-12-16: eski (bloklangan) token bilan ish 5 soat 0 javob bilan aylangan — yangi sirni olish uchun qayta boshlash
+        dead = dead + 1 if accounts and _failed[0] == len(accounts) else 0
+        if dead >= MAX_DEAD_ROUNDS:
+            log.warning("barcha akkauntlar %d aylanish xato berdi — ish qayta boshlanadi (yangi tokenlar bilan)", dead)
+            break
         VERBOSE = False  # batafsil log faqat birinchi aylanishda
         if not a.loop or time.time() + a.loop > end:
             break

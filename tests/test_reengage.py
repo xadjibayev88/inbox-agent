@@ -49,6 +49,19 @@ class Reengage(unittest.TestCase):
         fast._sent_at.clear()
         self.assertFalse(fast.hour_full())
 
+    def test_loop_exits_when_all_accounts_dead(self):
+        class Dead:
+            enabled, acc = True, {"name": "x"}
+
+            def __init__(self, acc):
+                pass
+
+            def _req(self, *a, **k):
+                raise RuntimeError("API access blocked")
+        with mock.patch.object(fast, "Instagram", Dead), mock.patch("time.sleep") as sl:
+            fast.main(["--loop", "60", "--minutes", "345"])
+        self.assertEqual(sl.call_count, fast.MAX_DEAD_ROUNDS - 1)
+
 
 if __name__ == "__main__":
     unittest.main()
