@@ -18,8 +18,6 @@ Har ssenariydan oldin o'qiladi. Har ssenariy tugagach «Darslar» bo'limiga 1–
 - 1-qator ilmoq (≤ 8 so'z) → 2–4 qator foyda (✅) → chaqiruv «havola profilda» → 6–10 xeshteg (#fransuztili / #koreystili, #tilorganish, #uzbekistan ...).
 
 ## Darslar
-- 20261129: 1/3 kabi sanagich ham ekran so'zi hisobiga kiradi — mashq videolarida savol + variant + sanagich ≤4 bo'lsin.
-- 20261129: 20261129: «Talaffuz» g'oyasida Vivi ovozli suhbati faqat «gapiring → Vivi javob beradi» deb ko'rsatiladi; «r» ni baholash/tuzatish README da yo'q, shuning uchun va'da qilinmaydi.
 - 20261129: 20261129: Misol so'zlar (la rue, rouge) kurs ma'lumotidan (course.ts, course-ext.ts) olinadi va brief'ga manba bilan yoziladi.
 - 20261129: Xeshteg soni: script-brain/memory «6–10» deydi, trends #25 esa ≤5 — tahrirchi 5 tadan 8 taga oshirib yubordi; tavsifda ≤5 qoldir.
 - 20261129: Doimiy yorliq («Turnir») ekrandagi so'z hisobiga kiradi — har sahnada ≤4 so'zni yorliq bilan birga sana.
@@ -43,3 +41,5 @@ Har ssenariydan oldin o'qiladi. Har ssenariy tugagach «Darslar» bo'limiga 1–
 - 20261207: 20261207: Lug'at jsonl da romanizatsiya bo'sh va tarjima inglizcha — o'qilishi course.ts uslubida (defissiz) yoziladi va brief'da «o'zimiz yozdik» deb belgilanadi.
 - 20261207: 20261207: Voilà! kursida oy nomlari artikl bilan («le mars», «l'août») — reklamada artiklsiz yozilsa, brief'da «ixchamlashtirish» deb belgila.
 - 20261207: 20261207: «Interaktiv o'yin» videolarida tavsifga ilovada yo'q funksiya («oyingizni tanlang») yozma — tavsif kursdagi haqiqiy kontentni (oy nomlari) aytsin.
+- 20261216: 9 ta ibora × 1.2 s = 10.8 s: Hori va «30 000 so'z» ni bitta sahnaga birlashtir, shunda 20 s ga hook, izoh, saqlash va logo sig'adi.
+- 20261216: Kun raqami o'yinida 10+ yig'indi qoidasini ekranga emas, tavsifga yoz (ekran ≤4 so'z).

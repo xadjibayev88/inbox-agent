@@ -23,9 +23,6 @@ Har video oldidan to'liq o'qiladi. Har video tugagach 2-menejer «Darslar» bo'l
 - Bitta shisha shakl sahnadan sahnaga morf bo'lib o'tishi — o'tishlarni bog'laydi.
 
 ## Darslar
-- 20261207: 20261207: Ketma-ket ikki matn sahnasida chiqish/kirish oynalari kesishsa matnlar ustma-ust tushadi: oldingisi tugagach keyingisini och.
-- 20261207: 20261207: Sanagich oraliq raqami («29 880») preview'da qoladi: sanashni sahna oxiridan ≥0.4 s oldin tugat; loop uchun fon nuri davrini video uzunligiga teng qil (sin(2πt/T)).
-- 20261208: 20261208: Preview qadami (dur−0.3)/11 = 1.79 s (20 s videoda), 1.6455 emas: nazoratchiga kadr vaqtlarini shu formula bilan ber, aks holda u sahnalarni noto'g'ri (masalan «Hori sahnasi yo'q») deb topadi.
 - 20261208: 20261208: Kengligi 1080 ga yaqin Unbounded sarlavha (≥130 px, 13 harf) chetdan chiqib ketadi — 112 px dan oshirma; halqa plitalari markazdagi yozuv ustidan o'tmasin (radiusni doimiy tut).
 - 20261208: 20261208: Loop: xira Hangul «arvoh» matni 0 s va oxirida bir xil, logo/nom esa 19.4 s da so'nsin — shunda 0 s va 19.97 s kadrlari mos tushadi.
 - 20261210: 20261210: Zodiak belgilari (♈) Chromium'da rangli emoji bo'lib chiqadi — DejaVu Sans + U+FE0E (matn varianti) ber; 12 elementli ro'yxat o'rniga 3×4 to'r ishlat va nomni faqat faol plitkada ko'rsat (kadrda ≤4 so'z).
@@ -48,3 +45,6 @@ Har video oldidan to'liq o'qiladi. Har video tugagach 2-menejer «Darslar» bo'l
 - 20261216: Tayyor o'xshash ish (yil-12-soz) scene.html ni nusxalab ma'lumot va vaqtni almashtirish yana tez ishladi: preview 1 tuzatishdan keyin o'tdi.
 - 20261207: 20261216: A-Z to'r markazini panel markazidan hisobla (7 ustun: 141 + i·133 da panel 60..1020) — aks holda o'ng ustun (G, N, U) chetdan chiqadi.
 - 20261207: 20261216: Nazoratchi o'tish paytidagi kadrni (sanagich oralig'i, nuqta sakrashi) xato deb rad etadi: unga 1.79 s qadam formulasi bilan birga «sahna boshi kadri» ekanini ayt.
+- 20261216: Sarlavha (3 qator, 104–112 px) ostiga kiritish maydonini qo'ysang, u so'nggi qator bilan to'qnashadi: maydonni sarlavha tagidan ≥100 px pastga (≥880 px) qo'y; bo'sh maydonga doim placeholder («Kun: 1–31») yoz.
+- 20261216: 9 bosqichli ro'yxatni qatorlar o'rniga 9 nuqta (faol nuqta 1.35×) + bitta katta 3D karta qilish kontakt varaqda o'qiladi; nuqtalar keyin halqaga uchib o'tib sahnalarni bog'laydi.
+- 20261216: Loop: logo 19.65 dan so'nib, xira Hangul faqat 19.88 dan chiqsin — aks holda oxirgi kadrda ular ustma-ust tushadi.
