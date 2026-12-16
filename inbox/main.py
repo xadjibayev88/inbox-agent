@@ -186,6 +186,13 @@ def run() -> int:
         if not m.get("addressed", True):
             store.mark_seen(state, m["key"])  # begona guruh suhbati: o'qilmaydi, saqlanmaydi
             continue
+        # Ism va viktorina postlari: bu izohlarga inbox.fast (modelsiz) javob beradi — bu yerda o'tkaziladi.
+        # Kesishdan OLDIN ajratiladi: aks holda 30 talik navbatni minglab ism izohlari egallab, boshqa postlar
+        # izohlari modelga hech qachon yetmasdi (2026-12-16)
+        if (m.get("ref") or {}).get("kind") == "comment" and (
+                hangul.fast_reply(m.get("context", ""), m["text"]) or tarjima.is_post(m.get("context", ""))):
+            store.mark_seen(state, m["key"])
+            continue
         others.append((s, m))
     # Qayta jonlantirish navbati minglab bo'lishi mumkin: modelga faqat shu ishda yuboriladiganlari beriladi
     others.sort(key=lambda sm: bool(sm[1].get("reengage")))
@@ -196,14 +203,6 @@ def run() -> int:
 
     for i in range(0, len(others), lim["batch_size"]):
         batch = others[i:i + lim["batch_size"]]
-        # Ism va viktorina postlari: bu izohlarga inbox.fast (har 5 daqiqa, modelsiz) javob beradi — bu yerda o'tkaziladi
-        fast = [m for _, m in batch
-                if (m.get("ref") or {}).get("kind") == "comment" and (hangul.fast_reply(m.get("context", ""), m["text"]) or tarjima.is_post(m.get("context", "")))]
-        for m in fast:
-            store.mark_seen(state, m["key"])
-        batch = [(s_, m) for s_, m in batch if m not in fast]
-        if not batch:
-            continue
         try:
             decisions = brain.decide([m for _, m in batch])
         except Exception as e:  # noqa: BLE001
