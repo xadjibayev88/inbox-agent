@@ -1,0 +1,1 @@
+- 20261216: Safar so'z juftlari course-<til>.ts da bir qatorda turadi (pl: 155) — brief manbasiga qator raqamini yoz; kursor yozgan matn ekranda ko'rinmasa ham so'z hisobiga kirishini aniq belgila.

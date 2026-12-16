@@ -1,0 +1,6 @@
+{"id": "20261216-s1508-safar-1", "app": "safar",
+ "idea": "Polshada ishga kirish: «Shartnomada shu 6 so'zni bilasizmi?» Kursor «umowa» deb yozadi, so'z katta sarlavhaga aylanadi; faol nuqtali ro'yxatda juftlab (umowa/wypłata, zmiana/urlop, nadgodziny/stawka) polyakcha so'z va o'zbekcha ma'no ochiladi. So'ng samolyot Toshkentdan Varshavaga uchadi, yo'ldagi nuqta — «Ishga kirish» darsi. Oxiri: «Qaysi so'zni bilmasdingiz? Izohga yozing», Safar AI logosi + havola. Nemis (Arbeitsvertrag) promosidan farqli: til polyakcha, format — so'zlar ro'yxati.",
+ "feature": "Polyak tili kursi: «Ishga kirish» (A2) darsi va AI ustoz",
+ "source": "trend: A.1 (izoh orqali interaktiv) + C.11 quiz ritmi + prompt: U13 kursor vaqtlari + MOTION.md §7 parvoz xaritasi + reference: ref-1. So'zlar apps/safar-ai/src/data/course-pl.ts dan (umowa, wypłata, zmiana, urlop, nadgodziny, stawka)",
+ "techniques": ["Kursor bilan UI", "Faol nuqtali ro'yxat", "Niqobli va kinetik matn", "Parvoz xaritasi", "Logo morfi"],
+ "duration": 20, "publish_at": "2026-12-17 17:00", "platforms": ["instagram"]}
