@@ -54,6 +54,7 @@ class FakeIG:
 
 
 class FastTest(unittest.TestCase):
+    @mock.patch.object(fast, "MAX_PER_RUN", 40)
     def test_replies_once_and_limits_author(self):
         mine = {"data": [{"username": "gotopic.uz"}]}
         ig = FakeIG([

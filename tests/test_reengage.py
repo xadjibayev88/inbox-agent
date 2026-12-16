@@ -59,8 +59,8 @@ class Reengage(unittest.TestCase):
         ig.reply = lambda m, t: sent.append(m["ref"]["id"])
         fast._replied.clear()
         fast._sent_at.clear()
-        fast.run_account(ig)
-        fast.run_account(ig)
+        for _ in range(8):  # aylanishlar ko'p bo'lsa ham
+            fast.run_account(ig)
         self.assertEqual(sorted(sent), [f"n{i}" for i in range(5)])  # 5 ta izoh — 5 ta javob, takrorsiz
         fast._replied.clear()
         fast._sent_at.clear()

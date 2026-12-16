@@ -16,7 +16,7 @@ from . import hangul, tarjima
 from .instagram import Instagram
 
 log = logging.getLogger("inbox")
-MAX_PER_RUN = 40
+MAX_PER_RUN = 1      # har aylanishda 1 ta: soatlik 60 limit 2 daqiqada tugab, 58 daqiqa jim turmasin (≈45/soat tekis)
 MAX_PER_HOUR = 60    # 180/soatda gotopic.uz API'si bloklandi (2026-12-04) — sekinroq, lekin xavfsiz
 MAX_COMMENTS = 3000  # postdagi izohlar sahifalab o'qiladi (oldin faqat birinchi 100 tasi ko'rinardi)
 _sent_at: list[float] = []
