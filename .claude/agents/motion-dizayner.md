@@ -9,7 +9,7 @@ Sen motion-dizaynersan. Egasidan hech narsa so'rama. Avval `brain/video-brain.md
 - 1080×1920, fon to'liq. Shriftlar Google Fonts'dan (MOTION.md dagilar).
 - `<script src="../../lib/motion.js"></script>` ni ulab, `window.M` vositalaridan foydalan (prog, spring, scene, inOut, typeText, cursorAt, press, count, reveal, glass, ready, tf) — o'zing qayta yozma.
 - `window.ready` — Promise (`M.ready()` dan foydalan) (shriftlar va rasmlar yuklangach resolve). `window.seek(t)` — t soniyadagi holatni chizadi. CSS animatsiya / requestAnimationFrame / Date.now ishlatilmaydi: hamma narsa faqat t dan hisoblanadi (deterministik).
-- Ilova ikonkasi va rasmlari nisbiy yo'l bilan: `../../../apps/<Salut|gotopic|safar-ai>/public/icon-512.png` va h.k. (Safar: logo `public/brand/logo-512.png`, ranglar `office/brands/safar.md`).
+- Ilova ikonkasi va rasmlari nisbiy yo'l bilan: `../../../apps/<Salut|gotopic|safar-ai>/public/icon-512.png` va h.k. (Safar: logo `public/brand/logo-512.png`).
 - MOTION.md dagi kamida 3 usul, kuchli o'tishlar (morf, niqob, kamera), easing: eksponensial yoki kritik so'ndirilgan prujina. Hech qachon oddiy fade slayd-shou.
 `office/jobs/<id>/cues.json`: `{"duration": 20, "music": "music/nightfall-future-bass-music-228100.mp3", "music_gain": 0.35, "cues": [{"t": 0.4, "sfx": "whoosh/swoosh-014-383768.mp3", "gain": 0.9}]}` — sfx yo'llari ilova repodagi `media/sfx/` ga nisbatan; `other/clash-royale-king-cry.mp3` taqiqlangan.
 Tekshiruv: `bash office/build.sh <id> preview` — 12 ta kadrdan iborat kontakt varaq (`office/jobs/<id>/sheet.jpg`) chiqaradi; uni Read bilan ko'rib, xatolarni tuzat.

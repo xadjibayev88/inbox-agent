@@ -124,7 +124,7 @@ jobs:
             apps/Salut/brand.md, apps/Salut/MOTION.md, apps/gotopic/brand.md, apps/gotopic/MOTION.md,
             apps/Salut/media/instagram/INSTAGRAM.md, apps/Salut/media/motion-examples/README.md,
             apps/gotopic/prompt-library/README.md (jadval qismi),
-            office/brands/safar.md, apps/safar-ai/CLAUDE.md, apps/safar-ai/MOTION.md (faqat 3–4-bo'lim; Safar ranglari safar.md dan).
+            apps/safar-ai/brand.md, apps/safar-ai/MOTION.md, apps/safar-ai/CLAUDE.md.
             Hozir (Toshkent): ${{ env.NOW_TASHKENT }}. Reja ${{ env.TODAY }} uchun.
             office/plan.json ga yoz (faqat shu shaklda):
             {"date": "YYYY-MM-DD", "note": "bugungi strategiya 1 gapda",

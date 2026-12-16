@@ -4,7 +4,7 @@ Egasidan hech narsa so'rama. Ishchini (Agent/Task) har doim `run_in_background: 
 ishchi natija bermasa yoki fayl yozmasa — uning `.claude/agents/<nom>.md` ko'rsatmasi bo'yicha ishni o'zing bajar.
 
 Topshiriq papkasi: `<JOB>/` (`job.json`, `brief.md`). Ilova repo: `apps/Salut` (voila), `apps/gotopic` (gotopic) yoki `apps/safar-ai` (safar).
-Safar uchun rang, shrift, logo va havola `office/brands/safar.md` dan; MOTION.md dan faqat vaqt va harakat usullari; sfx `apps/Salut/media/sfx/`.
+Safar uchun sfx va namuna kadrlar `apps/Salut/media/` dan (safar-ai'da yo'q).
 Avval o'qi: `brain/video-brain.md` (taqiqlar va darslar), ilovaning `MOTION.md`.
 
 0. **Ovoz (majburiy, egasi buyrug'i 2026-12-02):** `<JOB>/voice.txt` — o'zbekcha diktor matni (brief.md dan, 18–28 s, eleven_v4 teglari: [excited], [short pause], [warmly]; koreyscha so'zlar lotin yozuvida: «sarang»). Keyin `python3 office/voice.py <JOB>` → `voice.mp3` + `voice.words.json` (so'z vaqtlari). Ovoz doim «Qo'qonlik smmchi Yusufxon» (`office/voice.py` dagi VOICE_ID) — boshqa ovoz tanlanmaydi. Sahnalar, karaoke subtitr va urg'ular `voice.words.json` vaqtlariga (+0.10 s) moslanadi; video uzunligi = ovoz + 1.5 s.

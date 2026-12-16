@@ -4,7 +4,6 @@ Egasidan hech narsa so'rama. Ishchini (Agent/Task) har doim `run_in_background: 
 ishchi natija bermasa yoki fayl yozmasa — uning `.claude/agents/<nom>.md` ko'rsatmasi bo'yicha ishni o'zing bajar.
 
 Topshiriq papkasi: `<JOB>/` (`job.json` bor). Ilova repo: `apps/Salut` (voila), `apps/gotopic` (gotopic) yoki `apps/safar-ai` (safar).
-Safar uchun `apps/safar-ai/brand.md` va `office/brands/safar.md` (MOTION.md ranglari hali Voilà nusxasi).
 Avval o'qi: `brain/script-brain.md`, `brain/hooks.md`, `brain/trends.md`, `brain/learnings.md`.
 
 1. `hook-ustasi` → `<JOB>/hooks.md` (5 variant, tanlangani).
