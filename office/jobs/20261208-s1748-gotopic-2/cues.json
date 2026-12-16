@@ -1,0 +1,192 @@
+{
+ "duration": 20,
+ "music": "music/nightfall-future-bass-music-228100.mp3",
+ "music_gain": 0.16,
+ "cues": [
+  {
+   "t": 0.05,
+   "sfx": "whoosh/whoosh-velocity-383019.mp3",
+   "gain": 0.5
+  },
+  {
+   "t": 0.6,
+   "sfx": "pop/soft-pop-sfx-433612.mp3",
+   "gain": 0.5
+  },
+  {
+   "t": 1.55,
+   "sfx": "typing/keyboard-typing-fast-371229.mp3",
+   "gain": 0.3
+  },
+  {
+   "t": 2.4,
+   "sfx": "click/mouse-click-290204.mp3",
+   "gain": 0.6
+  },
+  {
+   "t": 2.5,
+   "sfx": "pop/ui-pop-sound-316482.mp3",
+   "gain": 0.5
+  },
+  {
+   "t": 2.85,
+   "sfx": "pop/ui-pop-sound-316482.mp3",
+   "gain": 0.5
+  },
+  {
+   "t": 3.2,
+   "sfx": "pop/ui-pop-sound-316482.mp3",
+   "gain": 0.5
+  },
+  {
+   "t": 3.55,
+   "sfx": "success/success-340660.mp3",
+   "gain": 0.5
+  },
+  {
+   "t": 4.65,
+   "sfx": "whoosh/simple-whoosh-382724.mp3",
+   "gain": 0.35
+  },
+  {
+   "t": 4.95,
+   "sfx": "typing/keyboard-typing-fast-371229.mp3",
+   "gain": 0.3
+  },
+  {
+   "t": 5.8,
+   "sfx": "click/mouse-click-290204.mp3",
+   "gain": 0.6
+  },
+  {
+   "t": 5.9,
+   "sfx": "pop/ui-pop-sound-316482.mp3",
+   "gain": 0.5
+  },
+  {
+   "t": 6.25,
+   "sfx": "pop/ui-pop-sound-316482.mp3",
+   "gain": 0.5
+  },
+  {
+   "t": 6.6,
+   "sfx": "pop/ui-pop-sound-316482.mp3",
+   "gain": 0.5
+  },
+  {
+   "t": 6.95,
+   "sfx": "success/success-340660.mp3",
+   "gain": 0.5
+  },
+  {
+   "t": 8.05,
+   "sfx": "whoosh/simple-whoosh-382724.mp3",
+   "gain": 0.35
+  },
+  {
+   "t": 8.35,
+   "sfx": "typing/keyboard-typing-fast-371229.mp3",
+   "gain": 0.3
+  },
+  {
+   "t": 9.2,
+   "sfx": "click/mouse-click-290204.mp3",
+   "gain": 0.6
+  },
+  {
+   "t": 9.3,
+   "sfx": "pop/ui-pop-sound-316482.mp3",
+   "gain": 0.5
+  },
+  {
+   "t": 9.65,
+   "sfx": "pop/ui-pop-sound-316482.mp3",
+   "gain": 0.5
+  },
+  {
+   "t": 10.0,
+   "sfx": "pop/ui-pop-sound-316482.mp3",
+   "gain": 0.5
+  },
+  {
+   "t": 10.35,
+   "sfx": "success/success-340660.mp3",
+   "gain": 0.5
+  },
+  {
+   "t": 11.45,
+   "sfx": "whoosh/simple-whoosh-382724.mp3",
+   "gain": 0.35
+  },
+  {
+   "t": 11.75,
+   "sfx": "typing/keyboard-typing-fast-371229.mp3",
+   "gain": 0.3
+  },
+  {
+   "t": 12.6,
+   "sfx": "click/mouse-click-290204.mp3",
+   "gain": 0.6
+  },
+  {
+   "t": 12.7,
+   "sfx": "pop/ui-pop-sound-316482.mp3",
+   "gain": 0.5
+  },
+  {
+   "t": 13.05,
+   "sfx": "pop/ui-pop-sound-316482.mp3",
+   "gain": 0.5
+  },
+  {
+   "t": 13.4,
+   "sfx": "pop/ui-pop-sound-316482.mp3",
+   "gain": 0.5
+  },
+  {
+   "t": 13.75,
+   "sfx": "success/success-340660.mp3",
+   "gain": 0.5
+  },
+  {
+   "t": 14.9,
+   "sfx": "whoosh/swoosh-014-383768.mp3",
+   "gain": 0.5
+  },
+  {
+   "t": 15.35,
+   "sfx": "click/ui-sound-270349.mp3",
+   "gain": 0.5
+  },
+  {
+   "t": 15.8,
+   "sfx": "click/ui-sound-270349.mp3",
+   "gain": 0.5
+  },
+  {
+   "t": 16.25,
+   "sfx": "click/ui-sound-270349.mp3",
+   "gain": 0.5
+  },
+  {
+   "t": 16.7,
+   "sfx": "click/ui-sound-270349.mp3",
+   "gain": 0.5
+  },
+  {
+   "t": 16.9,
+   "sfx": "notify/happy-message-ping-351298.mp3",
+   "gain": 0.5
+  },
+  {
+   "t": 17.4,
+   "sfx": "typing/keyboard-typing-fast-371229.mp3",
+   "gain": 0.3
+  },
+  {
+   "t": 18.3,
+   "sfx": "scifi/benkirb-shine-1-268902.mp3",
+   "gain": 0.4
+  }
+ ]
+}

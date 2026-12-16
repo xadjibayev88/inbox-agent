@@ -1,0 +1,2 @@
+- Kutish holatidagi karta («?» + bo'sh ma'no joyi») yarim bo'sh ko'rinadi: ma'no joyiga xira placeholder («ma'nosi?») qo'y.
+- Bir xil 3.4 s sikl (yozish → bosish → 3-2-1 → karta) 4 so'zni tez va bashorat qilinadigan qiladi; mazmun massivdan keladi, bitta card(k, lt) funksiyasi yetadi.

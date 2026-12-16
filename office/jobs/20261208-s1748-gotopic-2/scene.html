@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8">
+<title>Go Topic — 눈치 — bu nima?</title>
+<link rel="stylesheet" href="../20261202-gotopic-ilova-topik/assets/fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0B0D24}
+.a{position:absolute;left:0;top:0}
+.ub{font-family:'Unbounded',sans-serif;font-weight:900;color:#EEF0FF}
+.on{font-family:'Onest',sans-serif;font-weight:700;color:#EEF0FF}
+.kr{font-family:'Noto Sans KR',sans-serif;font-weight:900;color:#EEF0FF}
+.c{position:absolute;left:0;width:1080px;text-align:center;white-space:nowrap}
+.cc{position:absolute;left:0;width:840px;text-align:center;white-space:nowrap}
+.glow{position:absolute;border-radius:50%;filter:blur(150px)}
+.gl{background:rgba(255,255,255,.12);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:1.5px solid rgba(255,255,255,.22);border-radius:36px}
+.grad{background:linear-gradient(135deg,#B49CFF,#FF8FD0)}
+.sc{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.pink{color:#FF8FD0}
+</style></head><body>
+<div id="g1" class="glow" style="width:900px;height:900px;background:#7B5CF0;opacity:.35"></div>
+<div id="g2" class="glow" style="width:800px;height:800px;background:#E0479E;opacity:.26"></div>
+<img id="appicon" class="a" src="../../../apps/gotopic/public/icon-512.png" style="left:470px;top:90px;width:140px;height:140px;border-radius:34px">
+
+<!-- hook -->
+<div id="s1" class="sc">
+  <div id="h0" class="c kr" style="top:600px;font-size:340px;line-height:420px">눈치</div>
+  <div id="h1" class="c ub pink" style="top:1060px;font-size:112px;line-height:150px">bu nima?</div>
+</div>
+
+<!-- lug'at: qidiruv + karta -->
+<div id="s2" class="sc">
+  <div id="pill" class="a gl" style="left:70px;top:270px;width:940px;height:170px;border-radius:85px">
+    <svg class="a" style="left:45px;top:50px" width="70" height="70" viewBox="0 0 24 24" fill="none" stroke="#B49CFF" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
+    <div id="pph" class="a on" style="left:150px;top:0;font-size:46px;line-height:170px;opacity:.5;white-space:nowrap">Hangul qidirish…</div>
+    <div id="ptxt" class="a kr" style="left:150px;top:0;font-size:84px;line-height:170px;white-space:nowrap"></div>
+    <div id="enter" class="a grad" style="left:790px;top:25px;width:120px;height:120px;border-radius:50%"><svg class="a" style="left:30px;top:30px" width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#0B0D24" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+  </div>
+  <div id="card" class="a gl" style="left:120px;top:540px;width:840px;height:900px">
+    <div id="bar" class="a" style="left:0;top:0;width:840px;height:26px;border-radius:36px 36px 0 0;background:#B49CFF"></div>
+    <div id="ch" class="cc kr" style="top:50px;font-size:250px;line-height:320px"></div>
+    <div id="cn" class="cc ub pink" style="top:390px;font-size:300px;line-height:380px"></div>
+    <div id="cm" class="cc ub pink" style="top:480px;font-size:60px;line-height:160px"></div>
+    <div id="chk" class="a" style="left:700px;top:50px;width:100px;height:100px;border-radius:50%;background:#FFD23F"><svg class="a" style="left:22px;top:22px" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#0B0D24" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <div class="cc on" style="top:790px;font-size:38px;line-height:60px;color:#B49CFF;opacity:.85">Go Topic · 30 000 so'zlik lug'at</div>
+  </div>
+  <div id="dots" class="a" style="left:0;top:1520px;width:1080px;display:flex;justify-content:center;gap:40px"></div>
+</div>
+
+<!-- ro'yxat -->
+<div id="s3" class="sc">
+  <div id="l0" class="c ub" style="top:270px;font-size:92px;line-height:130px">Nechtasini</div>
+  <div id="l1" class="c ub pink" style="top:395px;font-size:92px;line-height:130px">bilardingiz?</div>
+  <div id="lrows"></div>
+  <div id="ldot" class="a grad" style="width:70px;height:70px;border-radius:50%"></div>
+</div>
+
+<!-- CTA -->
+<div id="s11" class="sc">
+  <div id="t0" class="c ub" style="top:360px;font-size:84px;line-height:140px">Bilmasangiz</div>
+  <div id="t1" class="c ub pink" style="top:510px;font-size:112px;line-height:140px">izohga</div>
+  <div id="t2" class="c ub" style="top:660px;font-size:112px;line-height:140px">yozing</div>
+  <div id="field" class="a gl" style="left:90px;top:1000px;width:900px;height:170px;border-radius:85px">
+    <div class="a grad" style="left:30px;top:30px;width:110px;height:110px;border-radius:50%"></div>
+    <div id="typed" class="a kr" style="left:180px;top:0;font-size:58px;line-height:170px;white-space:nowrap"></div>
+  </div>
+  <img id="hori" class="a" src="../20261202-gotopic-ilova-topik/assets/hori.svg" style="left:390px;top:1290px;width:300px;height:300px">
+</div>
+
+<!-- logo -->
+<div id="logo" class="a" style="overflow:hidden;background:radial-gradient(circle at 35% 30%,#FF8FD0,#7B5CF0 70%)"><img id="lgi" src="../../../apps/gotopic/public/icon-512.png" style="width:100%;height:100%;display:block;opacity:0"></div>
+<div id="lname" class="c ub" style="top:1060px;font-size:110px;line-height:130px">Go Topic</div>
+<div id="ltag" class="c ub pink" style="top:1210px;font-size:54px;line-height:80px">Hangul — TOPIK 6</div>
+<div id="llink" class="c on" style="top:1330px;font-size:50px;color:#B49CFF">gotopic.up.railway.app</div>
+
+<div id="cursor" class="a" style="width:90px;height:90px;z-index:50"><svg width="90" height="90" viewBox="0 0 24 24"><path d="M3 2l7 18 2.6-7.4L20 10z" fill="#fff" stroke="#0B0D24" stroke-width="1.4" stroke-linejoin="round"/></svg></div>
+<div id="ripple" class="a" style="width:120px;height:120px;border-radius:50%;border:5px solid #FF8FD0;z-index:49;opacity:0"></div>
+
+<script src="../../lib/motion.js"></script>
+<script>
+const {clamp, lerp, ease, prog, reveal, tf, typeText} = M;
+const $ = (id) => document.getElementById(id);
+const px = (el, x, y, w, h) => Object.assign(el.style, {left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px'});
+const vis = (el, o) => { el.style.opacity = clamp(o); el.style.display = o > 0.002 ? '' : 'none'; };
+const kf = (t, k, fn = ease.inOutExpo) => {
+  if (t <= k[0][0]) return k[0].slice(1);
+  for (let i = 0; i < k.length - 1; i++) if (t < k[i + 1][0]) { const p = fn((t - k[i][0]) / (k[i + 1][0] - k[i][0])); return k[i].slice(1).map((v, j) => lerp(v, k[i + 1][j + 1], p)); }
+  return k[k.length - 1].slice(1);
+};
+const W = [['눈치', 'vaziyatni sezish'], ['아이고', 'voy! hayrat'], ['오빠', 'qizning akasi'], ['진짜', 'rostdan, haqiqatan']];
+const COL = ['#B49CFF', '#FF8FD0', '#B49CFF', '#FF8FD0'];
+const O = (k) => 1.4 + 3.4 * k, CLICK = [0, 1, 2, 3].map((k) => O(k) + 1.0);
+const BEAT = [15.35, 15.8, 16.25, 16.7];
+const mfs = (s) => Math.min(66, Math.floor(740 / (s.length * 0.8)));
+const dots = $('dots'); W.forEach(() => { const d = document.createElement('i'); d.style.cssText = 'width:28px;height:28px;border-radius:50%;background:#B49CFF;display:block'; dots.appendChild(d); });
+const lrows = $('lrows'), RY = (i) => 600 + i * 230, RH = 180;
+W.forEach((w, i) => { const e = document.createElement('div'); e.className = 'a gl'; e.style.cssText = `left:90px;top:${RY(i)}px;width:900px;height:${RH}px;border-radius:70px`; e.innerHTML = `<div class="a kr" style="left:150px;top:0;font-size:80px;line-height:${RH}px;white-space:nowrap">${w[0]}</div><div class="a on" style="left:auto;right:50px;top:0;font-size:46px;line-height:${RH}px;white-space:nowrap">${w[1].split(',')[0]}</div>`; lrows.appendChild(e); });
+
+function card(k, lt) { // karta ichi: lt — shu so'z siklidagi vaqt
+  const w = W[k];
+  const pre = lt < 1.0;
+  $('ch').textContent = pre ? '?' : w[0]; $('ch').style.color = pre ? '#FF8FD0' : '#EEF0FF';
+  $('ch').style.clipPath = reveal(pre ? prog(lt, 0.2, 0.3) : prog(lt, 1.0, 0.3));
+  const ci = Math.floor((lt - 1.1) / 0.35), on = lt >= 1.1 && lt < 2.15;
+  $('cn').textContent = on ? String(3 - ci) : ''; $('cn').style.clipPath = reveal(prog(lt - 1.1 - ci * 0.35, 0, 0.16));
+  const mo = lt >= 2.15;
+  const ph = !mo && !on; // kutish holati: xira placeholder, karta bo'sh qolmasin
+  $('cm').textContent = mo ? w[1] : ph ? "ma'nosi?" : ''; $('cm').style.fontSize = (mo ? mfs(w[1]) : 60) + 'px'; $('cm').style.clipPath = ph ? 'none' : reveal(prog(lt, 2.15, 0.35));
+  $('cm').style.color = ph ? 'rgba(255,143,208,.35)' : '#FF8FD0';
+  tf($('chk'), {o: mo ? prog(lt, 2.15, 0.3) : 0});
+  $('bar').style.background = COL[k];
+}
+
+function seek(t) {
+  const ph = 2 * Math.PI * t / 20;
+  tf($('g1'), {x: 90 + 260 * Math.sin(ph), y: 160 + 120 * Math.cos(ph)});
+  tf($('g2'), {x: 260 - 240 * Math.sin(ph), y: 1000 + 160 * Math.sin(ph + 1)});
+  tf($('appicon'), {o: (1 - prog(t, 18.2, 0.25, ease.inCubic))});
+
+  // hook
+  vis($('s1'), t < 1.55 ? 1 : 0);
+  { const out = prog(t, 1.15, 0.3, ease.inCubic);
+    $('h0').style.clipPath = reveal(prog(t, 0, 0.45)); tf($('h0'), {y: -160 * out, o: 1 - out});
+    $('h1').style.clipPath = reveal(prog(t, 0.25, 0.4)); tf($('h1'), {y: -160 * out, o: 1 - out}); }
+
+  // lug'at
+  const s2o = t >= 1.3 && t < 15.3; vis($('s2'), s2o ? 1 : 0);
+  if (s2o) {
+    const k = Math.min(3, Math.max(0, Math.floor((t - 1.4) / 3.4))), o = O(k), lt = t - o;
+    const xo = prog(t, 14.9, 0.3, ease.inCubic), pe = prog(t, 1.3, 0.5), ce = prog(t, 1.45, 0.5);
+    tf($('pill'), {y: -60 * (1 - pe) - 60 * xo, o: pe * (1 - xo)});
+    const word = W[k][0], ty = lt < 0.15 ? 0 : prog(lt, 0.15, 0.7, ease.linear);
+    $('ptxt').textContent = typeText(word, ty, lt >= 0.1 && lt < 1.0 && Math.floor(t * 6) % 2 === 0);
+    $('pph').style.display = ty === 0 ? '' : 'none';
+    tf($('enter'), {s: lt >= 1.0 && lt < 1.3 ? 1 - 0.05 * clamp(1 - (lt - 1.0) * 5) : 1});
+    // oldingi so'z kartasi 0.2 s ichida so'nadi, keyin yangisi
+    const fadeOld = k > 0 && lt < 0.2;
+    if (fadeOld) card(k - 1, 3.3); else card(k, lt);
+    const cw = fadeOld ? 1 - prog(lt, 0, 0.2, ease.inCubic) : (k > 0 && lt < 0.4 ? prog(lt, 0.2, 0.2) : 1);
+    ['ch', 'cn', 'cm', 'chk'].forEach((id) => { $(id).style.opacity = cw * (id === 'chk' ? $('chk').style.opacity || 1 : 1); });
+    tf($('card'), {y: 80 * (1 - ce) - 40 * xo, o: ce * (1 - xo), s: 1 - 0.1 * xo});
+    [...dots.children].forEach((d, i) => { tf(d, {s: i === k ? 1.35 : 1, o: i === k ? 1 : 0.4}); d.style.opacity = (i === k ? 1 : 0.4) * ce * (1 - xo); });
+  }
+
+  // ro'yxat
+  const s3o = t >= 14.9 && t < 17.0; vis($('s3'), s3o ? 1 : 0);
+  if (s3o) {
+    const x = prog(t, 16.8, 0.2, ease.inCubic);
+    ['l0', 'l1'].forEach((id, i) => { const e = $(id); e.style.clipPath = reveal(prog(t, 15.0 + i * 0.1, 0.4)); tf(e, {o: 1 - x}); });
+    const act = t < BEAT[0] ? -1 : Math.min(3, Math.floor((t - BEAT[0]) / 0.45));
+    [...lrows.children].forEach((r, i) => { const e = prog(t, 15.05 + i * 0.06, 0.4); tf(r, {y: 60 * (1 - e), o: e * (1 - x) * (i === act ? 1 : 0.5)}); r.style.background = i === act ? 'linear-gradient(135deg,rgba(180,156,255,.8),rgba(255,143,208,.3))' : 'rgba(255,255,255,.12)'; });
+    const ay = RY(Math.max(act, 0)) + (RH - 70) / 2;
+    const prev = act > 0 ? RY(act - 1) + (RH - 70) / 2 : ay, hp = act > 0 ? prog(t, BEAT[act], 0.15) : 1;
+    px($('ldot'), 105, lerp(prev, ay, hp), 70, 70); tf($('ldot'), {o: prog(t, 15.2, 0.3) * (1 - x)});
+  }
+
+  // CTA
+  const s11o = t >= 16.9 && t < 18.55; vis($('s11'), s11o ? 1 : 0);
+  if (s11o) {
+    const x = prog(t, 18.2, 0.3, ease.inCubic);
+    ['t0', 't1', 't2'].forEach((id, i) => { const e = $(id); e.style.clipPath = reveal(prog(t, 16.9 + i * 0.12, 0.4)); tf(e, {y: -140 * x, o: 1 - x}); });
+    const ef = prog(t, 17.1, 0.45);
+    tf($('field'), {y: 70 * (1 - ef) - 140 * x, o: ef * (1 - x)});
+    $('typed').textContent = typeText('오빠 bilmasdim', prog(t, 17.4, 0.8, ease.linear), t >= 17.35 && Math.floor(t * 4) % 2 === 0);
+    tf($('hori'), {y: 60 * (1 - prog(t, 17.3, 0.5)) + 100 * x, o: prog(t, 17.3, 0.4) * (1 - x)});
+  }
+
+  // shar → logo
+  const lg = $('logo');
+  const [lx, ly, ld, lr] = kf(t, [[18.2, 540, 1250, 0, 50], [18.5, 540, 1150, 720, 50], [18.8, 540, 1150, 720, 50], [19.3, 540, 760, 320, 22]], (p) => (p >= 1 ? 1 : 1 - Math.pow(1 - p, 3)));
+  lg.style.display = ld > 2 && t >= 18.2 ? '' : 'none';
+  px(lg, lx - ld / 2, ly - ld / 2, ld, ld); lg.style.borderRadius = lr + '%';
+  $('lgi').style.opacity = prog(t, 18.5, 0.3);
+  tf($('lname'), {y: 30 * (1 - prog(t, 18.9, 0.4)), o: prog(t, 18.9, 0.4)}); $('lname').style.clipPath = reveal(prog(t, 18.9, 0.4));
+  tf($('ltag'), {o: prog(t, 19.1, 0.3)}); $('ltag').style.clipPath = reveal(prog(t, 19.1, 0.3));
+  tf($('llink'), {o: prog(t, 19.3, 0.3)});
+
+  // kursor
+  const kp = [[1.3, 1000, 1700]];
+  for (let k = 0; k < 4; k++) { const o = O(k); kp.push([o + 0.05, 940, 1330], [o + 0.9, 920, 355], [o + 1.15, 920, 355], [o + 1.7, 940, 1330]); }
+  const cur = kf(t, kp);
+  const cvis = t >= 1.3 && t < 14.9;
+  const cc = $('cursor'); cc.style.display = cvis ? '' : 'none'; cc.style.left = cur[0] + 'px'; cc.style.top = cur[1] + 'px';
+  let rp = 0, rt = 99; CLICK.forEach((c) => { if (t >= c && t - c < 0.45) { rt = t - c; rp = 1; } });
+  const rg = $('ripple'); rg.style.display = rp && cvis ? '' : 'none';
+  if (rp) { const q = ease.outExpo(rt / 0.45); const s = 40 + 70 * q; px(rg, cur[0] - s / 2 + 4, cur[1] - s / 2 + 4, s, s); rg.style.opacity = 1 - q; }
+}
+window.seek = seek;
+window.ready = M.ready().then(() => document.fonts.load("900 40px 'Noto Sans KR'", '눈치아이고오빠진짜?')).then(() => seek(0));
+</script></body></html>
