@@ -1,0 +1,2 @@
+- 20261216: Safar yapon: iboralarni course-ja.ts da grep qil — job g'oyasidagi «やすみ» ibora emas, faqat so'z; kursdagi haqiqiy iborani (じきゅう は いくら ですか。) ol va dars nomini (Shartnoma) kursdan yoz.
+- 20261216: Yapon jumlasi (qat'iy matn) = 1 pufak; ekranda u + tarjima ≤4 birlik bo'lsin, kichik kartalar matnsiz (ikonka).

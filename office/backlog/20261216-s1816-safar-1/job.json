@@ -1,0 +1,6 @@
+{"id": "20261216-s1816-safar-1", "app": "safar",
+ "idea": "Yaponiyada ish (TITP/SSW): «Maosh kelmadimi? Yapon tilida shunday deysiz». Kursor «きゅうりょう» (maosh) deb yozadi, so'z katta sarlavhaga aylanadi; shisha telefon ekrani 3D egilib suzadi, ilova chatida 3 ta tayyor ibora zarbda chiqadi: «きゅうりょう を まだ もらっていません。» (Maoshimni hali olmadim), «けいやくしょ を よんでも いいですか。» (Shartnomani o'qisam bo'ladimi?) va «じきゅう は いくら ですか。» (Soatbay haq qancha?) — hammasi course-ja.ts dan. So'ng samolyot Toshkentdan Tokioga uchadi, yo'ldagi nuqta — «Ish» darsi. Oxiri: «Qaysi iborani bilmasdingiz? Izohga yozing», Safar AI logosi + havola. Nemis (kun so'zlari) va polyak (so'zlar ro'yxati) videolaridan farqli: til yapon, format — vaziyat iboralari (suhbat).",
+ "feature": "Yapon tili kursi: ishdagi iboralar (shartnoma, maosh) va AI ustoz",
+ "source": "trend: A.1 (izoh orqali interaktiv) + C.11 quiz ritmi + prompt: U13 kursor vaqtlari + MOTION.md §7 parvoz xaritasi + reference: ref-5. Iboralar apps/safar-ai/src/data/course-ja.ts dan (きゅうりょう, けいやくしょ, じきゅう)",
+ "techniques": ["Kursor bilan UI", "Niqobli va kinetik matn", "3D perspektivadagi suzuvchi ekranlar", "Shisha pill va nur", "Parvoz xaritasi"],
+ "duration": 20, "publish_at": "2026-12-18 17:00", "platforms": ["instagram"]}
