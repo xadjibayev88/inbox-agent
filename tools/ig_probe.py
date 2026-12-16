@@ -3,7 +3,7 @@ import os, sys, requests
 sys.path.insert(0, ".")
 from inbox import igapi
 API = "https://graph.instagram.com/v23.0"
-for env in ("IG_TOKEN_GOTOPIC", "IG_TOKEN_VOILA", "IG_TOKEN_APEXWEALTHS", "IG_TOKEN_H6YOTIY", "IG_TOKEN_APEXTRADER"):
+for env in ("IG_TOKEN_GOTOPIC", "IG_TOKEN_VOILA", "IG_TOKEN_APEXWEALTHS", "IG_TOKEN_H6YOTIY", "IG_TOKEN_APEXTRADER", "IG_TOKEN_SAFAR"):
     tok = os.environ.get(env, "").strip()
     if not tok:
         print(env, "token yo'q"); continue

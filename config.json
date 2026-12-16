@@ -81,6 +81,13 @@
         "until": "2026-12-09T00:00:00Z",
         "max_media": 200
       }
+    },
+    {
+      "name": "safar_ai.uz",
+      "topic": "Safar AI ilovasi: chet elda ish va hayot uchun tillar (nemis, ingliz, rus, polyak, yapon, fransuz) o'zbek tilida, AI ustoz bilan",
+      "trading": false,
+      "token_env": "IG_TOKEN_SAFAR",
+      "backfill_hours": 48
     }
   ],
   "limits": {

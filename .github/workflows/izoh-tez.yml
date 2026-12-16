@@ -32,6 +32,7 @@ jobs:
           IG_TOKEN_APEXWEALTHS: ${{ secrets.IG_TOKEN_APEXWEALTHS }}
           IG_TOKEN_H6YOTIY: ${{ secrets.IG_TOKEN_H6YOTIY }}
           IG_TOKEN_APEXTRADER: ${{ secrets.IG_TOKEN_APEXTRADER }}
+          IG_TOKEN_SAFAR: ${{ secrets.IG_TOKEN_SAFAR }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           CEREBRAS_API_KEY: ${{ secrets.CEREBRAS_API_KEY }}

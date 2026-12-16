@@ -21,6 +21,7 @@ jobs:
           IG_TOKEN_APEXWEALTHS: ${{ secrets.IG_TOKEN_APEXWEALTHS }}
           IG_TOKEN_H6YOTIY: ${{ secrets.IG_TOKEN_H6YOTIY }}
           IG_TOKEN_APEXTRADER: ${{ secrets.IG_TOKEN_APEXTRADER }}
+          IG_TOKEN_SAFAR: ${{ secrets.IG_TOKEN_SAFAR }}
       - run: python -m inbox.fast --dry
         env:
           IG_TOKEN_GOTOPIC: ${{ secrets.IG_TOKEN_GOTOPIC }}
@@ -28,3 +29,4 @@ jobs:
           IG_TOKEN_APEXWEALTHS: ${{ secrets.IG_TOKEN_APEXWEALTHS }}
           IG_TOKEN_H6YOTIY: ${{ secrets.IG_TOKEN_H6YOTIY }}
           IG_TOKEN_APEXTRADER: ${{ secrets.IG_TOKEN_APEXTRADER }}
+          IG_TOKEN_SAFAR: ${{ secrets.IG_TOKEN_SAFAR }}
