@@ -202,3 +202,23 @@
 - 📤 nashr: avtomatik joylanadi (egasining qarori 2026-11-28).
 
 **Eslatma:** brain/retention.md bu nusxada yo'q (kecha yaratilgan deb yozilgan edi) — bugun dushanba/payshanba emas, ishchi chaqirilmadi; #2 ilmog'i kechagi ogohlantirishga amal qiladi. **Xavf:** status-agent 8/8 va Kunlik xulosa ❌, Signal Reels 7/13 xato — texnik-nazoratchi.
+
+---
+# Boshliq hisoboti — 2026-12-16 (17:53)
+
+**Reja (office/plan.json):** 6 ta video.
+1. **Go Topic** 12-16 20:30 — «Tug'ilgan kun raqami → K-pop iborangiz» (eng yaxshi format «ismim» 182 144 ning 1-varianti).
+2. **Voilà!** 12-16 20:30 — «Yolg'on do'st» so'zlar: attendre, demander, rester, blesser.
+3. **Go Topic** 12-17 12:30 — «Ismingizni izohga yozing, koreyschasini yozib beramiz» (2-variant).
+4. **Voilà!** 12-17 12:30 — «Qaysi eshik? 1/2/3» → fransuzcha ibora (interaktiv).
+5. **Go Topic** 12-17 17:00 — saqlab qolish: «Seriyangiz necha kunga yetdi?» haqiqiy ilova ekrani.
+6. **Safar AI** 12-17 17:00 — nemis tili: Germaniyada ish so'zlari (faqat Instagram).
+
+**Nega shunday:** hozir 17:53, shuning uchun bugun faqat 20:30 slot mumkin; qolgan slotlar ertaga. Maqsad 1000+ obunachi: Go Topic 3/3 interaktiv/K-pop/saqlab qolish; analitik tavsiyasi bo'yicha eng yaxshi formatning 2 varianti. Telefon-raqam g'oyasi navbatga qoldi. Ishlab chiqarilmagan eshik, faux-amis, seriya g'oyalari ko'chirildi — takror emas.
+
+**Topshiriqlar:**
+- ✍️ ssenariychi: brief/caption/title; iboralar faqat fakt-tekshiruvchi tasdiqlaganidan (ism Hangul yozilishi, fransuzcha iboralar); Safar so'zlari faqat course-de-*.ts dan, narxsiz; audio, logotip, drama kadri yo'q; seriya videosida faqat ilovada mavjud ekranlar.
+- 🎬 motion-dizayner: MOTION.md dan ≥3 usul, Hangul xavfsiz zona, harflar qimirlamaydi, ovoz — Yusufxon; sifat-nazoratchi kontakt varag'ini tekshiradi.
+- 📤 nashr: avtomatik (Safar — faqat Instagram).
+
+**Eslatma:** brain/retention.md yo'q; bugun chorshanba, saqlab-qolish ishchisi chaqirilmadi. **Xavf:** status-agent ❌ (253 soat), Signal Reels 11/14 xato; Instagram ko'rsatkichlari to'liq o'lchanmayapti.

@@ -1,6 +1,6 @@
-# Nashr hisoboti — 2026-12-15
-- Joylandi: 51 ta video (103 yozuvdan), 52 tasi navbatda. Joylangan soni 12-04 dan beri o'zgarmagan; 12-14 rejasidagi 5 ta ishning birortasi stats'da yo'q.
-- Instagram ko'rsatkichlari 103 yozuvning hammasida bo'sh — eng yaxshi/yomon videoni aniqlab bo'lmadi. Eng so'nggi o'lchov (2-dekabr): eng yaxshi «tug'ilgan oy» 5 019, eng yomon «Hori AI qo'ng'iroq» 161.
-- YouTube: bilarmidingiz jami 5 781 ko'rish (+38), eng yaxshisi baliq videosi 125, qolgan 7 tasi 6–16. apex_wealths 13 736 ko'rish (+10), videolar o'rtacha 3,9 ko'rish.
-- Tizim: status-agent 8/8 yiqildi (237 soat), Signal Reels 13 ishga tushishdan 7 tasida xato berdi, «Kunlik xulosa» hech ishlamagan. 4 ta id sanasi 12-16 (mos kelmaydi), duel-geo-ig yozuvi bo'sh.
-- Boshliqqa tavsiya: avval joylanish nega 10+ kundan beri to'xtaganini va Instagram statistikasi nega bo'shligini tuzating, keyin yangi video qo'shing. Go Topic'da «o'zingni top» / K-pop / K-drama ulushini (70%) saqlang; YouTube'da baliq/hayvon faktini sinab ko'ring.
+# Nashr va tahlil — 2026-12-16
+- Instagramga 57 video joylangan, 27 tasida ko'rish raqami bor (jami 299 440). Voilà va ApexTrader videolarida raqam yo'q.
+- Eng yaxshisi: `20261203-gotopic-ismim` (koreyscha ism o'yini) — 182 144 ko'rish, 6 903 izoh. Ikkinchisi `sozingiz` (75 762), uchinchisi `oy` (9 343).
+- Eng yomoni: o'lchangan eng pasti `20261207-s1558-gotopic-2` — 56 ko'rish. `20261213-gotopic-kayfiyat` 0 ko'rsatgan, lekin hali o'lchanmagan bo'lishi mumkin.
+- Tavsiya: har kuni 2 ta «izohga yozing» formati (ism va so'z mexanikasi) qo'yilsin. Ilova ichidagi yozuv va funksiya promolari (o'rtacha 649) haftasiga 1 tadan oshmasin.
+- Muammo: `Status joylash` 24 soatda 10/10 yiqilgan, Signal Reels 14 dan 11 marta xato bergan. `@gotopic.uz` obunachi soni statistikada yo'q.
