@@ -78,11 +78,17 @@ def _tg(method: str, **kw):
 
 
 def say(role: str, src: str) -> None:
-    p = Path(src)
-    text = p.read_text(encoding="utf-8").strip() if p.is_file() else src
+    try:
+        p = Path(src)
+        text = p.read_text(encoding="utf-8").strip() if p.is_file() else src
+    except OSError:  # matn juda uzun — fayl nomi emas
+        text = src
     text = f"{ROLES.get(role, role)}\n\n{text}" if text else f"{ROLES.get(role, role)}: hisobot bo'sh"
-    for i in range(0, len(text), 3900):
-        _tg("sendMessage", data={"text": text[i:i + 3900]})
+    try:
+        for i in range(0, len(text), 3900):
+            _tg("sendMessage", data={"text": text[i:i + 3900]})
+    except RuntimeError as e:  # bot tokeni ishlamasa workflow yiqilmasin
+        print(f"::warning::Telegram xabari yuborilmadi: {e}")
 
 
 def video(path: str, caption: str) -> None:

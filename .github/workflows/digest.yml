@@ -19,7 +19,17 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -q -r requirements.txt
+      - name: Telegram bot tokenini tekshirish
+        id: tok
+        env:
+          INBOX_BOT_TOKEN: ${{ secrets.INBOX_BOT_TOKEN }}
+        run: |
+          if curl -sf "https://api.telegram.org/bot$INBOX_BOT_TOKEN/getMe" >/dev/null; then echo "ok=true" >> "$GITHUB_OUTPUT"; else
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::INBOX_BOT_TOKEN ishlamayapti (Unauthorized). Xulosa yuborilmadi — secret'ni yangilang."
+          fi
       - run: python -m inbox.digest
+        if: ${{ steps.tok.outputs.ok == 'true' }}
         env:
           BRAIN_KEY: ${{ secrets.BRAIN_KEY }}
           INBOX_BOT_TOKEN: ${{ secrets.INBOX_BOT_TOKEN }}
