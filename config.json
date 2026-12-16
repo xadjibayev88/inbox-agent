@@ -75,6 +75,10 @@
       "trading": false,
       "token_env": "IG_TOKEN_GOTOPIC",
       "backfill_hours": 48,
+      "scan_all": {
+        "_izoh": "Egasi buyrug'i 2026-12-16: token bloklangan paytda yig'ilgan barcha javobsiz izohlarga javob.",
+        "max_media": 200
+      },
       "reengage": {
         "_izoh": "Egasi buyrug'i 2026-12-04: barcha postlardagi izohlarga qaytadan kulgili javob. Muddat tugagach o'zi o'chadi.",
         "from": "2026-12-04T05:10:00Z",
