@@ -1,0 +1,20 @@
+{
+ "id": "20261216-gotopic-kun-kpop",
+ "app": "gotopic",
+ "idea": "Interaktiv «o'zingni top» — eng yaxshi format «ismim» (182 144 ko'rish) ning 1-yangi varianti: tug'ilgan KUN raqami → K-pop iborangiz (1 화이팅, 2 힘내, 3 사랑해, 4 보고 싶어, 5 괜찮아, 6 고마워, 7 미안해, 8 대박, 9 잘 자; 10+ raqamlar yig'indisi bilan). 1-kadrda katta «Tug'ilgan kuningiz?» + Hangul; 3 s da javoblar ochiladi; izohga FAQAT kun raqamini yozing (to'liq sana emas); oxirida «saqlab qo'ying». Qo'shiq audiosi, guruh logotipi yo'q; harflar qimirlamaydi. Iboralarni fakt-tekshiruvchi tasdiqlasin.",
+ "feature": "Hori AI ustoz va 30 000 so'zlik lug'at: K-pop iboralari",
+ "source": "tadqiqot trends B.6 «Give Me a Sign» + B.9 (variant) + hooks Go Topic #1 + learnings 12-16 tavsiya 1(b) + prompt-library: 1stnoel-c20a89 + reference: ref-5",
+ "techniques": [
+  "Faol nuqtali ro'yxat",
+  "Niqobli va kinetik matn",
+  "Shisha pill va nur",
+  "Kursor bilan UI"
+ ],
+ "duration": 20,
+ "publish_at": "2026-12-16 20:30",
+ "platforms": [
+  "instagram",
+  "youtube",
+  "telegram"
+ ]
+}

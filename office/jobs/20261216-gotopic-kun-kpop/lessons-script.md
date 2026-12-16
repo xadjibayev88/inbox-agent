@@ -1,0 +1,2 @@
+- 9 ta ibora × 1.2 s = 10.8 s: Hori va «30 000 so'z» ni bitta sahnaga birlashtir, shunda 20 s ga hook, izoh, saqlash va logo sig'adi.
+- Kun raqami o'yinida 10+ yig'indi qoidasini ekranga emas, tavsifga yoz (ekran ≤4 so'z).
