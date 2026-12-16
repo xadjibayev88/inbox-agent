@@ -25,6 +25,12 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -q -r requirements.txt
+      # Javob berilgan izohlar ro'yxati ishlar orasida saqlanadi (API username bermaydi — takror javob bo'lmasin)
+      - uses: actions/cache/restore@v4
+        with:
+          path: .fast_replied.json
+          key: fast-replied-${{ github.run_id }}
+          restore-keys: fast-replied-
       - run: python -m inbox.fast --loop 60 --minutes 345
         env:
           IG_TOKEN_GOTOPIC: ${{ secrets.IG_TOKEN_GOTOPIC }}
@@ -41,6 +47,12 @@ jobs:
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
           SAMBANOVA_API_KEY: ${{ secrets.SAMBANOVA_API_KEY }}
           KIMI_API_KEY: ${{ secrets.KIMI_API_KEY }}
+      - uses: actions/cache/save@v4
+        if: always()
+        continue-on-error: true
+        with:
+          path: .fast_replied.json
+          key: fast-replied-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Keyingi navbatni ishga tushirish
         if: always()
         env:

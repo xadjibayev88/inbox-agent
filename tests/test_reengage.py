@@ -49,6 +49,22 @@ class Reengage(unittest.TestCase):
         fast._sent_at.clear()
         self.assertFalse(fast.hour_full())
 
+    def test_no_username_replies_once_per_comment(self):
+        # Live tokenda izohlarda username yo'q: har aylanishda o'sha izohga qayta javob bormasin
+        cap = "Koreyada tug'ilganingizda ismingiz nima bo'lardi?"
+        ig = FakeIG({("me", ""): {"username": ME},
+                     ("me/media", ""): {"data": [{"id": "m9", "caption": cap}]},
+                     ("m9/comments", ""): {"data": [{"id": f"n{i}", "text": "Javohir"} for i in range(5)]}})
+        sent = []
+        ig.reply = lambda m, t: sent.append(m["ref"]["id"])
+        fast._replied.clear()
+        fast._sent_at.clear()
+        fast.run_account(ig)
+        fast.run_account(ig)
+        self.assertEqual(sorted(sent), [f"n{i}" for i in range(5)])  # 5 ta izoh — 5 ta javob, takrorsiz
+        fast._replied.clear()
+        fast._sent_at.clear()
+
     def test_loop_exits_when_all_accounts_dead(self):
         class Dead:
             enabled, acc = True, {"name": "x"}

@@ -20,6 +20,24 @@ MAX_PER_RUN = 40
 MAX_PER_HOUR = 60    # 180/soatda gotopic.uz API'si bloklandi (2026-12-04) — sekinroq, lekin xavfsiz
 MAX_COMMENTS = 3000  # postdagi izohlar sahifalab o'qiladi (oldin faqat birinchi 100 tasi ko'rinardi)
 _sent_at: list[float] = []
+# 2026-12-16: Live (Standard Access) tokenda izoh/javoblarda username kelmaydi — «javob berganmizmi» tekshiruvi
+# ishlamay, bitta izohga har daqiqada qayta javob ketardi. Javob berilgan izohlar shu yerda eslab qolinadi.
+_replied: set[str] = set()
+REPLIED_FILE = Path(".fast_replied.json")  # workflow uni actions/cache bilan ishlar orasida saqlaydi
+REPLIED_KEEP = 50000
+
+
+def load_replied() -> None:
+    try:
+        _replied.update(json.loads(REPLIED_FILE.read_text(encoding="utf-8")))
+    except (OSError, ValueError):
+        pass
+
+
+def save_replied() -> None:
+    REPLIED_FILE.write_text(json.dumps(sorted(_replied)[-REPLIED_KEEP:]), encoding="utf-8")
+
+
 MAX_PER_AUTHOR = 3   # bitta odamning bitta postdagi izohlariga ko'pi bilan 3 javob (spam himoyasi)
 MEDIA = 15
 VERBOSE = False
@@ -72,8 +90,8 @@ def run_translate(ig: Instagram, media_id: str, me: str, budget: int) -> int:
                        if any(r.get("username") == me for r in (c.get("replies") or {}).get("data", [])))
     todo = []
     for c in comments:
-        who = c.get("username")
-        if who == me or answered[who] >= MAX_PER_AUTHOR or not (c.get("text") or "").strip():
+        who = c.get("username") or c["id"]  # username yo'q bo'lsa hamma bitta «odam» bo'lib qolmasin
+        if c["id"] in _replied or who == me or answered[who] >= MAX_PER_AUTHOR or not (c.get("text") or "").strip():
             continue
         if any(r.get("username") == me for r in (c.get("replies") or {}).get("data", [])):
             continue
@@ -103,6 +121,7 @@ def run_translate(ig: Instagram, media_id: str, me: str, budget: int) -> int:
             break
         try:
             ig.reply({"ref": {"kind": "comment", "id": c["id"]}}, text)
+            _replied.add(c["id"])
             sent += 1
             _sent_at.append(time.time())
         except Exception as e:  # noqa: BLE001
@@ -132,8 +151,8 @@ def run_account(ig: Instagram) -> int:
         log.info("%s: post %s — %d izoh, %d tasiga javob bergan; misol: %s", ig.acc["name"], md["id"], len(comments),
                  sum(answered.values()), json.dumps(comments[:2], ensure_ascii=False)[:400]) if VERBOSE else None
         for c in comments:
-            who = c.get("username")
-            if sent >= MAX_PER_RUN or hour_full() or who == me or answered[who] >= MAX_PER_AUTHOR:
+            who = c.get("username") or c["id"]  # username yo'q bo'lsa hamma bitta «odam» bo'lib qolmasin
+            if c["id"] in _replied or sent >= MAX_PER_RUN or hour_full() or who == me or answered[who] >= MAX_PER_AUTHOR:
                 continue
             if any(r.get("username") == me for r in (c.get("replies") or {}).get("data", [])):
                 continue
@@ -145,6 +164,7 @@ def run_account(ig: Instagram) -> int:
                 continue
             try:
                 ig.reply({"ref": {"kind": "comment", "id": c["id"]}}, text)
+                _replied.add(c["id"])
                 sent += 1
                 _sent_at.append(time.time())
                 answered[who] += 1
@@ -190,10 +210,13 @@ def main(argv: list[str] | None = None) -> int:
     cfg = json.loads(Path("config.json").read_text(encoding="utf-8"))
     accounts = [ig for ig in (Instagram(acc) for acc in cfg["instagram"]) if ig.enabled]
     end = time.time() + a.minutes * 60
+    load_replied()
     rounds = sent = dead = 0
     while True:
         sent += run_once(accounts)
         rounds += 1
+        if not DRY:
+            save_replied()  # har aylanishda: ish bekor qilinsa ham ro'yxat yo'qolmasin
         # 2026-12-16: eski (bloklangan) token bilan ish 5 soat 0 javob bilan aylangan — yangi sirni olish uchun qayta boshlash
         dead = dead + 1 if accounts and _failed[0] == len(accounts) else 0
         if dead >= MAX_DEAD_ROUNDS:
