@@ -47,6 +47,20 @@ def all_comments(ig: Instagram, media_id: str, fields: str, cap: int = MAX_COMME
 
 
 TR_BATCH = 15
+TR_DEADLINE = 90  # soniya: requests timeout har o'qishga qo'llanadi, sekin oqim minutlab osib qo'yardi (2026-12-16)
+
+
+def _translate_with_deadline(words: dict[str, str]) -> dict | None:
+    """tarjima.translate ni alohida oqimda, qat'iy muddat bilan; muddat o'tsa None."""
+    import threading
+    box: dict = {}
+    t = threading.Thread(target=lambda: box.update(r=tarjima.translate(words)), daemon=True)
+    t.start()
+    t.join(TR_DEADLINE)
+    if t.is_alive() or "r" not in box:
+        log.warning("tarjima %ds ichida tugamadi yoki xato berdi — o'tkazildi", TR_DEADLINE)
+        return None
+    return box["r"]
 
 
 def run_translate(ig: Instagram, media_id: str, me: str, budget: int) -> int:
@@ -70,7 +84,9 @@ def run_translate(ig: Instagram, media_id: str, me: str, budget: int) -> int:
     if not todo:
         return 0
     words = {c["id"]: tarjima.word_of(c.get("text") or "") for c in todo}
-    tr = tarjima.translate({k: w for k, w in words.items() if w})
+    tr = _translate_with_deadline({k: w for k, w in words.items() if w})
+    if tr is None:
+        return 0  # model osilib qoldi: bu aylanishda tarjima yo'q, ism javoblari to'xtamaydi
     sent = 0
     for c in todo:
         t = tr.get(c["id"])
@@ -101,6 +117,8 @@ def run_account(ig: Instagram) -> int:
     if VERBOSE:
         log.info("%s (@%s): %d media, trigger postlar: %d", ig.acc["name"], me, len(media),
                  sum(1 for m in media if hangul.fast_post(m.get("caption") or "")))
+    # modelga bog'liq tarjima postlari oxirida: model osilsa ham ism/viktorina javoblari avval ketadi
+    media.sort(key=lambda m: tarjima.is_post(m.get("caption") or ""))
     for md in media:
         cap = md.get("caption") or ""
         if tarjima.is_post(cap):
