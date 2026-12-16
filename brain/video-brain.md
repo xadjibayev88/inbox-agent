@@ -23,8 +23,6 @@ Har video oldidan to'liq o'qiladi. Har video tugagach 2-menejer «Darslar» bo'l
 - Bitta shisha shakl sahnadan sahnaga morf bo'lib o'tishi — o'tishlarni bog'laydi.
 
 ## Darslar
-- TAQIQ: pullik API'li qismlar (`video-generate` Veo/Runway, `video-image` Gemini/OpenAI, HeyGen avatar/TTS) ishlatilmaydi — pul sarflanmaydi. Ovoz har doim ElevenLabs "Qo'qonlik smmchi Yusufxon". MOTION.md avval o'qiladi.
-- 20261207: 20261207: 3D kartalar kirish bosqichida preview kadrida «bo'sh fon» bo'lib ko'rinadi: nazoratchiga sahna o'rtasidagi (11.6 s) kadrni alohida ber yoki kirishni 0.4 s ga qisqartir.
 - 20261207: 20261207: Ketma-ket ikki matn sahnasida chiqish/kirish oynalari kesishsa matnlar ustma-ust tushadi: oldingisi tugagach keyingisini och.
 - 20261207: 20261207: Sanagich oraliq raqami («29 880») preview'da qoladi: sanashni sahna oxiridan ≥0.4 s oldin tugat; loop uchun fon nuri davrini video uzunligiga teng qil (sin(2πt/T)).
 - 20261208: 20261208: Preview qadami (dur−0.3)/11 = 1.79 s (20 s videoda), 1.6455 emas: nazoratchiga kadr vaqtlarini shu formula bilan ber, aks holda u sahnalarni noto'g'ri (masalan «Hori sahnasi yo'q») deb topadi.
@@ -48,3 +46,5 @@ Har video oldidan to'liq o'qiladi. Har video tugagach 2-menejer «Darslar» bo'l
 - 20261214: 12 elementni 4 guruh × 3 qator qilib, 3 ta qator elementini qayta ishlatish — kontakt varaqda o'qiladi va tez quriladi.
 - 20261216: 5 plitkali halqada plitka ≤340 px va gorizontal radius 300 px bo'lsin — pastki ikki plitka (54°/126°) aks holda bir-biriga tegadi; halqani deyarli aylantirma (0.04 rad/s), sanagichni markazdan 60 px pastga tushir.
 - 20261216: Tayyor o'xshash ish (yil-12-soz) scene.html ni nusxalab ma'lumot va vaqtni almashtirish yana tez ishladi: preview 1 tuzatishdan keyin o'tdi.
+- 20261207: 20261216: A-Z to'r markazini panel markazidan hisobla (7 ustun: 141 + i·133 da panel 60..1020) — aks holda o'ng ustun (G, N, U) chetdan chiqadi.
+- 20261207: 20261216: Nazoratchi o'tish paytidagi kadrni (sanagich oralig'i, nuqta sakrashi) xato deb rad etadi: unga 1.79 s qadam formulasi bilan birga «sahna boshi kadri» ekanini ayt.
