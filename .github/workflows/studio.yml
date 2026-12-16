@@ -46,6 +46,8 @@ jobs:
       - uses: actions/checkout@v4
         with: { repository: xadjibayev88/gotopic, ref: ccr-fc013c7c-skmvcg, path: apps/gotopic, fetch-depth: 1 }
       - uses: actions/checkout@v4
+        with: { repository: xadjibayev88/safar-ai, path: apps/safar-ai, fetch-depth: 1 }
+      - uses: actions/checkout@v4
         with: { repository: xadjibayev88/shorts-agent, path: repos/shorts-agent, token: "${{ secrets.REPOS_PAT || github.token }}" }
       - uses: actions/checkout@v4
         with: { repository: xadjibayev88/status-agent, path: repos/status-agent, token: "${{ secrets.REPOS_PAT || github.token }}" }
@@ -81,10 +83,11 @@ jobs:
             Hozir (Toshkent): ${{ env.NOW_TASHKENT }}. Zaxirada ${{ steps.st.outputs.backlog }} ta ssenariy bor, maqsad ${{ env.BACKLOG_TARGET }} ta.
             O'qi: office/ORG.md, brain/memory.md, brain/learnings.md, brain/trends.md, brain/hooks.md, brain/prompts.md, brain/script-brain.md,
             office/plan.json va office/backlog/*/job.json, office/jobs/*/job.json (takrorlamaslik uchun), apps/*/brand.md.
-            Ko'pi bilan 2 ta yangi ssenariy yarat (ilovalar navbatma-navbat: Voilà va Go Topic, har biri boshqa funksiya va boshqa format).
-            Har biri uchun papka office/backlog/${{ env.STAMP }}-<app>-<n>/ (app: voila yoki gotopic, n: 1 yoki 2) va unda job.json:
-            {"id": "<papka nomi>", "app": "voila|gotopic", "idea": "...", "feature": "...", "source": "trend: ... | prompt: ... | reference: ref-N",
+            Ko'pi bilan 2 ta yangi ssenariy yarat (ilovalar navbatma-navbat: Voilà, Go Topic va Safar AI — zaxirada qaysi biri kam bo'lsa o'sha; har biri boshqa funksiya va boshqa format).
+            Har biri uchun papka office/backlog/${{ env.STAMP }}-<app>-<n>/ (app: voila, gotopic yoki safar, n: 1 yoki 2) va unda job.json:
+            {"id": "<papka nomi>", "app": "voila|gotopic|safar", "idea": "...", "feature": "...", "source": "trend: ... | prompt: ... | reference: ref-N",
              "techniques": ["MOTION.md dan ≥3"], "duration": 15–25, "publish_at": "YYYY-MM-DD HH:MM (keyingi bo'sh 12:30 yoki 20:00)", "platforms": ["instagram", "youtube", "telegram"]}
+            Safar uchun: "publish_at" keyingi bo'sh 17:00, "platforms": ["instagram"] (YouTube/Telegram kaliti yo'q); bitta til (de/en/ru/ja/pl/fr), so'zlar apps/safar-ai/src/data/course-<til>.ts dan.
             Keyin har biri uchun office/prompts/kontent.md tartibini bajar (<JOB> = o'sha papka).
           claude_args: "--model sonnet --max-turns 70 --allowedTools ${{ env.CLAUDE_TOOLS }},Bash(ls:*),Bash(date:*)"
       - name: Ssenariylarni saqlash
