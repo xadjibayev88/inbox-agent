@@ -1,7 +1,7 @@
 # Brand — Safar AI (ofis uchun)
 
-`apps/safar-ai/brand.md` va `MOTION.md` ning 1–2-bo'limlari hali Voilà'dan nusxa — Safar videolarida ulardagi nom, havola,
-rang va shriftni ishlatma. Shu fayl ustun turadi. `MOTION.md` ning 3-bo'limi (vaqt) va 4-bo'limi (harakat usullari) amal qiladi.
+`apps/safar-ai/brand.md` to'g'ri (2026-12-16). `MOTION.md` ning 1–2-bo'limlari hali Voilà'dan nusxa — ulardagi rang va
+shriftni ishlatma, shu fayl ustun turadi. `MOTION.md` ning 3-bo'limi (vaqt) va 4-bo'limi (harakat usullari) amal qiladi.
 Manba: `apps/safar-ai/CLAUDE.md`, `index.html`, `public/manifest.webmanifest`, Instagram bio (2026-12-16).
 
 ## Nima
@@ -19,7 +19,7 @@ Chet elda (Germaniya, Polsha, Yaponiya TITP/SSW, Rossiya, Buyuk Britaniya...) is
 
 ## Ko'rinish (Aurora brendi)
 - Gradient: binafsha `#8B5CF6` → ko'k `#4F7CF7` → zangori `#14B8C6` → yalpiz `#2BD9A0`.
-- Asosiy `#5A63F0`, ikkinchi `#2DD4BF`. Tungi fon `#070A1E`, yorug' fon krem `#F6F7F9`.
+- Asosiy `#5A63F0`, ikkinchi `#2DD4BF`. Tungi fon `#070A1E`, yorug' fon krem `#FAF8F1`.
 - Shrift: Plus Jakarta Sans (sarlavha 800, matn 500–700). Boshqa shrift yo'q.
 - Logo: `apps/safar-ai/public/brand/logo-512.png`, banner `public/brand/banner.jpg`, ikonka `public/icon-512.png`.
 - Maskot: Samolyotcha — haqiqiy yo'lovchi samolyoti (ko'zsiz, multfilm emas), dumi til bayrog'i rangida.
