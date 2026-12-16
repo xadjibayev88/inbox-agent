@@ -18,8 +18,6 @@ Har ssenariydan oldin o'qiladi. Har ssenariy tugagach «Darslar» bo'limiga 1–
 - 1-qator ilmoq (≤ 8 so'z) → 2–4 qator foyda (✅) → chaqiruv «havola profilda» → 6–10 xeshteg (#fransuztili / #koreystili, #tilorganish, #uzbekistan ...).
 
 ## Darslar
-- 20261129: Hangul bo'g'in misollari faqat course.ts dagi tasdiqlangan juftlardan (ㄴ+ㅏ=나, ㅁ+ㅜ=무); o'zing so'z (masalan 나무) qo'shma.
-- 20261129: Grammatika savollari: koreyscha q/variant/izoh faqat topik.ts GRAMMAR dan aynan; «rasmiy TOPIK» emas, «TOPIK uslubidagi» deb yoz.
 - 20261129: 1/3 kabi sanagich ham ekran so'zi hisobiga kiradi — mashq videolarida savol + variant + sanagich ≤4 bo'lsin.
 - 20261129: 20261129: «Talaffuz» g'oyasida Vivi ovozli suhbati faqat «gapiring → Vivi javob beradi» deb ko'rsatiladi; «r» ni baholash/tuzatish README da yo'q, shuning uchun va'da qilinmaydi.
 - 20261129: 20261129: Misol so'zlar (la rue, rouge) kurs ma'lumotidan (course.ts, course-ext.ts) olinadi va brief'ga manba bilan yoziladi.
@@ -43,3 +41,5 @@ Har ssenariydan oldin o'qiladi. Har ssenariy tugagach «Darslar» bo'limiga 1–
 - 20261216: Harf bo'yicha o'yinda guruhlar 26 harfni to'liq qoplashini brief'da sanab yoz (4+6+5+5+6).
 - 20261207: 20261207: Plan/job g'oyasidagi K-drama iboralaridan 남주, 미안해, 사랑해 lug'atda yo'q — ssenariydan oldin har iborani course.ts / korean-dictionary-source.jsonl da grep qil, topilmasa almashtir.
 - 20261207: 20261207: Lug'at jsonl da romanizatsiya bo'sh va tarjima inglizcha — o'qilishi course.ts uslubida (defissiz) yoziladi va brief'da «o'zimiz yozdik» deb belgilanadi.
+- 20261207: 20261207: Voilà! kursida oy nomlari artikl bilan («le mars», «l'août») — reklamada artiklsiz yozilsa, brief'da «ixchamlashtirish» deb belgila.
+- 20261207: 20261207: «Interaktiv o'yin» videolarida tavsifga ilovada yo'q funksiya («oyingizni tanlang») yozma — tavsif kursdagi haqiqiy kontentni (oy nomlari) aytsin.
