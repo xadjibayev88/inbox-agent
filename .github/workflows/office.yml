@@ -223,7 +223,7 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           prompt: |
             Sen ofisning 2-menejerisan (video). office/prompts/video.md dagi tartibni bajar: <JOB> = office/jobs/${{ matrix.id }}, <ID> = ${{ matrix.id }}.
-          claude_args: "--model sonnet --max-turns 100 --allowedTools ${{ env.CLAUDE_TOOLS_READ }},Bash(bash office/build.sh:*),Bash(node:*),Bash(python3:*),Bash(ls:*),Bash(ffprobe:*)"
+          claude_args: "--model sonnet --max-turns 100 --allowedTools '${{ env.CLAUDE_TOOLS_READ }},Bash(bash office/build.sh:*),Bash(node:*),Bash(python3:*),Bash(ls:*),Bash(ffprobe:*)'"  # qo'shtirnoq: aks holda probelda bo'linib build.sh rad etiladi
           show_full_output: ${{ inputs.debug == true }}
       - name: Natijani yig'ish
         if: always()
