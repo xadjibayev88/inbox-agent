@@ -22,7 +22,7 @@ TZ = timezone(timedelta(hours=5))
 ROLES = {"boshliq": "👔 Boshliq", "kontent": "✍️ 1-menejer (kontent)", "video": "🎬 2-menejer (video)",
          "nashr": "📤 3-menejer (nashr va tahlil)", "ofis": "🏢 Ofis", "tadqiqot": "🔎 Tadqiqot bo'limi",
          "tuzatuvchi": "🔧 Tuzatuvchi"}
-APPS = {"voila", "gotopic"}
+APPS = {"voila", "gotopic", "safar"}
 PLATFORMS = {"instagram", "youtube", "telegram"}
 
 
@@ -45,8 +45,8 @@ def check_plan() -> None:
     jobs = p.get("jobs")
     if not isinstance(jobs, list) or not jobs:
         raise SystemExit("plan.json: jobs bo'sh")
-    if len(jobs) > 5:  # egasi 2026-12-02: Go Topic 3 + Voilà 2
-        raise SystemExit("plan.json: kuniga 5 tadan ortiq video emas")
+    if len(jobs) > 6:  # egasi 2026-12-02: Go Topic 3 + Voilà 2; 2026-12-16: + Safar 1
+        raise SystemExit("plan.json: kuniga 6 tadan ortiq video emas")
     seen = set()
     for j in jobs:
         for k in ("id", "app", "idea", "publish_at", "duration"):

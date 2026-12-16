@@ -31,6 +31,7 @@ Ofis har ish oldidan shuni o'qiydi. Yangi bilim `brain/learnings.md` ga yoziladi
 ## Ilovalar
 - **Voilà!** — fransuz tilini o'zbek tilida o'yin kabi o'rgatadi, Vivi AI ustoz (mushuk maskot), A1 → C2. Repo `xadjibayev88/Salut`. Sayt https://voila-fr.up.railway.app, bot https://t.me/VoilaAi_bot, Instagram @voila_ai.uz. Darslar bepul, Super 69 000 so'm/oy.
 - **Go Topic** — koreys tilini o'zbek tilida o'rgatadi, Hori AI ustoz (yo'lbars), Hangul → TOPIK 6, 30 000 so'z. Repo `xadjibayev88/gotopic`. Sayt https://gotopic.up.railway.app, bot https://t.me/GoTopicUz_bot, Instagram @gotopic.uz.
+- **Safar AI** — chet elda ishlash va yashash uchun tillar (nemis, ingliz, rus, yapon, polyak, fransuz) o'zbek tilida, AI ustoz bilan; maskot Samolyotcha. Repo `xadjibayev88/safar-ai`. Sayt https://safar-ai-production-e24b5fdc.up.railway.app, bot https://t.me/SafarAiUzBot, Instagram @safar_ai.uz. Brend: `office/brands/safar.md`. Narx aytilmaydi.
 - Har ilovaning `MOTION.md` (ranglar, shrift, vaqt, harakat qoidalari) va `brand.md` si bor — har videodan oldin to'liq o'qiladi.
 
 ## Video uslubi (egasining talabi, 2026-11-27/28)

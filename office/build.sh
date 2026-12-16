@@ -5,7 +5,7 @@ set -euo pipefail
 id=$1; mode=${2:-final}
 job=office/jobs/$id
 app=$(python3 -c "import json;print(json.load(open('$job/job.json'))['app'])")
-repo=apps/$([ "$app" = voila ] && echo Salut || echo gotopic)
+repo=apps/$([ "$app" = gotopic ] && echo gotopic || echo Salut)  # safar: sfx Salut'dan (safar-ai'da media/ yo'q)
 dur=$(python3 -c "import json;print(json.load(open('$job/cues.json'))['duration'])")
 if [ "$mode" = preview ]; then
   rm -rf "$job/preview"

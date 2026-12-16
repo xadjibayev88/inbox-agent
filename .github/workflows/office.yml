@@ -53,6 +53,8 @@ jobs:
         with: { repository: xadjibayev88/Salut, path: apps/Salut, fetch-depth: 1 }
       - uses: actions/checkout@v4
         with: { repository: xadjibayev88/gotopic, ref: ccr-fc013c7c-skmvcg, path: apps/gotopic, fetch-depth: 1 }
+      - uses: actions/checkout@v4
+        with: { repository: xadjibayev88/safar-ai, path: apps/safar-ai, fetch-depth: 1 }
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install -q -r requirements.txt
@@ -121,7 +123,8 @@ jobs:
             office/stats.md, office/health.md, eski office/plan.json (takrorlamaslik uchun),
             apps/Salut/brand.md, apps/Salut/MOTION.md, apps/gotopic/brand.md, apps/gotopic/MOTION.md,
             apps/Salut/media/instagram/INSTAGRAM.md, apps/Salut/media/motion-examples/README.md,
-            apps/gotopic/prompt-library/README.md (jadval qismi).
+            apps/gotopic/prompt-library/README.md (jadval qismi),
+            office/brands/safar.md, apps/safar-ai/CLAUDE.md, apps/safar-ai/MOTION.md (faqat 3–4-bo'lim; Safar ranglari safar.md dan).
             Hozir (Toshkent): ${{ env.NOW_TASHKENT }}. Reja ${{ env.TODAY }} uchun.
             office/plan.json ga yoz (faqat shu shaklda):
             {"date": "YYYY-MM-DD", "note": "bugungi strategiya 1 gapda",
@@ -130,8 +133,10 @@ jobs:
                        "techniques": ["MOTION.md dan kamida 3 usul"], "duration": 20,
                        "publish_at": "YYYY-MM-DD HH:MM", "platforms": ["instagram", "youtube", "telegram"]}]}
             Videolar egasidan so'ramasdan avtomatik joylanadi (egasining qarori, 2026-11-28): "platforms" doim ["instagram", "youtube", "telegram"].
+            Istisno — Safar AI ("app": "safar", id "YYYYMMDD-safar-1"): kuniga 1 ta, 17:00, "platforms": ["instagram"] (YouTube/Telegram kaliti hali yo'q).
+            Safar g'oyasi chet elda ish/hayot uchun bitta til (har kuni boshqa til), so'zlar apps/safar-ai/src/data/course-<til>.ts dan.
             ASOSIY MAQSAD (egasi, 2026-12-02): @gotopic.uz 31-dekabrgacha 1000+ obunachi, har video 10 000+ ko'rish. brain/memory.md dagi «MAQSAD» bo'limiga qat'iy amal qil.
-            Qoidalar: kuniga 5 ta video — Go Topic 3 ta (12:30, 17:00, 20:30), Voilà 2 ta (12:30, 20:30). Go Topic videolarining kamida 70 foizi:
+            Qoidalar: kuniga 6 ta video — Go Topic 3 ta (12:30, 17:00, 20:30), Voilà 2 ta (12:30, 20:30), Safar AI 1 ta (17:00). Go Topic videolarining kamida 70 foizi:
             interaktiv «o'zingni top» (har kuni kamida 1 ta), K-pop so'z/iboralari, K-drama iboralari. Eng ko'p ko'rilgan videoning 2 ta yangi variantini qo'y.
             SAQLAB QOLISH (egasi, 2026-12-02): brain/retention.md bo'lsa o'qi; har kuni Go Topic videolaridan bittasi mavjud foydalanuvchilarni qaytarishga qaratilsin (seriya, liga, yangi funksiya, ilova ichidagi haqiqiy ekran).
             Dushanba va payshanba kunlari office/reports/boshliq.md oxiriga «saqlab-qolish ishchisi: brain/retention.md ni yangilash kerak» deb yoz.
@@ -175,6 +180,8 @@ jobs:
         with: { repository: xadjibayev88/Salut, path: apps/Salut, fetch-depth: 1 }
       - uses: actions/checkout@v4
         with: { repository: xadjibayev88/gotopic, ref: ccr-fc013c7c-skmvcg, path: apps/gotopic, fetch-depth: 1 }
+      - uses: actions/checkout@v4
+        with: { repository: xadjibayev88/safar-ai, path: apps/safar-ai, fetch-depth: 1 }
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - uses: actions/setup-node@v4
