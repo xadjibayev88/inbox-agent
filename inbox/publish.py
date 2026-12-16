@@ -96,17 +96,54 @@ def _auth_dead(text: str) -> bool:
     return any(k in (text or "") for k in _DEAD_AUTH)
 
 
+def _business_tokens(own_env: str) -> list[tuple[str, str]]:
+    """Boshqa ilovalarning Facebook Business tokenlari (EAA...): bitta biznesdagi bir nechta Instagram akkauntiga
+    yetadi. Joylash manzili baribir maqsad akkaunt ID'si (KNOWN_IDS) bo'ladi — boshqa sahifaga tushib qolmaydi.
+    Instagram Login tokeni (IGAA...) faqat o'z akkaunti uchun, shuning uchun u olinmaydi (egasi buyrug'i 2026-12-16)."""
+    out = []
+    for env in igapi.KNOWN_IDS:
+        if env == own_env:
+            continue
+        tok = _env(env)
+        if tok and igapi.is_fb(tok):
+            out.append((env, tok))
+    return out
+
+
 def _instagram(item: dict) -> str:
-    token = _env(f"IG_TOKEN_{item['app'].upper()}")
-    if not token:
-        raise LookupError(f"IG_TOKEN_{item['app'].upper()} yo'q")
-    r = requests.post(igapi.url(token, f"IG_TOKEN_{item['app'].upper()}", "me/media"), timeout=60, data={
+    env = f"IG_TOKEN_{item['app'].upper()}"
+    own = _env(env)
+    tries = ([("o'z tokeni", own)] if own else []) + [(f"{e} (biznes)", t) for e, t in _business_tokens(env)]
+    log.info("%s: Instagram tokenlari — %s", item["id"],
+             ", ".join(f"{n}: {'EAA' if igapi.is_fb(t) else 'IG'}" for n, t in tries) or "yo'q")
+    if not tries:
+        raise LookupError(f"{env} yo'q")
+    last: Exception | None = None
+    for name, token in tries:
+        try:
+            mid = _ig_post(item, token, env)
+            if name != "o'z tokeni":
+                log.info("%s: %s orqali joylandi", item["id"], name)
+            return mid
+        except LookupError as e:
+            last = e
+            log.warning("%s: %s ishlamadi: %s", item["id"], name, str(e)[:200])
+        except RuntimeError as e:
+            if name == "o'z tokeni":
+                raise
+            last = LookupError(f"{name}: {str(e)[:200]}")   # biznes token bu akkauntga yetmasa — kutib turadi
+            log.warning("%s: %s", item["id"], last)
+    raise last or LookupError(f"{env} yo'q")
+
+
+def _ig_post(item: dict, token: str, env: str) -> str:
+    r = requests.post(igapi.url(token, env, "me/media"), timeout=60, data={
         "access_token": token, "media_type": "REELS", "video_url": _live_url(item),
         "caption": cap_hashtags(item.get("caption", ""))[:2200], "share_to_feed": "true",
         **({"cover_url": item["cover"]} if item.get("cover") else {})})   # hook yozilgan muqova (grid'da ko'rinadi)
     if not r.ok:
         if _auth_dead(r.text):
-            raise LookupError(f"IG_TOKEN_{item['app'].upper()} yaroqsiz yoki API bloklangan (token yangilansa o'zi joylanadi)")
+            raise LookupError(f"{env} yaroqsiz yoki API bloklangan (token yangilansa o'zi joylanadi)")
         raise RuntimeError(f"Instagram {r.status_code}: {r.text[:300]}")
     cid = r.json()["id"]
     for _ in range(60):
@@ -119,7 +156,7 @@ def _instagram(item: dict) -> str:
         time.sleep(5)
     else:
         raise TimeoutError("Instagram videoni 5 daqiqada qayta ishlamadi")
-    r = requests.post(igapi.url(token, f"IG_TOKEN_{item['app'].upper()}", "me/media_publish"), timeout=60, data={"access_token": token, "creation_id": cid})
+    r = requests.post(igapi.url(token, env, "me/media_publish"), timeout=60, data={"access_token": token, "creation_id": cid})
     if not r.ok:
         raise RuntimeError(f"Instagram joylash {r.status_code}: {r.text[:300]}")
     return r.json().get("id", "")
