@@ -1,0 +1,2 @@
+- 20261216: A-Z to'r markazini panel markazidan hisobla (7 ustun: 141 + i·133 da panel 60..1020) — aks holda o'ng ustun (G, N, U) chetdan chiqadi.
+- 20261216: Nazoratchi o'tish paytidagi kadrni (sanagich oralig'i, nuqta sakrashi) xato deb rad etadi: unga 1.79 s qadam formulasi bilan birga «sahna boshi kadri» ekanini ayt.
