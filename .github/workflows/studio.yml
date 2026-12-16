@@ -147,7 +147,7 @@ jobs:
           [ -f office/reports/kanallar.md ] && python3 office/tools.py say kontent office/reports/kanallar.md || true
       - name: Video navbatini olish
         id: take
-        if: ${{ !inputs.only_scripts && env.NEXT_ID != '' && steps.st.outputs.today < 4 && vars.STUDIO_VIDEO != '0' }}  # egasi 2026-12-16: yoqiq; o'chirish uchun repo variable STUDIO_VIDEO=0
+        if: ${{ !inputs.only_scripts && env.NEXT_ID != '' && steps.st.outputs.today < 4 && format('{0}', vars.STUDIO_VIDEO) != '0' }}  # egasi 2026-12-16: yoqiq; o'chirish: repo variable STUDIO_VIDEO=0 (format: null != '0' raqamga aylanib 0==0 bo'lmasin)
         run: |
           git mv "office/backlog/$NEXT_ID" "office/jobs/$NEXT_ID"
           git commit -q -m "studiya: $NEXT_ID video xonasiga [skip ci]"
