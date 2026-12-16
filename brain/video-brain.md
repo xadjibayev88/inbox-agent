@@ -23,8 +23,6 @@ Har video oldidan to'liq o'qiladi. Har video tugagach 2-menejer «Darslar» bo'l
 - Bitta shisha shakl sahnadan sahnaga morf bo'lib o'tishi — o'tishlarni bog'laydi.
 
 ## Darslar
-- 20261208: 20261208: Kengligi 1080 ga yaqin Unbounded sarlavha (≥130 px, 13 harf) chetdan chiqib ketadi — 112 px dan oshirma; halqa plitalari markazdagi yozuv ustidan o'tmasin (radiusni doimiy tut).
-- 20261208: 20261208: Loop: xira Hangul «arvoh» matni 0 s va oxirida bir xil, logo/nom esa 19.4 s da so'nsin — shunda 0 s va 19.97 s kadrlari mos tushadi.
 - 20261210: 20261210: Zodiak belgilari (♈) Chromium'da rangli emoji bo'lib chiqadi — DejaVu Sans + U+FE0E (matn varianti) ber; 12 elementli ro'yxat o'rniga 3×4 to'r ishlat va nomni faqat faol plitkada ko'rsat (kadrda ≤4 so'z).
 - 20261210: 20261210: 3D karta aylanishi nuqta sakrashidan kech qolsa faol plitka va karta mos kelmaydi — aylanish ≤0.3 s qil.
 - 20261210: 20261210: Bo'sh shisha shar ichiga SVG ikonka (mikrofon) qo'y; bo'lim almashishida oldingi sahnani halqa boshlanishidan oldin so'ndir.
@@ -48,3 +46,5 @@ Har video oldidan to'liq o'qiladi. Har video tugagach 2-menejer «Darslar» bo'l
 - 20261216: Sarlavha (3 qator, 104–112 px) ostiga kiritish maydonini qo'ysang, u so'nggi qator bilan to'qnashadi: maydonni sarlavha tagidan ≥100 px pastga (≥880 px) qo'y; bo'sh maydonga doim placeholder («Kun: 1–31») yoz.
 - 20261216: 9 bosqichli ro'yxatni qatorlar o'rniga 9 nuqta (faol nuqta 1.35×) + bitta katta 3D karta qilish kontakt varaqda o'qiladi; nuqtalar keyin halqaga uchib o'tib sahnalarni bog'laydi.
 - 20261216: Loop: logo 19.65 dan so'nib, xira Hangul faqat 19.88 dan chiqsin — aks holda oxirgi kadrda ular ustma-ust tushadi.
+- 20261208: Kutish holatidagi karta («?» + bo'sh ma'no joyi») yarim bo'sh ko'rinadi: ma'no joyiga xira placeholder («ma'nosi?») qo'y.
+- 20261208: Bir xil 3.4 s sikl (yozish → bosish → 3-2-1 → karta) 4 so'zni tez va bashorat qilinadigan qiladi; mazmun massivdan keladi, bitta card(k, lt) funksiyasi yetadi.
