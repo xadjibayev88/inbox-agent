@@ -39,7 +39,7 @@ def save_replied() -> None:
 
 
 MAX_PER_AUTHOR = 3   # bitta odamning bitta postdagi izohlariga ko'pi bilan 3 javob (spam himoyasi)
-MEDIA = 15
+MEDIA = 50  # 15 da yangi videolar ism/viktorina postlarini ro'yxatdan chiqarib yubordi — javoblar to'xtadi (2026-12-16)
 VERBOSE = False
 DRY = False
 
