@@ -1,4 +1,4 @@
-# Trendlar (viral-ovchi yozadi) — yangilangan: 2026-12-15
+# Trendlar (viral-ovchi yozadi) — yangilangan: 2026-12-16
 
 Qamrov: Go Topic, Voilà!, ilova reklama motion, Bilarmidingiz, apex_wealths, @h6yotiy. Faqat ochilgan yoki qidiruvda ko'ringan sanali manbalar; raqam faqat manba bergan bo'lsa. Vendor blog = past-o'rta ishonch. Mualliflik: faqat format/g'oya; birovning videosi, trend audiosi (litsenziyali), personaji, brendi, idol/drama kadrlari olinmaydi.
 Kontekst: Go Topic ichki baza (12-02): «o'zingni top» 5 019, K-pop 3 340/1 811, reklama/quruq fakt 161..173. Instagram natijasi o'lchanmagan, 12-04 dan beri joylanish yo'q (learnings 12-12). Quyidagi formatlarning bizdagi natijasi noma'lum. Maqsad: 31-dekabrgacha 1000 obunachi.
@@ -50,6 +50,14 @@ Kontekst: Go Topic ichki baza (12-02): «o'zingni top» 5 019, K-pop 3 340/1 811
 34. **[YANGI 12-14] "The Year on TikTok 2026" (Sports Kyunghyang, 2026-12-07, ochildi)** — K-pop qo'shiqlari choreografiya-challenge, cover va meme orqali ko'tarilgan (jami: CORTIS global #1 artist; "Dubai chewy cookie" #1 trend). Nega: ishtirok qilinadigan format. Kanal: Go Topic. Moslash: qo'shiq/guruh/audio olinmaydi; "challenge" o'rniga "so'z-challenge": "bu koreys so'zini 3 marta ayt va izohga yoz" (ovozli, Yusufxon). Manba: https://sports.khan.co.kr/en/article/202612072245017 .
 35. **[TAKROR 12-14] "A random day in…" oy-oy recap (MEAN CEO TikTok, post 2026-12-06, ochildi)** — kamera rulini "taraqqiyot isboti" ga aylantiradi; ta'limchilarga "oy-oy o'quvchi yutuqi" tavsiya. Til formati nomlanmagan. Bu A.1 va C.10 ni tasdiqlaydi (yangi format emas). Manba: https://blog.mean.ceo/tiktok-trends-december-2026/ .
 
+36. **[YANGI 12-16] "Footballer pronunciation challenge" — talaffuz-quiz (BuzzFeed, 2026-12-04, ochildi; "quiz + til" deb belgilangan)** — tomoshabin ismni o'zi talaffuz qilib sinaydi. Nega: ishtirok + til. Kanal: Go Topic, Voilà!. Moslash: "Bu koreys so'zini to'g'ri ayta olasanmi?" 3 ta qiyin so'z (ㅂ/ㅃ/ㅍ farqi), izohga "1/2/3 ta to'g'ri" yoz; futbolchi/ism olinmaydi. Manba: https://www.buzzfeed.com/beccamonaghan/biggest-tiktok-trends-2026 .
+37. **[YANGI 12-16] "Misheard lyrics" til memi ("Doobie Scoot Canoe", nemis qo'shig'i noto'g'ri eshitilishi; BuzzFeed 2026-12-04)** — begona tilni o'z tilida eshitish kulgisi. Kanal: Go Topic. Moslash: koreys so'zi o'zbekcha eshitiladi (misolni o'zing top va ovoz chiqarib tekshir) — QO'SHIQ/audio olinmaydi, so'zni o'zing ayt/ovozlat; matn: "Eshitganing → haqiqiy ma'no". Manba: shu sahifa.
+38. **[TASDIQ 12-16] "Lunch in My City" matn-qidiruv (BuzzFeed 2026-12-04)** — 32-band tasdiqlandi, "text-based" deb belgilangan; kamera/audio shart emas.
+
+## G0. Maqsad uchun (learnings 12-16: «o'zingni top» 182 144 / 75 762, ilova ichi promo <1000)
+- Ildiz saqlansin: izohga yozdiruvchi «o'zingni top» + K-pop so'zlari. Yangi ilmoq: 36 (talaffuz-quiz) va 37 (misheard) — ikkalasi ham K-pop so'zi + izoh interaktivi, ilova reklamasi yo'q. Ilova faqat oxirgi kadrda/bio'da.
+- Bu formatlarning @gotopic.uz dagi natijasi o'lchanmagan; sinov sifatida joyla, 48 soatda yoz.
+
 ## G. Birinchi sinovlar (48 soatdan keyin natijani yoz; avval nashrni tiklash)
 - 1: "Oyingni izohga yoz → koreys so'zing" (B.6+B.9) va burj/kayfiyat varianti.
 - 2: "2026: oy-oy so'zlarim" (A.1+C.10) Go Topic va Voilà! alohida.
@@ -61,5 +69,5 @@ Kontekst: Go Topic ichki baza (12-02): «o'zingni top» 5 019, K-pop 3 340/1 811
 - 12-13 qidiruvi: yangi katta format topilmadi, asosan 12-09..12-11 manbalari takrorlandi. TikTok til o'rganish uchun dekabr hisoboti yo'q (eng yangisi CGTN 2026-10-28: #LearnChinese >5 mlrd ko'rish, kontent interaktiv/o'yin-kulgiga burilmoqda — bir manba, ko'rish hisobi tekshirilmagan). Ilova reklama: 2026-12 hisobot topilmadi (Motion 2026-07: haftada 2 ilhom × 2 yozma + 2 vizual hook varianti, kichik byudjet uchun).
 - Shorts uchun 12-09 dan keyingi yangi format hisoboti topilmadi; ilova reklama qidiruvi dekabr 2026 ma'lumotini bermadi (2025/2026 boshi manbalari).
 - Koreys/K-drama/fransuz uchun aniq 2026-12 TikTok/Shorts hisoboti yo'q; hech bir format bizning kanallarda o'lchanmagan. Keyingi tekshiruv: New Engen 12-14/12-18.
-- 12-15 qidiruvi (Reels, TikTok til/K-drama, Shorts): New Engen sahifasi qayta ochildi, hali "12-11" versiya (jadval o'zgarmagan; ko'rishlar = audio ishlatgan Reels soni, alohida video ko'rishi emas). Til/K-drama uchun dekabr 2026 TikTok manbasi yo'q (topilganlar 2023-24, eskirgan — olinmadi). Shorts: yangi format hisoboti yo'q (3 daqiqa/rasm-post/monetizatsiya yangiliklari bitta manbali, tekshirilmagan). Yangi topilma qo'shilmadi. Keyingi tekshiruv: New Engen 12-18.
-- 12-14 qidiruvi: New Engen hali 12-11 versiyada (yangi Reels formati yo'q); Shorts bo'yicha 12-09 dan keyingi yangi hisobot yo'q; til o'rganish/K-drama uchun dekabr TikTok formati topilmadi. Litsenziyali audio formatlari (Housewife, My Moon My Man, Paid Me No Mind lip-sync) mos emas. Yangi haqiqiy topilma kam — to'qilmadi.
+- 12-16 qidiruvi: New Engen hali "11-dek" versiya (o'zgarmagan). Virlo trends/2026-12 bu safar ochildi (12-16): til/quiz/izoh trendi yo'q, #1 "My moon my man" (peaking, litsenziyali audio). Shorts: dekabr hisoboti yo'q. Instagram signali: ikkilamchi manbalar ulashish/DM-yuborish va ko'rib chiqish davomiyligini izohdan yuqori qo'yadi; Meta'dan birlamchi tasdiq yo'q, "izoh 4x" raqami manbasiz — ishlatma. Keyingi tekshiruv: New Engen 12-18.
+- 12-14/15: Litsenziyali audio formatlari (Housewife, My Moon My Man, lip-sync) mos emas; til/K-drama uchun dekabr TikTok formati topilmadi (2023-24 manbalar eskirgan, olinmadi).

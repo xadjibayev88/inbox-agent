@@ -1,8 +1,8 @@
-# Hook banki (hook-ovchi yozadi) — yangilangan: 2026-12-15 (<=80 qator)
+# Hook banki (hook-ovchi yozadi) — yangilangan: 2026-12-16 (<=80 qator)
 
 Format: EN shablon -> UZ variant (lotin, <=7 so'z) -> nega ishlaydi -> manba.
-Ustuvorlik: `brain/learnings.md`. Go Topic (IG, 2-dek, 1 video/format, ishonch o'rtacha-past): «o'zingni top» 5 019; K-pop savol 3 340; K-pop so'zlari 1 811; K-drama hikoya 352; quruq fakt 173; funksiya reklamasi 161. Keyingi natijalar o'lchanmagan (stats.md bo'sh).
-YouTube (12-07..12-14, 8 video/kanal): Bilarmidingiz o'rtacha 24.4, eng yaxshi baliq 860 volt 125, qolgan 6..16 (1 ta chiqish, xulosa yo'q); apex_wealths o'rtacha 3.9, eng yaxshi 6 (farq ahamiyatsiz). Instagram raqami 103 yozuvda yo'q; Voila: raqam yo'q.
+Ustuvorlik: `brain/learnings.md` (12-16, Instagram @gotopic, 27 video): ismim (tug'ilgan yil/oy/kun, koreyscha ism) 182 144; sozingiz (so'zni izohga yoz) 75 762; oy 9 343; kpop-sozlar 9 218. Izohli interaktiv eng yuqori, lekin ism varianti 56 va 1 311 ham bor (farq sababi noma'lum). Ilova ichi promo/funksiya o'rtacha 649, ilmoq 312-376, quruq Hangul fakt 443 (hammasi <1000). Natija 2 ta chiqishga tayanadi (86%), mediana 827.
+YouTube (12-08..12-16): Bilarmidingiz o'rtacha 10.9 (eng yaxshi flamingo/kolibri 16; 125 li baliq oynadan chiqdi), 7 obunachi; apex_wealths o'rtacha 3.1, 14 obunachi — hook farqi o'lchanmaydi. Voila/ApexTrader: ko'rish raqami yo'q.
 Taqiq: yolg'on clickbait, qo'rqitish, savdo maslahati, «obuna bo'ling» bilan ochish. Raqamlar faqat brand.md dan.
 
 ## Qoidalar (manbalardan)
@@ -12,14 +12,14 @@ Taqiq: yolg'on clickbait, qo'rqitish, savdo maslahati, «obuna bo'ling» bilan o
 - Instagram: saqlash/yuborish/ko'rish vaqti muhim; Reels ulashishda yetakchi (Metricool, ~6,2 mln video). [Metricool](https://metricool.com/viral-video-hooks/)
 - Hook savol ochsin, javob videoda; sarlavhada to'liq javob = qolmaydi (anekdot). [HookConfessions](https://t.me/s/HookConfessions)
 - O'lchov: YouTube Studio "Viewed vs swiped away"; retention grafigida 2-soniya tushishi = hook zaif. [Sendible](https://www.sendible.com/insights/video-hook-ideas) Reels ~1 kundan, TikTok ~1 haftadan baholansin. [viral.app](https://viral.app/en/blog/insights/tiktok-hooks-vs-instagram-hooks)
-- 12-12..12-14 (10 qidiruv): rasmiy/rigoroz retention yoki swipe-away tadqiqoti TOPILMADI; raqamlar (70%+, 1,7 s, 1,3-1,8x "stop doing") vendor va bir-biriga zid. Izchil: natijani darhol ko'rsat, sekin kirish yo'q, o'z retention grafigingda sina. [vidIQ](https://vidiq.com/tr/blog/post/youtube-shorts-algorithm) [Opus](https://www.opus.pro/blog/tiktok-hook-formulas)
+- 12-12..12-16 (13 qidiruv): rasmiy retention/swipe-away tadqiqoti TOPILMADI; raqamlar (70%+ viewed, 1,7 s, 3-5x kalit-so'z CTA) vendor, manbasiz. "Izohga yoz" mexanikasi vendorlarda izoh tezligi bilan bog'langan, lekin bizda isbot: ismim/sozingiz izoh/ko'rish 7,8-8,2%. Izchil: natijani darhol ko'rsat, o'z grafigingda sina. [vidIQ](https://vidiq.com/blog/post/youtube-shorts-algorithm/) [Creatorflow](https://creatorflow.so/blog/instagram-comment-hooks-psychology/)
 - Til ilovasi: "5 ta so'z bilishingiz kerak" ochilishi haddan tashqari ko'p ishlatilgan (vendor) — boshqacha burchak qidiring; hook bitta turdan 3-5 variant bilan sinalsin, bittadan hukm qilmang. [gen.pro](https://gen.pro/blog/top-10-hooks-language-learning-creators/)
 - Hook ~3 s sotib oladi, qolgani video ichida ushlansin; odamdek gapirsin, reklamadek emas (vendor). [Airbridge](https://www.airbridge.io/en/resources/handbook/ugc/04-hooks-and-soft-cta) [ImagineArt](https://www.imagine.art/blogs/best-hooks-for-video-ads-2026)
 - 12-15 (4 qidiruv, yana birlamchi tadqiqot yo'q): Fanpage Karma 700+ Reels — qiziqish uyg'otuvchi hook ~55% ko'proq qamrov; "hayratlanarli" ochilish engagement oshirdi, qamrovni tushirdi; tez kesishlar foyda bermadi. [FPK](https://blog.fanpagekarma.com/?p=23611) Emplifi (Facebook Reels): 3 s ichida inson ovozi musiqadan yaxshi ushlaydi. [Emplifi](https://emplifi.io/?p=23678)
 - Shorts oxirini "to'liq videoga o'ting" bilan yopish ushlashni tushirishi mumkin (SME, vendor); A/B: tana/demo o'sha, faqat birinchi ~3 s almashadi. [VidIQ](https://vidiq.com/blog/post/viral-video-hooks-youtube-shorts/) [SME](https://www.socialmediaexaminer.com/youtube-shorts-hooks-and-curiosity-loops-that-explode-your-views/) [Blitzcut](https://blitzcutai.com/blog/ugc-hooks-saas-apps)
 
 ## Faktlar (Bilarmidingiz) — faqat fakt-tekshiruvchidan o'tgan mavzular
-1. "Why does X happen?" -> "Nega bu hayvon shunday qiladi?" — jonzot/tabiat bizda eng yaxshi (125, bitta video). [dev.to](https://dev.to/bulkdl/hook-engineering-the-science-of-the-first-3-seconds-in-short-form-video-2026-2jp9)
+1. "Why does X happen?" -> "Nega bu hayvon shunday qiladi?" — jonzot/tabiat: baliq 125 (1 chiqish), flamingo/kolibri 16. [dev.to](https://dev.to/bulkdl/hook-engineering-the-science-of-the-first-3-seconds-in-short-form-video-2026-2jp9)
 2. "Did you know + odd number" -> "Bilarmidingiz? Bu 8336 metr chuqurlikda" — g'alati raqam 1-kadrda. [VidIQ](https://vidiq.com/blog/post/viral-video-hooks-youtube-shorts/)
 3. Answer hidden: "Why X? (no answer)" -> "Baliq nega 860 volt chiqaradi?" — 12-07 mavzusi (125 ko'rish, bizning eng yaxshi); javob 3-5 s dan keyin. [HookConfessions](https://t.me/s/HookConfessions/11)
 4. "X is bigger than Y" -> "Bu Yerdan ham katta" (haqiqiy fakt) — kutilmagan taqqos. [Jelly](https://jellymarketing.ca/blog/stop-the-scroll-in-3-seconds-secrets-to-high-performing-short-form-video-hooks/)
@@ -39,19 +39,19 @@ Taqiq: yolg'on clickbait, qo'rqitish, savdo maslahati, «obuna bo'ling» bilan o
 7. (sinov) "Maktabda o'rgatilmagan" -> "Maktabda aytilmagan 3 fakt" — ikkinchi manba shart. [FluxNote](https://fluxnote.io/guides/history-facts-youtube-shorts-ideas-2026)
 
 ## Ilova reklamasi — Go Topic (koreys): 70% interaktiv / K-pop / K-drama
-1. [5 019] "Comment your birth month, get X" -> "Oyingni yoz — koreys so'zing" — o'zini topish + izoh. [SocialPilot](https://www.socialpilot.co/blog/instagram-reels-trends)
-2. [3 340] "Listen to K-pop, can't understand?" -> "K-POP tinglaysiz, so'zini bilmaysizmi?" — o'z holati. [learnings](brain/learnings.md)
-3. [1 811] "Know this word?" -> "사랑 ma'nosini bilasizmi?" — katta Hangul 1-kadrda. [learnings](brain/learnings.md)
-4. "Your name in Korean" -> "Ismingiz koreyscha qanday?" — ism izohga yoziladi. [Later](https://www.later.com/blog/instagram-reels-trends)
+1. [182 144] "Your name in Korean" -> "Ismingiz koreyscha qanday?" — ism/tug'ilgan sana kiritiladi, javob shaxsiy (ismim ildizi). [learnings](brain/learnings.md)
+2. [75 762] "Comment any word, we translate" -> "Istalgan so'zni yozing, tarjima qilamiz" — izoh = ishtirok (izoh/ko'rish 8,2%). [learnings](brain/learnings.md)
+3. [9 343 / 9 218] "Comment your birth month" -> "Oyingni yoz — koreys so'zing"; K-pop so'zlari: "K-POP so'zini bilasizmi?" — ulashish 3,7%. [learnings](brain/learnings.md)
+4. Ehtiyot: ism varianti 56 va 1 311 berdi — hook emas, ijro/mavzu farqi bo'lishi mumkin; 1 tadan sinab, 48 s da 1000 dan pastini nusxalama. [learnings](brain/learnings.md)
 5. "Why is Korean so hard?" -> "Koreyscha nega bunchalik qiyin?" — javob = bitta qoida; mediana 321 657 (vendor). [UGCmaxx](https://ugcmaxx.com/blog/tiktok-formats-for-apps-fall-2026/)
 6. "Day 1 of learning X" -> "Hangul 30 kunda: 1-kun" — seriya, qaytish sababi. [Epidemic Sound](https://www.epidemicsound.com/blog/youtube-trends-2026/)
 7. "5 stages of..." -> "K-pop so'zini tushunishning 5 bosqichi" — oxirigacha ko'rish. [New Engen](https://newengen.com/insights/instagram-trends/)
-8. (sinov) "Nobody talks about this" -> "Darslikda yozilmagan koreys so'zi" — haqiqiy so'z + ma'no. [DEV](https://dev.to/wedgemethoddev/tiktok-hook-formulas-for-more-views-25-proven-patterns-that-stop-the-scroll-1ifn)
-9. (sinov) "Demo-first: show the result" -> "Hori'ga so'z aytdim. Mana javob" — ilova ekrani 1-kadrda (vendor). [ImagineArt](https://www.imagine.art/blogs/best-hooks-for-video-ads-2026)
-10. Funksiya/quruq fakt (161-173): haftasiga 1 tadan ko'p emas. [learnings](brain/learnings.md)
+8. (sinov) "Can you pronounce this?" -> "Bu so'zni to'g'ri ayta olasanmi?" — 3 qiyin so'z, izohga 1/2/3 (BuzzFeed 12-04, quiz+til). [BuzzFeed](https://www.buzzfeed.com/beccamonaghan/biggest-tiktok-trends-2026)
+9. (sinov) "Dekabr kalendari" -> "Dekabr: kunlik koreys so'zi" — 31-dekabrgacha seriya. [SocialPilot](https://www.socialpilot.co/blog/instagram-reels-trends)
+10. Ilova promo/funksiya/quruq fakt/ilmoq (<1000, o'rtacha 649): haftasiga <=1; ilova faqat oxirgi kadrda. [learnings](brain/learnings.md)
 
 ## Ilova reklamasi — Voilà! (fransuz): Go Topic g'olib formatlari ko'chiriladi
-1. "Birth month -> your French word" -> "Oyingni yoz — fransuzcha so'zing" — 5 019 formatining varianti. [memory.md](brain/memory.md)
+1. "Your name in French" -> "Ismingiz fransuzchada qanday?" — ismim (182 144) varianti; Voila raqami hali yo'q, sinov. [learnings](brain/learnings.md)
 2. "False friends that trap you" -> "Bu so'z begunoh eshitiladi... lekin" — nisha o'sishda (Virlo, vendor). [Virlo](https://virlo.ai/agents/viral-language-learning-t8dff7)
 3. "You freeze when you speak X" -> "Fransuzcha gapirishda qotib qolasizmi?" — o'zini taniydi. [Jelly](https://jellymarketing.ca/blog/stop-the-scroll-in-3-seconds-secrets-to-high-performing-short-form-video-hooks/)
 4. "POV: can't read the menu" -> "POV: Parijda menyuni o'qiy olmaysiz" — relatable. [RevenueCat](https://www.revenuecat.com/blog/growth/ugc-ads-apps)
