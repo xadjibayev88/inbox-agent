@@ -18,8 +18,6 @@ Har ssenariydan oldin o'qiladi. Har ssenariy tugagach «Darslar» bo'limiga 1–
 - 1-qator ilmoq (≤ 8 so'z) → 2–4 qator foyda (✅) → chaqiruv «havola profilda» → 6–10 xeshteg (#fransuztili / #koreystili, #tilorganish, #uzbekistan ...).
 
 ## Darslar
-- 20261129: Xeshteg soni: script-brain/memory «6–10» deydi, trends #25 esa ≤5 — tahrirchi 5 tadan 8 taga oshirib yubordi; tavsifda ≤5 qoldir.
-- 20261129: Doimiy yorliq («Turnir») ekrandagi so'z hisobiga kiradi — har sahnada ≤4 so'zni yorliq bilan birga sana.
 - 20261201: 20261201: job g'oyasidagi «ikki variant» (은/는 vs 이/가) topik.ts da bitta savol emas — hookda pill sifatida, savollarda real juftlar (는/은, 가/이) bilan ko'rsat.
 - 20261201: 20261201: «+XP» miqdori brand.md/README da yo'q — ekranga raqam yozma, faqat «+XP» belgisi.
 - 20261207: 20261207: Rol/laqab ro'yxatidagi koreyscha so'zlarni lug'atdan (frequency.json/catalog.json) tekshir; topilmagan o'zlashmaga (보컬, 래퍼) tarjima yozma, faqat o'qilishi.
@@ -43,3 +41,5 @@ Har ssenariydan oldin o'qiladi. Har ssenariy tugagach «Darslar» bo'limiga 1–
 - 20261216: 9 ta ibora × 1.2 s = 10.8 s: Hori va «30 000 so'z» ni bitta sahnaga birlashtir, shunda 20 s ga hook, izoh, saqlash va logo sig'adi.
 - 20261216: Kun raqami o'yinida 10+ yig'indi qoidasini ekranga emas, tavsifga yoz (ekran ≤4 so'z).
 - 20261208: 20261208: «Tarjima qilib bo'lmaydi» kabi da'voni lug'at izohi tasdiqlamaydi — ilmoqni savolga («bu nima?») qur, da'vo qilma.
+- 20261217: 20261217: job g'oyasidagi «o'yinlar (2x XP)» kodda yo'q — 2x do'kondan olinadigan 15 daqiqalik kuchaytirgich (game.ts); ekranga faqat «2x» belgisi, narx va «o'yinlarda» da'vosi yozilmaydi.
+- 20261217: 20261217: 화이팅 yana job.json da (20261208/20261213 darsi takrori) — ekranda 파이팅; ssenariydan oldin Hangul so'zni lug'atda grep qil.

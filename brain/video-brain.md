@@ -23,9 +23,6 @@ Har video oldidan to'liq o'qiladi. Har video tugagach 2-menejer «Darslar» bo'l
 - Bitta shisha shakl sahnadan sahnaga morf bo'lib o'tishi — o'tishlarni bog'laydi.
 
 ## Darslar
-- 20261210: 20261210: Zodiak belgilari (♈) Chromium'da rangli emoji bo'lib chiqadi — DejaVu Sans + U+FE0E (matn varianti) ber; 12 elementli ro'yxat o'rniga 3×4 to'r ishlat va nomni faqat faol plitkada ko'rsat (kadrda ≤4 so'z).
-- 20261210: 20261210: 3D karta aylanishi nuqta sakrashidan kech qolsa faol plitka va karta mos kelmaydi — aylanish ≤0.3 s qil.
-- 20261210: 20261210: Bo'sh shisha shar ichiga SVG ikonka (mikrofon) qo'y; bo'lim almashishida oldingi sahnani halqa boshlanishidan oldin so'ndir.
 - 20261211: 20261211: Sanagich/halqa sahnasidan keyingi sahna kirishini chiqish oynasi bilan 0.1 s ustma-ust qo'y — aks holda preview'da 10.75 s kabi «bo'sh» kadr chiqadi.
 - 20261211: 20261211: Shar logoga morf bo'layotganda (≥700 px) nom matnini morf tugagach (+0.4 s) chiqar, aks holda matn shar ustida o'qilmaydi.
 - 20261211: 20261211: Kichik pill (≤160 px) bilan yakuniy bosish sahnasi yarim bo'sh qoladi: bosiladigan elementni ≥200 px va kadr o'rtasiga qo'y.
@@ -48,3 +45,6 @@ Har video oldidan to'liq o'qiladi. Har video tugagach 2-menejer «Darslar» bo'l
 - 20261216: Loop: logo 19.65 dan so'nib, xira Hangul faqat 19.88 dan chiqsin — aks holda oxirgi kadrda ular ustma-ust tushadi.
 - 20261208: Kutish holatidagi karta («?» + bo'sh ma'no joyi») yarim bo'sh ko'rinadi: ma'no joyiga xira placeholder («ma'nosi?») qo'y.
 - 20261208: Bir xil 3.4 s sikl (yozish → bosish → 3-2-1 → karta) 4 so'zni tez va bashorat qilinadigan qiladi; mazmun massivdan keladi, bitta card(k, lt) funksiyasi yetadi.
+- 20261217: Xira Hangul'ni telefon orqasiga markazga qo'yma — sarlavha yoki sanagich ustiga tushadi: sarlavha bilan telefon oralig'iga (kichik, ~130 px) qo'y.
+- 20261217: 4 plitkali halqada plitka ≤400 px va gorizontal radius ≥250 px bo'lsin — 450 px plitkalar yig'ilganda bir-birini yopadi.
+- 20261217: Telefon ichidagi kartalar (maqsad, liga) ≥500 px balandlikda va ichida qo'shimcha qatorlar (xira bot qatorlari, yozuv) bo'lsa, nazoratchi «bo'sh panel» demaydi; bosish kursorini tugma yozuvidan pastroqqa qo'y.
