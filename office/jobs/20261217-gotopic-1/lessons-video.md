@@ -1,0 +1,3 @@
+- Xira Hangul'ni telefon orqasiga markazga qo'yma — sarlavha yoki sanagich ustiga tushadi: sarlavha bilan telefon oralig'iga (kichik, ~130 px) qo'y.
+- 4 plitkali halqada plitka ≤400 px va gorizontal radius ≥250 px bo'lsin — 450 px plitkalar yig'ilganda bir-birini yopadi.
+- Telefon ichidagi kartalar (maqsad, liga) ≥500 px balandlikda va ichida qo'shimcha qatorlar (xira bot qatorlari, yozuv) bo'lsa, nazoratchi «bo'sh panel» demaydi; bosish kursorini tugma yozuvidan pastroqqa qo'y.

@@ -1,0 +1,2 @@
+- 20261217: job g'oyasidagi «o'yinlar (2x XP)» kodda yo'q — 2x do'kondan olinadigan 15 daqiqalik kuchaytirgich (game.ts); ekranga faqat «2x» belgisi, narx va «o'yinlarda» da'vosi yozilmaydi.
+- 20261217: 화이팅 yana job.json da (20261208/20261213 darsi takrori) — ekranda 파이팅; ssenariydan oldin Hangul so'zni lug'atda grep qil.

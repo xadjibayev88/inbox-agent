@@ -1,0 +1,20 @@
+{
+ "id": "20261217-gotopic-1",
+ "app": "gotopic",
+ "idea": "SAQLAB QOLISH + K-pop: «Seriyangiz necha kunga yetdi?» — ilovaning haqiqiy ekran yozuvi telefon maketida: seriya/XP/liga ekrani, o'yinlar (2x XP), kunlik so'z K-pop: 화이팅 («qani, olg'a!»). 1-kadrda katta «Seriyangiz necha kun?» + 화이팅; izohga «seriya kuningiz raqamini» yozing; oxirida «bugungi so'zni saqlab qo'ying». Faqat ilovada mavjud ekranlar (ssenariychi tekshiradi, turnir yo'q bo'lsa seriya/XP); liga raqiblari bot, shuning uchun «do'stingiz o'tib ketdi» deyilmaydi. Qo'shiq audiosi va guruh logotipi yo'q; harflar qimirlamaydi. (oldingi rejalardan ko'chirildi, ishlab chiqarilmagan.)",
+ "feature": "Seriya, XP, liga, o'yinlar (2x XP), kunlik so'z (haqiqiy ekran)",
+ "source": "trends 30 «Dekabr kalendari: kunlik so'z» + D.18 (haqiqiy ekran + kinetik matn) + prompts U17 screencast-birinchi + U32 (seriya funksional urg'u) + prompt-library: adamdesgns-478d6d + reference: ref-14",
+ "techniques": [
+  "Kursor bilan UI",
+  "3D perspektivadagi suzuvchi ekranlar",
+  "Shisha pill va nur",
+  "Bo'lim paneli"
+ ],
+ "duration": 20,
+ "publish_at": "2026-12-17 17:00",
+ "platforms": [
+  "instagram",
+  "youtube",
+  "telegram"
+ ]
+}

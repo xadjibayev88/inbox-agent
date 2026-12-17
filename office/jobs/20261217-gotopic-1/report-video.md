@@ -1,0 +1,3 @@
+Video tayyor (20 s, 9:16, video.mp4 5.8 MB): 3D egilgan telefon maketida seriya → hafta chizig'i → kunlik maqsad/+XP → Turnir/liga → 2x XP → kunlik so'z 파이팅 → 4 kartali halqa → izohga «7» yozish → saqlash → Go Topic logosi.
+Usullar: 3D suzuvchi telefon, kursor bilan UI, bo'lim paneli (faol nuqta), shisha pill va nur, niqobli matn, sarlavha atrofidagi halqa, logo morfi (7 xil). Sifat nazoratchi 2 marta tekshirdi: 7 + 2 izoh, barchasi tuzatildi (yopilgan Hangul, kichik halqa plitkalari, bo'sh kartalar, kursor, olov rangi).
+Ogohlantirish: ELEVENLABS_API_KEY yo'qligi uchun ovoz (voice.mp3) yaratilmadi — video faqat musiqa va effektlar bilan; voice.txt tayyor. Ekranlar Playwright yozuvi emas, ilova panellarining HTML maketi (kodga mos, narx/raqib yo'q).

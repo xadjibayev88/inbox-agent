@@ -1,0 +1,12 @@
+{"duration":20,"music":"music/nightfall-future-bass-music-228100.mp3","music_gain":0.16,"cues":[
+{"t":0.05,"sfx":"whoosh/simple-whoosh-02-433006.mp3","gain":0.5},
+{"t":2.3,"sfx":"click/confirm-tap-394001.mp3","gain":0.6},
+{"t":4.0,"sfx":"pop/pop-331049.mp3","gain":0.5},
+{"t":5.2,"sfx":"pop/pop-331049.mp3","gain":0.4},
+{"t":6.0,"sfx":"whoosh/swoosh-2-359826.mp3","gain":0.45},
+{"t":8.0,"sfx":"scifi/shine-6-268910.mp3","gain":0.5},
+{"t":10.0,"sfx":"pop/ui-pop-sound-316482.mp3","gain":0.5},
+{"t":12.4,"sfx":"whoosh/whoosh-end-384629.mp3","gain":0.45},
+{"t":14.8,"sfx":"typing/keyboard-typing-fast-371229.mp3","gain":0.4},
+{"t":18.0,"sfx":"click/confirm-tap-394001.mp3","gain":0.6},
+{"t":18.8,"sfx":"success/success-340660.mp3","gain":0.5}]}
