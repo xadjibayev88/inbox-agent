@@ -18,7 +18,6 @@ Har ssenariydan oldin o'qiladi. Har ssenariy tugagach «Darslar» bo'limiga 1–
 - 1-qator ilmoq (≤ 8 so'z) → 2–4 qator foyda (✅) → chaqiruv «havola profilda» → 6–10 xeshteg (#fransuztili / #koreystili, #tilorganish, #uzbekistan ...).
 
 ## Darslar
-- 20261210: 20261210: 12 elementli ro'yxatda har biri 1.2 s dan kam bo'lib qolmasligi uchun 3 tadan guruhlab (4 sahna × 2.4 s) ko'rsat; belgilar (♈…) so'zsiz, faol karta ≤3 so'z.
 - 20261211: 20261211: 6 ta ibora × 1.2 s: 2 tadan guruhlab (3 sahna × 2.4 s) ko'rsat, shunda har lahzada ekranda ≤2 so'z qoladi va 20 s ga hook, Hori, izoh, logo ham sig'adi.
 - 20261211: 20261211: Ibora lug'atda butun holda bo'lmasa (잘 자) qismlari bilan (잘 + 자다) tekshir va brief manbasiga «butun ibora lug'atda yo'q» deb yoz.
 - 20261212: 20261212: «K-drama iborasi» deb va'da qilma — serialdan olinganligi tasdiqlanmagan; «K-drama uslubidagi ibora» deb yoz.
@@ -43,3 +42,4 @@ Har ssenariydan oldin o'qiladi. Har ssenariy tugagach «Darslar» bo'limiga 1–
 - 20261208: 20261208: Hangul gap + chiplar qatori bor sahnalarda ekran so'zi hisobini brief boshida belgila (gap=1 blok, chiplar=1 blok, sanagich=1).
 - 20261208: 20261208: Hookda karta/sanagich raqamlari ekran so'zi hisobiga kiradi — raqamsiz hook tanlab, 1/2/3 ni keyingi sahnaga qo'y.
 - 20261208: 20261208: «Belgi/taqdir» o'yinlari brief'da «hazil» deb belgilanadi; hook va'dasi «hech qachon unutmaysiz» kabi xotira kafolatiga aylanmasin (Aqlli takrorlash faqat kuch chizig'i).
+- 20261216: 20261216: Safar so'z juftlari course-<til>.ts da bir qatorda turadi (pl: 155) — brief manbasiga qator raqamini yoz; kursor yozgan matn ekranda ko'rinmasa ham so'z hisobiga kirishini aniq belgila.
