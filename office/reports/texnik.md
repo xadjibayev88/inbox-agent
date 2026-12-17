@@ -1,12 +1,20 @@
-# Texnik hisobot (2026-12-16)
+# Texnik hisobot — 2026-12-17
 
-**Asosiy muammo:** status-agent / Status joylash — 24 soatda 10/10 yiqilgan, 253 soatdan beri muvaffaqiyatsiz.
+Muammolar bor. Sabablar kod va workflow tahlilidan olingan taxminlar: run loglarini o'qiy olmadik, `gh` ruxsat so'radi.
 
-- Yiqilish joyi: `joyla.yml` → "Agentni ishga tushirish" (`python agent.py --now`), exit code 1.
-- Sabab (taxmin, log o'qilmadi): tashqi omil, kod xatosi emas. Ehtimol Instagram uzoq muddatli tokeni (60 kun) tugagan. Boshqa variantlar: `IG_ACCESS_TOKEN`, `VIDEO_REPO_TOKEN` yoki `CLOUDINARY_URL` yaroqsiz.
-- Tuzatish: kodda xato topilmadi, hech narsa o'zgartirilmadi.
-- Egasi qilishi kerak: run logida "Instagram API xatosi ..." qatorini ko'rish; token tugagan bo'lsa Meta'dan yangi uzoq muddatli token olib `IG_ACCESS_TOKEN` secret'ini yangilash.
+## 1. status-agent / Status joylash ❌
+- 24 soatda 13/13 yiqilgan, 270 soatdan beri muvaffaqiyatli ishlamagan.
+- Yiqilgan joy: `joyla.yml` dagi "Agentni ishga tushirish" qadami (`python agent.py --now`). Kod va jadvalda xato topilmadi.
+- Ehtimoliy sabab: Instagram `IG_ACCESS_TOKEN` muddati tugagan (uzoq token 60 kun). Boshqa ehtimol: `VIDEO_REPO_TOKEN` yoki `CLOUDINARY_URL`.
+- Tuzatish: Meta'dan yangi uzoq muddatli token olib, `status-agent` repo secretini yangilash. Kod o'zgartirilmadi.
 
-**Ikkinchi darajali (tekshirilmadi):** Apex Reels 10 xato (ehtimol shu token), Tuzatuvchi 1 xato, Ofis 1 xato — hozir ishlayapti.
+## 2. Apex_Agent_Gemini / Signal va chorlov Reels (13/18 xato)
+- Ehtimoliy sabab: `signal_reels.py` Instagramga joylashda yiqiladi, token xuddi shu. Forex maktabi ishlayapti, demak Telegram va Gemini kalitlari yaxshi.
+- Tuzatish: shu repodagi `IG_ACCESS_TOKEN` ni ham yangilash. Tuzalmasa, run logidan "Instagram API xatosi" qatorini ko'rish.
 
-**Xulosa:** Status joylash Instagram token/secret muammosi tufayli to'xtagan; logni ko'rmasdan aniq tasdiqlab bo'lmaydi.
+## 3. inbox-agent / Tuzatuvchi ❌
+- Haqiqiy nosozlik emas: 45 ishga tushishda 0 xato. Yiqilish bo'lmaganda job "skipped" bo'ladi, health buni ❌ deb ko'rsatadi.
+- Tuzatuvchi faqat inbox-agent workflowlarini kuzatadi, status-agent va Apex ni kuzatmaydi.
+
+## Xulosa
+Asosiy muammo bitta: Instagram tokeni (ehtimol). U status-agent va Apex Reels'ni to'xtatgan. Tuzatish egasining Meta tokenini yangilashini talab qiladi.
