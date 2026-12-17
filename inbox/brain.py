@@ -72,8 +72,9 @@ def decide(msgs: list[dict]) -> dict[str, dict]:
         items = data.get("items") if isinstance(data, dict) else None
         if not isinstance(items, list):
             raise ValueError("items yo'q")
-        if not ids <= {str(i.get("id")) for i in items}:
-            raise ValueError("ba'zi xabarlarga qaror yo'q")
+        # Qisman javob ham qabul: qaror chiqmaganlari main.py da «ko'rilgan» bo'lmaydi, keyingi safar qayta boradi
+        if not ids & {str(i.get("id")) for i in items}:
+            raise ValueError("hech bir xabarga qaror yo'q")
 
     prompt = PROMPT.format(rules=rules_text(), cats=", ".join(sorted(CATEGORIES)), messages=_fmt(msgs))
     data = llm.ask_json(prompt, validate)

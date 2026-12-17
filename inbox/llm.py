@@ -144,10 +144,17 @@ def extract_json(text: str):
     return json.loads(raw)
 
 
+CHAIN_DEADLINE = 240  # soniya: bepul modellar zanjiri bitta to'plamda 20 daqiqa osilib qolgan (2026-12-17)
+
+
 def ask_json(prompt: str, validate=None):
     """Zanjir bo'yicha birinchi to'g'ri JSON javobni qaytaradi."""
-    last = None
+    import time
+    last, end = None, time.time() + CHAIN_DEADLINE
     for name, call in chain():
+        if time.time() > end:
+            last = f"{CHAIN_DEADLINE}s muddat tugadi"
+            break
         try:
             data = extract_json(call(prompt))
             if validate:

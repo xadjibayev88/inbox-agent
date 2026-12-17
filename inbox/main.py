@@ -213,7 +213,11 @@ def run() -> int:
             state["pending"] = pend[-200:]
             continue
         for src, m in batch:
-            res = brain.guard(m, decisions.get(m["key"], {}))
+            if m["key"] not in decisions:
+                if m["source"] == "telegram":
+                    state.setdefault("pending", []).append(m)
+                continue  # model bu xabarga qaror chiqarmadi: seen qilinmaydi, keyingi safar qayta boradi
+            res = brain.guard(m, decisions[m["key"]])
             sent = False
             if res["reply"]:
                 if sent_total >= lim["max_replies_per_run"]:
