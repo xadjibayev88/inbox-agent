@@ -67,6 +67,24 @@ class Reengage(unittest.TestCase):
         fast._replied.clear()
         fast._sent_at.clear()
 
+    def test_translate_post_gets_turn_even_if_model_down(self):
+        # 1 ta budjetni ism posti yeb qo'ymasin; model yiqilsa lug'atdagi so'zlarga baribir javob borsin
+        ig = FakeIG({("me", ""): {"username": ME},
+                     ("me/media", ""): {"data": [{"id": "k1", "caption": "Koreyada tug'ilganingizda ismingiz nima bo'lardi?"},
+                                                 {"id": "t1", "caption": "Istalgan so'zni izohga yozing"}]},
+                     ("k1/comments", ""): {"data": [{"id": f"k{i}", "text": "Javohir"} for i in range(9)]},
+                     ("t1/comments", ""): {"data": [{"id": "x1", "text": "qorboboxon"}, {"id": "x2", "text": "rahmat"}]}})
+        sent = []
+        ig.reply = lambda m, t: sent.append(m["ref"]["id"])
+        fast._replied.clear(), fast._sent_at.clear(), fast._tr_skip.clear()
+        with mock.patch.object(fast, "MAX_PER_RUN", 1), mock.patch("inbox.llm.ask_json", side_effect=RuntimeError("429")):
+            for _ in range(4):
+                fast.run_once([ig])
+        self.assertIn("x2", sent)  # lug'atdagi «rahmat»
+        self.assertNotIn("x1", sent)  # model yo'q — o'tkazildi, qotib qolmadi
+        self.assertEqual(len(sent), 4)
+        fast._replied.clear(), fast._sent_at.clear(), fast._tr_skip.clear()
+
     def test_loop_exits_when_all_accounts_dead(self):
         class Dead:
             enabled, acc = True, {"name": "x"}

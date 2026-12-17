@@ -65,6 +65,8 @@ def all_comments(ig: Instagram, media_id: str, fields: str, cap: int = MAX_COMME
 
 
 TR_BATCH = 15
+_tr_skip: set[str] = set()  # tarjimasi chiqmagan izohlar (shu jarayon ichida qayta urinilmaydi)
+_round = [0]  # run_once soni: ism va tarjima postlari navbatma-navbat birinchi bo'ladi
 TR_DEADLINE = 90  # soniya: requests timeout har o'qishga qo'llanadi, sekin oqim minutlab osib qo'yardi (2026-12-16)
 
 
@@ -91,33 +93,35 @@ def run_translate(ig: Instagram, media_id: str, me: str, budget: int) -> int:
     todo = []
     for c in comments:
         who = c.get("username") or c["id"]  # username yo'q bo'lsa hamma bitta «odam» bo'lib qolmasin
-        if c["id"] in _replied or who == me or answered[who] >= MAX_PER_AUTHOR or not (c.get("text") or "").strip():
+        if c["id"] in _replied or c["id"] in _tr_skip or who == me or answered[who] >= MAX_PER_AUTHOR \
+                or not (c.get("text") or "").strip():
             continue
         if any(r.get("username") == me for r in (c.get("replies") or {}).get("data", [])):
             continue
         todo.append(c)
         answered[who] += 1
-        if len(todo) >= min(TR_BATCH, budget):
+        if len(todo) >= TR_BATCH:  # budjetdan ko'p olamiz: tarjimasi chiqmaganlar o'rniga boshqasi ketadi
             break
     if not todo:
         return 0
     words = {c["id"]: tarjima.word_of(c.get("text") or "") for c in todo}
     tr = _translate_with_deadline({k: w for k, w in words.items() if w})
-    if tr is None:
-        return 0  # model osilib qoldi: bu aylanishda tarjima yo'q, ism javoblari to'xtamaydi
+    if tr is None:  # model osilib qoldi: faqat lug'atdagi so'zlarga javob, qolganlari o'tkaziladi
+        tr = {k: {"ko": tarjima.lookup(w), "uz": w} for k, w in words.items() if w and tarjima.lookup(w)}
     sent = 0
     for c in todo:
         t = tr.get(c["id"])
         if t and t.get("ko"):
             text = tarjima.compose(t["uz"], t["ko"])
         elif words[c["id"]] and not t:
-            continue  # modellar band: keyingi aylanishda qayta urinamiz
+            _tr_skip.add(c["id"])  # modellar band: shu izohga qotib qolmay, keyingisiga o'tamiz (qayta ishga tushganda yana urinadi)
+            continue
         else:
             text = tarjima.nudge()
         if DRY:
             log.info("%s: [sinov] %r → %r", ig.acc["name"], (c.get("text") or "")[:60], text[:80])
             continue
-        if hour_full():
+        if hour_full() or sent >= budget:
             break
         try:
             ig.reply({"ref": {"kind": "comment", "id": c["id"]}}, text)
@@ -141,8 +145,10 @@ def run_account(ig: Instagram) -> int:
             cap = m.get("caption") or ""
             log.info("  %s izoh=%s tez=%s tarjima=%s | %s", m["id"], m.get("comments_count"), hangul.fast_post(cap),
                      tarjima.is_post(cap), cap[:70].replace("\n", " "))
-    # modelga bog'liq tarjima postlari oxirida: model osilsa ham ism/viktorina javoblari avval ketadi
-    media.sort(key=lambda m: tarjima.is_post(m.get("caption") or ""))
+    # Navbatma-navbat: juft aylanishda ism postlari, toq aylanishda tarjima posti birinchi.
+    # Avval tarjima doim oxirida edi va 1 ta budjetni ism posti yeb qo'yardi — tarjima postiga hech javob bormasdi (2026-12-17)
+    tr_first = _round[0] % 2 == 1
+    media.sort(key=lambda m: tarjima.is_post(m.get("caption") or "") != tr_first)
     for md in media:
         cap = md.get("caption") or ""
         if tarjima.is_post(cap):
@@ -183,6 +189,7 @@ _failed = [0]  # oxirgi aylanishda xato bergan akkauntlar soni
 
 
 def run_once(accounts: list[Instagram]) -> int:
+    _round[0] += 1
     total = 0
     _failed[0] = 0
     for ig in accounts:
