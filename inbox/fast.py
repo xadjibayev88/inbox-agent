@@ -39,7 +39,7 @@ def save_replied() -> None:
 
 
 MAX_PER_AUTHOR = 3   # bitta odamning bitta postdagi izohlariga ko'pi bilan 3 javob (spam himoyasi)
-MEDIA = 50  # 15 da yangi videolar ism/viktorina postlarini ro'yxatdan chiqarib yubordi — javoblar to'xtadi (2026-12-16)
+MEDIA = 200  # 15/50 da yangi videolar ism postlarini (qadalgan eskilarini ham) ro'yxatdan chiqarib yubordi (2026-12-17)
 VERBOSE = False
 DRY = False
 
@@ -132,10 +132,15 @@ def run_translate(ig: Instagram, media_id: str, me: str, budget: int) -> int:
 def run_account(ig: Instagram) -> int:
     me = ig._req("GET", "me", params={"fields": "user_id,username"}).get("username")
     sent = 0
-    media = ig._req("GET", "me/media", params={"fields": "id,caption", "limit": MEDIA}).get("data", [])
+    # Qadalgan (pin) eski postlar ham kirsin: eng ko'p izohli postlar eskilari (2026-12-17)
+    media = ig._pages("me/media", {"fields": "id,caption,comments_count", "limit": 50}, MEDIA)
     if VERBOSE:
         log.info("%s (@%s): %d media, trigger postlar: %d", ig.acc["name"], me, len(media),
                  sum(1 for m in media if hangul.fast_post(m.get("caption") or "")))
+        for m in sorted(media, key=lambda m: -(m.get("comments_count") or 0))[:8]:
+            cap = m.get("caption") or ""
+            log.info("  %s izoh=%s tez=%s tarjima=%s | %s", m["id"], m.get("comments_count"), hangul.fast_post(cap),
+                     tarjima.is_post(cap), cap[:70].replace("\n", " "))
     # modelga bog'liq tarjima postlari oxirida: model osilsa ham ism/viktorina javoblari avval ketadi
     media.sort(key=lambda m: tarjima.is_post(m.get("caption") or ""))
     for md in media:

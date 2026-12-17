@@ -49,6 +49,9 @@ class FakeIG:
             return {"data": [{"id": "m1", "caption": CAPTION}, {"id": "m2", "caption": "Boshqa post"}]}
         return {"data": self.comments if path == "m1/comments" else [{"id": "x", "text": "Islom", "username": "a"}]}
 
+    def _pages(self, path, params, cap):
+        return self._req("GET", path, params=params).get("data", [])[:cap]
+
     def reply(self, msg, text):
         self.sent.append((msg["ref"]["id"], text))
 
