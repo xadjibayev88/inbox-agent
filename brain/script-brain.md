@@ -18,8 +18,6 @@ Har ssenariydan oldin o'qiladi. Har ssenariy tugagach «Darslar» bo'limiga 1–
 - 1-qator ilmoq (≤ 8 so'z) → 2–4 qator foyda (✅) → chaqiruv «havola profilda» → 6–10 xeshteg (#fransuztili / #koreystili, #tilorganish, #uzbekistan ...).
 
 ## Darslar
-- 20261207: 20261207: Hook'da savol (3 so'z) va variantlar (Hangul chiplar) alohida sahnaga bo'linadi — shunda ≤4 so'z saqlanadi va 1-soniyada savol o'qiladi.
-- 20261208: 20261208: Gap shaklidagi so'zni (사랑해, 보고 싶어) lug'atda asosiy shakl bo'yicha tekshir (사랑, 싶다); 화이팅 lug'atda yo'q, to'g'ri yozilishi 파이팅.
 - 20261210: 20261210: 12 elementli ro'yxatda har biri 1.2 s dan kam bo'lib qolmasligi uchun 3 tadan guruhlab (4 sahna × 2.4 s) ko'rsat; belgilar (♈…) so'zsiz, faol karta ≤3 so'z.
 - 20261211: 20261211: 6 ta ibora × 1.2 s: 2 tadan guruhlab (3 sahna × 2.4 s) ko'rsat, shunda har lahzada ekranda ≤2 so'z qoladi va 20 s ga hook, Hori, izoh, logo ham sig'adi.
 - 20261211: 20261211: Ibora lug'atda butun holda bo'lmasa (잘 자) qismlari bilan (잘 + 자다) tekshir va brief manbasiga «butun ibora lug'atda yo'q» deb yoz.
@@ -43,3 +41,5 @@ Har ssenariydan oldin o'qiladi. Har ssenariy tugagach «Darslar» bo'limiga 1–
 - 20261208: 20261208: Jim harf haqidagi videoda kursda yozilmagan «sabab» va transkripsiyani va'da qilma — faqat kursdagi so'zni ko'rsat, jim harfni chiz, ovozni ilovaning tinglash tugmasiga qoldir.
 - 20261208: 20261208: Mashq savollarida topik.ts da to'g'ri javob har doim birinchi variant — videoda variantlar tartibini aralashtir (spoyler bo'lmasin) va izohni (why) aynan o'sha savoldan ol.
 - 20261208: 20261208: Hangul gap + chiplar qatori bor sahnalarda ekran so'zi hisobini brief boshida belgila (gap=1 blok, chiplar=1 blok, sanagich=1).
+- 20261208: 20261208: Hookda karta/sanagich raqamlari ekran so'zi hisobiga kiradi — raqamsiz hook tanlab, 1/2/3 ni keyingi sahnaga qo'y.
+- 20261208: 20261208: «Belgi/taqdir» o'yinlari brief'da «hazil» deb belgilanadi; hook va'dasi «hech qachon unutmaysiz» kabi xotira kafolatiga aylanmasin (Aqlli takrorlash faqat kuch chizig'i).
