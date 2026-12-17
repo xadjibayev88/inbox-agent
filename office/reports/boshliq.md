@@ -222,3 +222,24 @@
 - 📤 nashr: avtomatik (Safar — faqat Instagram).
 
 **Eslatma:** brain/retention.md yo'q; bugun chorshanba, saqlab-qolish ishchisi chaqirilmadi. **Xavf:** status-agent ❌ (253 soat), Signal Reels 11/14 xato; Instagram ko'rsatkichlari to'liq o'lchanmayapti.
+
+---
+# Boshliq hisoboti — 2026-12-17 (10:49)
+
+**Reja (office/plan.json):** 6 ta video. Hozir 10:49 (+2 soat = 12:49): bugungi 12:30 slotlari o'tdi.
+1. **Go Topic** 12-17 17:00 — saqlab qolish + K-pop: «Seriyangiz necha kunga yetdi?», haqiqiy ilova ekrani, kunlik so'z 화이팅.
+2. **Go Topic** 12-17 20:30 — «ismim» (182 144) ning 2-varianti: ismingizni izohga yozing → koreyscha.
+3. **Go Topic** 12-18 12:30 — «sozingiz» (75 762) takrori: drama/K-pop so'zini izohga yozing (오빠, 대박, 미안해 namunalari).
+4. **Voilà!** 12-17 20:30 — «Yolg'on do'st»: attendre, demander, rester, blesser.
+5. **Voilà!** 12-18 12:30 — «Qaysi eshik? 1/2/3» → fransuzcha ibora (interaktiv).
+6. **Safar AI** 12-18 17:00 — nemis tili, ish so'zlari (faqat Instagram); bugungi 17:00 da 20261217-safar-yordam-6-til allaqachon bor, shuning uchun ertaga.
+
+**Nega shunday:** maqsad 31-dekabrgacha 1000+ obunachi (14 kun). Go Topic 3/3 interaktiv/K-pop (seriya videosida kunlik so'z K-pop), eng yaxshi format «ismim»/«sozingiz» ning variantlari (analitik tavsiya 1a/1b). 1000 dan past formatlar (ilmoq, quruq Hangul, promo, ilova ichidan yozuv) bu kunga qo'yilmadi; seriya videosi saqlab qolish buyrug'i uchun, interaktiv ilmoq bilan. Ishlab chiqarilmagan ism-izoh, faux-amis, eshik, seriya, nemis g'oyalari ko'chirildi — takror emas. Manba: trends B.6/C.11/C.13/30, prompts U17/U32/U37, hooks Go Topic #1/#2, Voilà #1/#2, prompt-library 1stnoel-c20a89 va adamdesgns-478d6d.
+
+**Topshiriqlar:**
+- ✍️ ssenariychi: brief/caption (≤5 xeshteg)/title; so'z va iboralar faqat fakt-tekshiruvchi tasdiqlaganidan (ism Hangul yozilishi, 화이팅, 오빠/대박/미안해, fransuzcha); Safar so'zlari course-de-*.ts dan (tekshirilgan), narxsiz; seriya videosida faqat ilovada mavjud ekranlar; K-pop videolarida «saqlab qo'ying» chaqiruvi; audio, logotip, drama kadri yo'q.
+- 🎬 motion-dizayner: MOTION.md dan ≥3 usul, Hangul xavfsiz zona, harflar qimirlamaydi, ovoz — Yusufxon; sifat-nazoratchi kontakt varag'ini tekshiradi.
+- 📤 nashr: avtomatik (Safar — faqat Instagram).
+
+**Saqlab-qolish ishchisi: brain/retention.md ni yangilash kerak** (bugun payshanba; fayl hali yo'q).
+**Xavf:** status-agent ❌ (270 soat), Signal Reels 13/18 xato; Instagram ko'rsatkichlari to'liq o'lchanmayapti (41 video raqamsiz), obunachi soni stats.md da yo'q; ApexTrader bu rejaga qo'yilmadi (ORG.md qoidasi).

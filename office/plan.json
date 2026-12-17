@@ -1,71 +1,71 @@
 {
- "date": "2026-12-16",
- "note": "Hozir 17:53: bugun faqat 20:30 slot qoldi (2 ta), qolgan 4 ta ertaga; eng yaxshi format «ismim» (182 144) ning 2 yangi varianti + kuniga 1 interaktiv + 1 saqlab qolish, Safar — nemis tili.",
+ "date": "2026-12-17",
+ "note": "Hozir 10:49: 12:30 slotlari o'tdi, bugun 17:00 va 20:30, qolgani ertaga 12:30/17:00; Go Topic 3/3 interaktiv-K-pop (eng yaxshi «ismim» 182 144 ning ism-izoh va so'z-izoh variantlari + K-pop so'zli seriya videosi), Voilà quiz/interaktiv, Safar — nemis.",
  "jobs": [
   {
-   "id": "20261216-gotopic-kun-kpop",
+   "id": "20261217-gotopic-1",
    "app": "gotopic",
-   "idea": "Interaktiv «o'zingni top» — eng yaxshi format «ismim» (182 144 ko'rish) ning 1-yangi varianti: tug'ilgan KUN raqami → K-pop iborangiz (1 화이팅, 2 힘내, 3 사랑해, 4 보고 싶어, 5 괜찮아, 6 고마워, 7 미안해, 8 대박, 9 잘 자; 10+ raqamlar yig'indisi bilan). 1-kadrda katta «Tug'ilgan kuningiz?» + Hangul; 3 s da javoblar ochiladi; izohga FAQAT kun raqamini yozing (to'liq sana emas); oxirida «saqlab qo'ying». Qo'shiq audiosi, guruh logotipi yo'q; harflar qimirlamaydi. Iboralarni fakt-tekshiruvchi tasdiqlasin.",
-   "feature": "Hori AI ustoz va 30 000 so'zlik lug'at: K-pop iboralari",
-   "source": "tadqiqot trends B.6 «Give Me a Sign» + B.9 (variant) + hooks Go Topic #1 + learnings 12-16 tavsiya 1(b) + prompt-library: 1stnoel-c20a89 + reference: ref-5",
-   "techniques": ["Faol nuqtali ro'yxat", "Niqobli va kinetik matn", "Shisha pill va nur", "Kursor bilan UI"],
-   "duration": 20,
-   "publish_at": "2026-12-16 20:30",
-   "platforms": ["instagram", "youtube", "telegram"]
-  },
-  {
-   "id": "20261216-voila-faux-amis",
-   "app": "voila",
-   "idea": "«Yolg'on do'st» so'zlar (tuzoq): attendre (kutmoq, «attend» emas), demander (so'ramoq, «demand» emas), rester (qolmoq, «rest» emas), blesser (jarohatlamoq, «bless» emas). Har biri zarbda plitada, so'ng haqiqiy ma'no. Oxirida «Qaysi birida adashgandingiz? Izohga yozing». Iboralarni fakt-tekshiruvchi tasdiqlasin. (oldingi rejadan ko'chirildi, ishlab chiqarilmagan.)",
-   "feature": "Vivi AI ustoz: so'zlar va viktorina",
-   "source": "tadqiqot trends C.13 «false friends» (Virlo, 2026-12-07) + C.11 quiz ritmi + hooks Voilà #2 + prompt-library: adamdesgns-478d6d + reference: ref-5",
-   "techniques": ["Niqobli va kinetik matn", "Faol nuqtali ro'yxat", "Shisha pill va nur", "3D perspektivadagi suzuvchi ekranlar"],
-   "duration": 20,
-   "publish_at": "2026-12-16 20:30",
-   "platforms": ["instagram", "youtube", "telegram"]
-  },
-  {
-   "id": "20261217-gotopic-ism-izoh",
-   "app": "gotopic",
-   "idea": "Interaktiv — «ismim» formatining 2-yangi varianti: «Ismingizni izohga yozing — koreyschasini yozib beramiz». Ilova ichidagi ism→Hangul o'yini ko'rsatiladi; 1-kadrda katta «Ismingiz?» + 이름; namuna 3 ta umumiy ism (Hangul yozilishini fakt-tekshiruvchi tasdiqlasin); izohda yozilgan ismlarga javob va'da qilinadi; oxirida «do'stingizni belgilang». Shaxsiy ma'lumot yo'q; harflar qimirlamaydi.",
-   "feature": "Ism → Hangul yozilishi va Hori AI ustoz",
-   "source": "tadqiqot trends B.6 «Comment '[word]' to…» + B.9 + hooks Go Topic #1 + learnings 12-16 tavsiya 1(a) + prompt-library: 1stnoel-c20a89 + reference: ref-3",
-   "techniques": ["Kursor bilan UI", "Niqobli va kinetik matn", "Sarlavha atrofidagi halqa", "Logo morfi"],
-   "duration": 20,
-   "publish_at": "2026-12-17 12:30",
-   "platforms": ["instagram", "youtube", "telegram"]
-  },
-  {
-   "id": "20261217-voila-eshik",
-   "app": "voila",
-   "idea": "Interaktiv (Go Topic interaktiv formatining fransuzcha varianti): «Bugun sizga qaysi eshik ochiladi? 1, 2 yoki 3» — 1: Bonne chance ! (omad), 2: Tu me manques (sizni sog'indim), 3: Ça va aller (hammasi yaxshi bo'ladi). Katta fransuzcha ibora 1-kadrda, izohga raqamni yozing, oxirida «saqlab qo'ying». Iboralarni fakt-tekshiruvchi tasdiqlasin. (oldingi rejadan ko'chirildi, ishlab chiqarilmagan.)",
-   "feature": "Vivi AI ustoz: A1 iboralar va talaffuz",
-   "source": "tadqiqot trends B.6 «Give Me a Sign» + hooks Voilà #1 + memory.md (Voilà: Go Topic formatlarining fransuzcha varianti) + prompt-library: 1stnoel-c20a89 + reference: ref-14",
-   "techniques": ["Kursor bilan UI", "Niqobli va kinetik matn", "Faol nuqtali ro'yxat", "Logo morfi"],
-   "duration": 20,
-   "publish_at": "2026-12-17 12:30",
-   "platforms": ["instagram", "youtube", "telegram"]
-  },
-  {
-   "id": "20261217-gotopic-seriya-ekran",
-   "app": "gotopic",
-   "idea": "SAQLAB QOLISH (mavjud foydalanuvchilarga): «Seriyangiz necha kunga yetdi?» Ilovaning haqiqiy ekran yozuvi: seriya/XP/liga ekrani, o'yinlar (2x XP), kunlik so'z (K-pop: 힘내 — «ruhingni tushirma»). Faqat ilovada mavjud ekranlar (ssenariychi tekshiradi; turnir yo'q bo'lsa — seriya/XP); liga raqiblari bot, shuning uchun «do'stingiz o'tib ketdi» deyilmaydi. Oxirida «bugungi so'zni izohga yozing». (oldingi rejadan ko'chirildi, ishlab chiqarilmagan.)",
+   "idea": "SAQLAB QOLISH + K-pop: «Seriyangiz necha kunga yetdi?» — ilovaning haqiqiy ekran yozuvi telefon maketida: seriya/XP/liga ekrani, o'yinlar (2x XP), kunlik so'z K-pop: 화이팅 («qani, olg'a!»). 1-kadrda katta «Seriyangiz necha kun?» + 화이팅; izohga «seriya kuningiz raqamini» yozing; oxirida «bugungi so'zni saqlab qo'ying». Faqat ilovada mavjud ekranlar (ssenariychi tekshiradi, turnir yo'q bo'lsa seriya/XP); liga raqiblari bot, shuning uchun «do'stingiz o'tib ketdi» deyilmaydi. Qo'shiq audiosi va guruh logotipi yo'q; harflar qimirlamaydi. (oldingi rejalardan ko'chirildi, ishlab chiqarilmagan.)",
    "feature": "Seriya, XP, liga, o'yinlar (2x XP), kunlik so'z (haqiqiy ekran)",
-   "source": "memory.md saqlab qolish (seriya, liga) + trends 30 «Advent / kunlik sanash seriyasi» + D.18 (haqiqiy ekran + kinetik matn) + prompts U17 screencast-birinchi + prompt-library: adamdesgns-478d6d + reference: ref-14",
+   "source": "trends 30 «Dekabr kalendari: kunlik so'z» + D.18 (haqiqiy ekran + kinetik matn) + prompts U17 screencast-birinchi + U32 (seriya funksional urg'u) + prompt-library: adamdesgns-478d6d + reference: ref-14",
    "techniques": ["Kursor bilan UI", "3D perspektivadagi suzuvchi ekranlar", "Shisha pill va nur", "Bo'lim paneli"],
    "duration": 20,
    "publish_at": "2026-12-17 17:00",
    "platforms": ["instagram", "youtube", "telegram"]
   },
   {
-   "id": "20261217-safar-nemis-ish",
+   "id": "20261217-gotopic-2",
+   "app": "gotopic",
+   "idea": "Interaktiv «o'zingni top» — eng yaxshi format «ismim» (182 144 ko'rish) ning 2-yangi varianti: «Ismingizni izohga yozing — koreyschasini yozib beramiz». 1-kadrda katta «Ismingiz?» + 이름; ilova ichidagi ism→Hangul o'yini; 3 ta umumiy ism namunasi (Hangul yozilishini fakt-tekshiruvchi tasdiqlasin); 3 ta hangul plita aylanib to'xtaydi; «izohga ismingizni yozing, javob beramiz», oxirida «do'stingizni belgilang». Shaxsiy ma'lumot yo'q (faqat ism, familiya/sana emas); harflar qimirlamaydi.",
+   "feature": "Ism → Hangul yozilishi va Hori AI ustoz",
+   "source": "tadqiqot trends B.6 «Comment '[word]' to…» + prompts U37 (ism → koreyscha ism sahnasi) + hooks Go Topic #1 + learnings 12-17 tavsiya 1(a) + prompt-library: 1stnoel-c20a89 + reference: ref-3",
+   "techniques": ["Kursor bilan UI", "Niqobli va kinetik matn", "Sarlavha atrofidagi halqa", "Logo morfi"],
+   "duration": 20,
+   "publish_at": "2026-12-17 20:30",
+   "platforms": ["instagram", "youtube", "telegram"]
+  },
+  {
+   "id": "20261217-gotopic-3",
+   "app": "gotopic",
+   "idea": "K-drama + interaktiv — «sozingiz» formatining (75 762 ko'rish, izoh/ko'rish 8,2%) takrori: «Drama yoki K-pop'da eshitgan, lekin ma'nosini bilmagan so'zingizni izohga yozing». 1-kadrda katta «Qaysi so'z?» + 뭐예요?; ilovadagi lug'at qidiruvi ekrani; 3 ta namuna so'z (오빠, 대박, 미안해 — fakt-tekshiruvchi tasdiqlasin) ma'nosi bilan; izohdagi so'zlarga javob va'da qilinadi; oxirida «saqlab qo'ying». Drama kadri, aktyor rasmi va qo'shiq audiosi yo'q; harflar qimirlamaydi.",
+   "feature": "30 000 so'zlik lug'at qidiruvi va Hori AI ustoz",
+   "source": "learnings 12-17 tavsiya 1(b) + hooks Go Topic #2 + trends B.6 «Comment '[word]' to…» + C.32 «qidiruv-natija» formati (haqiqiy qidiruv ekrani) + prompt-library: 1stnoel-c20a89 + reference: ref-5",
+   "techniques": ["Kursor bilan UI", "Faol nuqtali ro'yxat", "Niqobli va kinetik matn", "Shisha pill va nur"],
+   "duration": 20,
+   "publish_at": "2026-12-18 12:30",
+   "platforms": ["instagram", "youtube", "telegram"]
+  },
+  {
+   "id": "20261217-voila-1",
+   "app": "voila",
+   "idea": "«Yolg'on do'st» so'zlar (tuzoq): attendre (kutmoq, «attend» emas), demander (so'ramoq, «demand» emas), rester (qolmoq, «rest» emas), blesser (jarohatlamoq, «bless» emas). Har biri zarbda plitada, so'ng haqiqiy ma'no (3 s tanlov + javob ritmi). Oxirida «Qaysi birida adashgandingiz? Izohga yozing». Iboralarni fakt-tekshiruvchi tasdiqlasin. (oldingi rejadan ko'chirildi, ishlab chiqarilmagan.)",
+   "feature": "Vivi AI ustoz: so'zlar va viktorina",
+   "source": "tadqiqot trends C.13 «false friends» (Virlo, 2026-12-07) + C.11 quiz ritmi + hooks Voilà #2 + prompt-library: adamdesgns-478d6d + reference: ref-5",
+   "techniques": ["Niqobli va kinetik matn", "Faol nuqtali ro'yxat", "Shisha pill va nur", "3D perspektivadagi suzuvchi ekranlar"],
+   "duration": 20,
+   "publish_at": "2026-12-17 20:30",
+   "platforms": ["instagram", "youtube", "telegram"]
+  },
+  {
+   "id": "20261217-voila-2",
+   "app": "voila",
+   "idea": "Interaktiv (Go Topic interaktiv formatining fransuzcha varianti): «Bugun sizga qaysi eshik ochiladi? 1, 2 yoki 3» — 1: Bonne chance ! (omad), 2: Tu me manques (sizni sog'indim), 3: Ça va aller (hammasi yaxshi bo'ladi). Katta fransuzcha ibora 1-kadrda, izohga raqamni yozing, oxirida «saqlab qo'ying». Iboralarni fakt-tekshiruvchi tasdiqlasin. (oldingi rejadan ko'chirildi, ishlab chiqarilmagan.)",
+   "feature": "Vivi AI ustoz: A1 iboralar va talaffuz",
+   "source": "tadqiqot trends B.6 «Give Me a Sign» + hooks Voilà #1 + memory.md (Voilà: Go Topic formatlarining fransuzcha varianti) + prompt-library: 1stnoel-c20a89 + reference: ref-14",
+   "techniques": ["Kursor bilan UI", "Niqobli va kinetik matn", "Faol nuqtali ro'yxat", "Logo morfi"],
+   "duration": 20,
+   "publish_at": "2026-12-18 12:30",
+   "platforms": ["instagram", "youtube", "telegram"]
+  },
+  {
+   "id": "20261217-safar-1",
    "app": "safar",
-   "idea": "Chet elda ish uchun NEMIS tili: «Germaniyada ish kuni» — 4 ta kerakli so'z zarbda plitada: der Arbeitsvertrag (mehnat shartnomasi), der Lohn (maosh), die Überstunden (qo'shimcha soatlar), die Krankmeldung (kasallik varaqasi) + ibora «Ich bin krank und kann heute nicht arbeiten.» (Kasalman, bugun ishlay olmayman). So'zlar course-de-b.ts / course-de-ext.ts dan. Oxirida «Bepul boshlang», narx aytilmaydi. Samolyotcha dumi nemis bayrog'i rangida.",
+   "idea": "Chet elda ish uchun NEMIS tili: «Germaniyada ish kuni» — 4 ta kerakli so'z zarbda plitada: der Arbeitsvertrag (mehnat shartnomasi), der Lohn (maosh), die Überstunden (qo'shimcha soatlar), die Krankmeldung (kasallik varaqasi) + ibora «Ich bin krank und kann heute nicht arbeiten.» (Kasalman, bugun ishlay olmayman). So'zlar course-de-b.ts / course-de-ext.ts dan (tekshirildi, hammasi mavjud). Oxirida «Bepul boshlang», narx aytilmaydi. Samolyotcha dumi nemis bayrog'i rangida. Bugungi 17:00 slotda 20261217-safar-yordam-6-til allaqachon bor, shuning uchun ertaga 17:00 ga qo'yildi (kuniga 1 ta).",
    "feature": "Nemis tili: ish so'zlari va AI ustoz (Aurora)",
    "source": "reference: ref-14 (bitta funksiya, 15 s) + trends C.11 quiz ritmi + safar-ai/src/data/course-de-b.ts, course-de-ext.ts",
    "techniques": ["Kursor bilan UI", "Niqobli va kinetik matn", "3D perspektivadagi suzuvchi ekranlar", "Shisha pill va nur"],
    "duration": 20,
-   "publish_at": "2026-12-17 17:00",
+   "publish_at": "2026-12-18 17:00",
    "platforms": ["instagram"]
   }
  ]
