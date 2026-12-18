@@ -18,8 +18,6 @@ Har ssenariydan oldin o'qiladi. Har ssenariy tugagach «Darslar» bo'limiga 1–
 - 1-qator ilmoq (≤ 8 so'z) → 2–4 qator foyda (✅) → chaqiruv «havola profilda» → 6–10 xeshteg (#fransuztili / #koreystili, #tilorganish, #uzbekistan ...).
 
 ## Darslar
-- 20261211: 20261211: 6 ta ibora × 1.2 s: 2 tadan guruhlab (3 sahna × 2.4 s) ko'rsat, shunda har lahzada ekranda ≤2 so'z qoladi va 20 s ga hook, Hori, izoh, logo ham sig'adi.
-- 20261211: 20261211: Ibora lug'atda butun holda bo'lmasa (잘 자) qismlari bilan (잘 + 자다) tekshir va brief manbasiga «butun ibora lug'atda yo'q» deb yoz.
 - 20261212: 20261212: «K-drama iborasi» deb va'da qilma — serialdan olinganligi tasdiqlanmagan; «K-drama uslubidagi ibora» deb yoz.
 - 20261212: 20261212: Taom nomlari (라면, 김밥, 떡볶이, 삼겹살) lug'atda bor, lekin «맛있다/최고» kabi gap qismlari alohida tekshiriladi va brief manbasiga «butun ibora yo'q» deb yoziladi.
 - 20261213: 20261213: job.json dagi 화이팅 lug'atda yo'q — ekranda 파이팅 yoz va brief'da imlo almashtirilganini qayd et (20261208 darsi takrori: avval lug'atni tekshir).
@@ -43,3 +41,5 @@ Har ssenariydan oldin o'qiladi. Har ssenariy tugagach «Darslar» bo'limiga 1–
 - 20261208: 20261208: Hookda karta/sanagich raqamlari ekran so'zi hisobiga kiradi — raqamsiz hook tanlab, 1/2/3 ni keyingi sahnaga qo'y.
 - 20261208: 20261208: «Belgi/taqdir» o'yinlari brief'da «hazil» deb belgilanadi; hook va'dasi «hech qachon unutmaysiz» kabi xotira kafolatiga aylanmasin (Aqlli takrorlash faqat kuch chizig'i).
 - 20261216: 20261216: Safar so'z juftlari course-<til>.ts da bir qatorda turadi (pl: 155) — brief manbasiga qator raqamini yoz; kursor yozgan matn ekranda ko'rinmasa ham so'z hisobiga kirishini aniq belgila.
+- 20261216: 20261216: Safar yapon: iboralarni course-ja.ts da grep qil — job g'oyasidagi «やすみ» ibora emas, faqat so'z; kursdagi haqiqiy iborani (じきゅう は いくら ですか。) ol va dars nomini (Shartnoma) kursdan yoz.
+- 20261216: 20261216: Yapon jumlasi (qat'iy matn) = 1 pufak; ekranda u + tarjima ≤4 birlik bo'lsin, kichik kartalar matnsiz (ikonka).
