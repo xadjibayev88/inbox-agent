@@ -1,6 +1,5 @@
-# Nashr va tahlil — 2026-12-17
-- Instagramga joylangan video: 57+ (stats.md'da ko'rish raqami bor — 27 ta, jami 299 440). Voilà, ApexTrader va Safar videolarida hali raqam yo'q; raqamsiz joylanganlar 41 taga chiqdi.
-- Eng yaxshisi: `20261203-gotopic-ismim` (koreyscha ism o'yini) — 182 144 ko'rish, 6 903 izoh. Keyingilari: `sozingiz` 75 762, `oy` 9 343.
-- Eng yomoni (o'lchanganlar ichida): `20261207-s1558-gotopic-2` — 56 ko'rish. Ilova ichidagi yozuv/promolar o'rtacha ~650.
-- Tavsiya: ertaga «ismim» va «so'zni izohga yozing» formatlarining 2 ta yangi variantini qo'ying; funksiya promolari haftasiga 1 tadan oshmasin.
-- Muammo: `Status joylash` 13/13 yiqilgan, Signal Reels 13/18 xato; @gotopic.uz obunachi soni statistikada yo'q (1000 maqsadi o'lchanmagan).
+# Nashr va tahlil — 2026-12-21
+- Instagramga joylangan: 70 ta video (stats.md). Ko'rish raqami faqat 36 tasida bor, hammasi Go Topic; Voilà, ApexTrader va Safar uchun raqam yo'q. YouTube: bilarmidingiz 7 obunachi, apex_wealths 14 — ko'rishlar juda past (kuniga 0–12).
+- Eng yaxshisi: `20261203-gotopic-ismim` (koreyscha ism o'yini) — 201 392 ko'rish, 9 469 izoh. Keyin `sozingiz` 79 699 va `kpop-sozlar` 9 690. Birinchi ikkitasi jami ko'rishning 84% i.
+- Eng yomoni: «Ilmoq» formati (313–377 ko'rish) va `20261220-gotopic-pasport` (335). 36 tadan 21 tasi 1000 dan past.
+- Tavsiya: ertaga «ismim» va «so'zni izohga yozing» formatlarining 2 ta yangi variantini qo'ying, 1000 dan past formatlarni 1 haftaga to'xtating. Texnik: status-agent «Status joylash» 9/9 yiqilgan, tuzatuvchi ❌ — tekshirilsin. @gotopic.uz obunachi soni statistikada yo'q, 1000 maqsadi o'lchanmayapti.

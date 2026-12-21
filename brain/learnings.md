@@ -1,6 +1,40 @@
 # Xulosalar (analitik yozadi)
 
-## 2026-12-17
+## 2026-12-21 (bugun)
+Manba: `office/stats.md` (12-21 holati), `office/plan.json` (faqat 12-17 rejasi, 6 ish). Instagram: ko'rish raqami bor 36 video, jami 333787 ko'rish, mediana 853. Hammasi gotopic: Voila, ApexTrader, Safar uchun raqam 0 ta, xulosa qilib bo'lmaydi. 31-dekabrgacha 10 kun qoldi; @gotopic.uz obunachi soni stats.md da yo'q, maqsad o'lchanmagan.
+
+### Eng yaxshi 3 video
+| Video | Ko'rish | Layk | Izoh | Saqlash | Ulashish |
+|---|---|---|---|---|---|
+| 12-03 ismim (tug'ilgan yil/oy/kun, koreyscha ism) | 201392 | 4044 | 9469 | 1331 | 3389 |
+| 12-04 sozingiz (istalgan so'zni izohga yozing) | 79699 | 858 | 8258 | 148 | 192 |
+| 12-02 kpop-sozlar (사랑해 / 보고 싶어 / 괜찮아) | 9690 | 677 | 27 | 231 | 358 |
+- 4-o'rin: 12-01 oy 9514 (izoh 311). Birinchi ikkitasi 281091 = jami ko'rishning 84%. 10 000+ ga yetgan 2/36 (6%); maqsad har video uchun 10 000+.
+- Izoh/ko'rish: sozingiz 10.4%, ismim 4.7%. Saqlash/ko'rish: kpop-sozlar 2.4%, ismim 0.7%, sozingiz 0.2%. Ulashish/ko'rish: kpop-sozlar 3.7%, ismim 1.7%.
+
+### Eng past format: «Ilmoq» (kursor yozadi, 3 video)
+- 313 / 361 / 377 ko'rish, o'rtacha 350 (mediana 853 dan 2.4 marta past). Eng past yagona video: 12-01 Ilmoq 313; undan keyin 12-08 s1748 K-drama «Bu so'z nima?» viktorinasi 328.
+
+### 1000 ko'rishdan past formatlar (36 dan 21 tasi = 58%; faqat 48 soatdan eski videolar hisobga olindi)
+- Ilmoq 313-377 (3 ta); funksiya reklamasi: qo'ng'iroq 551, turnir 580; quruq o'quv fakt: Hangul 444, qayerdan 391, lift 379; ilova ichidan yozuv: topik 410, lavha 864; seriya-ekran 370; hikoya: ish-annyeong 717, qizil-ruchka 408; K-drama viktorina 328, K-drama treyler 976; izohlarga javob reeli 503.
+- Interaktiv «o'zingni top» 12-07 dan keyingi 5 variant: 502, 664, 941 (past), 1511, 2223 (o'rtacha 1168). Ya'ni interaktivning o'zi yetarli emas: ism va so'zni izohga yozdirgan ikki video 200 mingdan 80 minggacha, oy/kun/kayfiyat variantlari 500-2200.
+- 12-20 pasport 335: hali 1 kunlik, xulosa yo'q (48 soat o'tmagan).
+- Reja (12-17) bilan solishtirish: 6 ishdan stats.md da faqat gotopic-1 (seriya, 370). Ism-izoh, so'z-izoh, voila-faux-amis, voila-eshik, safar-nemis yo'q: ishlab chiqarilmagan yoki nomi o'zgargan.
+- Usul, prompt, nashr vaqti bo'yicha natija ustuni yo'q: ular bo'yicha xulosa yo'q (taxmin qilinmaydi).
+
+### YouTube (12-16..12-20, har kanal 8 video)
+- bilarmidingiz: 135 ko'rish, o'rtacha 16.9; eng yaxshi 12-17 «hayvonning qoni ko'k» 78. 7 obunachi (o'zgarmagan).
+- apex_wealths: 24 ko'rish, o'rtacha 3; eng yaxshi 5. 14 obunachi (o'zgarmagan).
+
+### Ertangi reja (12-22) uchun tavsiyalar
+1. Eng yaxshi formatning 2 yangi varianti (MAQSAD qoidasi): (a) ism-izoh «Ismingizni izohga yozing — koreyschasini yozib beramiz» (12-17 rejada edi, stats.md da yo'q); (b) «istalgan so'zni izohga yozing» takrori (12-04 dan beri takrorlanmagan). Ikkalasi ham izohga javob bilan, boshqa ism/so'z namunalari bilan.
+2. Bir haftaga to'xtatish (1000 dan past): Ilmoq, quruq o'quv fakt, ilova ichidan yozuv, funksiya reklamasi, K-drama viktorina. Funksiya reklamasi haftasiga 1 tadan ko'p emas.
+3. K-pop so'zlar videosi (1 ta): kpop-sozlar formatida, «saqlab qo'ying» chaqiruvi majburiy (saqlash 2.4%, boshqalarda 0.2-0.7%).
+4. Oy/kun/kayfiyat/yil «o'zingni top» variantlarini kuniga 1 tadan oshirmaslik: 5 dan 3 tasi 1000 dan past.
+5. O'lchov: stats.md ga nashr vaqti, usul, prompt va @gotopic.uz obunachi sonini qo'shish; Voila/ApexTrader/Safar raqamlarini yig'ish (0 ta). Ular tiklanguncha ularning ishlab chiqarishini kamaytirish.
+- Eslatma: `brain/memory.md` MAQSAD jadvali eskirgan («oy» 5019; hozir 9514, ismim 201392 va sozingiz 79699 jadvalda yo'q). Yangilash kerak.
+
+## 2026-12-17 (oldingi xulosa)
 Manba: `office/stats.md` (114 ofis yozuvi, id sanasi 11-28..12-17; YouTube 12-09..12-16), `office/plan.json` (sanasi 12-16, 6 ish; boshqa kunlar rejasi fayl ichida yo'q). Oldingi xulosa almashtirildi.
 Muhim: Instagram ko'rish raqami bor video soni kechagidek 27 (jami 299440 ko'rish, aynan o'sha). Yangi o'lchov YO'Q, shuning uchun top-3 va format xulosalari o'zgarmagan.
 

@@ -243,3 +243,22 @@
 
 **Saqlab-qolish ishchisi: brain/retention.md ni yangilash kerak** (bugun payshanba; fayl hali yo'q).
 **Xavf:** status-agent ❌ (270 soat), Signal Reels 13/18 xato; Instagram ko'rsatkichlari to'liq o'lchanmayapti (41 video raqamsiz), obunachi soni stats.md da yo'q; ApexTrader bu rejaga qo'yilmadi (ORG.md qoidasi).
+
+## 2026-12-21 (dushanba) — boshliq rejasi
+**Reja (6 video, Toshkent):**
+1. **Go Topic** 12-21 17:00 — «Ismingizni izohga yozing» (ism → koreyscha ism, yashirin xabar ochilishi): «ismim» (201 392) varianti, yangi ismlar: Madina, Jasur, Dilnoza.
+2. **Go Topic** 12-21 20:30 — «sozingiz» (79 699) takrori: drama so'zini izohga yozing; namunalar 진짜, 어떡해, 잠깐만; oxirida «saqlab qo'ying».
+3. **Go Topic** 12-22 12:30 — SAQLAB QOLISH + K-pop: 영원히, 기다려, 힘내; oxirida haqiqiy kunlik so'z/seriya ekrani, «yil tugashiga 10 kun».
+4. **Voilà!** 12-21 20:30 — «Yolg'on do'st»: attendre, demander, rester, blesser (viktorina).
+5. **Voilà!** 12-22 12:30 — maktabda o'rgatilmaydigan sleng: meuf, ouf, chelou, relou.
+6. **Safar AI** 12-21 17:00 — polyak tili, «Polshada birinchi ish kuni» (faqat Instagram; so'zlar course-pl.ts dan).
+
+**Nega shunday:** maqsad 31-dekabrgacha 1000+ obunachi, 10 kun qoldi. Eng yaxshi ikki format (ismim 201 392 + sozingiz 79 699 = ko'rishning 84%) har biri bittadan yangi variant bilan, ikkalasida izoh chaqiruvi. K-pop videosida saqlash chaqiruvi majburiy (kpop-sozlar saqlash 2,4%, boshqalarda 0,2–0,7%). 1000 dan past formatlar (ilmoq, quruq fakt, ilova ichidan yozuv, funksiya reklamasi, K-drama viktorina) to'xtatildi; ilova ekrani faqat K-pop videosi oxirida. 12:30 slotlari ertaga: hozir 10:37, 2 soat qoidasi. Go Topic 3/3 interaktiv/K-pop/K-drama.
+
+**Topshiriqlar:**
+- ✍️ ssenariychi: brief/caption/title; ism Hangul yozilishi, 진짜/어떡해/잠깐만/영원히/기다려/힘내 va fransuzcha so'zlarni avval fakt-tekshiruvchi tasdiqlasin; Safar so'zlari faqat course-pl.ts dan, narxsiz; kunlik so'z/seriya ekrani faqat ilovada mavjud bo'lsa.
+- 🎬 motion-dizayner: MOTION.md dan ≥3 usul, harflar qimirlamaydi, Hangul xavfsiz zona, ovoz — Yusufxon (Safar: ovozsiz, Aurora); sifat-nazoratchi kontakt varag'ini tekshiradi.
+- 📤 nashr: avtomatik (Safar — faqat Instagram).
+
+**Saqlab-qolish ishchisi: brain/retention.md ni yangilash kerak** (bugun dushanba; fayl hali yo'q).
+**Xavf:** status-agent ❌, Signal Reels 9/13 xato; Voilà/Safar raqamlari yo'q, @gotopic.uz obunachi soni stats.md da yo'q (maqsad o'lchanmayapti); memory.md MAQSAD jadvali eskirgan.
