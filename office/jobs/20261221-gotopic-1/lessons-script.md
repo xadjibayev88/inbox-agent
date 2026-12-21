@@ -1,0 +1,2 @@
+- 20261221: job.json dagi «ilova ichidagi ism→Hangul ekrani» kodda yo'q (src/screens da yo'q) — ssenariydan oldin ilova funksiyasini grep qil; yo'q bo'lsa Hori chatini «namoyish» deb belgila va va'da yozma.
+- 20261221: Fakt-tekshiruvchi veb-qidiruvsiz UNVERIFIED qaytaradi — ism Hangul yozilishlarini brief'da «o'zimiz yozdik, nashrdan oldin tekshirilsin» deb qayd et.

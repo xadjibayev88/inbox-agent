@@ -1,0 +1,20 @@
+{
+ "id": "20261221-gotopic-1",
+ "app": "gotopic",
+ "idea": "Interaktiv «o'zingni top» — eng yaxshi «ismim» (201 392 ko'rish) ning ism-izoh varianti: «Ismingizni izohga yozing — koreyschasini yozib beramiz». 1-kadrda katta «Ismingiz?» + 이름; tartibsiz harflar almashib koreyscha ismga aylanadi (yashirin xabar ochilishi; harf doimiy scale/rotate qilmaydi); 3 ta namuna ism (Madina, Jasur, Dilnoza — Hangul yozilishini fakt-tekshiruvchi tasdiqlasin; 12-20 dagi AZIZ takrorlanmaydi); ilova ichidagi ism→Hangul ekrani; «izohga ismingizni yozing, javob beramiz»; oxirida «do'stingizni belgilang». Faqat ism, familiya/sana yo'q.",
+ "feature": "Ism → Hangul yozilishi va Hori AI ustoz",
+ "source": "learnings 12-21 tavsiya 1(a) + trends B.7 «hidden-message» (MEAN CEO, 12-09) + B.6 «Comment '[word]' to…» + prompts U37 + hooks Go Topic #1 + prompt-library: 1stnoel-c20a89 + reference: ref-3",
+ "techniques": [
+  "Kursor bilan UI",
+  "Niqobli va kinetik matn",
+  "Sarlavha atrofidagi halqa",
+  "Logo morfi"
+ ],
+ "duration": 20,
+ "publish_at": "2026-12-21 17:00",
+ "platforms": [
+  "instagram",
+  "youtube",
+  "telegram"
+ ]
+}

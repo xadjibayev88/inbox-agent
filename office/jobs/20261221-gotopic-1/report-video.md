@@ -1,0 +1,3 @@
+20 s, 9 sahna: «Ismingiz?» + 이름 (tartibsiz harflar → 마디나), kursor bilan Madina yozish, Jasur 자수르, Dilnoza 딜노자 → ㅇ ㅁ ㅅ halqa, izoh maydoni, Hori chati (namuna), @do'stingiz, logo morfi + loop. Usullar: niqobli matn, kursor UI, halqa, logo morfi.
+3 ta tuzatish (harf/Hangul ustma-ust, halqa plitkalari ko'rinmasligi, bo'sh joy) + chat kartasiga yozuv maydoni; nazoratchi 1 marta tekshirdi (ayrim bandlari kadrga mos kelmadi, 2-qayta tekshiruv va yakuniy kadr ko'rigi qilinmadi).
+Ovoz: ELEVENLABS_API_KEY yo'qligi uchun diktor ovozi yaratilmadi (voice.txt tayyor), video faqat musiqa + sfx bilan. Hangul ismlar UNVERIFIED.
