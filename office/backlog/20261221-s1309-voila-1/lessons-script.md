@@ -1,0 +1,1 @@
+- Voilà slengi: kursdagi etimologiya (fou→louf→chelou) bahsli — ssenariyda faqat kursda va umum tanilgan juftni (femme→meuf) ayt, qolganiga faqat ma'no yoz va «norasmiy» belgila.

@@ -1,0 +1,1 @@
+- Safar polyak: «Boli» (yakka) va «Bolą» (ko'plik: plecy) farqi kursning o'zida bor — ikkala ibora bitta videoda bo'lsa, shakl farqini ekranda belgila va transkripsiya yozma (kursda yo'q).
