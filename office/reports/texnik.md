@@ -1,20 +1,24 @@
-# Texnik hisobot — 2026-12-17
+# Texnik hisobot — 2026-12-21
 
-Muammolar bor. Sabablar kod va workflow tahlilidan olingan taxminlar: run loglarini o'qiy olmadik, `gh` ruxsat so'radi.
+Quyidagi sabablar kod va workflow tahlilidan olingan taxminlar. Run loglari o'qilmadi (`gh run view` ruxsat so'radi).
 
-## 1. status-agent / Status joylash ❌
-- 24 soatda 13/13 yiqilgan, 270 soatdan beri muvaffaqiyatli ishlamagan.
-- Yiqilgan joy: `joyla.yml` dagi "Agentni ishga tushirish" qadami (`python agent.py --now`). Kod va jadvalda xato topilmadi.
-- Ehtimoliy sabab: Instagram `IG_ACCESS_TOKEN` muddati tugagan (uzoq token 60 kun). Boshqa ehtimol: `VIDEO_REPO_TOKEN` yoki `CLOUDINARY_URL`.
-- Tuzatish: Meta'dan yangi uzoq muddatli token olib, `status-agent` repo secretini yangilash. Kod o'zgartirilmadi.
+## 1. status-agent / Status joylash — 9/9 yiqilgan, hech qachon muvaffaqiyatli bo'lmagan
+- Yiqilgan joy: `joyla.yml` dagi "Agentni ishga tushirish" (`python agent.py --now`). Jadval va kodda xato topilmadi.
+- Ehtimoliy sabab (secretlar):
+  - `IG_ACCESS_TOKEN` yaroqsiz yoki muddati tugagan.
+  - `VIDEO_REPO` + `VIDEO_REPO_TOKEN` (yoki `CLOUDINARY_URL`) yo'q — `agent.py:918` da RuntimeError.
+- Yechim (egasi): status-agent Secrets'ida shu kalitlarni tekshirish, tokenni yangilash. Aniq sababni run logining oxirgi "RuntimeError" / "Instagram API xatosi" qatori ko'rsatadi.
 
-## 2. Apex_Agent_Gemini / Signal va chorlov Reels (13/18 xato)
-- Ehtimoliy sabab: `signal_reels.py` Instagramga joylashda yiqiladi, token xuddi shu. Forex maktabi ishlayapti, demak Telegram va Gemini kalitlari yaxshi.
-- Tuzatish: shu repodagi `IG_ACCESS_TOKEN` ni ham yangilash. Tuzalmasa, run logidan "Instagram API xatosi" qatorini ko'rish.
+## 2. Apex_Agent_Gemini / Signal va chorlov Reels — 13 dan 9 xato
+- Qisman ishlayapti, ya'ni token butunlay yaroqsiz emas.
+- Ehtimoliy sabablar:
+  - `t.me/s/<kanal>` ochilmasa `signal_reels.py:281` `return 1` qiladi (vaqtinchalik tarmoq xatosi ham shunday).
+  - Instagram API xatosi (limit yoki token) — `publish_reel` ichida.
+- Yechim: logda "Kanal sahifasi ochilmadi" bo'lsa, `fetch_messages` ga 2–3 martalik qayta urinish qo'shish. "Instagram API xatosi" bo'lsa, tokenni yangilash. Logsiz o'zgartirish qilinmadi.
 
 ## 3. inbox-agent / Tuzatuvchi ❌
-- Haqiqiy nosozlik emas: 45 ishga tushishda 0 xato. Yiqilish bo'lmaganda job "skipped" bo'ladi, health buni ❌ deb ko'rsatadi.
-- Tuzatuvchi faqat inbox-agent workflowlarini kuzatadi, status-agent va Apex ni kuzatmaydi.
+- Haqiqiy nosozlik emas: `repair.yml` faqat boshqa workflow yiqilganda ishlaydi, aks holda job "skipped" bo'ladi va health buni ❌ deb ko'rsatadi (xato 0).
+- Tuzatuvchi faqat inbox-agent workflow'larini kuzatadi, shuning uchun 1 va 2-muammolarni o'zi tuzata olmaydi.
 
 ## Xulosa
-Asosiy muammo bitta: Instagram tokeni (ehtimol). U status-agent va Apex Reels'ni to'xtatgan. Tuzatish egasining Meta tokenini yangilashini talab qiladi.
+Asosiy to'siq tashqi: status-agent Secrets (Instagram tokeni, video-repo kalitlari). Kod o'zgartirilmadi.
