@@ -23,8 +23,6 @@ Har video oldidan to'liq o'qiladi. Har video tugagach 2-menejer «Darslar» bo'l
 - Bitta shisha shakl sahnadan sahnaga morf bo'lib o'tishi — o'tishlarni bog'laydi.
 
 ## Darslar
-- 20261211: 20261211: Sanagich/halqa sahnasidan keyingi sahna kirishini chiqish oynasi bilan 0.1 s ustma-ust qo'y — aks holda preview'da 10.75 s kabi «bo'sh» kadr chiqadi.
-- 20261211: 20261211: Shar logoga morf bo'layotganda (≥700 px) nom matnini morf tugagach (+0.4 s) chiqar, aks holda matn shar ustida o'qilmaydi.
 - 20261211: 20261211: Kichik pill (≤160 px) bilan yakuniy bosish sahnasi yarim bo'sh qoladi: bosiladigan elementni ≥200 px va kadr o'rtasiga qo'y.
 - 20261212: Sanagich sahnasi bilan Hori sahnasi chiqish/kirish oynalari ustma-ust tushsa halqa elementlari mikrofon ustida ko'rinadi: oldingi sahnani keyingisi boshlanishidan ≥0.1 s oldin so'ndir.
 - 20261212: 5 ta uzun Hangul iborasi uchun karta shrifti ibora uzunligidan hisoblansin (min(170, 760/(uzunlik·0.95))) — hammasi bir qatorga sig'adi.
@@ -48,3 +46,5 @@ Har video oldidan to'liq o'qiladi. Har video tugagach 2-menejer «Darslar» bo'l
 - 20261217: Xira Hangul'ni telefon orqasiga markazga qo'yma — sarlavha yoki sanagich ustiga tushadi: sarlavha bilan telefon oralig'iga (kichik, ~130 px) qo'y.
 - 20261217: 4 plitkali halqada plitka ≤400 px va gorizontal radius ≥250 px bo'lsin — 450 px plitkalar yig'ilganda bir-birini yopadi.
 - 20261217: Telefon ichidagi kartalar (maqsad, liga) ≥500 px balandlikda va ichida qo'shimcha qatorlar (xira bot qatorlari, yozuv) bo'lsa, nazoratchi «bo'sh panel» demaydi; bosish kursorini tugma yozuvidan pastroqqa qo'y.
+- 20261221: 20261221: Bir sahnaning ichiga boshqa sahnada kerak bo'ladigan element (halqa plitkalari) qo'yma — sahna o'chganda u ham yo'qoladi; umumiy elementni ildizga chiqar.
+- 20261221: 20261221: Harf qatori uchun har harfga ikki uya (tartibsiz + to'g'ri) va niqob bilan almashtirish ishonchli ishladi; Hangul'ni Latin qator ostiga (≥250 px pastga) qo'y, aks holda ustma-ust tushadi.

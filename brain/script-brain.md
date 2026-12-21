@@ -18,8 +18,6 @@ Har ssenariydan oldin o'qiladi. Har ssenariy tugagach «Darslar» bo'limiga 1–
 - 1-qator ilmoq (≤ 8 so'z) → 2–4 qator foyda (✅) → chaqiruv «havola profilda» → 6–10 xeshteg (#fransuztili / #koreystili, #tilorganish, #uzbekistan ...).
 
 ## Darslar
-- 20261212: 20261212: «K-drama iborasi» deb va'da qilma — serialdan olinganligi tasdiqlanmagan; «K-drama uslubidagi ibora» deb yoz.
-- 20261212: 20261212: Taom nomlari (라면, 김밥, 떡볶이, 삼겹살) lug'atda bor, lekin «맛있다/최고» kabi gap qismlari alohida tekshiriladi va brief manbasiga «butun ibora yo'q» deb yoziladi.
 - 20261213: 20261213: job.json dagi 화이팅 lug'atda yo'q — ekranda 파이팅 yoz va brief'da imlo almashtirilganini qayd et (20261208 darsi takrori: avval lug'atni tekshir).
 - 20261213: 20261213: Gap shaklidagi iboralar (설레요, 미안해, 사랑해) lug'atda butun holda yo'q — asosiy shakl (설레다, 미안하다, 사랑하다) bilan tekshirib brief manbasiga yoz; 미안해 norasmiy, shuning uchun «kechir» deb ber.
 - 20261214: 12 ibora uchun faqat faol karta matnli bo'lsin, qolgan kartalar so'zsiz nuqta — shunda ekranda ≤4 so'z saqlanadi.
@@ -43,3 +41,5 @@ Har ssenariydan oldin o'qiladi. Har ssenariy tugagach «Darslar» bo'limiga 1–
 - 20261216: 20261216: Safar so'z juftlari course-<til>.ts da bir qatorda turadi (pl: 155) — brief manbasiga qator raqamini yoz; kursor yozgan matn ekranda ko'rinmasa ham so'z hisobiga kirishini aniq belgila.
 - 20261216: 20261216: Safar yapon: iboralarni course-ja.ts da grep qil — job g'oyasidagi «やすみ» ibora emas, faqat so'z; kursdagi haqiqiy iborani (じきゅう は いくら ですか。) ol va dars nomini (Shartnoma) kursdan yoz.
 - 20261216: 20261216: Yapon jumlasi (qat'iy matn) = 1 pufak; ekranda u + tarjima ≤4 birlik bo'lsin, kichik kartalar matnsiz (ikonka).
+- 20261221: 20261221: job.json dagi «ilova ichidagi ism→Hangul ekrani» kodda yo'q (src/screens da yo'q) — ssenariydan oldin ilova funksiyasini grep qil; yo'q bo'lsa Hori chatini «namoyish» deb belgila va va'da yozma.
+- 20261221: 20261221: Fakt-tekshiruvchi veb-qidiruvsiz UNVERIFIED qaytaradi — ism Hangul yozilishlarini brief'da «o'zimiz yozdik, nashrdan oldin tekshirilsin» deb qayd et.
