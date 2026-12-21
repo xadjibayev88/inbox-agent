@@ -1,2 +1,0 @@
-- 20261221: Bir sahnaning ichiga boshqa sahnada kerak bo'ladigan element (halqa plitkalari) qo'yma — sahna o'chganda u ham yo'qoladi; umumiy elementni ildizga chiqar.
-- 20261221: Harf qatori uchun har harfga ikki uya (tartibsiz + to'g'ri) va niqob bilan almashtirish ishonchli ishladi; Hangul'ni Latin qator ostiga (≥250 px pastga) qo'y, aks holda ustma-ust tushadi.
