@@ -262,3 +262,7 @@
 
 **Saqlab-qolish ishchisi: brain/retention.md ni yangilash kerak** (bugun dushanba; fayl hali yo'q).
 **Xavf:** status-agent ❌, Signal Reels 9/13 xato; Voilà/Safar raqamlari yo'q, @gotopic.uz obunachi soni stats.md da yo'q (maqsad o'lchanmayapti); memory.md MAQSAD jadvali eskirgan.
+
+### 2026-12-21 12:53 — rejani qayta tekshirish
+Reja o'zgarmadi: 12:30 slotlari 2 soat qoidasiga ko'ra baribir mumkin emas; 17:00 va 20:30, 12-22 12:30 va Safar 17:00 joyida; 20261221-gotopic-1 allaqachon ishlab chiqarishda. Go Topic 3/3 interaktiv/K-pop (ismim va sozingiz variantlari, saqlab qolish — gotopic-3). Topshiriqlar yuqoridagi (10:37) hisobotdagidek.
+**Saqlab-qolish ishchisi: brain/retention.md ni yangilash kerak** (dushanba; fayl hali yo'q).
