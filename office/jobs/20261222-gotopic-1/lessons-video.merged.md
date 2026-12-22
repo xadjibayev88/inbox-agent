@@ -1,3 +1,3 @@
-- Loop hook sarlavhasiga kirish niqobi qo'yma: t=0 kadrida u yashirin qoladi va hook ko'rinmaydi; sarlavha doim ko'rinsin, faqat plitalar harakatlansin.
-- Halqa chiplarini sarlavha qatori (y 780–1020) dan tashqarida (burchak 60/120/240/300°) tut va chip eni matndan hisoblansin (≥380 px uzun «@do'stingiz» uchun).
-- 10 katakli to'r (2×5, katak 460×210), faol katak gradient va Hangul+ma'no bilan, qolganlari faqat xira raqam — 0.76 s ritmda kontakt varaqda o'qiladi.
+- Loop hook sarlavhasiga kirish niqobi qo'yma: t=0 kadrida u yashirin qoladi; sarlavha doim ko'rinsin, faqat plitalar harakatlansin.
+- Halqa chiplarini sarlavha qatoridan (y 780–1020) tashqarida tut va chip eni matndan hisoblansin.
+- 10 katakli to'r (2×5), faqat faol katak Hangul+ma'no bilan, qolganlari xira raqam — 0.76 s ritmda kontakt varaqda o'qiladi.

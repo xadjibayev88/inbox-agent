@@ -23,9 +23,6 @@ Har video oldidan to'liq o'qiladi. Har video tugagach 2-menejer «Darslar» bo'l
 - Bitta shisha shakl sahnadan sahnaga morf bo'lib o'tishi — o'tishlarni bog'laydi.
 
 ## Darslar
-- 20261213: 20261213: 15 harfli «Kayfiyatingizni» Unbounded'da 112 px da sig'maydi — uzun so'zni 84 px qil, qisqalarini 112 px qoldir.
-- 20261213: 20261213: Tayyor o'xshash ish (taom) scene.html ni nusxalab ma'lumot va vaqtni almashtirish tez va xavfsiz: preview birinchi urinishda o'tdi.
-- 20261213: Ro'yxat qatorlarida nofaol bandlar nomini 0.5 xiraligida doim ko'rsat — nomsiz shisha qator «bo'sh panel» deb rad etiladi.
 - 20261213: Halqa plitkalari kamida 420×150 px, Hangul ≥54 px bo'lsin — kichik plitkalar bilan sanagich sahnasi bo'sh ko'rinadi.
 - 20261213: Kontakt varaq qadami (1.79 s) 1.2 s lik kartalarni o'tkazib yuboradi: nazoratchiga 4.4 s va 19.0 s kadrlarini alohida ber.
 - 20261214: Qator ichidagi `.a` (absolute) elementga `right` bersang `left:auto` ham yoz, aks holda Hangul nom ustiga tushadi.
@@ -48,3 +45,6 @@ Har video oldidan to'liq o'qiladi. Har video tugagach 2-menejer «Darslar» bo'l
 - 20261222: Loop hook sarlavhasiga kirish niqobi qo'yma: t=0 kadrida u yashirin qoladi va hook ko'rinmaydi; sarlavha doim ko'rinsin, faqat plitalar harakatlansin.
 - 20261222: Halqa chiplarini sarlavha qatori (y 780–1020) dan tashqarida (burchak 60/120/240/300°) tut va chip eni matndan hisoblansin (≥380 px uzun «@do'stingiz» uchun).
 - 20261222: 10 katakli to'r (2×5, katak 460×210), faol katak gradient va Hangul+ma'no bilan, qolganlari faqat xira raqam — 0.76 s ritmda kontakt varaqda o'qiladi.
+- 20261222: Loop hook sarlavhasiga kirish niqobi qo'yma: t=0 kadrida u yashirin qoladi; sarlavha doim ko'rinsin, faqat plitalar harakatlansin.
+- 20261222: Halqa chiplarini sarlavha qatoridan (y 780–1020) tashqarida tut va chip eni matndan hisoblansin.
+- 20261222: 10 katakli to'r (2×5), faqat faol katak Hangul+ma'no bilan, qolganlari xira raqam — 0.76 s ritmda kontakt varaqda o'qiladi.

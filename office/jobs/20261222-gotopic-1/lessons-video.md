@@ -1,3 +1,0 @@
-- Loop hook sarlavhasiga kirish niqobi qo'yma: t=0 kadrida u yashirin qoladi; sarlavha doim ko'rinsin, faqat plitalar harakatlansin.
-- Halqa chiplarini sarlavha qatoridan (y 780–1020) tashqarida tut va chip eni matndan hisoblansin.
-- 10 katakli to'r (2×5), faqat faol katak Hangul+ma'no bilan, qolganlari xira raqam — 0.76 s ritmda kontakt varaqda o'qiladi.
