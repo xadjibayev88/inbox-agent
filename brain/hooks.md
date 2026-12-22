@@ -1,7 +1,7 @@
-# Hook banki (hook-ovchi yozadi) — yangilangan: 2026-12-21 (<=80 qator)
+# Hook banki (hook-ovchi yozadi) — yangilangan: 2026-12-22 (<=80 qator)
 
 Format: EN shablon -> UZ variant (lotin, <=7 so'z) -> nega ishlaydi -> manba.
-Ustuvorlik: `brain/learnings.md` (12-21, Instagram @gotopic, 36 video, mediana 853): ismim (ism/tug'ilgan sana izohga) 201 392; sozingiz (so'zni izohga yoz) 79 699; kpop-sozlar 9 690 (saqlash 2,4%, ulashish 3,7%); oy 9 514. 1000 dan past: ilmoq (o'rt. 350), funksiya reklamasi (551-580), quruq fakt (379-444), ilova ichidan yozuv, K-drama viktorina. «O'zingni top» 5 variant o'rt. 1 168: interaktivning o'zi yetarli emas. Natija 2 ta chiqishga tayanadi (84%). 12-21 variantlari (ism-izoh, so'z-izoh) natijasi 12-23 dan keyin.
+Ustuvorlik: `brain/learnings.md` (12-22, Instagram @gotopic, 40 o'lchangan video, mediana 694): ismim (ism/tug'ilgan sana izohga) 206 519; sozingiz (so'zni izohga yoz) 80 228; kpop-sozlar 9 804 (saqlash 2,4%, ulashish 3,7%); oy 9 532. 1000 dan past: ilmoq (313-377), funksiya reklamasi, quruq fakt, ilova ichidan yozuv, K-drama viktorina. «O'zingni top» 6 variant o'rt. 1 039: interaktivning o'zi yetarli emas. Ismim 12-21 varianti 318 (bitta o'lchov). Oxirgi 5 video o'rt. 342: yangi format kuniga <=1. Natija 2 ta chiqishga tayanadi (84%).
 YouTube (12-16..12-20): Bilarmidingiz o'rt. 16,9 (eng yaxshi «qoni ko'k» 78), 7 obunachi; apex_wealths o'rt. 3, 14 obunachi — hook farqi o'lchanmaydi. Voila/ApexTrader/Safar: raqam yo'q.
 Taqiq: yolg'on clickbait, qo'rqitish, savdo maslahati, «obuna bo'ling» bilan ochish.
 
@@ -11,6 +11,7 @@ Taqiq: yolg'on clickbait, qo'rqitish, savdo maslahati, «obuna bo'ling» bilan o
 - YouTube rasmiy ko'rsatkichi "viewed vs swiped away"; universal chegara yo'q, 2023 yildagi 33 kanal bandi eskirgan; o'z videolaringla solishtir. 1,3 s (Meta) ikkilamchi, tasdiqlanmagan. [Shortimize](https://www.shortimize.com/blog/youtube-shorts-retention-rate) [MEAN CEO](https://blog.mean.ceo/video-hook-retention-statistics/)
 - Ilova UGC: "this app does X" ochilishi va "messy input -> natija"; POV Reels'da kuchli; matn aktyorlikdan yaxshi; reklamadek emas, odamdek. [Airbridge](https://www.airbridge.io/en/resources/handbook/ugc/04-hooks-and-soft-cta) [Blitzcut](https://blitzcutai.com/blog/ugc-hooks-saas-apps) [Rocketship](https://www.rocketshiphq.com/tiktok-ads-app-growth-guide/)
 - A/B: bitta demo, faqat birinchi gap almashadi; bir turdan 3-5 hook. Aniq raqam yumaloqdan yaxshi: +22% to'liq ko'rish (bitta kreator, past ishonch). [Sendible](https://www.sendible.com/insights/video-hook-ideas)
+- Hook eskiradi: bir nishada hamma bir xil interrupt ishlatsa kuchi tushadi; curiosity-gap bir auditoriyada ko'p takrorlansa pasayadi; payoff va'daga mos bo'lsin. "Swipe-away" menyusi Studio'da borligi bahsli (ContentStudio) — avval tekshir. [Opus-Reels](https://www.opus.pro/blog/instagram-reels-hook-formulas) [ContentStudio](https://contentstudio.io/blog/youtube-shorts-analytics-guide)
 - Eski kuzatuvlar: FPK (700+ Reels) qiziqish hooki ~55% ko'proq qamrov; Emplifi: 3 s ichida inson ovozi musiqadan yaxshi; "5 ta so'z" til hooki eskirgan. [FPK](https://blog.fanpagekarma.com/?p=23611) [Emplifi](https://emplifi.io/?p=23678) [gen.pro](https://gen.pro/blog/top-10-hooks-language-learning-creators/)
 
 ## Faktlar (Bilarmidingiz) — faqat fakt-tekshiruvchidan o'tgan mavzular
@@ -21,7 +22,8 @@ Taqiq: yolg'on clickbait, qo'rqitish, savdo maslahati, «obuna bo'ling» bilan o
 5. "Bust a myth with me" -> "Bu mish-mish. Haqiqati boshqacha" — afsonani buzish; ikki manba shart. [Google Doc](https://docs.google.com/document/d/152gW67kSCb97OIc4jw4lzd02xanzlvtQ/export?format=pdf)
 6. "Result first" -> "Mana, bu rasmga qarang" + kuchli kadr — kirishsiz. [Opus](https://www.opus.pro/blog/youtube-shorts-hook-formulas)
 7. (sinov) "Fakt #n" seriya -> "Fakt #12: okean tubida..." — qaytish sababi. [MEAN CEO](https://blog.mean.ceo/youtube-shorts-trends-december-2026/)
-8. Hikoyaviy 30-50 s, kadr <=3 s (vendor) — uzunlik manbalarda ziddiyatli, ikkalasini sinab o'lcha. [easyviral](https://easyviral.ai/api/blog-md/we-analyzed-500-viral-faceless-shorts)
+8. (sinov) "X out of Y get this wrong" -> "10 kishidan 8 tasi xato qiladi" — faqat haqiqiy statistika bo'lsa. [ClipSpeed](https://clipspeed.ai/blog/viral-hooks-formula.html)
+9. Hikoyaviy 30-50 s, kadr <=3 s (vendor) — uzunlik manbalarda ziddiyatli, ikkalasini sinab o'lcha. [easyviral](https://easyviral.ai/api/blog-md/we-analyzed-500-viral-faceless-shorts)
 
 ## Motivatsiya/biznes (apex_wealths) — savdo maslahati va va'da yo'q
 1. "Where did all your money go" -> "Pul tarixda qayerga ketgan?" — faqat tarixiy fakt (Instagram trend, New Engen 12-18). [New Engen](https://newengen.com/insights/instagram-trends/)
@@ -57,7 +59,8 @@ Taqiq: yolg'on clickbait, qo'rqitish, savdo maslahati, «obuna bo'ling» bilan o
 3. "Things I'm leaving behind" -> "2026 da qo'yib yuboradigan 3 fikr" — yil yakuni, ulashiladi. [New Engen](https://newengen.com/insights/instagram-trends/)
 4. "3 lessons from 2026" -> "2026 dan 3 saboq" — yil yakuni. [MEAN CEO](https://blog.mean.ceo/instagram-reels-trends-december-2026/)
 5. "Send this to someone" -> "Kerakli odamga yuboring" — faqat oxirgi kadrda. [dev.to](https://dev.to/fermainpariz/instagram-reels-strategy-2026-what-actually-works-data-backed-guide-11hn)
-6. Qisqa matn: bitta kadrda o'qiladi, loop (oxiri boshiga ulanadi). [Async](https://async.com/blog/the-best-quotes-for-shorts/) [Kompozy](https://kompozy.io/how-to/youtube-shorts-optimization-tips)
+6. "POV: situation you know" -> "POV: kechasi hech kimga aytolmading" — tanish holat. [Faceless](https://faceless.so/blog/best-hooks-for-short-videos-25-proven-formulas)
+7. Qisqa matn: bitta kadrda o'qiladi, loop (oxiri boshiga ulanadi). [Async](https://async.com/blog/the-best-quotes-for-shorts/) [Kompozy](https://kompozy.io/how-to/youtube-shorts-optimization-tips)
 
 ## Egasining iboralari (Kasbly karuseli, 12-01) va tekshirilmaganlar
 - Boshlanish: «Buni endi bildim…» · «Mana, nega bu ishlamaydi…» · Ushlab turish: «Lekin bu yerda bir muammo bor…» · Yakun (hook emas): «Foydali bo'lsa, saqlab qo'ying…»

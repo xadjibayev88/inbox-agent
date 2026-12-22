@@ -1,5 +1,5 @@
-# Tadqiqot hisoboti — 2026-12-21
-1. **Yangi yil formatlari** (New Engen 12-04/12-18): «2026 Recap», «Leaving Behind in 2026». Go Topic: «12 soniyada 12 koreys so'zi» va «2027 uchun 10 ta so'z» karuseli (saqlash chaqiruvi bilan); Voilà: shunga o'xshash fransuzcha variant. 31-dekabr maqsadiga mos.
-2. **Izohga yozdiriladigan ildiz saqlandi** (ismim 201 392, sozingiz 79 699): Go Topic'da har kuni 1 ta; ism/so'z so'ragan izohlarga video javob (TikTok Next 2027). Ilmoq, funksiya reklamasi, quruq fakt 1000 dan past — haftasiga 1 tadan ko'p emas; kpop-sozlarda «saqlab qo'ying» majburiy.
-3. **Hook:** «Bu 3 so'zni bilsang — subtitrsiz tushunasan» va 3 qismli Hori/Vivi mini-seriya sinovga; natija 12-23 dan keyin tekshiriladi. Reklama videolari uchun U29 (shotlist + seek(t) + 3 render sikli).
-- Tekshirilmadi: retention/swipe-away raqamlari faqat vendor bloglarida; prompt-motion.com ochilmadi, `prompts_new.json` bo'sh. Yangi formatlarning bizdagi natijasi o'lchanmagan.
+# Tadqiqot hisoboti — 2026-12-22
+1. **Go Topic:** o'lchangan g'olib formatlar o'zgarmadi — «ismim» (206 519) va «sozingiz» (80 228) interaktivlari; K-pop so'zlar (9 804) saqlash/ulashishda eng kuchli. Oxirgi 5 video o'rtacha 342, shuning uchun yangi format sinovini kuniga 1 tadan oshirmang.
+2. **Yangi format g'oyalari (trends.md):** «Things I'd tell my younger self» karuseli, «These can coexist» (미안해 va 죄송해 yonma-yon) — Go Topic'ga mos; audiosiz tarix timeline — apex_wealths/Bilarmidingiz uchun. Hech biri hali o'lchanmagan, manbalar asosan vendor bloglari.
+3. **Hook va motion (hooks.md, prompts.md):** Bilarmidingiz'ga «10 kishidan 8 tasi xato qiladi» (faqat haqiqiy statistika bilan), @h6yotiy'ga «POV: kechasi hech kimga aytolmading»; videolarga statik zaxira/reduced-motion (U38) va harakatni xulq bo'yicha yozish (U39) usullari qo'shildi.
+- Eslatma: office/prompts_new.json bo'sh edi; qidiruv natijalari vendor manbalari, yo'nalishni ko'rsatadi, isbot emas.

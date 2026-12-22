@@ -1,4 +1,4 @@
-# Trendlar (viral-ovchi yozadi) — yangilangan: 2026-12-21
+# Trendlar (viral-ovchi yozadi) — yangilangan: 2026-12-22
 
 Qamrov: Go Topic, Voilà!, ilova reklama motion, Bilarmidingiz, apex_wealths, @h6yotiy. Faqat ochilgan yoki qidiruvda ko'ringan sanali manbalar; raqam faqat manba bergan bo'lsa. Vendor blog = past-o'rta ishonch. Mualliflik: faqat format/g'oya; birovning videosi, trend audiosi, personaji, brendi, idol/drama kadrlari olinmaydi.
 Bizning isbotlangan ildiz (learnings 12-21, stats): ismim 201 392 va sozingiz 79 699 (ism/so'zni izohga yozdirish; izoh/ko'rish 4.7% va 10.4%); kpop-sozlar 9 690 (saqlash 2.4%, ulashish 3.7%). 1000 dan past: ilmoq (o'rt. 350), funksiya reklamasi, quruq fakt, ilova ichidan yozuv, K-drama viktorina. 10 kun qoldi (31-dek), obunachi soni o'lchanmagan.
@@ -44,6 +44,13 @@ Bizning isbotlangan ildiz (learnings 12-21, stats): ismim 201 392 va sozingiz 79
 28. **Iqtibosli motivatsiya: 0-3 s kontekst ilmog'i, oxirida "kimga yuborasan?" (fluxnote 2026)**; yil yakuni: "2026 dan 3 saboq" (MEAN CEO 12-09). Manba: https://fluxnote.io/guides/motivational-quotes-youtube-shorts-ideas-2026 .
 29. **Shorts: "1 savol, 1 javob, 1 xulosa", kunlik seriya, ommaviy test/isbot (MEAN CEO 12-09); YouTube Culture & Trends 2026-12-01 (Tubefilter)** — "Fakt #n" seriyasi, "Qismi 1/3". "61%+" (Metricool) birlamchi tekshirilmadi — ishlatma. Manba: https://blog.mean.ceo/youtube-shorts-trends-december-2026/ .
 30. Umumiy: hashtag ≤5 (viral.app 2026-10-01); format umri 3-4 hafta, audio 7-10 kun (virlo.ai 2026-11-28). Ulashish/saqlash muhim; "layk ~0 og'irlik", "izoh 4x" manbasiz — ishlatma.
+
+## F2. [YANGI 12-22] SocialBee "Latest Instagram trends" (yangilangan 2026-12-17, ochildi; vendor; audio ko'pida "ko'rsatilmagan" — ilovada tekshir)
+31. **"Things I'd tell my younger self" karuseli (10-14)** — maslahat-iqtibos slaydlari. Kanal: @h6yotiy, apex_wealths. Moslash: "2026 boshidagi o'zimga 5 gap" karuseli, saqlash chaqiruvi; moliyaviy maslahat YO'Q. Manba: https://socialbee.com/blog/latest-instagram-trends/ .
+32. **"These can coexist btw" split-screen karusel (11-26)** — qarama-qarshi faktlar. Kanal: Go Topic, Bilarmidingiz. Moslash: "Koreyscha 'kechir' ikki xil: 미안해 va 죄송해" yonma-yon (haqiqiy farq: norasmiy/rasmiy). Manba: shu sahifa.
+33. **"Most important events in history" timeline grafika, audio yo'q (04-29)** — apex_wealths/Bilarmidingiz: "2026 yilning 5 sanasi" yoki tarixiy xronologiya, har sanaga manba. Manba: shu sahifa.
+34. **"My top 10" Reel (05-27) audio = shablon** — mos emas (audio litsenziyasi), faqat nomi: top-10 ro'yxat, o'z ovozing bilan. Manba: shu sahifa.
+35. Boshqa qidiruvlar (12-22): Instagram haftalik ro'yxatlari (SocialPilot 12-02..10) bayram audiolari (Deck The Halls, white xmas) — mos emas; Vlogmas — bizga mos emas. Shorts: MEAN CEO "test-challenge halol natija" (vendor); "Metricool 61%" tekshirilmagan. Motivatsiya/tarix Shorts uchun dekabr hisoboti TOPILMADI.
 
 ## G. Navbatdagi sinovlar (48 soatdan keyin natijani yoz)
 - 1: "2027 uchun 10 koreys so'zi" karuseli + "izohga maqsading" (B.7); 2: "Koreys so'zini bilish = flex" 3 so'z (B.8); 3: 31-dek "12 soniyada 12 so'z" (B.9).
