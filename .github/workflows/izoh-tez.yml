@@ -31,6 +31,13 @@ jobs:
           path: .fast_replied.json
           key: fast-replied-${{ github.run_id }}
           restore-keys: fast-replied-
+      # Yaqinda ishlatilgan iboralar (javoblar takrorlanmasin). Alohida kesh: yuqoridagi yo'l o'zgarsa,
+      # javob berilganlar ro'yxati topilmay, eski izohlarga qayta javob ketardi.
+      - uses: actions/cache/restore@v4
+        with:
+          path: .fast_variety.json
+          key: fast-variety-${{ github.run_id }}
+          restore-keys: fast-variety-
       - run: python -m inbox.fast --loop 60 --minutes 345
         env:
           IG_TOKEN_GOTOPIC: ${{ secrets.IG_TOKEN_GOTOPIC }}
@@ -53,6 +60,12 @@ jobs:
         with:
           path: .fast_replied.json
           key: fast-replied-${{ github.run_id }}-${{ github.run_attempt }}
+      - uses: actions/cache/save@v4
+        if: always()
+        continue-on-error: true
+        with:
+          path: .fast_variety.json
+          key: fast-variety-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Keyingi navbatni ishga tushirish
         if: always()
         env:

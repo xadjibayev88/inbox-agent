@@ -12,7 +12,7 @@ import time
 from collections import Counter
 from pathlib import Path
 
-from . import hangul, tarjima
+from . import hangul, tarjima, variety
 from .instagram import Instagram
 
 log = logging.getLogger("inbox")
@@ -67,6 +67,8 @@ def all_comments(ig: Instagram, media_id: str, fields: str, cap: int = MAX_COMME
 TR_BATCH = 15
 _tr_skip: set[str] = set()  # tarjimasi chiqmagan izohlar (shu jarayon ichida qayta urinilmaydi)
 _round = [0]  # run_once soni: ism va tarjima postlari navbatma-navbat birinchi bo'ladi
+REFILL_PAUSE = 600  # soniya: modellar band bo'lsa har daqiqada so'rayvermaymiz
+_refill_after = [0.0]
 TR_DEADLINE = 90  # soniya: requests timeout har o'qishga qo'llanadi, sekin oqim minutlab osib qo'yardi (2026-12-16)
 
 
@@ -81,6 +83,27 @@ def _translate_with_deadline(words: dict[str, str]) -> dict | None:
         log.warning("tarjima %ds ichida tugamadi yoki xato berdi — o'tkazildi", TR_DEADLINE)
         return None
     return box["r"]
+
+
+def refill_lines() -> None:
+    """Yangi yakunlovchi gaplar (modeldan). Model band bo'lsa javoblar bankdan davom etadi."""
+    import threading
+
+    from . import llm
+    now = time.time()
+    if now < _refill_after[0]:
+        return
+    _refill_after[0] = now + REFILL_PAUSE
+
+    def job():
+        try:
+            log.info("yangi javob gaplari: %d ta", variety.refill(llm.ask_json))
+        except Exception as e:  # noqa: BLE001
+            log.warning("yangi gaplar olinmadi: %s", str(e)[:160])
+
+    t = threading.Thread(target=job, daemon=True)
+    t.start()
+    t.join(TR_DEADLINE)
 
 
 def run_translate(ig: Instagram, media_id: str, me: str, budget: int) -> int:
@@ -117,7 +140,7 @@ def run_translate(ig: Instagram, media_id: str, me: str, budget: int) -> int:
             _tr_skip.add(c["id"])  # modellar band: shu izohga qotib qolmay, keyingisiga o'tamiz (qayta ishga tushganda yana urinadi)
             continue
         else:
-            text = tarjima.nudge()
+            text = tarjima.nudge(text=c.get("text") or "")
         if DRY:
             log.info("%s: [sinov] %r → %r", ig.acc["name"], (c.get("text") or "")[:60], text[:80])
             continue
@@ -223,11 +246,15 @@ def main(argv: list[str] | None = None) -> int:
     accounts = [ig for ig in (Instagram(acc) for acc in cfg["instagram"]) if ig.enabled]
     end = time.time() + a.minutes * 60
     load_replied()
+    variety.load()
     rounds = sent = dead = 0
     while True:
+        if not DRY:
+            refill_lines()
         sent += run_once(accounts)
         rounds += 1
         if not DRY:
+            variety.save()
             save_replied()  # har aylanishda: ish bekor qilinsa ham ro'yxat yo'qolmasin
         # 2026-12-16: eski (bloklangan) token bilan ish 5 soat 0 javob bilan aylangan — yangi sirni olish uchun qayta boshlash
         dead = dead + 1 if accounts and _failed[0] == len(accounts) else 0

@@ -22,7 +22,8 @@ class HangulTest(unittest.TestCase):
 
     def test_reply_has_no_links(self):
         r = hangul.reply_for("Sardor")
-        self.assertTrue(r.startswith("Sardor → 사르도르"))
+        self.assertIn("Sardor", r)
+        self.assertIn("사르도르", r)
         self.assertFalse(brain.LINKS.search(r))
 
 
@@ -35,7 +36,7 @@ class QuizTest(unittest.TestCase):
         self.assertTrue(hangul.fast_reply(self.CAP, "pitsa").startswith("Yaqin"))
         self.assertEqual(hangul.fast_reply(self.CAP, "Bu ilova juda zo'r ekan, qayerdan yuklasa bo'ladi?"), "")
         self.assertEqual(hangul.fast_reply("Oddiy post", "Islom"), "")
-        self.assertTrue(hangul.fast_reply(CAPTION, "Islom").startswith("Islom → 이슬롬"))
+        self.assertIn("이슬롬", hangul.fast_reply(CAPTION, "Islom"))
 
 
 class FakeIG:

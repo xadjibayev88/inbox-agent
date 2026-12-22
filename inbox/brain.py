@@ -42,9 +42,16 @@ Guruhdagi xabar ("addressed": false) bizga qaratilmagan bo'lsa, reply "" bo'lsin
 
 Faqat JSON qaytar: {{"items": [{{"id": "...", "category": "...", "reply": "...", "notify_owner": false, "note": "..."}}]}}
 
+OXIRGI JAVOBLARIMIZ (faqat o'qish uchun). Yangi javoblar bularga ham, bir-biriga ham o'xshamasin: boshqa so'z bilan
+boshlansin, boshqa gap tuzilishi, boshqa smaylik yoki smayliksiz. Umumiy «rahmat, kuzatib boring» o'rniga izohdagi aniq so'zga javob ber:
+{recent}
+
 Xabarlar:
 {messages}
 """
+
+
+RECENT_REPLIES = 30
 
 
 def rules_text() -> str:
@@ -65,7 +72,8 @@ def _fmt(msgs: list[dict]) -> str:
     return "\n".join(out)
 
 
-def decide(msgs: list[dict]) -> dict[str, dict]:
+def decide(msgs: list[dict], recent: list[str] | None = None) -> dict[str, dict]:
+    """recent — oxirgi yuborilgan javoblar: model ularni takrorlamaydi."""
     ids = {m["key"] for m in msgs}
 
     def validate(data):
@@ -76,7 +84,8 @@ def decide(msgs: list[dict]) -> dict[str, dict]:
         if not ids & {str(i.get("id")) for i in items}:
             raise ValueError("hech bir xabarga qaror yo'q")
 
-    prompt = PROMPT.format(rules=rules_text(), cats=", ".join(sorted(CATEGORIES)), messages=_fmt(msgs))
+    prompt = PROMPT.format(rules=rules_text(), cats=", ".join(sorted(CATEGORIES)), messages=_fmt(msgs),
+                           recent="\n".join(f"- {r[:140]}" for r in (recent or [])[-RECENT_REPLIES:]) or "- (yo'q)")
     data = llm.ask_json(prompt, validate)
     return {str(i["id"]): i for i in data["items"] if str(i.get("id")) in ids}
 

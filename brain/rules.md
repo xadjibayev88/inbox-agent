@@ -57,3 +57,6 @@ Muhim (egasi, 2026-12-04): har bir javob to'liq o'zgacha bo'lsin. Bitta partiyad
 
 ## @gotopic.uz: «Istalgan so'z» o'yini (egasi buyrug'i, 2026-12-04)
 Sarlavhasida «Istalgan so'zni izohga yozing» bo'lgan post izohlariga inbox.fast (har daqiqada) koreyscha tarjima bilan javob beradi: lug'at yoki bepul modellar, o'zbekcha va koreyscha aralash, har javob boshqacha. Asosiy inbox bu izohlarga javob bermaydi. Videoda «obuna bo'lganlar va ilovadan faol foydalanayotganlarga yangi yil sovg'asi kutyapti» deyilgan. Sovg'a nima ekanligi hali e'lon qilinmagan: so'rashsa «tez orada e'lon qilamiz, obuna bo'lib turing 🎁» deb javob bering, o'zingizdan sovg'a to'qimang.
+
+## Izoh javoblari har xil (egasi buyrug'i, 2026-12-22)
+Hamma akkauntda: ketma-ket javoblar bir-biriga o'xshamasin. Izohning o'zidagi so'zga javob yozing; «rahmat, kuzatib boring» kabi umumiy gapni takrorlamang. Ochilish so'zi, gap tuzilishi, uzunligi va smaylik har safar boshqacha, ba'zan smayliksiz.

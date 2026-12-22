@@ -13,3 +13,5 @@ office/queues.md
 repos/
 office/jobs/*/assets/ph/
 .fast_replied.json
+.fast_replied.json
+.fast_variety.json

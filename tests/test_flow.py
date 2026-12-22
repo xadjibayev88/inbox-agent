@@ -38,7 +38,7 @@ class Off:
         pass
 
 
-def decide_ok(msgs):
+def decide_ok(msgs, recent=None):
     out = {}
     for m in msgs:
         if "sotib" in m["text"]:

@@ -12,7 +12,7 @@ import random
 import re
 from pathlib import Path
 
-from . import hangul
+from . import hangul, variety
 
 log = logging.getLogger("inbox")
 TRIGGER = "istalgan so'zni izohga"
@@ -74,36 +74,42 @@ def lookup(word: str) -> str:
 # ---- Javob matni: har safar boshqacha, o'zbekcha + koreyscha ----
 _KO_CHEER = [("화이팅", "hwaiting"), ("대박", "daebak"), ("최고", "chego"), ("잘했어요", "jalhessoyo"), ("멋져요", "motjoyo"),
              ("좋아요", "joayo"), ("짱", "jjang"), ("완벽해요", "wanbyokheyo"), ("귀여워요", "kwiyowoyo"), ("우와", "uwa")]
-_HEAD = ["{uz} → {ko} ({rom})", "«{uz}» koreyschada: {ko} ({rom})", "{ko} — {rom} = «{uz}»", "{uz} = {ko} 🇰🇷 ({rom})",
-         "Koreyslar «{uz}» ni shunday deydi: {ko} ({rom})", "{ko} ({rom}) — bu «{uz}» degani"]
-_EMO = ["🇰🇷", "🐯", "✨", "😄", "😂", "🔥", "💜", "🤩", "👏", "😎", "🥳", "🎉"]
-_TAILS = ["Endi buni do'stingizga koreyscha ayting {e}", "Talaffuzini Go Topic'da eshiting 🎧{e}",
-          "Yana bitta so'z yozing, tarjima qilamiz {e}", "Saqlab qo'ying, dorama ko'rganda kerak bo'ladi {e}",
-          "Ho'ri yo'lbarscha ham shu so'zni yaxshi ko'radi {e}", "Bugungi yangi so'zingiz tayyor {e}",
-          "Endi siz ham ozgina koreyscha bilasiz {e}", "Yangi yilgacha 100 ta so'z yig'amizmi? {e}",
-          "Do'stingizni belgilang, u qaysi so'zni so'rarkan? {e}", "Ilovada shu so'z bilan mashq qiling {e}"]
-_used: set[str] = set()
+_HEAD = ["{uz} → {ko} ({rom})", "«{uz}» koreyschada: {ko} ({rom})", "{ko} — {rom} = «{uz}»", "{uz} = {ko} ({rom}) 🇰🇷",
+         "Koreyslar «{uz}» ni shunday deydi: {ko} ({rom})", "{ko} ({rom}) — bu «{uz}» degani", "Mana: {ko}, o'qilishi {rom}. Ma'nosi «{uz}»",
+         "«{uz}» deb yozdingiz, koreyschasi {ko} ({rom})", "Yozilishi {ko}, aytilishi {rom}, ma'nosi «{uz}»",
+         "Seulda «{uz}» deyish uchun {ko} ({rom}) deysiz", "{rom} deb o'qiladi: {ko} — «{uz}»", "Javobimiz: {uz} — {ko} ({rom})"]
+_TAILS = ["Endi buni do'stingizga ayting, hayron qolsin 😄", "Talaffuzini Go Topic'da eshitib ko'ring 🎧", "Yana bitta so'z yozasizmi?",
+          "Doramada eshitsangiz, tanib olasiz 🎬", "Ho'ri ham shu so'zni yaxshi ko'radi 🐯", "Bugungi yangi so'zingiz tayyor ✅",
+          "Ikki marta ovoz chiqarib ayting, esda qoladi", "Do'stingiz qaysi so'zni so'rarkan? 👀", "Shu so'z bilan bitta gap tuzib ko'ring ✍️",
+          "Daftarga yozib qo'yishga arziydi 📒", "Kichkina, lekin kerakli so'z", "Yaxshi tanlov, ko'p ishlatiladi-ku o'zimizda ham 😉",
+          "Harflarini ajratib o'qib ko'ring-chi", "Ertaga eslab ko'ring, qolgan bo'lsa zo'r 🔥", "Keyingisini kutyapmiz 😎",
+          "Uydagilarga ham o'rgatib qo'ying 💜", "Ko'zgu oldida bir aytib ko'ring 😆", "Birinchi bo'g'inini cho'zmasdan ayting",
+          "Endi o'zbekchasini yopib, koreyschasini o'qing", "Buni so'raganingiz yaxshi bo'ldi 👏", "Stikerga yozib, muzlatgichga yopishtiring 😄",
+          "Lug'atingiz bittaga ko'paydi ✨", "Qiyin emas ekan-a? 😌", "Yozilishini barmog'ingiz bilan havoda chizib ko'ring"]
 
 
 def compose(uz: str, ko: str, rom: str = "", rnd: random.Random | None = None) -> str:
     rnd = rnd or random
     rom = rom or romanize(ko)
-    for _ in range(20):
-        cheer, cheer_r = rnd.choice(_KO_CHEER)
-        head = rnd.choice(_HEAD).format(uz=uz, ko=ko, rom=rom)
-        tail = rnd.choice(_TAILS).format(e="".join(rnd.sample(_EMO, 2)))
-        txt = f"{head} {rnd.choice(_EMO)}\n{cheer}! ({cheer_r}) {tail}"
-        if txt not in _used:
-            break
-    _used.add(txt)
-    return txt
+    txt = variety.pick("head", _HEAD, rnd).format(uz=uz, ko=ko, rom=rom)
+    shape = rnd.random()
+    if shape < 0.2:  # ba'zan faqat tarjima: tirik odam ham har safar gap qo'shavermaydi
+        return txt
+    if shape < 0.4:
+        cheer, cheer_r = _KO_CHEER[int(variety.pick("cheer", [str(i) for i in range(len(_KO_CHEER))], rnd))]
+        return f"{txt}\n{cheer}! ({cheer_r})"
+    return f"{txt}\n{variety.line('tr', _TAILS, rnd)}"
 
 
-def nudge(rnd: random.Random | None = None) -> str:
-    """So'z topilmagan izohga (uzun gap, emoji): o'yinga qaytaruvchi kulgili javob."""
-    rnd = rnd or random
-    cheer, cheer_r = rnd.choice(_KO_CHEER)
-    return f"{cheer}! ({cheer_r}) {rnd.choice(_EMO)} Bitta so'z yozing, koreyschasini aytamiz! " + hangul.fun_line(rnd, cta=False)
+_NUDGE = ["Bitta so'z yozing, koreyschasini aytamiz", "Istalgan so'zni tashlang, tarjimasi bizdan", "Endi bitta so'z ham yozing, tarjima qilamiz",
+          "So'zingizni kutyapmiz, koreyschasini yozib beramiz", "Qaysi so'zni koreyscha bilgingiz bor? Yozing", "Qisqa bitta so'z bo'lsa, darrov o'giramiz",
+          "Kayfiyatingizni bitta so'zda yozing, koreyschaga o'giramiz", "Xonadagi biror narsa nomini yozing, koreyschasi bizdan"]
+
+
+def nudge(rnd: random.Random | None = None, text: str = "") -> str:
+    """So'z topilmagan izohga (uzun gap, emoji): o'yinga qaytaruvchi javob."""
+    lead = hangul.fun_line(rnd, cta=False, text=text)
+    return f"{lead}{' ' if not lead[-1].isalnum() else '. '}{variety.pick('nudge', _NUDGE, rnd)}"
 
 
 # ---- Modeldan tarjima (lug'atda yo'q so'zlar) ----

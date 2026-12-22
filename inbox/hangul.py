@@ -9,6 +9,8 @@ from __future__ import annotations
 import random
 import re
 
+from . import variety
+
 # Postni tanish: sarlavhada shu iboralardan biri bo'lsa, izohlar ism deb qaraladi
 TRIGGERS = ("ismingiz koreyscha", "ismingizni izohga", "koreyschasini yozib beramiz")
 
@@ -142,14 +144,9 @@ def extract_names(text: str) -> list[str]:
     return names[:3]
 
 
-TAILS = [
-    "Endi ismingizni koreyscha yoza olasiz 🇰🇷",
-    "Endi Koreyada sizni taniydiganlar ko'payadi 😂🇰🇷",
-    "K-dorama titrlarida ko'rishamiz 🤣🎬",
-    "Chiroyli chiqdi-a? 🇰🇷 Hangulni Go Topic'da o'rganing",
-    "Koreyschada shunday yoziladi 🇰🇷",
-    "Saqlab qo'ying 😉 Har bir bo'g'in — bitta kvadrat",
-]
+
+
+_NAME_FORMS = ["{n} → {h}", "{n} — {h}", "{h} = {n}", "{n}: {h} 🇰🇷", "Mana: {n} → {h}", "{n} koreyschada {h}", "«{n}» shunday yoziladi: {h}", "{h} ({n})"]
 
 
 def reply_for(text: str, rnd: random.Random | None = None) -> str:
@@ -159,8 +156,9 @@ def reply_for(text: str, rnd: random.Random | None = None) -> str:
     pairs = [(n, h) for n, h in pairs if h]
     if not pairs:
         return ""
-    body = "\n".join(f"{n} → {h}" for n, h in pairs)
-    return f"{body}\n{fun_line(rnd, cta=False)}"
+    form = variety.pick("name", _NAME_FORMS, rnd)
+    body = "\n".join(form.format(n=n, h=h) for n, h in pairs)
+    return f"{body}\n{fun_line(rnd, cta=False, tail=True)}"
 
 
 # ---- Viktorina postlari: «Oxirgisini o'qing — javobni izohga yozing» ----
@@ -217,27 +215,6 @@ _END = {"jun": "준", "joon": "준", "yon": "연", "yeon": "연", "un": "은", "
 _ROM = {"김": "Kim", "이": "Li", "박": "Pak", "최": "Choy", "정": "Jong", "강": "Kang", "조": "Cho", "윤": "Yun", "장": "Jang", "임": "Im",
         "서": "So", "민": "Min", "지": "Ji", "하": "Ha", "유": "Yu", "수": "Su", "예": "Ye", "태": "Te", "도": "Do", "채": "Che",
         "현": "Hyon", "나": "Na", "준": "jun", "연": "yon", "은": "un", "진": "jin", "희": "hi", "린": "rin", "호": "xo", "원": "von", "빈": "bin"}
-KNAME_TAILS = [
-    "Chiroyli ism chiqdi! 🇰🇷 Talaffuzini Go Topic'da eshiting 🎧",
-    "Zo'r chiqdi 😍 Endi koreyscha tanishtirish: «제 이름은 ...예요» 🇰🇷",
-    "Juda chiroyli! ✨ Do'stingiznikini ham hisoblang 😉",
-    "Ajoyib ism 🇰🇷 Hangulda shunday yoziladi!",
-    "Vooy, dorama qahramonining ismi-ku! 😂🎬 Endi Seulga chipta olsangiz bo'ladi ✈️🇰🇷",
-    "Bu ism bilan K-pop guruhga to'g'ridan-to'g'ri olishadi 🤣🎤 Do'stingizni belgilang, unikini ham topamiz 😏",
-    "Ho'ri yo'lbarscha ham hayron qoldi 🐯😂 Juda chiroyli ism!",
-    "Oppa/onni, tanishganimdan xursandman 😆🙇 Endi ilovada koreyscha salomlashishni o'rganing 🇰🇷",
-]
-# Ism topilmagan izohlar uchun kulgili javoblar (egasi buyrug'i 2026-12-04: har izohga javob).
-KNAME_FALLBACK = [
-    "Hehe 😂 Ismingizni topish uchun videoni to'xtating: yil, oy, kun bo'yicha 3 bo'g'inni izohga yozing 🐯🇰🇷",
-    "Izohingiz Ho'rini kuldirib yubordi 🤣🐯 Videoni pauza qilib, ismingizni toping, keyin bizga yozing!",
-    "Voy, rahmat! 😆💜 Koreyscha ismingiz nima chiqdi? Yozing, Hangulda yozib beramiz 🇰🇷",
-    "Hahaha 😂 Do'stlaringizni ham belgilang, kimning ismi eng kulgili chiqarkan? 👀🇰🇷",
-    "Koreyada bo'lganingizda shu izoh bilan mashhur bo'lardingiz 🤣🎬 Ismingizni ham yozib qo'ying!",
-    "Ho'ri yo'lbarscha salom aytdi 🐯👋😄 Ismingizni topdingizmi? Kutyapmiz!",
-    "Bu izohga eng yuqori ball 😂🔥 Endi videodan koreyscha ismingizni topib yozing 🇰🇷",
-    "Annyeong! 👋😆 안녕! Ismingizni izohga yozing, koreyschasini aytamiz 🇰🇷",
-]
 
 
 def _syll(words: list[str]) -> list[str] | None:
@@ -278,11 +255,14 @@ def kname_reply(text: str, rnd: random.Random | None = None) -> str:
 
 def kname_fallback(text: str, rnd: random.Random | None = None) -> str:
     """Ism topilmagan izohga (emoji, «zo'r», savol) kulgili javob. Bo'sh izohga — bo'sh."""
-    return fun_line(rnd) if (text or "").strip() else ""
+    t = (text or "").strip()
+    if not t or "?" in t:  # savolga hazil emas, javob kerak — asosiy inbox (model) yozadi
+        return ""
+    return fun_line(rnd, text=t)
 
 
 def _tail(rnd: random.Random) -> str:
-    return fun_line(rnd, cta=rnd.random() < 0.5)
+    return fun_line(rnd, cta=rnd.random() < 0.3, tail=True)
 
 
 def is_kname_post(caption: str) -> bool:
@@ -304,38 +284,77 @@ def fast_post(caption: str) -> bool:
     return bool(quiz_for(caption) or is_trigger_post(caption) or is_kname_post(caption))
 
 
-# ---- Har javob o'zgacha (egasi buyrug'i 2026-12-04): bo'laklardan yig'iladi, minglab xil birikma ----
-_OPEN = ["Hahaha", "Voy-voy", "Ana xolos", "Uff", "Hehe", "Vooy", "Oho", "Wow", "Qoyil", "Ajoyib", "Ha-ha",
-         "Yo'g'-e", "Ana endi", "Ooo", "Ey-ey", "Barakalla", "Zo'r-ku", "Bo'ldi-da", "Annyeong", "Daebak"]
-_MID_FUN = ["Ho'ri yo'lbarscha kulib yubordi", "bu izoh K-dorama sahnasiga loyiq", "Seuldagi do'stlarimiz ham o'qib kulishdi",
-            "izohingiz kunimizni yasadi", "shu izoh uchun alohida mukofot kerak", "K-pop guruh menejeri sizni qidiryapti",
-            "Ho'ri dumini likillatib o'tiribdi", "biz ham xuddi shunday deb o'ylagandik", "bunaqa izohni kutmagandik",
-            "kimchi yeyayotgan Ho'ri ham to'xtab qoldi", "izohingizni ramkaga solib qo'yamiz", "admin stuldan yiqilib tushdi",
-            "bu izoh trendga chiqadi", "Koreyada bunga «daebak» deyishadi", "Ho'ri izohingizni do'stlariga ko'rsatyapti",
-            "bu izohni o'qib choyimiz sovib qoldi", "izohingiz energiyasi bizga ham yuqdi", "sizda haqiqiy dorama ruhi bor",
-            "Ho'ri sizga yurakcha yubordi", "bu izohdan keyin biz ham koreyscha gapirib yubordik"]
-_CTA = ["Do'stingizni belgilang, uniki nima chiqarkan?", "Koreyscha ismingizni ham yozib qo'ying!",
-        "Videoni pauza qilib, ismingizni toping!", "Ilovadagi O'yinlarni sinab ko'rdingizmi? U yerda 2x XP!",
-        "Turnirda sizni kutyapmiz!", "Keyingi videoda ham shunday izoh kutamiz!", "Yana nima deysiz? Yozing!",
-        "Ismingizni Hangulda yozib beraylikmi?", "Qaysi dorama sizga yoqadi? Yozing!", "Koreyscha «salom» deb yozing, ko'ramiz!",
-        "Do'stingiz bilan bellashing, kim tezroq topadi?", "Eng kulgili ism kimniki chiqarkan?",
-        "Ho'ri bilan koreyschani o'rganamizmi?", "Bitta koreyscha so'z yozing, tarjima qilamiz!", "Sizga qaysi K-pop qo'shiq yoqadi?"]
-_EMO = ["😂", "🤣", "😆", "😄", "😹", "🐯", "🔥", "💜", "🇰🇷", "✨", "🙈", "😎", "🥳", "🤩", "😜", "🎬", "🎤", "👏", "🫶", "💥"]
-_used: set[str] = set()
+# ---- Har javob o'zgacha (egasi buyrug'i 2026-12-04, 2026-12-22): butun gaplar banki + model yozgan gaplar (variety.py) ----
+# Avval har javob «Undov + hazil + undov» qolipida edi va 20 ta hazil aylanib turardi — hammasi bir xil ko'rinardi.
+_FUN = [
+    "Ho'ri buni o'qib dumini likillatib yubordi 🐯", "Shu izoh doramaga sahna bo'lsa arziydi 🎬", "O'qib choyimiz sovib qoldi 😂",
+    "Bunaqasini kutmagandik, rostini aytsak 😄", "Admin stuldan yiqilib tushdi 🤣", "Izohingizni ramkaga solib qo'ysak bo'ladi",
+    "Ho'ri kimchisini tashlab, o'qishga keldi 🐯", "Kayfiyatimizni ko'tarib qo'ydingiz 💜", "Seulda ham shunaqa hazilkashlar yetishmaydi",
+    "Dorama qahramoni ham sizchalik gapirolmasdi 😎", "Ofisda ovoz chiqarib o'qidik 😆", "Shu energiya darsga ham yetsin 🔥",
+    "Kun boshidan beri eng yoqqan izohimiz shu", "Ho'ri do'stlariga ko'rsatib yuribdi 😹", "Sizda aktyorlik bor ekan 🎤",
+    "Buni ikki marta o'qidik ✨", "Kulib turib yozyapmiz, xato bo'lsa uzr 🙈", "Mana buni izoh desa bo'ladi 👏",
+    "K-pop menejerlari sizni hali topmagan ekan-da 🎤", "Ramyon qaynaguncha javob yozib ulgurdik 🍜",
+    "Xuddi eski do'st yozgandek bo'ldi 🫶", "Ho'ri tan oldi: bu safar siz yutdingiz 🐯", "Izohlar bo'limi sizsiz zerikarli bo'lardi",
+    "Biz ham aynan shuni o'ylab turgandik 😄", "Hanbok kiyib o'qishga arziydigan izoh 😌", "Shunaqa odamlar bor joyda til tez o'rganiladi",
+    "Bitta izoh bilan kunimiz yorishdi ☀️", "Ho'ri uyqudan turib ketdi 😂", "Yozganingiz uchun rahmat, chin ko'ngildan 💜",
+    "Bugungi kulgu normasi bajarildi ✅", "Metroda o'qib, hamma qarab qoldi 🙈", "Ssenariy yozishni o'ylab ko'rmaganmisiz? 🎬",
+    "Ohangini ham eshitgandek bo'ldik 🎧", "Kimdir bizga choy quyib bersin, o'tirib qoldik 😆", "Sizga alohida qarsak 👏",
+    "Ho'ri buni daftariga ko'chirib oldi 📒",
+]
+_TAIL_NAME = [
+    "Endi daftaringizning birinchi betiga yozib qo'ying ✍️", "Dorama titrida ko'rsak, tanib olamiz 🎬", "Bir marta qo'lda yozib ko'ring, esda qoladi",
+    "Seulda tanishganda shunday yozib berasiz 😎", "Harflari kvadratga chiroyli joylashibdi ✨", "Telefoningizga nom qilib qo'ysangiz ham bo'ladi 📱",
+    "Muhr qilib yasatsangiz ham yarashadi", "Ho'ri birinchi bo'lib yodlab oldi 🐯", "Do'stlaringizdan kim o'qiy olarkan? 👀",
+    "Yozilishi sizga juda yarashibdi 💜", "Ovoz chiqarib o'qib ko'ring-chi 🎧", "Endi imzongizni ham shunday qo'yasiz ✍️",
+    "Kofexonada stakanga shunday yozishadi ☕", "Oilangizdagilarnikini ham yozdirib oling", "Har bo'g'ini alohida katakcha, sezdingizmi?",
+    "Shu yozuvni taniy olsangiz, hangulning yarmi tayyor 😉", "Rasm qilib saqlab qo'yishga arziydi 📸", "Chiroyli jaranglaydi, rost",
+    "Ko'zgu oldida bir marta aytib ko'ring 😄", "Bu yozuv bilan albomga ham imzo chekasiz 🎤", "Bugun birovga ko'rsatib maqtaning 😌",
+    "Chapdan o'ngga, keyin pastga qarab o'qiladi 👇", "Ism tayyor, endi salomlashishni o'rganamiz 🙌", "Ho'ri ham sizdek ism istab qoldi 😹",
+]
+_CTA = [
+    "Do'stingizni belgilang, unikini ham ko'ramiz", "Sizga qaysi dorama yoqadi?", "Koreyschada birinchi o'rgangan so'zingiz qaysi edi?",
+    "Koreyscha ismingiz nima chiqdi?", "Videoni to'xtatib, ismingizni topib yozing", "Turnirda ham ko'rishamizmi?",
+    "O'yinlar bo'limini sinab ko'rdingizmi?", "Koreyschani nega o'rganyapsiz, qiziq 👀", "Qaysi K-pop guruhni eshitasiz?",
+    "Kim bilan birga o'rganyapsiz?", "Seulga borsangiz, birinchi qayerga kirasiz?", "Bitta koreyscha so'z yozing-chi",
+    "Hangulni o'qiy olasizmi yoki endi boshlayapsizmi?", "Koreys taomlaridan nimani yegansiz? 🍜", "Keyingi videoda nimani tushuntiraylik?",
+    "Eng qiyin tuyulgan harf qaysi?",
+]
 
 
-def _emo(rnd: random.Random, n: int) -> str:
-    return "".join(rnd.sample(_EMO, n))
+def _kind(text: str) -> str:
+    """Izoh turi — javob shunga mos ochiladi."""
+    t = (text or "").lower().replace("‘", "'").replace("’", "'").replace("ʻ", "'")
+    if re.search(r"\b(salom|assalom\w*|annyeong|annyong|привет|hello|hi)\b|안녕", t):
+        return "salom"
+    if re.search(r"rahmat|raxmat|спасибо|gomawo|감사|tashakkur", t):
+        return "rahmat"
+    if re.search(r"zo'r|zor|ajoyib|super|chiroyli|yoqdi|gap yo'q|qoyil|krasiv|класс", t):
+        return "maqtov"
+    if not re.search(r"\w", t):
+        return "emoji"
+    return "boshqa"
 
 
-def fun_line(rnd: random.Random | None = None, cta: bool = True) -> str:
-    """Kulgili, har safar boshqacha qator: ochilish + hazil + (taklif) + smayliklar. Takror chiqmaydi."""
-    rnd = rnd or random
-    for _ in range(30):
-        line = f"{rnd.choice(_OPEN)} {_emo(rnd, rnd.randint(1, 2))} {rnd.choice(_MID_FUN).capitalize()}! {_emo(rnd, 1)}"
-        if cta:
-            line += f" {rnd.choice(_CTA)} {_emo(rnd, rnd.randint(1, 2))}"
-        if line not in _used:
-            break
-    _used.add(line)
-    return line
+_OPEN = {
+    "salom": ["Salom! 👋", "Assalomu alaykum!", "Va alaykum assalom 😊", "Salom-salom!", "Xush kelibsiz 🐯", "Salom, yaxshimisiz?"],
+    "rahmat": ["Arzimaydi 😊", "Sizga ham rahmat 💜", "Doim xizmatingizdamiz", "Marhamat!", "Foydasi tegsa, xursandmiz", "Rahmat sizga!"],
+    "maqtov": ["Yoqqanidan xursandmiz 💜", "Voy, rahmat!", "Shu gap uchun rahmat 🙌", "Iltifotingiz uchun rahmat", "Uyaltirib qo'ydingiz 🙈",
+               "Eshitish yoqimli 😊"],
+    "emoji": ["Tushundik 😄", "Gap yo'q 😂", "So'zsiz ham tushunarli 😌", "Bizdan ham shu 💜", "Kayfiyat zo'r ekan 🔥", "Birga birga 😆"],
+}
+
+
+def fun_line(rnd: random.Random | None = None, cta: bool = True, text: str = "", tail: bool = False) -> str:
+    """Izohga mos, har safar boshqacha qator. tail — ism tarjimasidan keyin qo'shiladigan gap."""
+    kind = _kind(text) if text else "boshqa"
+    parts = [variety.pick(f"open:{kind}", _OPEN[kind], rnd)] if kind in _OPEN else []
+    if tail:
+        parts.append(variety.line("tail", _TAIL_NAME, rnd))
+    elif not parts or not cta:
+        parts.append(variety.line("fun", _FUN, rnd))
+    if cta:
+        parts.append(variety.pick("cta", _CTA, rnd))
+    out = ""
+    for p in parts:  # gaplar orasida tinish belgisi bo'lsin
+        out += ("" if not out else " " if not out[-1].isalnum() else ". ") + p
+    return out

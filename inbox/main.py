@@ -198,13 +198,16 @@ def run() -> int:
     others.sort(key=lambda sm: bool(sm[1].get("reengage")))
     others = others[:lim["max_replies_per_run"] + lim["batch_size"]]
     day_ago = store.now() - timedelta(days=1)
-    per_author = Counter(_who(e) for e in store.read_log(day_ago) if e.get("sent"))
+    day_log = [e for e in store.read_log(day_ago) if e.get("sent")]
+    per_author = Counter(_who(e) for e in day_log)
+    # Faqat ochiq izohlarga javoblar: shaxsiy yozishma boshqa odamlar so'roviga qo'shilmaydi
+    recent = [e["reply"] for e in day_log if e.get("reply") and e.get("private") is False]
     sent_total, to_notify = 0, []
 
     for i in range(0, len(others), lim["batch_size"]):
         batch = others[i:i + lim["batch_size"]]
         try:
-            decisions = brain.decide([m for _, m in batch])
+            decisions = brain.decide([m for _, m in batch], recent)
         except Exception as e:  # noqa: BLE001
             problems.append(f"modellar javob bermadi: {e}"[:300])
             # YouTube/Instagram xabarlari keyingi safar qayta o'qiladi; Telegram'nikini saqlab qo'yamiz
@@ -231,6 +234,8 @@ def run() -> int:
                         src.reply(m, res["reply"])
                         sent = True
                         sent_total += 1
+                        if not m.get("private"):
+                            recent.append(res["reply"])
                         per_author[_who(m)] += 1
                     except Exception as e:  # noqa: BLE001
                         res["blocked"] = f"yuborilmadi: {e}"[:200]
@@ -278,7 +283,7 @@ def _log(m: dict, res: dict, sent: bool) -> dict:
     return {"ts": store.iso(), "source": m["source"], "account": m["account"], "author": m["author"],
             "author_id": m["author_id"], "text": m["text"][:500], "category": res["category"],
             "reply": res["reply"], "sent": sent, "notify": res["notify"], "note": res["note"],
-            "blocked": res["blocked"]}
+            "blocked": res["blocked"], "private": bool(m.get("private"))}
 
 
 def _who(e: dict) -> str:
