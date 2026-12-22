@@ -266,3 +266,21 @@
 ### 2026-12-21 12:53 — rejani qayta tekshirish
 Reja o'zgarmadi: 12:30 slotlari 2 soat qoidasiga ko'ra baribir mumkin emas; 17:00 va 20:30, 12-22 12:30 va Safar 17:00 joyida; 20261221-gotopic-1 allaqachon ishlab chiqarishda. Go Topic 3/3 interaktiv/K-pop (ismim va sozingiz variantlari, saqlab qolish — gotopic-3). Topshiriqlar yuqoridagi (10:37) hisobotdagidek.
 **Saqlab-qolish ishchisi: brain/retention.md ni yangilash kerak** (dushanba; fayl hali yo'q).
+
+## 2026-12-22 11:43 — kunlik reja
+1. **Go Topic** 12-22 17:00 — «ismim» (206 519) varianti A: tug'ilgan kun oxirgi raqami → koreyscha ism.
+2. **Go Topic** 12-22 20:30 — «ismim» varianti B + K-drama: sevimli oy → dramadagi ism; 진짜/어떡해/잠깐만; «saqlab qo'ying».
+3. **Go Topic** 12-23 12:30 — SAQLAB QOLISH + K-pop: 영원히, 기다려, 힘내; haqiqiy kunlik so'z/seriya ekrani, «yil tugashiga 9 kun».
+4. **Voilà!** 12-22 20:30 — «Yolg'on do'st» viktorinasi (12-21 da ishlab chiqarilmagan).
+5. **Voilà!** 12-23 12:30 — fransuz sleng (meuf, ouf, chelou, relou).
+6. **Safar AI** 12-22 17:00 — polyak tili, «Polshada birinchi ish kuni» (faqat Instagram, so'zlar course-pl.ts dan tekshirildi).
+
+**Nega:** 31-dekabrgacha 1000+ obunachi, 9 kun qoldi. Eng yaxshi video «ismim» ning 2 ta yangi varianti (12-21 dagi ism-izoh varianti 318 olgani uchun yangi mexanika: raqam va oy, izoh chaqiruvi bilan). K-pop videosida «saqlab qo'ying» majburiy (saqlash 2,4%). Hozir 11:43 — 2 soat qoidasiga ko'ra bugun 12:30 yo'q, shuning uchun 12:30 slotlari ertaga. 12-21 da ishlab chiqarilmagan g'oyalar (yolg'on do'st, sleng, polyak, K-pop) yangi id bilan qaytarildi. Manbalar: New Engen «2026 Recap», Virlo «false friends», Migaku sleng, Asia E K-pop izohi.
+
+**Topshiriqlar:**
+- ✍️ ssenariychi: brief/caption/title; koreys ismlari, 진짜/어떡해/잠깐만/영원히/기다려/힘내 va fransuzcha so'zlarni avval fakt-tekshiruvchi tasdiqlasin; raqam/oy → ism o'yin ekani aytilsin; kunlik so'z/seriya ekrani faqat ilovada mavjud bo'lsa; Safar so'zlari faqat course-pl.ts dan, narxsiz.
+- 🎬 motion-dizayner: MOTION.md dan ≥3 usul, harflar qimirlamaydi, ovoz — Yusufxon (Safar: ovozsiz, Aurora); sifat-nazoratchi kontakt varag'ini tekshiradi.
+- 📤 nashr: avtomatik (Safar — faqat Instagram).
+
+(Bugun seshanba — saqlab-qolish ishchisi qatori dushanba/payshanba uchun.)
+**Xavf:** status-agent ❌, Signal Reels ❌; @gotopic.uz obunachi soni o'lchanmayapti; memory.md MAQSAD jadvali eskirgan.
