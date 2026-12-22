@@ -1,0 +1,2 @@
+- 20261222: 10 katakli o'yinda har katak 1.2 s ga sig'maydi (12 s) — bitta to'r sahnasida faol katak 0.8 s, qolganlari faqat raqam; ekran so'zi faqat faol katakda (≤3).
+- 20261222: Koreys ism ma'nolarini avval lug'atda grep qil (하늘, 바다, 별, 봄, 나래, 가람, 하나 bor); 아름/다솜/슬기 ma'nosi lug'atda yo'q — «o'zimiz yozdik» deb belgila.

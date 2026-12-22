@@ -1,0 +1,20 @@
+{
+ "id": "20261222-gotopic-1",
+ "app": "gotopic",
+ "idea": "Interaktiv «o'zingni top» — «ismim» (206 519) varianti A: «Tug'ilgan kuningiz oxirgi raqami — koreyscha ismingiz». 1-kadrda katta «Raqamingiz?» + 이름; 0–9 raqamlar plitada zarbda koreyscha ism+ma'noga aylanadi (tasdiqlangan koreys ismlari, fakt-tekshiruvchi tekshiradi); o'yin ekani aytiladi; ilovadagi ism→Hangul ekrani; oxirida «raqamingizni izohga yozing, ismingizni yozib beramiz» va «do'stingizni belgilang». Faqat raqam, to'liq sana/familiya yo'q; harflar qimirlamaydi.",
+ "feature": "Ism → Hangul yozilishi va Hori AI ustoz",
+ "source": "learnings 12-22 (ismim 206 519, izoh 4,8%) + trends C.10 «Comment [word] to…» + trends C.11 hidden-message + hooks Go Topic #1 + prompts U22 beat-by-beat + prompt-library: 1stnoel-c20a89 + reference: ref-3",
+ "techniques": [
+  "Kursor bilan UI",
+  "Niqobli va kinetik matn",
+  "Sarlavha atrofidagi halqa",
+  "Shisha pill va nur"
+ ],
+ "duration": 20,
+ "publish_at": "2026-12-22 17:00",
+ "platforms": [
+  "instagram",
+  "youtube",
+  "telegram"
+ ]
+}
