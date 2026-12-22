@@ -1,24 +1,18 @@
-# Texnik hisobot — 2026-12-21
+# Texnik hisobot (2026-12-22)
 
-Quyidagi sabablar kod va workflow tahlilidan olingan taxminlar. Run loglari o'qilmadi (`gh run view` ruxsat so'radi).
+Run loglarini o'qiy olmadim (`gh run view --log-failed` ruxsat so'radi). Quyidagilar kodni o'qishga asoslangan taxminlar. Hech narsa tuzatilmadi.
 
-## 1. status-agent / Status joylash — 9/9 yiqilgan, hech qachon muvaffaqiyatli bo'lmagan
-- Yiqilgan joy: `joyla.yml` dagi "Agentni ishga tushirish" (`python agent.py --now`). Jadval va kodda xato topilmadi.
-- Ehtimoliy sabab (secretlar):
-  - `IG_ACCESS_TOKEN` yaroqsiz yoki muddati tugagan.
-  - `VIDEO_REPO` + `VIDEO_REPO_TOKEN` (yoki `CLOUDINARY_URL`) yo'q — `agent.py:918` da RuntimeError.
-- Yechim (egasi): status-agent Secrets'ida shu kalitlarni tekshirish, tokenni yangilash. Aniq sababni run logining oxirgi "RuntimeError" / "Instagram API xatosi" qatori ko'rsatadi.
+## 1. status-agent / Status joylash: 9/9 yiqilgan, hech qachon ishlamagan
+- Kodda xato yo'q. Ehtimol Secrets sozlanmagan yoki yaroqsiz.
+- `agent.py` to'xtaydigan joylar: `IG_ACCESS_TOKEN` bo'sh (1005-qator). `VIDEO_REPO` + `VIDEO_REPO_TOKEN` va `CLOUDINARY_URL` yo'q (917-qator).
+- Yechim: repo Secrets'ini tekshirish. Keyin `joyla.yml` ni `workflow_dispatch` bilan, `faqat_test=false` qilib qo'lda ishga tushirish. Haqiqiy xato: https://github.com/xadjibayev88/status-agent/actions/runs/50928054105
 
-## 2. Apex_Agent_Gemini / Signal va chorlov Reels — 13 dan 9 xato
-- Qisman ishlayapti, ya'ni token butunlay yaroqsiz emas.
-- Ehtimoliy sabablar:
-  - `t.me/s/<kanal>` ochilmasa `signal_reels.py:281` `return 1` qiladi (vaqtinchalik tarmoq xatosi ham shunday).
-  - Instagram API xatosi (limit yoki token) — `publish_reel` ichida.
-- Yechim: logda "Kanal sahifasi ochilmadi" bo'lsa, `fetch_messages` ga 2–3 martalik qayta urinish qo'shish. "Instagram API xatosi" bo'lsa, tokenni yangilash. Logsiz o'zgartirish qilinmadi.
+## 2. Apex_Agent_Gemini / Signal va chorlov Reels: 13/13 yiqilgan
+- `signal_reels.py` sintaksisi to'g'ri. Ehtimol `IG_ACCESS_TOKEN` muddati o'tgan. Telegram yoki Gemini kaliti ham sabab bo'lishi mumkin. `test_signal_reels.py` qadami yiqilayotgan bo'lishi ham mumkin, buni tekshirmadim.
+- Yechim: run logida qaysi qadam yiqilganini ko'rish (https://github.com/xadjibayev88/Apex_Agent_Gemini/actions/runs/50922727463), tokenni yangilash, `dry_run=1` bilan sinash.
+- 13 ta ishga tushish jadvalga mos, normal.
 
-## 3. inbox-agent / Tuzatuvchi ❌
-- Haqiqiy nosozlik emas: `repair.yml` faqat boshqa workflow yiqilganda ishlaydi, aks holda job "skipped" bo'ladi va health buni ❌ deb ko'rsatadi (xato 0).
-- Tuzatuvchi faqat inbox-agent workflow'larini kuzatadi, shuning uchun 1 va 2-muammolarni o'zi tuzata olmaydi.
+## 3. inbox-agent / Tuzatuvchi ❌ (0 xato)
+Aniq muammo emas. 45 ta ishga tushish, 0 xato. ❌ ehtimol oxirgi run bekor qilingan yoki o'tkazib yuborilgan. Tuzatish shart emas.
 
-## Xulosa
-Asosiy to'siq tashqi: status-agent Secrets (Instagram tokeni, video-repo kalitlari). Kod o'zgartirilmadi.
+**Xulosa:** 2 ta haqiqiy muammo, ikkalasi ham Instagram token/Secrets bilan bog'liq ko'rinadi. Sababni log ochilmaguncha tasdiqlab bo'lmaydi.
