@@ -1,18 +1,18 @@
 # Texnik hisobot (2026-12-22)
 
-Run loglarini o'qiy olmadim (`gh run view --log-failed` ruxsat so'radi). Quyidagilar kodni o'qishga asoslangan taxminlar. Hech narsa tuzatilmadi.
+Ikki avtomat yiqilyapti. Sababi aniq emas: `gh run view --log-failed` ga ruxsat yo'q, shuning uchun loglar o'qilmadi. Kodga o'zgartirish kiritilmadi.
 
-## 1. status-agent / Status joylash: 9/9 yiqilgan, hech qachon ishlamagan
-- Kodda xato yo'q. Ehtimol Secrets sozlanmagan yoki yaroqsiz.
-- `agent.py` to'xtaydigan joylar: `IG_ACCESS_TOKEN` bo'sh (1005-qator). `VIDEO_REPO` + `VIDEO_REPO_TOKEN` va `CLOUDINARY_URL` yo'q (917-qator).
-- Yechim: repo Secrets'ini tekshirish. Keyin `joyla.yml` ni `workflow_dispatch` bilan, `faqat_test=false` qilib qo'lda ishga tushirish. Haqiqiy xato: https://github.com/xadjibayev88/status-agent/actions/runs/50928054105
+## 1. status-agent / Status joylash (9/9 yiqilgan, hech qachon o'tmagan)
+- Ehtimol, Secrets yetishmayapti: `IG_ACCESS_TOKEN`, `VIDEO_REPO`, `VIDEO_REPO_TOKEN` (yoki `CLOUDINARY_URL`).
+- Tuzatish: Settings → Secrets'ni tekshirish, so'ng ishni `faqat_test=false` bilan qo'lda ishga tushirish. Log aniq xatoni ko'rsatadi.
 
-## 2. Apex_Agent_Gemini / Signal va chorlov Reels: 13/13 yiqilgan
-- `signal_reels.py` sintaksisi to'g'ri. Ehtimol `IG_ACCESS_TOKEN` muddati o'tgan. Telegram yoki Gemini kaliti ham sabab bo'lishi mumkin. `test_signal_reels.py` qadami yiqilayotgan bo'lishi ham mumkin, buni tekshirmadim.
-- Yechim: run logida qaysi qadam yiqilganini ko'rish (https://github.com/xadjibayev88/Apex_Agent_Gemini/actions/runs/50922727463), tokenni yangilash, `dry_run=1` bilan sinash.
-- 13 ta ishga tushish jadvalga mos, normal.
+## 2. Apex_Agent_Gemini / Signal va chorlov Reels (13/13 yiqilgan)
+- Ehtimol, `IG_ACCESS_TOKEN` muddati tugagan, `publish_to_repo` tokenida huquq yo'q yoki pytest qadami yiqilyapti.
+- Shu repodagi "Forex maktabi" ishlayapti, demak muammo Reels yoki Instagram tokenida.
+- Tuzatish: oxirgi yiqilgan run'da qaysi qadam qizil ekanini ko'rish. Token bo'lsa, uni yangilash kerak.
 
-## 3. inbox-agent / Tuzatuvchi ❌ (0 xato)
-Aniq muammo emas. 45 ta ishga tushish, 0 xato. ❌ ehtimol oxirgi run bekor qilingan yoki o'tkazib yuborilgan. Tuzatish shart emas.
+## Muammo emas
+- Tuzatuvchi ❌: 45 ta ishga tushish, 0 xato. Shartga mos kelmagan job o'tkazib yuborilgan, shuning uchun ❌ ko'rinyapti.
+- Xm-Forex: 24 tadan 1 xato. Keyingi ishga tushishlar o'tgan, vaqtinchalik xato.
 
-**Xulosa:** 2 ta haqiqiy muammo, ikkalasi ham Instagram token/Secrets bilan bog'liq ko'rinadi. Sababni log ochilmaguncha tasdiqlab bo'lmaydi.
+Eslatma: sabablar taxmin, loglar o'qilmagan. `gh run view` ga ruxsat berilsa, aniqlanadi.
