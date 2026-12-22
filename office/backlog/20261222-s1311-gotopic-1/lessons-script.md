@@ -1,0 +1,2 @@
+- Hori ovozli qo'ng'irog'ida (VoiceHub/LiveCall) so'z-so'z talaffuz bahosi kodda yo'q — talaffuz videosida Hori «eshitadi/gaplashing» deydi, «baholaydi» demaydi.
+- «Ayting» oynasi 3 s emas, 2 s: 3 so'zli quiz 20 s ga faqat shunda hook, izoh va logo bilan sig'adi.

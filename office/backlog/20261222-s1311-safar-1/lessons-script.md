@@ -1,0 +1,2 @@
+- Safar nemis: «Halt» faqat qo'llanmada (course-de.ts:197), u4l2 so'zlarida yo'q — so'z sahnasini qo'llanma ekranidan qur.
+- Sahnada «to'rtta belgi» deganda sanab ko'r: Achtung + 3 belgi = 4 so'z; sarlavha («Xavfsizlik so'zlari») ham ekran so'zi hisobiga kiradi.

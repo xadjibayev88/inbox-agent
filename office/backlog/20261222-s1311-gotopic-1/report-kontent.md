@@ -1,0 +1,4 @@
+- G'oya: talaffuz-quiz — 닭, 꽃, 값 ni 1/2/3 plitada ochib «ayting» oynasi (2 s), oxirida «nechtasini aytdingiz? 1, 2 yoki 3» izohga; Hori AI ovozli qo'ng'irog'i faqat «eshitadi» holatida.
+- Hook: «Buni ayta olasizmi? 꽃» (19/20, 5 variantdan).
+- Manba: trend C.13 (BuzzFeed 12-04) + prompt U22 + hook Go Topic #8 + ref-2. Natija xavfi: interaktiv formatlar o'rt. ~1 039, oxirgi 5 video o'rt. 342.
+- Nashrdan oldin: dak/kkot/gap o'qilishi va tovuq/gul/narx ma'nolari «o'zimiz yozdik» (lug'at inglizcha, o'qilishi bo'sh) — koreys tilini biladigan odam ko'rsin. Reja: 12-22 20:00.

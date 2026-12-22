@@ -1,0 +1,4 @@
+- G'oya: Germaniya zavodida birinchi kun POV — Achtung! / Vorsicht! / Halt! / Hilfe! zarbda ochiladi, 3D «Xavfsizlik so'zlari» ko'rsatmasi, «Vorsicht, heiß!» misoli, Samolyotcha logoga aylanadi (nemis tili, 18 s).
+- Hook: «Chef: Achtung!» (19/20, 5 variantdan).
+- Manba: trend D.18 «relatable struggle» + prompt U29 + ref-3; so'zlar course-de.ts 196-198, 208, 222-232. Zavod sahnasi ilova funksiyasi emas — «namoyish». Safar uchun ko'rish raqami yo'q (natija o'lchanmagan).
+- Nashrdan oldin nemis imlosi (heiß) ona tilli/fakt-tekshiruvchi ko'rsin; SFX fayl nomlari Salut repoda tekshirilmagan. Reja: 12-23 17:00 (Instagram).
