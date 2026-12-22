@@ -18,8 +18,6 @@ Har ssenariydan oldin o'qiladi. Har ssenariy tugagach «Darslar» bo'limiga 1–
 - 1-qator ilmoq (≤ 8 so'z) → 2–4 qator foyda (✅) → chaqiruv «havola profilda» → 6–10 xeshteg (#fransuztili / #koreystili, #tilorganish, #uzbekistan ...).
 
 ## Darslar
-- 20261213: 20261213: job.json dagi 화이팅 lug'atda yo'q — ekranda 파이팅 yoz va brief'da imlo almashtirilganini qayd et (20261208 darsi takrori: avval lug'atni tekshir).
-- 20261213: 20261213: Gap shaklidagi iboralar (설레요, 미안해, 사랑해) lug'atda butun holda yo'q — asosiy shakl (설레다, 미안하다, 사랑하다) bilan tekshirib brief manbasiga yoz; 미안해 norasmiy, shuning uchun «kechir» deb ber.
 - 20261214: 12 ibora uchun faqat faol karta matnli bo'lsin, qolgan kartalar so'zsiz nuqta — shunda ekranda ≤4 so'z saqlanadi.
 - 20261214: 보고 싶어 «sog'indim» emas, «sog'inaman» (hozirgi zamon); 힘내 «ruhingni tushirma» — erkin tarjima, lug'at ta'rifi deb yozma.
 - 20261216: Harf oralig'i (A–D) ham ekran so'zi hisobiga kiradi: karta = harf + Hangul + ma'no ≤4, kartalar ketma-ket 1.2 s.
@@ -43,3 +41,5 @@ Har ssenariydan oldin o'qiladi. Har ssenariy tugagach «Darslar» bo'limiga 1–
 - 20261216: 20261216: Yapon jumlasi (qat'iy matn) = 1 pufak; ekranda u + tarjima ≤4 birlik bo'lsin, kichik kartalar matnsiz (ikonka).
 - 20261221: 20261221: job.json dagi «ilova ichidagi ism→Hangul ekrani» kodda yo'q (src/screens da yo'q) — ssenariydan oldin ilova funksiyasini grep qil; yo'q bo'lsa Hori chatini «namoyish» deb belgila va va'da yozma.
 - 20261221: 20261221: Fakt-tekshiruvchi veb-qidiruvsiz UNVERIFIED qaytaradi — ism Hangul yozilishlarini brief'da «o'zimiz yozdik, nashrdan oldin tekshirilsin» deb qayd et.
+- 20261222: 20261222: 10 katakli o'yinda har katak 1.2 s ga sig'maydi (12 s) — bitta to'r sahnasida faol katak 0.8 s, qolganlari faqat raqam; ekran so'zi faqat faol katakda (≤3).
+- 20261222: 20261222: Koreys ism ma'nolarini avval lug'atda grep qil (하늘, 바다, 별, 봄, 나래, 가람, 하나 bor); 아름/다솜/슬기 ma'nosi lug'atda yo'q — «o'zimiz yozdik» deb belgila.
