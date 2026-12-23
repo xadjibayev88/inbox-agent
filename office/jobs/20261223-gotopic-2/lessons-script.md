@@ -1,0 +1,2 @@
+- 20261223: job g'oyasidagi «kunlik so'z» ekrani src/screens da yo'q — ssenariydan oldin grep qil; faqat Result «kunlik seriya!» va Profil «Kunlik seriya» mavjud.
+- 20261223: Lug'atda 기다려 yo'q (faqat 기다려지다), 힘내 ham 힘내다 shaklida — buyruq shaklini brief'da «o'zimiz yozdik» deb belgila.

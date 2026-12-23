@@ -1,0 +1,3 @@
+- 20261223: Glass pill matni (56–68 px) pill eniga sig'masa kesiladi: pill enini matn uzunligidan hisobla (≥ matn + 300 px) yoki matnni 56 px qil; kengayishda ham tekshir.
+- 20261223: 3 qatorli ro'yxatni 320 px balandlikda y≈640 dan boshlash kadrni to'ldiradi (260 px/y 560 da pastki 60% bo'sh qoladi).
+- 20261223: Tayyor o'xshash ish (gotopic-1) scene.html dan boshlash — preview 1 tuzatishda o'tdi.
