@@ -23,9 +23,6 @@ Har video oldidan to'liq o'qiladi. Har video tugagach 2-menejer «Darslar» bo'l
 - Bitta shisha shakl sahnadan sahnaga morf bo'lib o'tishi — o'tishlarni bog'laydi.
 
 ## Darslar
-- 20261214: Halqa plitkalari ro'yxat sahnasi so'nishidan keyin (≥10.75 s) boshlansin va gorizontal radius ≤270 px (plita 420 px) — aks holda chetdan chiqadi va qator ustidan o'tadi.
-- 20261214: 12 elementni 4 guruh × 3 qator qilib, 3 ta qator elementini qayta ishlatish — kontakt varaqda o'qiladi va tez quriladi.
-- 20261216: 5 plitkali halqada plitka ≤340 px va gorizontal radius 300 px bo'lsin — pastki ikki plitka (54°/126°) aks holda bir-biriga tegadi; halqani deyarli aylantirma (0.04 rad/s), sanagichni markazdan 60 px pastga tushir.
 - 20261216: Tayyor o'xshash ish (yil-12-soz) scene.html ni nusxalab ma'lumot va vaqtni almashtirish yana tez ishladi: preview 1 tuzatishdan keyin o'tdi.
 - 20261207: 20261216: A-Z to'r markazini panel markazidan hisobla (7 ustun: 141 + i·133 da panel 60..1020) — aks holda o'ng ustun (G, N, U) chetdan chiqadi.
 - 20261207: 20261216: Nazoratchi o'tish paytidagi kadrni (sanagich oralig'i, nuqta sakrashi) xato deb rad etadi: unga 1.79 s qadam formulasi bilan birga «sahna boshi kadri» ekanini ayt.
@@ -48,3 +45,6 @@ Har video oldidan to'liq o'qiladi. Har video tugagach 2-menejer «Darslar» bo'l
 - 20261223: 20261223: Faol bo'lmagan plitaga faqat nuqta qo'yma — xira tartib raqami (1, 2, 3) ham qo'y, nazoratchi «ichi bo'sh» demaydi.
 - 20261223: 20261223: Kursorni yuborish tugmasining ikonkasidan ≥45 px pastroqqa qo'y (u ikonkani yopadi).
 - 20261223: 20261223: Sarlavhasiz qatorlar sahnasida (3.4–9.0 s) yuqori yozuvni Unbounded 80 px qil va y≈420 ga tush — kichik yozuv tepani bo'sh qoldiradi.
+- 20261223: 20261223: Glass pill matni (56–68 px) pill eniga sig'masa kesiladi: pill enini matn uzunligidan hisobla (≥ matn + 300 px) yoki matnni 56 px qil; kengayishda ham tekshir.
+- 20261223: 20261223: 3 qatorli ro'yxatni 320 px balandlikda y≈640 dan boshlash kadrni to'ldiradi (260 px/y 560 da pastki 60% bo'sh qoladi).
+- 20261223: 20261223: Tayyor o'xshash ish (gotopic-1) scene.html dan boshlash — preview 1 tuzatishda o'tdi.

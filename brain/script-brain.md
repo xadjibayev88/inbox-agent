@@ -18,8 +18,6 @@ Har ssenariydan oldin o'qiladi. Har ssenariy tugagach «Darslar» bo'limiga 1–
 - 1-qator ilmoq (≤ 8 so'z) → 2–4 qator foyda (✅) → chaqiruv «havola profilda» → 6–10 xeshteg (#fransuztili / #koreystili, #tilorganish, #uzbekistan ...).
 
 ## Darslar
-- 20261216: Harf oralig'i (A–D) ham ekran so'zi hisobiga kiradi: karta = harf + Hangul + ma'no ≤4, kartalar ketma-ket 1.2 s.
-- 20261216: Harf bo'yicha o'yinda guruhlar 26 harfni to'liq qoplashini brief'da sanab yoz (4+6+5+5+6).
 - 20261207: 20261207: Plan/job g'oyasidagi K-drama iboralaridan 남주, 미안해, 사랑해 lug'atda yo'q — ssenariydan oldin har iborani course.ts / korean-dictionary-source.jsonl da grep qil, topilmasa almashtir.
 - 20261207: 20261207: Lug'at jsonl da romanizatsiya bo'sh va tarjima inglizcha — o'qilishi course.ts uslubida (defissiz) yoziladi va brief'da «o'zimiz yozdik» deb belgilanadi.
 - 20261207: 20261207: Voilà! kursida oy nomlari artikl bilan («le mars», «l'août») — reklamada artiklsiz yozilsa, brief'da «ixchamlashtirish» deb belgila.
@@ -43,3 +41,5 @@ Har ssenariydan oldin o'qiladi. Har ssenariy tugagach «Darslar» bo'limiga 1–
 - 20261222: 20261222: Koreys ism ma'nolarini avval lug'atda grep qil (하늘, 바다, 별, 봄, 나래, 가람, 하나 bor); 아름/다솜/슬기 ma'nosi lug'atda yo'q — «o'zimiz yozdik» deb belgila.
 - 20261223: 20261223: Qidiruv funksiyasi videosi: Dictionary.tsx placeholder va «30 000 ta» matnini kodda tekshir; qidiruv so'zi (sevgi) ekran so'zi hisobiga kiradi (≤4).
 - 20261223: 20261223: «Yozib beramiz» va'dasi — jamoa izohda javob beradi, ilova emas; tavsifda shunday yoz.
+- 20261223: 20261223: job g'oyasidagi «kunlik so'z» ekrani src/screens da yo'q — ssenariydan oldin grep qil; faqat Result «kunlik seriya!» va Profil «Kunlik seriya» mavjud.
+- 20261223: 20261223: Lug'atda 기다려 yo'q (faqat 기다려지다), 힘내 ham 힘내다 shaklida — buyruq shaklini brief'da «o'zimiz yozdik» deb belgila.
