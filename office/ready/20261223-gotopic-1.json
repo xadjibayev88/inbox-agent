@@ -1,0 +1,16 @@
+{
+ "id": "20261223-gotopic-1",
+ "app": "gotopic",
+ "idea": "Interaktiv «o'zingni top» — «sozingiz» (80 601) yangi varianti: «Izohga bitta o'zbekcha so'z yozing — koreyscha qanday aytilishini yozib beramiz». 1-kadrda katta «Qaysi so'z kerak?» + 말; o'zbekcha so'zlar (sevgi, do'st, omad) plitada zarbda koreyscha so'zga aylanadi (tasdiqlangan: 사랑, 친구, 행운); keyin ilovaning 30 000 so'zlik lug'at qidiruvi; oxirida «so'zingizni izohga yozing» (ovozda ham, ekranda ham). Ismim mexanikasi aralashmaydi; harflar qimirlamaydi.",
+ "url": "https://cdn.jsdelivr.net/gh/xadjibayev88/inbox-agent@81138ceccdc8c19204ce287c86b69efbe69c8f48/20261223-gotopic-1.mp4",
+ "url_alt": "https://raw.githubusercontent.com/xadjibayev88/inbox-agent/media/20261223-gotopic-1.mp4",
+ "caption": "Qaysi o'zbekcha so'zning koreyscha tarjimasi kerak? 👀\n\nBu o'yin: izohga bitta so'z yozing — koreyscha qanday aytilishini yozib beramiz.\n✅ Izohga bitta o'zbekcha so'z (sevgi, do'st, omad...)\n✅ Ilovada 30 000 so'zlik lug'at qidiruvi\n✅ Darslar bepul\n👇 Do'stingizni belgilang — uning so'zi qaysi?\n\nHavola profilda: @gotopic.uz\n\n#gotopic #koreystili #koreyscha #hangul #topik #tilorganish #uzbekistan #kpop #kdrama #lugat",
+ "title": "So'zingizni izohga yozing — koreyscha qanday? #shorts",
+ "publish_at": "2026-12-23T07:30:00Z",
+ "platforms": [
+  "instagram",
+  "youtube",
+  "telegram"
+ ],
+ "source": "learnings 12-23 tavsiya 2 (sozingiz izoh 10,4%) + trends C.10 «Comment [word] to…» + trends C.12 matn-qidiruv + hooks Go Topic #1 + prompts U22 beat-by-beat + prompt-library: 1stnoel-c20a89 + reference: ref-5"
+}
