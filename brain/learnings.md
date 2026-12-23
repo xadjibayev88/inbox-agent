@@ -33,6 +33,15 @@ Hisob 42 video bo'yicha (hinbu chiqarib): jami 348338 ko'rish, mediana 697. 1000
 ### Tizim (24 soat)
 - status-agent 9/9 yiqildi, hech qachon muvaffaqiyatli ishlamagan. Apex Signal Reels 12/13 yiqildi. Tuzatuvchi ❌ belgisi, lekin 45 ishga tushish 0 xato (ziddiyat).
 
+### MAQSAD bilan solishtirish (memory.md: har video 10 000+, 70% interaktiv/K-pop/K-drama)
+- 10 000+ ga 42 videodan 2 tasi yetdi (ismim 211358, sozingiz 80601; oy 9565 va kpop-sozlar 9932 ozgina yetmadi). Qolgan 40 tasi < 5000. Obunachi soni stats.da yo'q: 1000 maqsadiga yaqinlik o'lchanmaydi.
+- Eng yaxshi 4 ning 4 tasi ham maqsad yo'nalishlarida (interaktiv 3, K-pop 1); lekin shu yo'nalishdagi oxirgi variantlar (12-13..12-21) mediana ~700.
+
+### Ertangi reja uchun (12-24)
+- Plan.json (12-23) da 3 gotopic: sozingiz-varianti, K-pop saqlash, K-drama+oy. Stats.da ularning id lari hali yo'q (natija yo'q), shuning uchun faqat ularni kuting; yangi format qo'shmang.
+- Sozingiz varianti (izoh 10.4%) va K-pop (saqlash 2.4%) — ikkalasi ham tasdiqlangan raqamga tayanadi, rejada qoldirish mantiqiy. K-drama+oy: oy formati 9565 va 4812 bergan, lekin keyingi oy-variantlar 672-962; kutilma past.
+- Hikoya reels (12-23..12-26 id lar): 302 va 1 ko'rish, qolgan 2 tasi natijasiz; yangisini rejalamang.
+
 ### Keyingi hafta uchun tavsiyalar
 1. K-pop so'zlar (9932; saqlash 2.4%, ulashish 3.7% — eng yuqori): har 2-3 kunda 1 ta, yangi iboralar bilan, «saqlab qo'ying» ekranda va ovozda. Oxirgi K-pop variantlari ham o'lchansin (2114, 1532 — 10 000 ga yetmagan).
 2. «Ismim» formatini sozingiz mexanikasi bilan (istalgan so'z/ism izohga) birlashtirish: izoh 10.4% va 4.8% — eng yuqori izoh ulushi. Bir xil mexanikada faqat 1 ta/hafta; 12-21 va 12-22 variantlari < 1000 bo'lsa, qolgan ismim varianti 1 haftaga to'xtatiladi.

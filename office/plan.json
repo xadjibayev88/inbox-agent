@@ -1,18 +1,7 @@
 {
  "date": "2026-12-23",
- "note": "31-dekabrgacha 8 kun: ikkinchi eng yaxshi «sozingiz» (80 601, izoh 10,4%) mexanikasi + eng yaxshi «ismim» (211 358) ning K-drama varianti + saqlash chaqiruvli K-pop; Voilà va Safar o'lchanmagan g'oyalar bilan.",
+ "note": "Hozir 12:50: 12:30 slotlari o'tdi (gotopic-1 «sozingiz» varianti tayyor); 2 soat qoidasiga ko'ra bugun 17:00 K-pop+saqlash va 20:30 K-drama+ismim varianti, Voilà 20:30, Voilà sleng va Safar ertaga. 8 kun qoldi, natija ismim va sozingiz mexanikasiga tayanadi.",
  "jobs": [
-  {
-   "id": "20261223-gotopic-1",
-   "app": "gotopic",
-   "idea": "Interaktiv «o'zingni top» — «sozingiz» (80 601) yangi varianti: «Izohga bitta o'zbekcha so'z yozing — koreyscha qanday aytilishini yozib beramiz». 1-kadrda katta «Qaysi so'z kerak?» + 말; o'zbekcha so'zlar (sevgi, do'st, omad) plitada zarbda koreyscha so'zga aylanadi (tasdiqlangan: 사랑, 친구, 행운); keyin ilovaning 30 000 so'zlik lug'at qidiruvi; oxirida «so'zingizni izohga yozing» (ovozda ham, ekranda ham). Ismim mexanikasi aralashmaydi; harflar qimirlamaydi.",
-   "feature": "30 000 so'zlik lug'at qidiruvi",
-   "source": "learnings 12-23 tavsiya 2 (sozingiz izoh 10,4%) + trends C.10 «Comment [word] to…» + trends C.12 matn-qidiruv + hooks Go Topic #1 + prompts U22 beat-by-beat + prompt-library: 1stnoel-c20a89 + reference: ref-5",
-   "techniques": ["Kursor bilan UI", "Niqobli va kinetik matn", "Faol nuqtali ro'yxat", "Shisha pill va nur"],
-   "duration": 20,
-   "publish_at": "2026-12-23 12:30",
-   "platforms": ["instagram", "youtube", "telegram"]
-  },
   {
    "id": "20261223-gotopic-2",
    "app": "gotopic",
@@ -36,17 +25,6 @@
    "platforms": ["instagram", "youtube", "telegram"]
   },
   {
-   "id": "20261223-voila-1",
-   "app": "voila",
-   "idea": "Maktabda o'rgatilmaydigan fransuz sleng: meuf (qiz/ayol), ouf (aqldan ozgan/ajoyib), chelou (g'alati), relou (zerikarli). 1-kadrda «Fransuz do'stingiz shuni yozsa, tushunasizmi?» + chelou; har so'z plitada, so'ng ma'no; sleng ekani belgilanadi; oxirida «saqlab qo'ying» va «qaysi so'zni bilmasdingiz?». Fakt-tekshiruvchi tasdiqlasin.",
-   "feature": "Vivi AI ustoz: so'z izohi va talaffuz",
-   "source": "trends D.20 fransuz slengi (Migaku, 2026-04-07) + hooks Voilà #4 + prompts U22 beat-by-beat + prompt-library: 1stnoel-c20a89 + reference: ref-14",
-   "techniques": ["Niqobli va kinetik matn", "Faol nuqtali ro'yxat", "Logo morfi", "Kursor bilan UI"],
-   "duration": 20,
-   "publish_at": "2026-12-23 12:30",
-   "platforms": ["instagram", "youtube", "telegram"]
-  },
-  {
    "id": "20261223-voila-2",
    "app": "voila",
    "idea": "«Yolg'on do'st» viktorinasi: attendre (kutmoq, «attend» emas), demander (so'ramoq), rester (qolmoq), blesser (jarohatlamoq). Har biri zarbda plitada, 3 s tanlov + javob. Oxirida «Qaysi birida adashgandingiz? Izohga yozing». Fakt-tekshiruvchi tasdiqlasin.",
@@ -58,14 +36,25 @@
    "platforms": ["instagram", "youtube", "telegram"]
   },
   {
+   "id": "20261223-voila-1",
+   "app": "voila",
+   "idea": "Maktabda o'rgatilmaydigan fransuz sleng: meuf (qiz/ayol), ouf (aqldan ozgan/ajoyib), chelou (g'alati), relou (zerikarli). 1-kadrda «Fransuz do'stingiz shuni yozsa, tushunasizmi?» + chelou; har so'z plitada, so'ng ma'no; sleng ekani belgilanadi; oxirida «saqlab qo'ying» va «qaysi so'zni bilmasdingiz?». Fakt-tekshiruvchi tasdiqlasin.",
+   "feature": "Vivi AI ustoz: so'z izohi va talaffuz",
+   "source": "trends D.20 fransuz slengi (Migaku, 2026-04-07) + hooks Voilà #4 + prompts U22 beat-by-beat + prompt-library: 1stnoel-c20a89 + reference: ref-14",
+   "techniques": ["Niqobli va kinetik matn", "Faol nuqtali ro'yxat", "Logo morfi", "Kursor bilan UI"],
+   "duration": 20,
+   "publish_at": "2026-12-24 12:30",
+   "platforms": ["instagram", "youtube", "telegram"]
+  },
+  {
    "id": "20261223-safar-1",
    "app": "safar",
-   "idea": "Chet elda ish uchun NEMIS tili: «Germaniyada ish kuni» — die Arbeit (ish), die Schicht (smena), der Lohn (ish haqi), der Feierabend (ish kuni oxiri) + ibora «Können wir am Freitag die Schicht tauschen?» (Juma kuni smenani almashsak bo'ladimi?). Oxirida «Bepul boshlang», narx aytilmaydi. Samolyotcha nemis bayrog'i rangida.",
-   "feature": "Nemis tili: ish so'zlari va AI ustoz (Aurora)",
-   "source": "reference: ref-14 (bitta funksiya, 15 s) + trends D.16 quiz ritmi + safar-ai/src/data/course-de.ts, course-de-c.ts (Arbeit, Schicht, Lohn, Feierabend, Schicht tauschen tekshirildi)",
+   "idea": "Chet elda ish uchun INGLIZ tili (Britaniya): «Maosh haqida gaplashish» — salary (maosh), wage (ish haqi), overtime (qo'shimcha ish) + ibora «Is overtime paid?» (Qo'shimcha ish uchun pul to'lanadimi?). Oxirida «Bepul boshlang», narx aytilmaydi. Nemis/rus/yapon bugun navbatda bor (yangi-yil), shuning uchun ingliz.",
+   "feature": "Ingliz tili: ish so'zlari va AI ustoz",
+   "source": "reference: ref-14 (bitta funksiya, 15 s) + trends D.16 quiz ritmi + safar-ai/src/data/course-en-b.ts (salary, wage, overtime, «Is overtime paid?» tekshirildi)",
    "techniques": ["Kursor bilan UI", "Niqobli va kinetik matn", "3D perspektivadagi suzuvchi ekranlar", "Shisha pill va nur"],
    "duration": 20,
-   "publish_at": "2026-12-23 17:00",
+   "publish_at": "2026-12-24 17:00",
    "platforms": ["instagram"]
   }
  ]

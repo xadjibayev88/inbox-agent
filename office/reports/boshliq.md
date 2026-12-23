@@ -300,3 +300,20 @@ Reja o'zgarmadi: 12:30 slotlari 2 soat qoidasiga ko'ra baribir mumkin emas; 17:0
 - 📤 nashr: avtomatik (Safar — faqat Instagram).
 
 **Xavf:** status-agent ❌ va Signal Reels ❌ davom etmoqda; @gotopic.uz obunachi soni o'lchanmayapti; memory.md MAQSAD jadvali eskirgan; brain/retention.md hali yo'q (bugun chorshanba, saqlab-qolish ishchisi payshanba chaqiriladi).
+
+## 2026-12-23 12:50 — kunlik reja (yangilandi)
+Hozir 12:50, 2 soat qoidasi: 12:30 slotlari o'tdi. gotopic-1 («sozingiz» varianti) allaqachon tayyor, qolgan ishlar yangi vaqtda.
+1. **Go Topic** 17:00 — SAQLAB QOLISH + K-pop (영원히, 기다려, 힘내; haqiqiy kunlik so'z/seriya ekrani; «saqlab qo'ying»).
+2. **Go Topic** 20:30 — K-drama + «ismim» varianti: sevimli oy → drama ismi (faqat oy raqami), 진짜/어떡해/잠깐만.
+3. **Voilà!** 20:30 — «yolg'on do'st» viktorinasi; 12-24 12:30 — fransuz sleng (ikkalasi hali ishlab chiqarilmagan).
+4. **Safar AI** 12-24 17:00 — INGLIZ tili, «Maosh haqida gaplashish» (salary, wage, overtime; course-en-b.ts dan, narxsiz, faqat Instagram). Bugun nemis/rus/yapon yangi-yil videosi navbatda, shuning uchun til almashtirildi.
+
+**Nega:** 31-dekabrgacha 1000+ obunachi, 8 kun qoldi; bugungi 3 Go Topic (12:30 sozingiz + 2 ta) hammasi interaktiv/K-pop/K-drama (70% qoidasi). Eng yaxshi videoning 2 varianti: sozingiz (12:30) va ismim (20:30). Yangi format qo'shilmadi; FORMULA-8 va hikoya reels to'xtatilgan. Manbalar: New Engen «2026 Recap», Virlo «false friends», Migaku sleng.
+
+**Topshiriqlar:**
+- ✍️ ssenariychi: brief/caption/title; koreys va fransuz so'zlarini avval fakt-tekshiruvchi tasdiqlasin; seriya ekrani faqat ilovada mavjud bo'lsa; Safar so'zlari faqat course-en-b.ts dan, narxsiz.
+- 🎬 motion-dizayner: MOTION.md dan ≥3 usul, harflar qimirlamaydi, ovoz — Yusufxon (Safar: ovozsiz); sifat-nazoratchi kontakt varag'ini tekshiradi.
+- 📤 nashr: avtomatik (Safar — faqat Instagram).
+
+(Bugun chorshanba — saqlab-qolish qatori kerak emas; brain/retention.md hali yo'q, payshanba chaqiriladi.)
+**Xavf:** @gotopic.uz obunachi soni o'lchanmayapti; status-agent va Signal Reels ❌; Safar bugun ofisdan tashqari allaqachon 2 ta navbatda.
