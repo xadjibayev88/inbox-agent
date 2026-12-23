@@ -4,7 +4,7 @@ name: Telegram kanal rasmini almashtirish
 on:
   workflow_dispatch:
     inputs:
-      chat: { description: "Kanal (@nom)", required: true, default: "@Apex_Trader_Uz" }
+      chat: { description: "Kanal (@nom)", required: true, default: "@Apexory_AI" }
       photo: { description: "Rasm fayli (repoda)", required: true, default: "work/apextrader/telegram-avatar-640.png" }
 
 permissions:

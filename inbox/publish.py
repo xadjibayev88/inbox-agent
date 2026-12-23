@@ -190,6 +190,8 @@ def _youtube(item: dict) -> str:
 
 def _telegram(item: dict) -> str:
     chat = _env(f"TG_CHANNEL_{item['app'].upper()}")
+    if (chat or "").lstrip("@").lower() == "apex_trader_uz":
+        chat = "@Apexory_AI"  # kanal nomi 2026-12-23 da o'zgardi; sirda eski nom qolgan bo'lishi mumkin
     token = _env("INBOX_BOT_TOKEN")
     if not (chat and token):
         raise LookupError(f"TG_CHANNEL_{item['app'].upper()} yo'q")

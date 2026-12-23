@@ -5,7 +5,7 @@ Yelkali futures savdosida bitta xato pozitsiya butun balansni olib ketishi mumki
 ApexTrader kalkulyatori balans, xavf foizi va stop narxidan pozitsiya hajmini hisoblaydi. Har signal tayyor reja bilan keladi: kirish narxi, 3 ta maqsad (TP) va Stop Loss. Signallar Telegram'ga darhol keladi.
 
 Ilova havolasi profilda 👆
-Telegram kanal: @Apex_Trader_Uz · bot: @ApexTrade_Uz_bot
+Telegram kanal: @Apexory_AI · bot: @ApexTrade_Uz_bot
 
 Siz har savdoda balansning necha foizini xavfga qo'yasiz? Izohga yozing 👇
 

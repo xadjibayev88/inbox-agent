@@ -4,7 +4,7 @@ name: Telegram postini tahrirlash
 on:
   workflow_dispatch:
     inputs:
-      chat: { description: "Kanal (@nom)", required: true, default: "@Apex_Trader_Uz" }
+      chat: { description: "Kanal (@nom)", required: true, default: "@Apexory_AI" }
       message_id: { description: "Post raqami", required: true }
       caption_file: { description: "Yangi izoh fayli", required: true }
       button_text: { description: "Tugma matni (bo'sh = tugmasiz)", required: false, default: "" }
