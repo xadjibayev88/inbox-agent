@@ -1,4 +1,4 @@
-# Trendlar (viral-ovchi yozadi) — yangilangan: 2026-12-22
+# Trendlar (viral-ovchi yozadi) — yangilangan: 2026-12-23
 
 Qamrov: Go Topic, Voilà!, ilova reklama motion, Bilarmidingiz, apex_wealths, @h6yotiy. Faqat ochilgan yoki qidiruvda ko'ringan sanali manbalar; raqam faqat manba bergan bo'lsa. Vendor blog = past-o'rta ishonch. Mualliflik: faqat format/g'oya; birovning videosi, trend audiosi, personaji, brendi, idol/drama kadrlari olinmaydi.
 Bizning isbotlangan ildiz (learnings 12-21, stats): ismim 201 392 va sozingiz 79 699 (ism/so'zni izohga yozdirish; izoh/ko'rish 4.7% va 10.4%); kpop-sozlar 9 690 (saqlash 2.4%, ulashish 3.7%). 1000 dan past: ilmoq (o'rt. 350), funksiya reklamasi, quruq fakt, ilova ichidan yozuv, K-drama viktorina. 10 kun qoldi (31-dek), obunachi soni o'lchanmagan.
@@ -57,6 +57,15 @@ Bizning isbotlangan ildiz (learnings 12-21, stats): ismim 201 392 va sozingiz 79
 - 4: sozingiz/ismim variantlari kuniga 1 tadan (C.10); kpop-sozlar + "saqlab qo'ying".
 - 5: Bilarmidingiz 30-50 s fakt (F.26); apex_wealths "Maktabda aytilmagan 3 fakt" (F.27); @h6yotiy "2026 dan 3 saboq" (F.28).
 
+## I. [YANGI 12-23] Qayta tekshiruv (vendor; yangi format kam)
+36. **Micro-tutorial Short: "1 kichik muammo, tez yechim" + "trend-to-depth" (qisqa Short uzun videoga/botga yo'naltiradi) (MEAN CEO, sahifa 2026-12-01, ochildi)** — nega: 1 savol-1 javob, tomosha oxirigacha. Kanal: Bilarmidingiz, Go Topic, Voilà!. Moslash: "Koreyscha 'rahmat' 3 xil — 10 s" micro-dars; oxirida "to'liq dars botda". Manba: https://blog.mean.ceo/viral-youtube-video-trends-december-2026/ .
+37. **"Test challenge" — halol natijali sinov (shu sahifa)** — Moslash: "7 kunda 7 koreys so'zi: natijam" (haqiqiy o'zimiz sinab), apex_wealths ga mos emas (savdo isboti taqiqlangan). Manba: shu sahifa.
+38. Tasdiq (yangi emas): New Engen Instagram sahifasi hali "yangilangan 2026-12-18" (12-23 da ochildi, o'zgarish yo'q) — A.1-A.6 amal qiladi; Santa/Monkey/I'm With You/Photo Inside audiosi litsenziyali, ishlatilmaydi. Karusel (2026 Wrapped, Things I'm Leaving Behind) audio talab qilmaydi — bizga eng xavfsiz. Manba: https://newengen.com/insights/instagram-trends/ (2026-12-23).
+39. YouTube 2026 yil hisoboti (Ypulse 2026-12-09, ochildi): mavzular FIFA World Cup, GTA VI, Backrooms, MrBeast; til/fakt/ta'lim Shorts formati haqida ma'lumot YO'Q — ularga tayanma. Manba: https://www.ypulse.com/newsfeed/2026/12/09/youtube-has-shared-the-biggest-trends-of-2026/ .
+40. Ilova reklama (Segwise/AppsFlyer, qidiruv 12-23): 2026 yo'nalishi — interaktiv end card, faceless UGC, 60+ s uzun reklama; AppsFlyer: video va statikni alohida sinash. Dekabr 2026 ta'lim-ilova hisoboti yana topilmadi; raqamlar gaming uchun, ishlatilmaydi. Manba: https://segwise.ai/blog/creative-trends-cpi .
+- Bugungi eng tezkor ustuvorlik (12-24..12-31): B.7 karusel + B.9 "12 soniyada 12 so'z" 31-dek; ular manbada eng aniq sanaga bog'langan.
+
 ## H. Bo'shliqlar (halol)
+- 12-23: TikTok Creative Center, Instagram/TikTok sahifalari yana ochilmadi; "so'nggi 7-14 kun" uchun birlamchi (platforma) hisobot topilmadi — hammasi vendor bloglari, yangi formatlar kam.
 - TikTok Creative Center, Instagram/TikTok sahifalari ochilmadi. 12-21 qidiruvi: til o'rganish uchun dekabr 2026 TikTok hisoboti topilmadi (natijalar 2022-25 eskirgan). TikTok Next 2027 va New Engen ochildi (yuqorida), lekin ular umumiy; hech bir format bizda o'lchanmagan (yangi variantlar 12-21 17:00 dan keyin).
 - Shorts uchun dekabr hisoboti: faqat vendor (MEAN CEO), birlamchi o'lchov yo'q. Keyingi tekshiruv: New Engen 12-25, TikTok yangi yil formatlari.

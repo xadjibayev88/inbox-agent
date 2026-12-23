@@ -2,6 +2,7 @@
 
 Format: EN shablon -> UZ variant (lotin, <=7 so'z) -> nega ishlaydi -> manba.
 Ustuvorlik: `brain/learnings.md` (12-22, Instagram @gotopic, 40 o'lchangan video, mediana 694): ismim (ism/tug'ilgan sana izohga) 206 519; sozingiz (so'zni izohga yoz) 80 228; kpop-sozlar 9 804 (saqlash 2,4%, ulashish 3,7%); oy 9 532. 1000 dan past: ilmoq (313-377), funksiya reklamasi, quruq fakt, ilova ichidan yozuv, K-drama viktorina. «O'zingni top» 6 variant o'rt. 1 039: interaktivning o'zi yetarli emas. Ismim 12-21 varianti 318 (bitta o'lchov). Oxirgi 5 video o'rt. 342: yangi format kuniga <=1. Natija 2 ta chiqishga tayanadi (84%).
+12-23 yangilanish (42 video, mediana 697, 62% < 1000): ismim 211 358, sozingiz 80 601, kpop-sozlar 9 932 (saqlash 2,4%), oy 9 565. Oxirgi 7 video o'rt. 487; ismim 12-21 varianti 415 (izoh 0,2%) — takror nusxalama. Kuniga <=1 yangi hook.
 YouTube (12-16..12-20): Bilarmidingiz o'rt. 16,9 (eng yaxshi «qoni ko'k» 78), 7 obunachi; apex_wealths o'rt. 3, 14 obunachi — hook farqi o'lchanmaydi. Voila/ApexTrader/Safar: raqam yo'q.
 Taqiq: yolg'on clickbait, qo'rqitish, savdo maslahati, «obuna bo'ling» bilan ochish.
 
@@ -12,6 +13,7 @@ Taqiq: yolg'on clickbait, qo'rqitish, savdo maslahati, «obuna bo'ling» bilan o
 - Ilova UGC: "this app does X" ochilishi va "messy input -> natija"; POV Reels'da kuchli; matn aktyorlikdan yaxshi; reklamadek emas, odamdek. [Airbridge](https://www.airbridge.io/en/resources/handbook/ugc/04-hooks-and-soft-cta) [Blitzcut](https://blitzcutai.com/blog/ugc-hooks-saas-apps) [Rocketship](https://www.rocketshiphq.com/tiktok-ads-app-growth-guide/)
 - A/B: bitta demo, faqat birinchi gap almashadi; bir turdan 3-5 hook. Aniq raqam yumaloqdan yaxshi: +22% to'liq ko'rish (bitta kreator, past ishonch). [Sendible](https://www.sendible.com/insights/video-hook-ideas)
 - Hook eskiradi: bir nishada hamma bir xil interrupt ishlatsa kuchi tushadi; curiosity-gap bir auditoriyada ko'p takrorlansa pasayadi; payoff va'daga mos bo'lsin. "Swipe-away" menyusi Studio'da borligi bahsli (ContentStudio) — avval tekshir. [Opus-Reels](https://www.opus.pro/blog/instagram-reels-hook-formulas) [ContentStudio](https://contentstudio.io/blog/youtube-shorts-analytics-guide)
+- 12-23 (3 qidiruv, hammasi blog/vendor; 2026 yil birlamchi hook tadqiqoti topilmadi): qaror 0,5-1,5 s da; 0-3 s hook, 3-5 s va'da; 3-5 hook variantini sinash (Tubular 34%, ikkilamchi, tasdiqlanmagan); Shorts o'rt. ko'rish davomiyligi ~16 s (Metricool, 799 718 video) — qisqa va zich bo'l. Trend audio hook emas. Hook foizlari (25-35%) tekshirilmagan. [Metricool/Tubefilter](https://www.tubefilter.com/2026/08/03/youtube-shorts-long-form-study-metricool/amp/) [Opus-TikTok](https://www.opus.pro/blog/tiktok-hooks-hijacking-algorithm-2026) [Blitzcut](https://blitzcutai.com/blog/best-tiktok-hooks-2026)
 - Eski kuzatuvlar: FPK (700+ Reels) qiziqish hooki ~55% ko'proq qamrov; Emplifi: 3 s ichida inson ovozi musiqadan yaxshi; "5 ta so'z" til hooki eskirgan. [FPK](https://blog.fanpagekarma.com/?p=23611) [Emplifi](https://emplifi.io/?p=23678) [gen.pro](https://gen.pro/blog/top-10-hooks-language-learning-creators/)
 
 ## Faktlar (Bilarmidingiz) — faqat fakt-tekshiruvchidan o'tgan mavzular
@@ -24,6 +26,8 @@ Taqiq: yolg'on clickbait, qo'rqitish, savdo maslahati, «obuna bo'ling» bilan o
 7. (sinov) "Fakt #n" seriya -> "Fakt #12: okean tubida..." — qaytish sababi. [MEAN CEO](https://blog.mean.ceo/youtube-shorts-trends-december-2026/)
 8. (sinov) "X out of Y get this wrong" -> "10 kishidan 8 tasi xato qiladi" — faqat haqiqiy statistika bo'lsa. [ClipSpeed](https://clipspeed.ai/blog/viral-hooks-formula.html)
 9. Hikoyaviy 30-50 s, kadr <=3 s (vendor) — uzunlik manbalarda ziddiyatli, ikkalasini sinab o'lcha. [easyviral](https://easyviral.ai/api/blog-md/we-analyzed-500-viral-faceless-shorts)
+10. (yangi, sinov) "Contrarian: you've been told wrong" -> "Maktabda aytilgan bu gap noto'g'ri" — faqat 2 manbali fakt. [Opus-TikTok](https://www.opus.pro/blog/tiktok-hooks-hijacking-algorithm-2026)
+11. (yangi, sinov) "Name the audience" -> "Dengizchilar bilmaydigan bir fakt" — aniq auditoriya, 1-kadrda. [Blitzcut](https://blitzcutai.com/blog/best-tiktok-hooks-2026)
 
 ## Motivatsiya/biznes (apex_wealths) — savdo maslahati va va'da yo'q
 1. "Where did all your money go" -> "Pul tarixda qayerga ketgan?" — faqat tarixiy fakt (Instagram trend, New Engen 12-18). [New Engen](https://newengen.com/insights/instagram-trends/)
@@ -33,6 +37,7 @@ Taqiq: yolg'on clickbait, qo'rqitish, savdo maslahati, «obuna bo'ling» bilan o
 5. "If you're starting a business" -> "Biznes boshlayotganlar uchun bitta odat" — aniq auditoriya. [Kompozy](https://kompozy.io/how-to/youtube-shorts-optimization-tips)
 6. (sinov) "Maktabda o'rgatilmagan" -> "Maktabda aytilmagan 3 fakt" — ikkinchi manba shart. [FluxNote](https://fluxnote.io/guides/history-facts-youtube-shorts-ideas-2026)
 7. "Your habits today are..." -> "Bugungi odatlaring — ertangi hisobing" — qisqa jumla; savdo va'dasi emas. [Pippit](https://www.pippit.ai/templates/motivational-hook-templates)
+8. (yangi, sinov) "Specific payoff at a moment" -> "Oxirgi gapda asosiy fikr bor" — va'da aniq, payoff o'z vaqtida. [Blitzcut](https://blitzcutai.com/blog/best-tiktok-hooks-2026)
 
 ## Ilova reklamasi — Go Topic (koreys): interaktiv / K-pop; ilova faqat oxirgi kadrda
 1. [201 392] "Your name in Korean" -> "Ismingiz koreyscha qanday?" — shaxsiy javob; izoh/ko'rish 4,7%. [learnings](brain/learnings.md)
@@ -44,6 +49,8 @@ Taqiq: yolg'on clickbait, qo'rqitish, savdo maslahati, «obuna bo'ling» bilan o
 7. [yangi] "2026 Wrapped" -> "2026 da o'rgangan 12 so'z" — karusel, saqlash. [New Engen](https://newengen.com/insights/instagram-trends/)
 8. (sinov) "Can you pronounce this?" -> "3 so'zni to'g'ri ayta olasanmi?" — izohga 1/2/3. [BuzzFeed](https://www.buzzfeed.com/beccamonaghan/biggest-tiktok-trends-2026)
 9. Funksiya/ilmoq/quruq fakt (<1000): haftasiga <=1. [learnings](brain/learnings.md)
+10. [12-23] "Ismim"ni sozingiz mexanikasi bilan birlashtir: "Ismingiz yoki so'zni izohga yozing" — izoh 10,4% va 4,8% (eng yuqori). [learnings](brain/learnings.md)
+11. [12-23] K-pop so'zlari takrori: "Qo'shiqda eshitgansiz. Ma'nosi nima?" + «saqlab qo'ying» — ulashish 3,7%. [learnings](brain/learnings.md)
 
 ## Ilova reklamasi — Voilà! (fransuz): Go Topic g'olib formatlari ko'chiriladi
 1. "Your name in French" -> "Ismingiz fransuzchada qanday?" — ismim varianti; Voila raqami yo'q, sinov. [learnings](brain/learnings.md)
@@ -52,6 +59,7 @@ Taqiq: yolg'on clickbait, qo'rqitish, savdo maslahati, «obuna bo'ling» bilan o
 4. "Words school never taught" -> "Maktabda o'rgatilmagan 5 fransuz so'zi" — sleng (meuf, ouf). [Migaku](https://migaku.com/blog/language-fun/french-internet-slang)
 5. "Result first, then how" -> "Bugun fransuzcha buyurtma berdim. Mana qanday" — haqiqiy ekran, ortiqcha va'dasiz. [Admiral](https://admiral.media/video-ad-hooks-mobile-apps/)
 6. [yangi] "2027 resolution carousel" -> "2027: 5 fransuzcha ibora" + «maqsadingni yoz». [New Engen](https://newengen.com/insights/new-years-tiktok-instagram-trends/)
+7. (yangi, sinov) "Result first" -> "Bugun fransuzcha bir gap aytdim" — haqiqiy ekran yozuvi; raqam yo'q. [Opus-TikTok](https://www.opus.pro/blog/tiktok-hooks-that-go-viral-2026)
 
 ## Iqtiboslar (@h6yotiy)
 1. "Ever feel like X?" -> "Hech charchaganmisiz, lekin aytolmadingiz?" — o'zini taniydi. [Jelly](https://jellymarketing.ca/blog/stop-the-scroll-in-3-seconds-secrets-to-high-performing-short-form-video-hooks/)
@@ -60,6 +68,7 @@ Taqiq: yolg'on clickbait, qo'rqitish, savdo maslahati, «obuna bo'ling» bilan o
 4. "3 lessons from 2026" -> "2026 dan 3 saboq" — yil yakuni. [MEAN CEO](https://blog.mean.ceo/instagram-reels-trends-december-2026/)
 5. "Send this to someone" -> "Kerakli odamga yuboring" — faqat oxirgi kadrda. [dev.to](https://dev.to/fermainpariz/instagram-reels-strategy-2026-what-actually-works-data-backed-guide-11hn)
 6. "POV: situation you know" -> "POV: kechasi hech kimga aytolmading" — tanish holat. [Faceless](https://faceless.so/blog/best-hooks-for-short-videos-25-proven-formulas)
+8. (yangi, sinov) "Name the audience" -> "Jim charchaganlar uchun bitta jumla" — aniq auditoriya, va'dasiz. [Blitzcut](https://blitzcutai.com/blog/best-tiktok-hooks-2026)
 7. Qisqa matn: bitta kadrda o'qiladi, loop (oxiri boshiga ulanadi). [Async](https://async.com/blog/the-best-quotes-for-shorts/) [Kompozy](https://kompozy.io/how-to/youtube-shorts-optimization-tips)
 
 ## Egasining iboralari (Kasbly karuseli, 12-01) va tekshirilmaganlar
