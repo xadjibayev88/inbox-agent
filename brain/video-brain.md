@@ -23,9 +23,6 @@ Har video oldidan to'liq o'qiladi. Har video tugagach 2-menejer «Darslar» bo'l
 - Bitta shisha shakl sahnadan sahnaga morf bo'lib o'tishi — o'tishlarni bog'laydi.
 
 ## Darslar
-- 20261213: Halqa plitkalari kamida 420×150 px, Hangul ≥54 px bo'lsin — kichik plitkalar bilan sanagich sahnasi bo'sh ko'rinadi.
-- 20261213: Kontakt varaq qadami (1.79 s) 1.2 s lik kartalarni o'tkazib yuboradi: nazoratchiga 4.4 s va 19.0 s kadrlarini alohida ber.
-- 20261214: Qator ichidagi `.a` (absolute) elementga `right` bersang `left:auto` ham yoz, aks holda Hangul nom ustiga tushadi.
 - 20261214: Halqa plitkalari ro'yxat sahnasi so'nishidan keyin (≥10.75 s) boshlansin va gorizontal radius ≤270 px (plita 420 px) — aks holda chetdan chiqadi va qator ustidan o'tadi.
 - 20261214: 12 elementni 4 guruh × 3 qator qilib, 3 ta qator elementini qayta ishlatish — kontakt varaqda o'qiladi va tez quriladi.
 - 20261216: 5 plitkali halqada plitka ≤340 px va gorizontal radius 300 px bo'lsin — pastki ikki plitka (54°/126°) aks holda bir-biriga tegadi; halqani deyarli aylantirma (0.04 rad/s), sanagichni markazdan 60 px pastga tushir.
@@ -48,3 +45,6 @@ Har video oldidan to'liq o'qiladi. Har video tugagach 2-menejer «Darslar» bo'l
 - 20261222: Loop hook sarlavhasiga kirish niqobi qo'yma: t=0 kadrida u yashirin qoladi; sarlavha doim ko'rinsin, faqat plitalar harakatlansin.
 - 20261222: Halqa chiplarini sarlavha qatoridan (y 780–1020) tashqarida tut va chip eni matndan hisoblansin.
 - 20261222: 10 katakli to'r (2×5), faqat faol katak Hangul+ma'no bilan, qolganlari xira raqam — 0.76 s ritmda kontakt varaqda o'qiladi.
+- 20261223: 20261223: Faol bo'lmagan plitaga faqat nuqta qo'yma — xira tartib raqami (1, 2, 3) ham qo'y, nazoratchi «ichi bo'sh» demaydi.
+- 20261223: 20261223: Kursorni yuborish tugmasining ikonkasidan ≥45 px pastroqqa qo'y (u ikonkani yopadi).
+- 20261223: 20261223: Sarlavhasiz qatorlar sahnasida (3.4–9.0 s) yuqori yozuvni Unbounded 80 px qil va y≈420 ga tush — kichik yozuv tepani bo'sh qoldiradi.
