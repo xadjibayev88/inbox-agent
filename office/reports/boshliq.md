@@ -284,3 +284,19 @@ Reja o'zgarmadi: 12:30 slotlari 2 soat qoidasiga ko'ra baribir mumkin emas; 17:0
 
 (Bugun seshanba — saqlab-qolish ishchisi qatori dushanba/payshanba uchun.)
 **Xavf:** status-agent ❌, Signal Reels ❌; @gotopic.uz obunachi soni o'lchanmayapti; memory.md MAQSAD jadvali eskirgan.
+
+## 2026-12-23 07:20 — kunlik reja
+1. **Go Topic** 12:30 — «sozingiz» (80 601, izoh 10,4%) yangi varianti: o'zbekcha so'z izohga, koreyscha javob.
+2. **Go Topic** 17:00 — SAQLAB QOLISH + K-pop: 영원히, 기다려, 힘내; haqiqiy kunlik so'z/seriya ekrani, «yil tugashiga 8 kun».
+3. **Go Topic** 20:30 — K-drama + «ismim» (211 358) varianti: sevimli oy → drama ismi; 진짜/어떡해/잠깐만; «saqlab qo'ying».
+4. **Voilà!** 12:30 — fransuz sleng (meuf, ouf, chelou, relou); 20:30 — «yolg'on do'st» viktorinasi (ikkalasi 12-22 da ishlab chiqarilmagan).
+5. **Safar AI** 17:00 — NEMIS tili, «Germaniyada ish kuni» (faqat Instagram; so'zlar course-de dan tekshirildi, narxsiz).
+
+**Nega:** 31-dekabrgacha 1000+ obunachi, 8 kun qoldi. Natija 2 ta formatga tayanadi (ismim, sozingiz = 84%), shuning uchun eng yaxshi ikki mexanikaning yangi varianti + K-pop (saqlash/ulashish eng yuqori). Go Topic 3/3 — 70% yo'nalishda. Tahlil tavsiyasiga ko'ra ismim va sozingiz aralashtirilmadi; ismim bugun faqat 1 ta (12-21 varianti 415 bo'lgani uchun xavf bor; past bo'lsa to'xtatiladi). FORMULA-8, funksiya reklamasi, ilova ichidan yozuv — bugun yo'q.
+
+**Topshiriqlar:**
+- ✍️ ssenariychi: brief/caption/title; 사랑/친구/행운, 영원히/기다려/힘내, 진짜/어떡해/잠깐만, koreys ismlari va fransuzcha so'zlarni avval fakt-tekshiruvchi tasdiqlasin; kunlik so'z/seriya ekrani faqat ilovada mavjud bo'lsa; Safar so'zlari faqat course-de dan, narxsiz.
+- 🎬 motion-dizayner: MOTION.md dan ≥3 usul, harflar qimirlamaydi, Hangul xavfsiz zona, ovoz — Yusufxon (Safar: ovozsiz, Aurora); sifat-nazoratchi kontakt varag'ini tekshiradi.
+- 📤 nashr: avtomatik (Safar — faqat Instagram).
+
+**Xavf:** status-agent ❌ va Signal Reels ❌ davom etmoqda; @gotopic.uz obunachi soni o'lchanmayapti; memory.md MAQSAD jadvali eskirgan; brain/retention.md hali yo'q (bugun chorshanba, saqlab-qolish ishchisi payshanba chaqiriladi).
