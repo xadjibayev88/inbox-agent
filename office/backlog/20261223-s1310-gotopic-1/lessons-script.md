@@ -1,0 +1,2 @@
+- 20261223: Kunlik vazifalar matnlari QUEST_POOL da {n} shablon (game.ts:578-585) va kunga qarab o'zgaradi — brief'da bitta kombinatsiyani tanla va «bugungi vazifa» deb da'vo qilma; «Hori bilan {n} ta xabar…» 6 so'z, ≤4 qoidasiga sig'maydi.
+- 20261223: UI kartasidagi barcha o'qiladigan matn ekran so'zi hisobiga kiradi — kartaning boshqa qatorlarini xira (blur) qil va bir vaqtda faqat bitta qatorni ochiq qoldir.

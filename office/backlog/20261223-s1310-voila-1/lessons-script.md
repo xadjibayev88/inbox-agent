@@ -1,0 +1,2 @@
+- 20261223: Mashq «Tinglash mashqi» 8 tasodifiy jumla beradi (Session.tsx) — mashqda aynan tanlangan juftlar chiqishi kafolatlanmagan: ekranda javoblarni matnsiz ko'rsat, «mashqda shu juftlar» deb yozma.
+- 20261223: Bir xil talaffuzli juftlar (mer/mère, vert/verre) uchun IPA tengligi kodda tasdiqlanmaydi — brief'da «nashrdan oldin fakt-tekshiruvchi» deb belgila; hook-ustasi lug'atdan la mer/vert ni topolmadi, grep'ni course-ext.ts da ham qil.
