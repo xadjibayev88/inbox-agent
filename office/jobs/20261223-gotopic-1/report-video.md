@@ -1,0 +1,3 @@
+20 s video (video.mp4, 5.2 MB): hook «Qaysi so'z kerak? 말» → shisha pill «Izohga yozing» → sevgi/do'st/omad → 사랑/친구/행운 (niqobli almashish) → telefon ekranida Lug'at qidiruvi (30 000 sanagich, «sevgi» → 사랑) → izoh maydoniga so'z yozish → logo va havola, oxiri 1-kadrga ulanadi.
+Usullar: niqobli matn, shisha pill, faol nuqtali ro'yxat, kursor bilan UI, logo morfi.
+Ogohlantirish: ELEVENLABS_API_KEY yo'q — voice.mp3 yaratilmadi, video ovozsiz (faqat musiqa va sfx); voice.txt tayyor. 1 marta tuzatildi; sifat-nazoratchi ko'rsatmalari (bo'sh plitaga raqam, kursor o'rni, sarlavha) qo'llandi, tuzatilgan versiyaning kontakt varag'i qayta tekshirilmadi.

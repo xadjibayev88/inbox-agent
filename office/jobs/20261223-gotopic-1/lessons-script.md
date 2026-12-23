@@ -1,0 +1,2 @@
+- 20261223: Qidiruv funksiyasi videosi: Dictionary.tsx placeholder va «30 000 ta» matnini kodda tekshir; qidiruv so'zi (sevgi) ekran so'zi hisobiga kiradi (≤4).
+- 20261223: «Yozib beramiz» va'dasi — jamoa izohda javob beradi, ilova emas; tavsifda shunday yoz.

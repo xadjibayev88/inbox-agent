@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8">
+<title>Go Topic — Qaysi so'z kerak? 말</title>
+<link rel="stylesheet" href="../20261202-gotopic-ilova-topik/assets/fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0B0D24}
+.a{position:absolute;left:0;top:0}
+.ub{font-family:'Unbounded',sans-serif;font-weight:900;color:#EEF0FF}
+.on{font-family:'Onest',sans-serif;font-weight:700;color:#EEF0FF}
+.kr{font-family:'Noto Sans KR',sans-serif;font-weight:900;color:#EEF0FF}
+.c{position:absolute;left:0;width:1080px;text-align:center;white-space:nowrap}
+.glow{position:absolute;border-radius:50%;filter:blur(150px)}
+.gl{background:rgba(255,255,255,.12);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:1.5px solid rgba(255,255,255,.22);border-radius:36px}
+.grad{background:linear-gradient(135deg,#B49CFF,#FF8FD0)}
+.sc{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.pk{color:#FF8FD0}.gd{color:#FFD23F}
+</style></head><body>
+<div id="g1" class="glow" style="width:900px;height:900px;background:#7B5CF0;opacity:.35"></div>
+<div id="g2" class="glow" style="width:800px;height:800px;background:#E0479E;opacity:.26"></div>
+
+<!-- sarlavha: 1-sahna (loop: t=0 va t=20 bir xil) -->
+<div id="s1" class="sc">
+  <div class="c ub" style="top:190px;font-size:112px;line-height:136px">Qaysi so'z</div>
+  <div class="c ub" style="top:330px;font-size:112px;line-height:136px">kerak?</div>
+  <div class="c kr pk" style="top:500px;font-size:190px;line-height:220px">말</div>
+</div>
+<!-- 2: pill -->
+<div id="s2" class="sc">
+  <div id="pill" class="a gl" style="border-radius:130px;overflow:hidden">
+    <div id="orb" class="a" style="left:50px;top:50px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFD23F,#FF8FD0 60%,#7B5CF0)"></div>
+    <div class="a ub" style="left:260px;top:76px;font-size:64px;line-height:108px;white-space:nowrap">Izohga yozing</div>
+  </div>
+</div>
+<!-- 1+3: plitalar qatori -->
+<div id="rows" class="sc"></div>
+<div id="t3" class="c ub" style="top:420px;font-size:80px;line-height:100px">o'zbekcha → koreyscha</div>
+<!-- 4: telefon -->
+<div id="s4" class="sc" style="perspective:2200px">
+  <div id="cnt" class="c ub" style="top:120px;font-size:120px;line-height:150px"></div>
+  <div id="cnt2" class="c on pk" style="top:270px;font-size:64px;line-height:80px">so'z lug'atda</div>
+  <div id="ph" class="a gl" style="overflow:hidden;border-radius:64px">
+    <div id="pin" class="a" style="left:0;top:0;width:820px;height:1160px">
+      <div class="a" style="left:0;top:0;width:820px;height:150px;background:rgba(255,255,255,.08);border-bottom:1.5px solid rgba(255,255,255,.18)">
+        <img class="a" src="../../../apps/gotopic/public/icon-512.png" style="left:36px;top:25px;width:100px;height:100px;border-radius:26px">
+        <div class="a ub" style="left:166px;top:35px;font-size:50px;line-height:80px">Lug'at</div>
+      </div>
+      <div id="sf" class="a" style="left:40px;top:190px;width:740px;height:110px;border-radius:55px;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.28)">
+        <div id="sph" class="a on" style="left:40px;top:24px;font-size:32px;line-height:62px;opacity:.45;white-space:nowrap">Qidiring: 사랑, sevgi yoki love</div>
+        <div id="sty" class="a on" style="left:40px;top:12px;font-size:56px;line-height:86px;white-space:nowrap"></div>
+      </div>
+      <div id="res" class="a grad" style="left:40px;top:350px;width:740px;height:330px;border-radius:44px">
+        <div class="a kr" style="left:0;width:740px;top:20px;text-align:center;font-size:190px;line-height:230px;color:#0B0D24">사랑</div>
+        <div class="a on" style="left:0;width:740px;top:240px;text-align:center;font-size:54px;line-height:70px;color:#0B0D24">sevgi · love</div>
+      </div>
+      <div class="a" style="left:40px;top:720px;width:740px;height:170px;border-radius:40px;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.2)"><div class="a kr" style="left:40px;top:20px;font-size:84px;line-height:130px">친구</div><div class="a on" style="left:340px;top:50px;font-size:54px;line-height:70px;opacity:.7">do'st</div></div>
+      <div class="a" style="left:40px;top:920px;width:740px;height:170px;border-radius:40px;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.2)"><div class="a kr" style="left:40px;top:20px;font-size:84px;line-height:130px">행운</div><div class="a on" style="left:340px;top:50px;font-size:54px;line-height:70px;opacity:.7">omad</div></div>
+    </div>
+  </div>
+</div>
+<!-- 5: izoh -->
+<div id="s5" class="sc">
+  <div id="t5a" class="c ub" style="top:300px;font-size:84px;line-height:110px">So'zingizni</div>
+  <div id="t5b" class="c ub pk" style="top:420px;font-size:84px;line-height:110px">izohga yozing</div>
+  <div id="f5" class="a gl" style="left:90px;top:860px;width:900px;height:200px;border-radius:100px">
+    <div id="ph5" class="a on" style="left:70px;top:55px;font-size:60px;line-height:90px;opacity:.45;white-space:nowrap">Izoh: bitta so'z…</div>
+    <div id="ty5" class="a ub" style="left:70px;top:48px;font-size:84px;line-height:104px;white-space:nowrap"></div>
+    <div id="sd5" class="a grad" style="left:740px;top:35px;width:130px;height:130px;border-radius:50%"><svg width="130" height="130" viewBox="0 0 24 24"><path d="M6 12h11M12 6l6 6-6 6" stroke="#0B0D24" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  </div>
+</div>
+<!-- 6: logo -->
+<div id="logo" class="a" style="overflow:hidden;background:radial-gradient(circle at 35% 30%,#FF8FD0,#7B5CF0 70%)"><img id="lgi" src="../../../apps/gotopic/public/icon-512.png" style="width:100%;height:100%;display:block;opacity:0"></div>
+<div id="lname" class="c ub" style="top:1060px;font-size:110px;line-height:130px">Go Topic</div>
+<div id="llink" class="c on" style="top:1210px;font-size:50px;color:#B49CFF">gotopic.up.railway.app</div>
+
+<div id="cursor" class="a" style="width:90px;height:90px;z-index:50"><svg width="90" height="90" viewBox="0 0 24 24"><path d="M3 2l7 18 2.6-7.4L20 10z" fill="#fff" stroke="#0B0D24" stroke-width="1.4" stroke-linejoin="round"/></svg></div>
+<div id="ripple" class="a" style="width:120px;height:120px;border-radius:50%;border:5px solid #FF8FD0;z-index:49;opacity:0"></div>
+
+<script src="../../lib/motion.js"></script>
+<script>
+const {clamp, lerp, ease, prog, reveal, tf} = M;
+const $ = (id) => document.getElementById(id);
+const px = (el, x, y, w, h) => Object.assign(el.style, {left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px'});
+const vis = (el, o) => { el.style.opacity = clamp(o); el.style.display = o > 0.002 ? '' : 'none'; };
+const kf = (t, k, fn = ease.inOutExpo) => {
+  if (t <= k[0][0]) return k[0].slice(1);
+  for (let i = 0; i < k.length - 1; i++) if (t < k[i + 1][0]) { const p = fn((t - k[i][0]) / (k[i + 1][0] - k[i][0])); return k[i].slice(1).map((v, j) => lerp(v, k[i + 1][j + 1], p)); }
+  return k[k.length - 1].slice(1);
+};
+const W = [['sevgi', '사랑'], ["do'st", '친구'], ['omad', '행운']];
+const RY = (i) => 820 + i * 270;
+$('rows').innerHTML = W.map((w, i) => `<div id="rw${i}" class="a gl" style="left:90px;top:${RY(i)}px;width:900px;height:240px;border-radius:48px;overflow:hidden">
+  <div id="rb${i}" class="a grad" style="left:0;top:0;width:900px;height:240px;opacity:0"></div>
+  <div id="rd${i}" class="a" style="left:420px;top:100px;width:40px;height:40px;border-radius:50%;background:#EEF0FF;opacity:.4"></div>
+  <div id="rn${i}" class="a ub" style="left:40px;top:0;font-size:80px;line-height:240px;opacity:.3">${i + 1}</div>
+  <div id="ru${i}" class="a ub" style="left:0;top:0;width:900px;text-align:center;font-size:92px;line-height:240px;color:#0B0D24;white-space:nowrap">${w[0]}</div>
+  <div id="rk${i}" class="a" style="left:0;top:0;width:900px;height:240px"><div class="a kr" style="left:0;top:10px;width:900px;text-align:center;font-size:140px;line-height:160px;color:#0B0D24">${w[1]}</div><div class="a on" style="left:0;top:165px;width:900px;text-align:center;font-size:48px;line-height:60px;color:#0B0D24">${w[0]}</div></div></div>`).join('');
+
+function seek(t) {
+  const ph = 2 * Math.PI * t / 20;
+  tf($('g1'), {x: 90 + 260 * Math.sin(ph), y: 160 + 120 * Math.cos(ph)});
+  tf($('g2'), {x: 260 - 240 * Math.sin(ph), y: 1000 + 160 * Math.sin(ph + 1)});
+
+  // sarlavha 1-sahna (0–2.0; loop 19.8 dan qaytadi) — kirish niqobi yo'q
+  vis($('s1'), t < 2.1 ? 1 - prog(t, 1.8, 0.2, ease.inCubic) : prog(t, 19.8, 0.2, ease.linear));
+  // plitalar qatori: 0–2.0 bo'sh, 2.0–3.0 yo'q, 3.0 dan qaytadi, 9.1 gacha
+  const early = t < 2.0 || t >= 19.8;
+  const gather = t < 2.1 ? prog(t, 1.4, 0.6, ease.inOutExpo) : 1 - prog(t, 19.8, 0.2, ease.linear);
+  const back = prog(t, 3.0, 0.4, ease.outExpo);
+  const rowsO = early ? 1 - 0.0 * gather : (t < 3.0 ? 0 : 1);
+  const showRows = (t < 2.1 && true) || (t >= 3.0 && t < 9.5) || t >= 19.8;
+  vis($('rows'), showRows ? 1 : 0);
+  const sw = t < 2.1 ? gather : t >= 19.8 ? 1 - prog(t, 19.8, 0.2, ease.linear) * 0 : 1 - back;
+  const nearEnd = t >= 19.8 ? 0 : sw;
+  const lastOut = prog(t, 9.0, 0.45, ease.inOutExpo);
+  for (let i = 0; i < 3; i++) {
+    const e = $('rw' + i), g = (t >= 19.8 ? 0 : nearEnd) * (1 - 0 * i);
+    const slot = 3.4 + i * 2.0, act = t >= slot && t < slot + 2.0 ? Math.min(prog(t, slot, 0.12), 1 - prog(t, slot + 1.92, 0.08, ease.inCubic)) : 0;
+    const sw2 = prog(t, slot + 0.8, 0.22, ease.outExpo) * (t >= slot && t < slot + 2.0 ? 1 : 0);
+    $('rb' + i).style.opacity = act;
+    $('rd' + i).style.display = act > 0.02 ? 'none' : '';
+    $('rn' + i).style.display = act > 0.02 ? 'none' : '';
+    $('ru' + i).style.display = act > 0.02 ? '' : 'none';
+    $('ru' + i).style.clipPath = reveal(1 - sw2 < 0.02 ? 0 : 1) ; // so'z 0.8 s turadi
+    $('ru' + i).style.opacity = sw2 > 0.5 ? 0 : 1;
+    $('rk' + i).style.display = act > 0.02 && sw2 > 0.02 ? '' : 'none';
+    $('rk' + i).style.clipPath = reveal(sw2);
+    // yig'ilish: markazga kichrayish (1-sahna oxiri)
+    const sc = lerp(1, 0.25, g), cy = RY(i) + 120;
+    const outRow = i < 2 ? prog(t, 8.9, 0.3, ease.inCubic) : 0;
+    let top = RY(i), left = 90, w = 900, h = 240;
+    if (g > 0) { w = lerp(900, 300, g); h = lerp(240, 80, g); left = 540 - w / 2; top = lerp(RY(i), 960 + (i - 1) * 100, g); }
+    if (i === 2 && lastOut > 0) { left = lerp(90, 130, lastOut); top = lerp(RY(2), 420, lastOut); w = lerp(900, 820, lastOut); h = lerp(240, 1160, lastOut); }
+    px(e, left, top, w, h); e.style.opacity = (1 - outRow) * (i === 2 ? 1 - prog(t, 9.4, 0.15, ease.linear) : 1);
+    e.style.borderRadius = '48px';
+    $('rd' + i).style.left = (w / 2 - 20) + 'px'; $('rd' + i).style.top = (h / 2 - 20) + 'px';
+  }
+  vis($('t3'), (t >= 3.4 && t < 9.0) ? Math.min(prog(t, 3.4, 0.3), 1 - prog(t, 8.7, 0.25, ease.inCubic)) : 0);
+
+  // 2 (2.0–3.4): pill
+  const w2 = t >= 1.95 && t < 3.5; vis($('s2'), w2 ? Math.min(prog(t, 2.0, 0.25), 1 - prog(t, 3.1, 0.3, ease.inCubic)) : 0);
+  if (w2) { px($('pill'), 190, 800, 700, 260); tf($('orb'), {y: 8 * Math.sin((t - 2) * 2)}); }
+
+  // 4 (9.4–15.2): telefon
+  const w4 = t >= 9.3 && t < 15.3; vis($('s4'), w4 ? 1 : 0);
+  if (w4) {
+    const g = prog(t, 9.1, 0.5, ease.outExpo), x = prog(t, 14.9, 0.3, ease.inCubic), pe = $('ph');
+    px(pe, 130, 420 + 30 * (1 - g), 820, 1160 * Math.max(g, 0.2));
+    pe.style.transform = `rotateY(${-12 * prog(t, 9.6, 0.7)}deg) translateY(${-10 * (t - 9.6) - 1300 * x}px)`; pe.style.opacity = Math.min(1, g * 3) * (1 - 0.0 * x);
+    $('pin').style.opacity = prog(t, 9.5, 0.3);
+    const cp = prog(t, 9.6, 3.0, ease.outCubic); $('cnt').textContent = M.count(0, 30000, cp);
+    $('cnt').style.opacity = (1 - x); $('cnt2').style.opacity = prog(t, 9.7, 0.3) * (1 - x);
+    const tp = prog(t, 10.3, 0.6, ease.linear);
+    $('sph').style.display = tp > 0 ? 'none' : ''; $('sty').textContent = M.typeText('sevgi', tp, t < 11.5 && Math.floor(t * 4) % 2 === 0);
+    const r = prog(t, 11.1, 0.4, ease.outExpo); tf($('res'), {y: 40 * (1 - r), o: r, s: lerp(.93, 1, r)});
+  }
+  // 5 (15.2–18.2): izoh
+  const w5 = t >= 15.1 && t < 18.4; vis($('s5'), w5 ? Math.min(prog(t, 15.2, 0.3), 1 - prog(t, 18.0, 0.2, ease.inCubic)) : 0);
+  if (w5) {
+    ['t5a', 't5b'].forEach((id, i) => { const e = $(id); e.style.clipPath = reveal(prog(t, 15.25 + i * 0.1, 0.4)); e.style.opacity = 1 - prog(t, 17.4, 0.25, ease.inCubic); });
+    const tp = prog(t, 15.8, 0.4, ease.linear), sent = t >= 16.9;
+    $('ph5').style.display = tp > 0 ? 'none' : ''; $('ty5').textContent = M.typeText('baxt', tp, !sent && Math.floor(t * 4) % 2 === 0);
+    $('sd5').style.transform = `scale(${t >= 16.9 && t < 17.2 ? 1 - 0.05 * clamp(1 - (t - 16.9) * 4) : 1})`;
+    const sh = prog(t, 17.4, 0.6, ease.inOutExpo), f = $('f5');
+    px(f, lerp(90, 440, sh), lerp(860, 900, sh), lerp(900, 200, sh), lerp(200, 200, sh)); f.style.borderRadius = lerp(100, 100, sh) + 'px';
+    f.style.opacity = 1 - prog(t, 17.9, 0.2, ease.linear);
+    $('sd5').style.display = sh > 0.1 ? 'none' : ''; $('ty5').style.opacity = 1 - sh;
+  }
+  // 6: logo (18.2–20)
+  const lg = $('logo');
+  const [lx, ly, ld, lr] = kf(t, [[18.0, 540, 1000, 200, 50], [18.5, 540, 1000, 720, 50], [18.9, 540, 1000, 720, 50], [19.2, 540, 760, 320, 22]], (p) => (p >= 1 ? 1 : 1 - Math.pow(1 - p, 3)));
+  const fade = prog(t, 18.0, 0.2, ease.linear) * (1 - prog(t, 19.6, 0.2, ease.inCubic));
+  lg.style.display = t >= 18.0 && fade > 0.01 ? '' : 'none';
+  px(lg, lx - ld / 2, ly - ld / 2, ld, ld); lg.style.borderRadius = lr + '%'; lg.style.opacity = fade;
+  $('lgi').style.opacity = prog(t, 18.6, 0.3);
+  tf($('lname'), {y: 30 * (1 - prog(t, 19.1, 0.3)), o: prog(t, 19.1, 0.3) * (1 - prog(t, 19.6, 0.2, ease.inCubic))}); $('lname').style.clipPath = reveal(prog(t, 19.1, 0.3));
+  tf($('llink'), {o: prog(t, 19.3, 0.2) * (1 - prog(t, 19.6, 0.2, ease.inCubic))});
+
+  // kursor
+  const k = [[9.8, 900, 1500], [10.2, 700, 560], [11.2, 700, 560], [11.6, 800, 1000],
+    [15.4, 900, 1700], [15.8, 880, 1100], [16.85, 845, 975], [17.1, 845, 975], [17.4, 900, 1300]];
+  const cur = kf(t, k);
+  const cvis = (t >= 9.9 && t < 11.7) || (t >= 15.5 && t < 17.5);
+  const cc = $('cursor'); cc.style.display = cvis ? '' : 'none'; cc.style.left = cur[0] + 'px'; cc.style.top = cur[1] + 'px';
+  let rp = 0, rt = 99; [10.2, 16.9].forEach((c) => { if (t >= c && t - c < 0.45) { rt = t - c; rp = 1; } });
+  const rg = $('ripple'); rg.style.display = rp && cvis ? '' : 'none';
+  if (rp) { const q = ease.outExpo(rt / 0.45), s = 40 + 70 * q; px(rg, cur[0] - s / 2 + 4, cur[1] - s / 2 + 4, s, s); rg.style.opacity = 1 - q; }
+}
+window.seek = seek;
+window.ready = M.ready().then(() => document.fonts.load("900 40px 'Noto Sans KR'", '말사랑친구행운')).then(() => seek(0));
+</script></body></html>

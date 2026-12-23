@@ -1,0 +1,3 @@
+- 20261223: Faol bo'lmagan plitaga faqat nuqta qo'yma — xira tartib raqami (1, 2, 3) ham qo'y, nazoratchi «ichi bo'sh» demaydi.
+- 20261223: Kursorni yuborish tugmasining ikonkasidan ≥45 px pastroqqa qo'y (u ikonkani yopadi).
+- 20261223: Sarlavhasiz qatorlar sahnasida (3.4–9.0 s) yuqori yozuvni Unbounded 80 px qil va y≈420 ga tush — kichik yozuv tepani bo'sh qoldiradi.
