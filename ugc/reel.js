@@ -111,13 +111,13 @@ const hookScene=(r,img,t,f,he,cov)=>{const hot=r.mood===1||r.stamp?1:0;stage(t+3
 const segAt=(clip,i)=>{let m=clip[3][0];for(const x of clip[3])if(i>=x[0])m=x;return m[1]+(i-m[0])};
 const easeOutFall=q=>q**1.35;
 /** Klip ichidagi effektlar: buyum kiradi/chiqadi/otiladi/sinadi, muhr uriladi */
-const effects=(r,c,ff,t,view)=>{const sy=view==='preppy'?835:view==='screen'?640:(r.head?.[r.clips.indexOf(c)]?.[1]??0)>.2?340:930;const E=r.ev.filter(e=>e[1]>=c[1]-1&&e[1]<c[1]+c[2]);const ai=view==='preppy';const S=ai?[[846,905,.12],[232,910,-.14],[868,1330,.08]]:view==='screen'?[[790,960,.08],[270,985,-.1],[530,1010,0]]:[[850,1010,.1],[215,1020,-.12],[850,640,.08]];
+const effects=(r,c,ff,t,view)=>{const sy=view==='preppy'?872:view==='screen'?640:(r.head?.[r.clips.indexOf(c)]?.[1]??0)>.2?340:930;const E=r.ev.filter(e=>e[1]>=c[1]-1&&e[1]<c[1]+c[2]);const ai=view==='preppy';const S=ai?[[846,905,.12],[232,910,-.14],[868,1330,.08]]:view==='screen'?[[790,960,.08],[270,985,-.1],[530,1010,0]]:[[850,1010,.1],[215,1020,-.12],[850,640,.08]];
   const P=E.filter(e=>e[0]==='prop');P.forEach((e,i)=>{if(ff<e[1])return;const[x,y,ro]=S[i%3];const z=ease((ff-e[1])/13),o=E.find(q=>q[0]==='out'&&q[2]===e[2]&&q[1]>e[1]),oq=o?easeIn((ff-o[1])/14):0;if(oq>=1)return;PROP[e[2]](mix(x<540?-260:1340,x,z)+(x<540?-1:1)*oq*900,y+Math.sin(t*2+i)*6,ai?1:.92,ro+(1-z)*.5+oq*.6,t,e[3])});
   for(const e of E){const d=ff-e[1];if(e[0]==='stat'&&d>=0){const z=ease((d+1)/12);const L=P.some((p,i)=>i%3===0&&p[1]<=ff&&p[1]<e[1]+40);stat(L?mix(-320,300,z):mix(1400,ai?780:760,z),(ai?1390:890)+Math.sin(t*2)*6,.98,.04+(1-z)*.3,e[2],e[3],ease(d/18))}
     if(e[0]==='throw'){const q=d/9;if(q>-1&&q<0)PROP[e[2]](mix(250,560,1+q),mix(1240,900,1+q),mix(.4,2.3,(1+q)**2),(1+q)*9.5-1,t,e[3]);else if(q>=0&&q<2.6)PROP[e[2]](560,900+easeIn((q-1)/1.6)*1500,2.3,cl(q-1)*.2,t,e[3])}
     if(e[0]==='break'){const q=cl(d/20);if(d>-14&&q<1){const z=ease((d+14)/10);heart(ai?236:270,ai?905:985,100*z,q>.12?easeOutFall(q):0,-.12)}}
     if(e[0]==='stamp'&&d>=0){const o=E.find(q=>q[0]==='unstamp'&&q[1]>e[1]),b=o?cl((ff-o[1])/20):0;if(b<1)stamp(520,sy,mix(2.4,.96,ease(d/5)),cl(d/2.5),e[2],b?easeOutFall(b):0)}
-    if(e[0]==='unstamp'&&!E.some(q=>q[0]==='stamp'&&q[1]<e[1])&&d<22&&r.stamp){const q=cl(d/20);stamp(520,1345,.96,1,r.stamp,q>0?easeOutFall(q):0)}}};
+    if(e[0]==='unstamp'&&!E.some(q=>q[0]==='stamp'&&q[1]<e[1])&&d<22&&r.stamp){const q=cl(d/20);stamp(520,ai?sy:1345,.96,1,r.stamp,q>0?easeOutFall(q):0)}}};
 const draw=async(n,ff)=>{const r=PLAN[n],i=Math.floor(ff),t=ff/F;g=main.getContext('2d');g.setTransform(1,0,0,1,0,0);if(i>=r.end)return endCard(n,r,ff-r.end);
   if(i<r.hookEnd)return hookScene(r,await pre({preppy:'fr',cut:'cut',card:'raw'}[r.hookView],r.hookSrc+i),t,ff,r.hookEnd);
   const ci=r.clips.findIndex(c=>i<c[1]+c[2]),c=r.clips[ci],lf=ff-c[1],who=c[0],view=r.views[ci],E=env[n],cap=r.caps.find(q=>i>=q[1]&&i<q[2]);const img=await pre(view==='cam'?'raw':'fr',segAt(c,i));

@@ -16,7 +16,6 @@ on:
 
 permissions:
   contents: write
-  id-token: write
 
 env:
   GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -64,27 +63,40 @@ jobs:
           python -m ugc.prep $([ -f work/ugc/transcript.json ] && echo --eski-matn) work/ugc/in/*.mp4
           python -m ugc.bot status "🧠 Agentlar ilmoq, montaj va tavsif ustida ishlayapti…"
       - name: Agentlar guruhi
-        uses: anthropics/claude-code-action@v1
+        # claude-code-action emas, CLI: suhbat (transkript, reja) logga chiqmaydi, faqat yakun ko'rinadi
         env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ env.CLEAN_OAUTH }}
           # Ishchilar fonda emas, rejissyor kutib turgan holda ishlasin; varaq chizish 2 daqiqadan uzoq
           CLAUDE_CODE_DISABLE_BACKGROUND_TASKS: "1"
           BASH_DEFAULT_TIMEOUT_MS: "1200000"
           BASH_MAX_TIMEOUT_MS: "1800000"
+          MODEL: ${{ vars.UGC_MODEL || 'sonnet' }}
+          GH_TOKEN: ""
           BRAIN_KEY: ""
           UGC_BOT_TOKEN: ""
           UGC_JOB: ""
-        with:
-          claude_code_oauth_token: ${{ env.CLEAN_OAUTH }}
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          allowed_bots: "github-actions,github-actions[bot]"
-          show_full_output: false
-          prompt: "ugc/PROMPT.md dagi topshiriqni boshidan oxirigacha bajar."
-          claude_args: "--model ${{ vars.UGC_MODEL || 'sonnet' }} --max-turns 90 --allowedTools 'Read,Write,Edit,Glob,Grep,Task,Agent,Bash(python3 -m ugc.build:*)'"
+        run: |
+          npm i -g --silent @anthropic-ai/claude-code
+          log="$RUNNER_TEMP/agentlar.jsonl"
+          timeout 70m claude -p "$(cat ugc/PROMPT.md)" --model "$MODEL" --max-turns 90 --output-format stream-json --verbose \
+            --allowedTools "Read,Write,Edit,Glob,Grep,Task,Agent,Bash(python3 -m ugc.build:*)" > "$log" 2>&1 || true
+          python3 - "$log" <<'PY'
+          import json, sys
+          r = {}
+          for x in open(sys.argv[1], encoding="utf-8"):
+              try:
+                  d = json.loads(x)
+              except ValueError:
+                  continue
+              r = d if d.get("type") == "result" else r
+          print("yakun:", r.get("subtype", "natija yo'q"), "| qadam:", r.get("num_turns"), "| daqiqa:", round(r.get("duration_ms", 0) / 6e4, 1))
+          sys.exit(1 if r.get("is_error", True) else 0)
+          PY
       - name: Yakuniy render va sifat tekshiruvi
         run: |
           [ ! -f work/ugc/xato.txt ] && [ -f work/ugc/plan.json ]
           python -m ugc.bot status "🎬 Render qilyapman…"
-          python -m ugc.build final
+          python -m ugc.build final $(python -m ugc.bot reel)
       - name: Telegram'ga yuborish
         if: ${{ inputs.job }}
         run: python -m ugc.bot send
@@ -111,4 +123,5 @@ jobs:
             work/ugc/out
             work/ugc/plan.json
             work/ugc/transcript.md
+            ${{ runner.temp }}/agentlar.jsonl
           retention-days: 3

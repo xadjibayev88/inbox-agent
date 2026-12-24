@@ -3,6 +3,7 @@
   python -m ugc.bot listen --minutes 345   # izoh-tez.yml ichida fonda turadi (Telegram long-poll)
   python -m ugc.bot fetch                  # ugc.yml: topshiriqni ochadi ($UGC_JOB), videoni work/ugc/in/ ga yuklaydi
   python -m ugc.bot status "matn"          # chatdagi bitta holat xabarini yangilaydi
+  python -m ugc.bot reel                   # qaysi reel tuzatilyapti (bo'sh — hammasi)
   python -m ugc.bot send | save | fail     # natija, holatni shifrlab saqlash, xato xabari
 
 Repo va loglar ochiq: topshiriq (chat, fayl id, izoh) faqat BRAIN_KEY bilan shifrlangan holda uzatiladi, logga matn yozilmaydi.
@@ -293,6 +294,8 @@ def main() -> None:
         listen(float(a[2]) if a[1:2] == ["--minutes"] else 345)
     elif a[0] == "status":
         status(a[1])
+    elif a[0] == "reel":                                              # tuzatishda faqat aytilgan reel render qilinadi
+        print((job().get("reel") if (WORK / "job.json").exists() else None) or "")
     else:
         {"fetch": fetch, "send": send, "save": save, "fail": fail}[a[0]]()
 
