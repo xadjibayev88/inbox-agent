@@ -1,0 +1,2 @@
+- 20261224: Lug'atda 그리워 / 행복해 / 잘 자 shakllari yo'q (faqat 그리워하다, 행복하다, 자다) — brief'da «o'zimiz yozdik» deb belgila.
+- 20261224: job g'oyasidagi «bugungi so'z» ekrani kodda yo'q (20261223 darsi takrori) — ekranga «bugungi so'z» yozma, faqat «Saqlab qo'ying» (post uchun).

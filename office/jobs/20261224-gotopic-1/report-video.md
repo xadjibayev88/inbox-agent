@@ -1,0 +1,4 @@
+20 s, 9:16 video tayyor (video.mp4, 5.3 MB): hook «Qo'shiqda eshitgansiz?» → 그리워/행복해/잘 자 faol nuqtali ro'yxat → «kunlik seriya!» va Profil ekranlari (kod asosida qayta chizilgan) → «Saqlab qo'ying» → Go Topic logosi, oxiri 1-kadrga ulanadi.
+Usullar: 4 (faol nuqtali ro'yxat), 5 (niqobli matn), 6 (shisha pill), 7 (bo'lim paneli), 8 (logo).
+Ovoz: ELEVENLABS_API_KEY yo'qligi sababli diktor yaratilmadi (voice.txt tayyor); video musiqa va sfx bilan, sahna vaqtlari brief bo'yicha. Kalit qo'shilgach voice.py ni ishga tushirib qayta render qilish kerak.
+Tuzatish: 1 marta (pill matni kesilgan, ro'yxat va profil bo'sh edi). Sifat nazoratchisi agentini chaqirmadim, kontakt varaqni o'zim tekshirdim. Haqiqiy Playwright yozuvi qilinmadi — ekranlar UI maketi; 3/120/24/5 raqamlari namuna. 8-9 sahnalar nisbatan bo'sh.

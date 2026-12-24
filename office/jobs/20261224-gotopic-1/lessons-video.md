@@ -1,0 +1,3 @@
+- Pill eni matndan kichik bo'lsa matn kesiladi: pillni kengayish/kichrayishda ham eni ≥ matn + 300 px tut; kichraytirishni eni bilan emas, scale bilan qil.
+- 3 qatorli ro'yxatni y≈640 dan 300 px balandlik, 60 px oraliq bilan qo'ysang kadr to'ladi; telefon ichidagi statistika plitalarini 370 px balandlikda qil.
+- 20261224: Oldingi kun scene.html dan boshlash tez ishladi; ovoz kaliti yo'q bo'lsa vaqtlarni brief jadvalidan ol.
