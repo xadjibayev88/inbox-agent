@@ -1,4 +1,4 @@
-# Hook banki (hook-ovchi yozadi) — yangilangan: 2026-12-22 (<=80 qator)
+# Hook banki (hook-ovchi yozadi) — yangilangan: 2026-12-24 (<=80 qator)
 
 Format: EN shablon -> UZ variant (lotin, <=7 so'z) -> nega ishlaydi -> manba.
 Ustuvorlik: `brain/learnings.md` (12-22, Instagram @gotopic, 40 o'lchangan video, mediana 694): ismim (ism/tug'ilgan sana izohga) 206 519; sozingiz (so'zni izohga yoz) 80 228; kpop-sozlar 9 804 (saqlash 2,4%, ulashish 3,7%); oy 9 532. 1000 dan past: ilmoq (313-377), funksiya reklamasi, quruq fakt, ilova ichidan yozuv, K-drama viktorina. «O'zingni top» 6 variant o'rt. 1 039: interaktivning o'zi yetarli emas. Ismim 12-21 varianti 318 (bitta o'lchov). Oxirgi 5 video o'rt. 342: yangi format kuniga <=1. Natija 2 ta chiqishga tayanadi (84%).
@@ -15,6 +15,7 @@ Taqiq: yolg'on clickbait, qo'rqitish, savdo maslahati, «obuna bo'ling» bilan o
 - Hook eskiradi: bir nishada hamma bir xil interrupt ishlatsa kuchi tushadi; curiosity-gap bir auditoriyada ko'p takrorlansa pasayadi; payoff va'daga mos bo'lsin. "Swipe-away" menyusi Studio'da borligi bahsli (ContentStudio) — avval tekshir. [Opus-Reels](https://www.opus.pro/blog/instagram-reels-hook-formulas) [ContentStudio](https://contentstudio.io/blog/youtube-shorts-analytics-guide)
 - 12-23 (3 qidiruv, hammasi blog/vendor; 2026 yil birlamchi hook tadqiqoti topilmadi): qaror 0,5-1,5 s da; 0-3 s hook, 3-5 s va'da; 3-5 hook variantini sinash (Tubular 34%, ikkilamchi, tasdiqlanmagan); Shorts o'rt. ko'rish davomiyligi ~16 s (Metricool, 799 718 video) — qisqa va zich bo'l. Trend audio hook emas. Hook foizlari (25-35%) tekshirilmagan. [Metricool/Tubefilter](https://www.tubefilter.com/2026/08/03/youtube-shorts-long-form-study-metricool/amp/) [Opus-TikTok](https://www.opus.pro/blog/tiktok-hooks-hijacking-algorithm-2026) [Blitzcut](https://blitzcutai.com/blog/best-tiktok-hooks-2026)
 - Eski kuzatuvlar: FPK (700+ Reels) qiziqish hooki ~55% ko'proq qamrov; Emplifi: 3 s ichida inson ovozi musiqadan yaxshi; "5 ta so'z" til hooki eskirgan. [FPK](https://blog.fanpagekarma.com/?p=23611) [Emplifi](https://emplifi.io/?p=23678) [gen.pro](https://gen.pro/blog/top-10-hooks-language-learning-creators/)
+- 12-24 (4 qidiruv; yana birlamchi tadqiqot YO'Q, hammasi blog/vendor): RocketShip (12 071 til-ilova reklamasi, Meta Ad Library, 2026-09-27; snapshot, konversiya ma'lum emas): yangi reklamalarda "stop saying X, say Y" va "ustoz xatoni tuzatadi" hooklari; yuqorida oqibat-hikoya va matnli-devor. Instagram 3 s ushlash "71%/70-80%" (Animoto) manbasiz; "viewed 70-90%" (blog, 3,3 mlrd Shorts) tasdiqlanmagan. Aniq on-screen matn ("Stop centering every caption") noaniqdan yaxshi (anekdot). [RocketShip](https://www.rocketshiphq.com/i-pulled-12000-ads-from-the-top-4-ai-language-learning-apps/) [Animoto](https://animoto.com/blog/video-marketing/why-first-3-seconds-matter) [Faceless](https://faceless.so/blog/9-youtube-shorts-hooks-that-reduce-swipe-aways)
 
 ## Faktlar (Bilarmidingiz) — faqat fakt-tekshiruvchidan o'tgan mavzular
 1. "Why does X happen?" -> "Nega bu hayvonning qoni ko'k?" — eng yaxshi mavzu (78); javob 3-5 s dan keyin. [dev.to](https://dev.to/bulkdl/hook-engineering-the-science-of-the-first-3-seconds-in-short-form-video-2026-2jp9)
@@ -51,6 +52,7 @@ Taqiq: yolg'on clickbait, qo'rqitish, savdo maslahati, «obuna bo'ling» bilan o
 9. Funksiya/ilmoq/quruq fakt (<1000): haftasiga <=1. [learnings](brain/learnings.md)
 10. [12-23] "Ismim"ni sozingiz mexanikasi bilan birlashtir: "Ismingiz yoki so'zni izohga yozing" — izoh 10,4% va 4,8% (eng yuqori). [learnings](brain/learnings.md)
 11. [12-23] K-pop so'zlari takrori: "Qo'shiqda eshitgansiz. Ma'nosi nima?" + «saqlab qo'ying» — ulashish 3,7%. [learnings](brain/learnings.md)
+12. [12-24, sinov] "Stop saying X, say Y" -> "Do'stga 감사합니다 demang. 고마워 deng" — haqiqiy farq (rasmiy/norasmiy); 1-kadr katta Hangul. [RocketShip](https://www.rocketshiphq.com/i-pulled-12000-ads-from-the-top-4-ai-language-learning-apps/)
 
 ## Ilova reklamasi — Voilà! (fransuz): Go Topic g'olib formatlari ko'chiriladi
 1. "Your name in French" -> "Ismingiz fransuzchada qanday?" — ismim varianti; Voila raqami yo'q, sinov. [learnings](brain/learnings.md)
@@ -60,6 +62,7 @@ Taqiq: yolg'on clickbait, qo'rqitish, savdo maslahati, «obuna bo'ling» bilan o
 5. "Result first, then how" -> "Bugun fransuzcha buyurtma berdim. Mana qanday" — haqiqiy ekran, ortiqcha va'dasiz. [Admiral](https://admiral.media/video-ad-hooks-mobile-apps/)
 6. [yangi] "2027 resolution carousel" -> "2027: 5 fransuzcha ibora" + «maqsadingni yoz». [New Engen](https://newengen.com/insights/new-years-tiktok-instagram-trends/)
 7. (yangi, sinov) "Result first" -> "Bugun fransuzcha bir gap aytdim" — haqiqiy ekran yozuvi; raqam yo'q. [Opus-TikTok](https://www.opus.pro/blog/tiktok-hooks-that-go-viral-2026)
+8. [12-24, sinov] "Stop saying X, say Y" -> "Do'stga «Bonjour» demang. «Salut» deng" — rasmiy/norasmiy salom; Voila raqami yo'q. [RocketShip](https://www.rocketshiphq.com/i-pulled-12000-ads-from-the-top-4-ai-language-learning-apps/)
 
 ## Iqtiboslar (@h6yotiy)
 1. "Ever feel like X?" -> "Hech charchaganmisiz, lekin aytolmadingiz?" — o'zini taniydi. [Jelly](https://jellymarketing.ca/blog/stop-the-scroll-in-3-seconds-secrets-to-high-performing-short-form-video-hooks/)

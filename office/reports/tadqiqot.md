@@ -1,4 +1,4 @@
-# Tadqiqot hisoboti — 2026-12-23
-1. **Go Topic:** eng ishonchli raqam — «ismim» (211 358) va «sozingiz» (80 601, izoh 10.4%) mexanikalari. Ularni birlashtirib (istalgan so'z/ism izohga) haftasiga 1 ta qo'llang; oxirgi variantlar <1000 bo'lgani uchun ko'p takrorlamang.
-2. **K-pop so'zlar** (saqlash 2.4%, ulashish 3.7%): har 2–3 kunda yangi iboralar bilan, «saqlab qo'ying» ekranda va ovozda. Yangi formatlar (micro-tutorial, karusel, «12 soniyada 12 so'z») 31-dekabrgacha Go Topic/Voilà'da sinab ko'riladi; ular hali o'lchanmagan, manbalar asosan vendor bloglari.
-3. **Hook va promptlar:** hook bankiga Faktlar, apex_wealths, Go Topic, Voilà, @h6yotiy uchun yangi variantlar qo'shildi (ko'pi «sinov»); prompt kutubxonasiga U40 «Harakat vazifasi + GSAP nomi» qo'shildi. prompts_new.json bo'sh edi. Voilà/Apex/Safar bo'yicha ko'rish raqami yo'q, ularning hook'lari o'lchanmagan.
+# Tadqiqot hisoboti — 2026-12-24
+1. **Yil-yakuni formatlari** ("December Really Said…", "2026 da eng ko'p so'ralgan 5 so'z" karuseli): Go Topic va Voilà uchun 31-dekabrgacha "2027 uchun 10 ta so'z" karuseli va "12 soniyada 12 so'z" qo'yilsin. Manbalar faqat vendor bloglari, ko'rish soni tasdiqlanmagan.
+2. **Til-ilova reklamalarida "X demang, Y deng" va "ustoz xatoni tuzatadi" hooklari** (RocketShip, 12 071 reklama, snapshot): Go Topic — «Do'stga 감사합니다 demang. 고마워 deng»; Voilà — «Do'stga "Bonjour" demang. "Salut" deng». Kuniga 1 tadan, sinov sifatida.
+3. **Yangi motion usul/prompt topilmadi** (prompts_new.json bo'sh): eng yaxshi 3 o'zgarmadi — U29, U22, U27. Nusxalar (mediana ~824) originalga yetmayapti, shuning uchun >1000 qaytgan formatlarga (3soz, fasl, eshitish-testi, K-pop so'z) yangi so'z bilan tayaning.

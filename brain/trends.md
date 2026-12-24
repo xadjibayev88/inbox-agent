@@ -1,4 +1,9 @@
-# Trendlar (viral-ovchi yozadi) — yangilangan: 2026-12-23
+# Trendlar (viral-ovchi yozadi) — yangilangan: 2026-12-24
+
+## 0. [YANGI 12-24] Bu hafta (vendor bloglari, ochildi; birlamchi platforma hisoboti yo'q)
+- **"ChatGPT Wrapped" (original audio, 98K Reel) va "December Really Said…" (matn-ilmoq, original audio, 1.8M Reel)** (SocialPilot, "dekabr 2026", Rojdestvo oldi haftasi; biznes akkauntda audio mavjudligi tasdiqlanmagan). Nega: yil-yakuni + tanish. Kanal: Go Topic, Voilà!. Moslash: "Koreys tili o'rganuvchi dekabri: 'December Really Said…' = rejam vs haqiqat" matn-ilmoq, o'z ovozimiz (Yusufxon); AI-recap formatini olmaymiz (brend/vosita yo'q). Manba: https://www.socialpilot.co/blog/instagram-reels-trends (2026-12-24).
+- **Scrapbook yil-recap (Later 12-18) + "2027 bashoratlari" + "bu yil xato qilganimiz"; karusel = saqlash, text-led = ovozsiz ishlashi kerak (MEAN CEO, 12-23 yangilangan)** — Moslash: "2026 da eng ko'p so'ralgan 5 so'z" karuseli (haqiqiy izohlardan), "2027 bashorat: 3 ta fransuzcha ibora" Voilà!; 3 qator sarlavha: mavzu-burchak-chaqiruv. Manba: https://blog.mean.ceo/instagram-reels-trends-december-2026/ .
+- Til o'rganish TikTok (Virlo avtomatik sahifa, past ishonch): AI-ustoz hazil skiti, izohni ovoz bilan o'qish, 5 tezkor savol quiz — 2-3 yangi emas (B.8, D.16, D.17 ni tasdiqlaydi). Shorts 2027 prognozi birlamchi topilmadi; Shorts 3 daqiqagacha (qidiruv natijasi, manba tekshirilmagan). Ustuvorlik o'zgarmadi: B.7 + B.9.
 
 Qamrov: Go Topic, Voilà!, ilova reklama motion, Bilarmidingiz, apex_wealths, @h6yotiy. Faqat ochilgan yoki qidiruvda ko'ringan sanali manbalar; raqam faqat manba bergan bo'lsa. Vendor blog = past-o'rta ishonch. Mualliflik: faqat format/g'oya; birovning videosi, trend audiosi, personaji, brendi, idol/drama kadrlari olinmaydi.
 Bizning isbotlangan ildiz (learnings 12-21, stats): ismim 201 392 va sozingiz 79 699 (ism/so'zni izohga yozdirish; izoh/ko'rish 4.7% va 10.4%); kpop-sozlar 9 690 (saqlash 2.4%, ulashish 3.7%). 1000 dan past: ilmoq (o'rt. 350), funksiya reklamasi, quruq fakt, ilova ichidan yozuv, K-drama viktorina. 10 kun qoldi (31-dek), obunachi soni o'lchanmagan.
