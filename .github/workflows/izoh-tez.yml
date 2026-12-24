@@ -38,6 +38,20 @@ jobs:
           path: .fast_variety.json
           key: fast-variety-${{ github.run_id }}
           restore-keys: fast-variety-
+      # Video-bot tinglovchisi (ugc/bot.py): egasi tashlagan videoni ushlab, ugc.yml ni ishga tushiradi.
+      # Shu ishning ichida fonda turadi, alohida 24/7 server kerak emas. UGC_BOT_TOKEN bo'lmasa jim chiqadi.
+      - name: Video-bot tinglovchisi (fonda)
+        continue-on-error: true
+        env:
+          UGC_BOT_TOKEN: ${{ secrets.UGC_BOT_TOKEN }}
+          TELEGRAM_OWNER_ID: ${{ secrets.TELEGRAM_OWNER_ID }}
+          BRAIN_KEY: ${{ secrets.BRAIN_KEY }}
+          TG_API_ID: ${{ secrets.TG_API_ID }}
+          TG_API_HASH: ${{ secrets.TG_API_HASH }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          nohup bash -c 'until python -m ugc.bot listen --minutes 345; do sleep 20; done' > "$RUNNER_TEMP/video-bot.log" 2>&1 &
+          sleep 8; cat "$RUNNER_TEMP/video-bot.log"
       - run: python -m inbox.fast --loop 60 --minutes 345
         env:
           IG_TOKEN_GOTOPIC: ${{ secrets.IG_TOKEN_GOTOPIC }}
