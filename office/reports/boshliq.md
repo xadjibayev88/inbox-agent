@@ -317,3 +317,21 @@ Hozir 12:50, 2 soat qoidasi: 12:30 slotlari o'tdi. gotopic-1 («sozingiz» varia
 
 (Bugun chorshanba — saqlab-qolish qatori kerak emas; brain/retention.md hali yo'q, payshanba chaqiriladi.)
 **Xavf:** @gotopic.uz obunachi soni o'lchanmayapti; status-agent va Signal Reels ❌; Safar bugun ofisdan tashqari allaqachon 2 ta navbatda.
+
+## 2026-12-24 12:52 — kunlik reja
+Hozir 12:52, 2 soat qoidasi: 12:30 slotlari o'tdi. Bugun 17:00 va 20:30, ikkinchi 12:30 slotlari ertaga (12-25). 12-23 rejasidagi Voilà ikkala video hali ishlab chiqarilmagan edi — shu g'oyalar qayta olindi.
+1. **Go Topic** 17:00 — SAQLAB QOLISH + K-pop so'z: 그리워, 행복해, 잘 자; haqiqiy kunlik so'z/seriya ekrani, «yil tugashiga 7 kun», «saqlab qo'ying».
+2. **Go Topic** 20:30 — «ismim» asl mexanikasi aynan (yil/oy/kun raqamlari → koreyscha ism): bitta tajriba.
+3. **Go Topic** 12-25 12:30 — K-drama «3 so'z» (대박, 미안해, 오빠): 3soz formati (2 225) yangi so'zlar bilan.
+4. **Voilà!** 12-24 20:30 — «yolg'on do'st» viktorinasi; 12-25 12:30 — fransuz sleng (meuf, ouf, chelou, relou).
+5. **Safar AI** 12-24 17:00 — INGLIZ tili, «Maosh haqida gaplashish» (course-en-b.ts dan tekshirildi; faqat Instagram, narxsiz).
+
+**Nega:** 31-dekabrgacha 1000+ obunachi, 7 kun qoldi. Analitik: ismim/sozingiz nusxalari mexanikani o'zgartirgani uchun ishlamadi (mediana 824), >1000 qaytgan formatlar (K-pop so'z, 3 so'z) yangi so'zlar bilan asos qilindi. Go Topic 3/3 interaktiv/K-pop/K-drama (70%+). FORMULA-8, hikoya reels, yangi-yil/pasport, funksiya reklamasi — to'xtatilgan, rejada yo'q.
+
+**Topshiriqlar:**
+- ✍️ ssenariychi: brief/caption/title; koreys va fransuz so'zlarini avval fakt-tekshiruvchi tasdiqlasin; «ismim» da mexanika o'zgarmasin, to'liq ism so'ralmasin; seriya ekrani faqat ilovada mavjud bo'lsa; Safar so'zlari faqat course-en-b.ts dan, narxsiz.
+- 🎬 motion-dizayner: MOTION.md dan ≥3 usul, harflar qimirlamaydi, Hangul xavfsiz zona, ovoz — Yusufxon (Safar: ovozsiz); sifat-nazoratchi kontakt varag'ini tekshiradi.
+- 📤 nashr: avtomatik (Safar — faqat Instagram).
+
+saqlab-qolish ishchisi: brain/retention.md ni yangilash kerak (bugun payshanba; fayl hali yo'q).
+**Xavf:** @gotopic.uz obunachi soni o'lchanmayapti; status-agent va Signal Reels ❌; memory.md MAQSAD jadvali eskirgan (oy 9 581, ismim 219 112, sozingiz 81 203, kpop-sozlar 10 140).

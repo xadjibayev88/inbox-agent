@@ -1,6 +1,6 @@
-# Nashr hisoboti — 2026-12-23
-- Statistikasi bor videolar: 42 ta (hammasi Go Topic, Instagram). Voilà, Safar AI va ApexTrader bo'yicha ko'rish raqami yo'q.
-- Eng yaxshisi: «ismim» (20261203-gotopic-ismim) — 211 358 ko'rish, 10 198 izoh. Keyin «sozingiz» 80 601 va K-pop so'zlari 9 932.
-- Eng yomoni: hinbu-va-nolbu — 1 ko'rish (hali o'lchanmagan); o'lchanganlardan gwenchana 216 va soat-330 259.
-- 42 tadan 26 tasi (62%) 1000 dan past, mediana 697; 10 000+ maqsadga atigi 2 video yetdi.
-- Boshliqqa tavsiya: bugungi 3 ta Go Topic (sozingiz varianti, saqlash chaqiruvli K-pop, K-drama) qolsin, yangi format qo'shilmasin; hikoya reels va FORMULA-8 to'xtatilsin. Obunachi soni statistikada yo'q, shuning uchun 1000 maqsadiga yaqinlik baholanmadi.
+📤 Nashr va tahlil (2026-12-24)
+- Instagramga 86 ta video joylangan (gotopic 61, Voilà/ApexTrader/Safar 25). Ko'rish raqami faqat gotopic'ning 52 tasida bor, qolganlarida statistika yo'q.
+- Eng yaxshi: «ismim» (yil/oy/kun → koreyscha ism) — 219 112 ko'rish, 10 826 izoh. Undan keyin «sozingiz» 81 203 va «kpop-sozlar» 10 140.
+- Eng yomon: FORMULA-8 va hikoya reels, 275–350 ko'rish. 52 videoning 65 foizi 1000 dan past, mediana 568.
+- Tavsiya: nusxa videolarni to'xtating (8 ta ismim/sozingiz nusxasining mediana 824). Interaktiv «o'zingni top» formatini yangi mavzu bilan qo'ying. Bundan tashqari 3soz, fasl, eshitish-testi va K-pop so'zlarini ishlating.
+- Muammo: status-agent 9/9 yiqilgan, uni tekshirish kerak. memory.md dagi MAQSAD jadvali eskirgan.
