@@ -404,8 +404,8 @@ def load(sel: list[str]) -> tuple[dict, dict, dict]:
     return P, J, {k: v for k, v in T.items() if not sel or k.split("-")[0] in sel}
 
 
-def render(*a) -> str:
-    env = dict(os.environ, UGC_WORK=str(WORK))
+def render(*a, pages: int = 1) -> str:
+    env = dict(os.environ, UGC_WORK=str(WORK), UGC_PAGES=str(pages))
     r = subprocess.run(["node", str(ROOT / "ugc" / "render.mjs"), *map(str, a)], capture_output=True, text=True, env=env)
     if r.returncode or "XATO" in r.stdout:
         raise SystemExit("render: " + (r.stdout + r.stderr)[-1500:])
@@ -456,7 +456,7 @@ def main() -> int:
     for k, t in T.items():
         print(make(k, t, SRC, WORK), flush=True)
     with ThreadPoolExecutor(par) as p:
-        list(p.map(lambda k: render(k, "video"), T))
+        list(p.map(lambda k: render(k, "video", pages=max(1, round((os.cpu_count() or 4) / min(par, len(T))))), T))
         Q = dict(zip(T, p.map(lambda k: qc(OUT / f"{k}.mp4"), T)))
     (OUT / "qc.json").write_text(json.dumps(Q))
     for k, q in Q.items():
