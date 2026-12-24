@@ -25,6 +25,7 @@ F, HALF, END, COUNT = 30, 8, 45, 39      # 112,5 BPM: yarim zarb = 8 kadr; yakun
 OUT, PLAN = WORK / "out", WORK / "plan.json"
 PROPS = {"heart", "book", "clock", "slipper", "plov", "cash", "badge", "calendar", "cross", "check"}
 FX = {"hit": 1, "bleep": 2, "drop": 1, "win": 1, "shine": 1, "prop": 1, "out": 1, "throw": 1, "break": 1, "stamp": 1, "unstamp": 1, "sfx": 1, "stat": 1}
+CUTS = ("hard", "whip", "mask", "zoom")
 SFX = {p.stem for p in (Path(__file__).parent / "sfx").glob("*-*.mp3") if re.match(r"(mem|texno|otish|kino|asmr)-", p.stem)} | {"kino-zarba", "kino-riser"}
 SWEAR = re.compile(r"\b(fuck\w*|motherf\w*|shit\w*|bitch\w*|cunt|dick|asshole|bastard|blya\w*|blyat\w*|suka|pizd\w*|xuy\w*|huy\w*|ebat\w*|yeban\w*|pidor\w*|gandon\w*|jalab\w*|qo'toq\w*|qotoq\w*|am+ingni|onangni|sik\w{2,}|suicide|o'zingni o'ldir)\b", re.I)
 MILD = re.compile(r"\b(ahmoq|tentak|jinni|idiot|stupid|dumb)\b", re.I)
@@ -85,6 +86,8 @@ def check(P: dict, J: dict) -> tuple[list[str], list[str]]:
                 sp.append((s, t))
                 if who == "me":
                     me += t - s
+            if c.get("cut", "hard") not in CUTS:
+                e(f"klip {ci}: cut = {' | '.join(CUTS)}")
             inside = lambda x: any(s - .05 <= x <= t + .05 for s, t in S)     # noqa: B023, E731
             last = -1.0
             for cap in c.get("caps", []):
@@ -209,8 +212,9 @@ def timeline(r: dict) -> dict:
             he = at(r["hook_end"]) if r.get("hook_end") else dur
         t = st + dur
     he = min(he, clips[0][2])
-    # kamera siltanishi (whip): har ikkinchi kesishda, bir xil o'tish ketma-ket kelmaydi; "cut":"whip"/"hard" bilan qo'lda tanlanadi
-    whip = [bool(i and clips[i][0] != "count" and clips[i - 1][0] != "count" and r["clips"][i].get("cut", "whip" if i % 2 == 0 else "hard") == "whip") for i in range(len(clips))]
+    # o'tishlar: har ikkinchi kesishda whip/mask navbat bilan, bir xil o'tish ketma-ket kelmaydi; "cut" bilan qo'lda tanlanadi
+    whip = ["" if not i or "count" in (clips[i][0], clips[i - 1][0]) else r["clips"][i].get("cut") or ("hard", "whip", "hard", "mask")[(i - 1) % 4] for i in range(len(clips))]
+    whip = ["" if x == "hard" else x for x in whip]
     props = [p if isinstance(p, dict) else {"n": p} for p in r.get("hook_props", [])][:2]
     return dict(hook=r["hook"], hookEnd=he, props=props, scarf=bool(r.get("scarf")), stamp=r.get("stamp"), two=bool(r.get("hook_two_steps")),
                 mood=int(r.get("mood", 0)) % 5, clips=clips, whip=whip, caps=caps, ev=ev, aud=aud, end=t, total=t + END,

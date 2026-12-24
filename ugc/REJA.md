@@ -19,5 +19,6 @@
 - `who`: `me` — yozuvchi, `ai` — ilova/Preppy ovozi, `count` — 3-2-1 taranglik sanog'i (faqat cho'qqidan oldin, ≤1 marta).
 - `segs` — kesiladigan bo'laklar. So'z o'rtasidan kesilmaydi: boshini so'zdan 0,05–0,1 s oldin, oxirini 0,08–0,15 s keyin qo'ying. Kerakmas pauzani tashlab, bir klipga 2–3 bo'lak yozish mumkin.
 - `caps` — `[matn, so'z boshlangan soniya]`, ≤5 so'z, o'zbekcha lotin, reel boshidan oxirigacha gap bo'lgan joyda titr bor. Inglizcha gapga o'zbekcha tarjima titri; inglizchaning o'zi muhim bo'lsa, `~` bilan boshlang (≤6 so'z). `#` bilan boshlangan so'z — yopilgan blok.
+- `cut` (ixtiyoriy) — shu klipga qanday kiriladi: `hard`, `whip`, `mask`, `zoom`. Qachon qaysi biri: `USULLAR.md` → «O'tish». Birinchi klipda yozilmaydi.
 - `view`: `auto` yoki `cam` (videoning o'z kadri). `tail` — gapdan keyingi pauza (kadr, ≤20). `mood` — musiqa kayfiyati: 0 o'yinqaroq, 1 xavotir, 2 dramatik, 3 yengil hazil, 4 tantanali.
 - Reel 14–30 s, 4–8 klip.

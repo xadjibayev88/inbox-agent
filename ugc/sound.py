@@ -50,7 +50,7 @@ def make(n,p,src,work):
     W=[sfx('whoosh/simple-whoosh-382724.mp3',.8),sfx('whoosh/swoosh-06-351021.mp3',.8),sfx('whoosh/quick-double-swish-sfx-230502.mp3',.8)]; POP=sfx('pop/soft-pop-sfx-433612.mp3',.4); G=lambda *a:sfx(*a)
     def gap(a,b,to=.0): i,j=int(a*R),int(b*R); mute[i:j]=np.minimum(mute[i:j],to)
     for i,(who,st,du,*_) in enumerate(p['clips']):
-        if i: put(x,(G('otish-keskin.mp3',.9) if p.get('whip',[0]*99)[i] else W[i%2]),f(st)-.12,.3,(-.2,.2)[i%2])
+        if i: put(x,({'whip':G('otish-keskin.mp3',.9),'mask':G('otish-aylanma.mp3',.9),'zoom':G('otish-tez.mp3',.9)}.get(p['whip'][i]) if p['whip'][i] else W[i%2]),f(st)-.12,.3,(-.2,.2)[i%2])
         if who=='count':
             gap(f(st),f(st+du)); put(x,riser(rng,f(40)),f(st),.7)
             for j in range(5): put(x,G('click/ui-sound-270349.mp3',.3),f(st+j*8),.55); put(x,kick(),f(st+j*8),.35+.1*j)

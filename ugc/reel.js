@@ -57,11 +57,11 @@ const cardOpen=()=>{cg.save();cg.clearRect(0,0,860,950);cg.beginPath();cg.roundR
 const appCard=(pl,p,img,en)=>{cardOpen();cg.drawImage(pl,0,0);cg.drawImage(logo,34,22,312,46);const R=p.w*(.62+.1*(en||0)),gy=p.bot-p.w*.52,q=cg.createRadialGradient(p.cx,gy,10,p.cx,gy,R);q.addColorStop(0,al(C.fire,.62));q.addColorStop(.55,al(C.fire,.2));q.addColorStop(1,al(C.pink,0));cg.fillStyle=q;cg.fillRect(0,91,860,859);const k=p.w/750;cg.drawImage(img,p.cx-530*k,p.bot-760*k,1060*k,950*k);cardFrame()};
 const cover=(ctx,img,w,h,cx,z=1,cy=.5)=>{const s=Math.max(w/img.width,h/img.height)*z,sw=w/s,sh=h/s;ctx.drawImage(img,cl(cx*img.width-sw/2,0,img.width-sw),cl(cy*img.height-sh/2,0,img.height-sh),sw,sh,0,0,w,h)};
 const camCard=(img,cx)=>{cardOpen();cover(cg,img,860,950,cx);cardFrame()};
-const FLAT={cx:430,bot:760,w:560};
+const FLAT={cx:430,bot:760,w:560};let FP=[520,735]; // ilova kartasidagi Preppy ekranning qayerida
 /** q=0 — kamera ekran ichida, q=1 — karta 3D da suzadi */
 const fly=(p,q,t,f,sh)=>{const k=p.w/750;const[S0,S1,sq]=sh,Z=i=>mix(S0[i],S1[i],sq);const th=mix(0,Z(0)+Math.sin(f*1.1)*.05,q),s=Math.exp(mix(Math.log(1.15/k),Math.log(Z(1)*(1+(t%4)*.012)),q)),ax=p.cx-430,ay=p.bot-200*k-475;const tx=mix(540,540+ax*s*(1-Z(2)),q),ty=mix(1060,650+Z(3)+Math.sin(t*1.5)*7+ay*s*(1-Z(2)*.6),q);
   const fo=2100,ox=tx-ax*s,oy=ty-ay*s,cs=Math.cos(th),sn=Math.sin(th),pr=(x,y)=>{const d=fo/(fo+x*sn*s);return[ox+x*cs*s*d,oy+y*s*d,d]};
-  const c4=[pr(-430,-475),pr(430,-475),pr(430,475),pr(-430,475)];g.save();g.shadowColor=al(C.night,.9);g.shadowBlur=70;g.shadowOffsetY=36;g.fillStyle=C.deep;g.beginPath();c4.forEach((a,i)=>{const b=i<2?18:-18;g[i?'lineTo':'moveTo'](a[0]+(i%3?-22:22),a[1]+b)});g.fill();g.restore();
+  FP=pr(ax,ay+70*k);const c4=[pr(-430,-475),pr(430,-475),pr(430,475),pr(-430,475)];g.save();g.shadowColor=al(C.night,.9);g.shadowBlur=70;g.shadowOffsetY=36;g.fillStyle=C.deep;g.beginPath();c4.forEach((a,i)=>{const b=i<2?18:-18;g[i?'lineTo':'moveTo'](a[0]+(i%3?-22:22),a[1]+b)});g.fill();g.restore();
   const st=5;for(let x=-430;x<430;x+=st){const a=pr(x,-475),b=pr(x+st,-475),c=pr(x,475);if(b[0]<0||a[0]>W)continue;g.drawImage(card,x+430,0,st,950,a[0],a[1],b[0]-a[0]+.9,c[1]-a[1])}};
 // ——— buyumlar: har biri ~260 px, (x,y) markazda
 const heartP=(s)=>{g.beginPath();g.moveTo(0,s*.9);g.bezierCurveTo(-s*1.5,-s*.1,-s*.8,-s*1.15,0,-s*.42);g.bezierCurveTo(s*.8,-s*1.15,s*1.5,-s*.1,0,s*.9);g.closePath()};
@@ -141,12 +141,24 @@ const endCard=async(n,r,f)=>{const t=f/F,q=ease(f/15);stage(t+9,{cy:860,bright:.
   const m=ease((f-3)/14);const ix=lx+lw*155/747,iy=y;const lv=r.views.at(-1)!=='cam',last=r.clips.at(-1);
   g.save();rr(MX+30-w/2,y-h/2,w,h,56);if(f>8)g.clip();g.globalAlpha=1;g.beginPath();const rv=cl((f-7)/9);g.rect(lx,ly-20,lw*mix(lv?.36:0,1,ease(rv)),lh+40);if(f>=(lv?9:4)){g.clip();g.drawImage(logo,lx,ly,lw,lh)}g.restore();
   if(f<10&&lv)preppy(await pre('fr',segAt(last,last[1]+last[2]-1)),mix(540,ix,m),mix(1090,iy,m),mix(1.2,.245,m),{rw:f<4?12:0,shade:0,scarf:r.scarf&&f<6});
+  // Motion Prompt #022 (Light sweep) · MIT License (c) 2026 Shohei Ohtaki · https://github.com/showheyohtaki/motion-prompt — brend rangida, uchqunsiz
+  {const p=cl((t-.6)/.65),e=p<.5?2*p*p:1-(2-2*p)**2/2;if(p>0&&p<1){g.save();rr(MX+30-w/2,y-h/2,w,h,56);g.clip();g.translate(MX+30+mix(-w/2-180,w/2+180,e),y);g.rotate(.42);const b=g.createLinearGradient(-110,0,110,0);b.addColorStop(0,al(C.vio,0));b.addColorStop(.4,al(C.vio,.5));b.addColorStop(.6,al(C.pink,.5));b.addColorStop(1,al(C.pink,0));g.fillStyle=b;g.fillRect(-110,-400,220,800);g.restore()}}
   const L={t:'goprep.gg',hot:true,q:0};const s=104;L.q=wid(L.t,s);word(L,MX+30-L.q/2,1160,s,(t-.1)/.4,0,{sw:.14});const V="IELTS'ga Preppy bilan tayyorlan",ve=ease((t-.25)/.4);if(ve>0){g.save();g.globalAlpha=ve;font(54,ON);g.textAlign='center';g.fillStyle=C.txt;g.fillText(V,MX+30,1262+(1-ve)*50);g.restore()}};
 const T8=(r,i)=>r.clips.some(c=>i>=c[1]-6&&i<c[1]+4)||(i>=r.hookEnd-2&&i<r.hookEnd+5)||(i>=r.end&&i<r.end+6);
 /** Kamera siltanishi: eski va yangi sahna yonma-yon, kamera biridan ikkinchisiga keskin buriladi (harakat xiraligi — kichik kadrlar o'rtachasi) */
-const wa=mk(W,H),WP=5,whipAt=(r,i)=>r.clips.findIndex((c,k)=>r.whip?.[k]&&i>=c[1]-WP&&i<c[1]+WP&&c[1]>r.hookEnd+WP);
+const wa=mk(W,H),WP=5,whipAt=(r,i)=>r.clips.findIndex((c,k)=>r.whip?.[k]==='whip'&&i>=c[1]-WP&&i<c[1]+WP&&c[1]>r.hookEnd+WP);
 const expo=q=>q<.5?2**(12*q-7):1-2**(5-12*q);
 const whip=async(n,r,k,ff)=>{const c=r.clips[k][1],q=cl(expo(cl((ff-c+WP)/(2*WP)))),d=k%4<2?1:-1;await draw(n,Math.min(ff,c-.01));wa.getContext('2d').drawImage(main,0,0);await draw(n,Math.max(ff,c));const a=main.getContext('2d');const tmp=await createImageBitmap(main);a.setTransform(1,0,0,1,0,0);a.drawImage(wa,-d*q*W,0);a.drawImage(tmp,d*(1-q)*W,0);tmp.close()};
-window.frame=async(n,i)=>{const r=PLAN[n],wk=whipAt(r,i),m=wk>=0?14:T8(r,i)&&i>0?6:1;for(let k=0;k<m;k++){if(wk>=0)await whip(n,r,wk,i+k/m*.9);else await draw(n,i+k*.13);oc.globalAlpha=1/(k+1);oc.drawImage(main,0,0)}oc.globalAlpha=1};
+/* Motion Prompt #017 (Mask transition), #020 (Zoom through) · MIT License (c) 2026 Shohei Ohtaki · https://github.com/showheyohtaki/motion-prompt
+   Moslandi: vaqt va egri chiziq MOTION.md bo'yicha (0,5 s, eksponensial); doira o'rniga — Preppy/goprep.gg kapsulasi.
+   mask: keyingi sahna goprep.gg kapsulasidan ochiladi. zoom: kamera kapsula (ilova ekranida — Preppy) ichiga kirib, keyingi sahnaga chiqadi. */
+const GA=5,GB=10,gateAt=(r,i)=>r.clips.findIndex((c,k)=>(r.whip?.[k]==='mask'||r.whip?.[k]==='zoom')&&i>=c[1]-GA&&i<c[1]+GB&&c[1]>r.hookEnd+GA);
+const FO={preppy:[540,1060],screen:[520,735],cam:[540,640]};   // keyingi sahnaning diqqat markazi — oyna ochilganda shu ko'rinadi
+const gate=async(n,r,k,ff)=>{const c=r.clips[k][1],zoom=r.whip[k]==='zoom',from=r.views[k-1],p=cl(expo(cl((ff-c+GA)/(GA+GB))));
+  await draw(n,Math.min(ff,c-.01));const[X,Y,h0]=from==='preppy'?[MX,1366,62]:zoom&&from==='screen'?[FP[0],FP[1],170]:[MX,1096,62];wa.getContext('2d').drawImage(main,0,0);
+  await draw(n,Math.max(ff,c));const a=main.getContext('2d'),nw=await createImageBitmap(main);const s=(3400/h0)**p,h=h0*s*cl(p*9),w=h*mix(2.1,.75,p),[fx,fy]=FO[r.views[k]];
+  a.setTransform(1,0,0,1,0,0);a.fillStyle=C.night;a.fillRect(0,0,W,H);if(zoom)a.setTransform(s,0,0,s,X*(1-s),Y*(1-s));a.drawImage(wa,0,0);a.setTransform(1,0,0,1,0,0);
+  if(h>1){a.save();a.beginPath();a.roundRect(X-w/2,Y-h/2,w,h,Math.min(w,h)/2);if(p<1){a.strokeStyle=C.cream;a.lineWidth=zoom?10:26;a.stroke()}a.clip();a.fillStyle=C.night;a.fillRect(0,0,W,H);const e=cl(p/.8),z=(zoom?.45:.6)**(1-e);a.setTransform(z,0,0,z,mix(X,fx,e)-fx*z,mix(Y,fy,e)-fy*z);a.drawImage(nw,0,0);a.restore()}nw.close()};
+window.frame=async(n,i)=>{const r=PLAN[n],wk=whipAt(r,i),gk=gateAt(r,i),m=wk>=0?14:gk>=0?14:T8(r,i)&&i>0?6:1;for(let k=0;k<m;k++){if(wk>=0)await whip(n,r,wk,i+k/m*.9);else if(gk>=0)await gate(n,r,gk,i+k/m*.9);else await draw(n,i+k*.13);oc.globalAlpha=1/(k+1);oc.drawImage(main,0,0)}oc.globalAlpha=1};
 window.cover=async n=>{const r=PLAN[n];g=main.getContext('2d');hookScene(r,await pre({preppy:'fr',cut:'cut',card:'raw'}[r.hookView],r.hookSrc+Math.round(r.hookEnd*.35)),0,0,1e9,true);oc.drawImage(main,0,0)};
 window.plan=PLAN;window.jpg=q=>out.toDataURL('image/jpeg',q);window.ready=true;
