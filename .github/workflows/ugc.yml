@@ -1,0 +1,124 @@
+name: Video-bot (UGC agentlar guruhi)
+
+# Egasi video-botga video tashlaganda izoh-tez.yml ichidagi tinglovchi (ugc/bot.py) shu ishni boshlaydi:
+# yuklash → eshitish (matn, so'z vaqtlari) → agentlar guruhi (reja, qoida, tavsif, nazorat) → render → Telegram.
+# Repo ochiq: topshiriq shifrlangan holda keladi, transkript logga chiqmaydi, video va natija saqlanmaydi.
+run-name: Video-bot ishi
+on:
+  workflow_dispatch:
+    inputs:
+      job:
+        description: "Shifrlangan topshiriq (ugc.bot yozadi). Bo'sh bo'lsa — sun'iy sinov klipi"
+        required: false
+
+permissions:
+  contents: write
+
+env:
+  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  BRAIN_KEY: ${{ secrets.BRAIN_KEY }}
+  UGC_BOT_TOKEN: ${{ secrets.UGC_BOT_TOKEN }}
+  UGC_JOB: ${{ inputs.job }}
+
+jobs:
+  reels:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: ugc/requirements.txt
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Token va topshiriqni logdan yashirish
+        env: { RAW: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}" }
+        run: |
+          t=$(printf '%s' "$RAW" | tr -d '[:space:]'); echo "::add-mask::$t"; echo "CLEAN_OAUTH=$t" >> "$GITHUB_ENV"
+          [ -z "$UGC_JOB" ] || echo "::add-mask::$UGC_JOB"
+      - name: Vositalar
+        run: |
+          pip install -q -r ugc/requirements.txt
+          npm i --no-save --silent playwright@1.49.1 && npx playwright install --with-deps chromium >/dev/null
+          command -v ffmpeg >/dev/null || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg) >/dev/null
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/torch
+            ~/.cache/ugc
+          key: ugc-modellar-1
+      - name: Videoni yuklash
+        env: { TG_API_ID: "${{ secrets.TG_API_ID }}", TG_API_HASH: "${{ secrets.TG_API_HASH }}" }
+        run: |
+          if [ -n "$UGC_JOB" ]; then python -m ugc.bot fetch; else (sudo apt-get install -y -q espeak-ng) >/dev/null; bash ugc/sinov.sh; fi
+      - name: Eshitish va tahlil
+        env: { GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}" }
+        run: |
+          python -m ugc.bot status "👂 Videoni eshityapman…"
+          python -m ugc.prep $([ -f work/ugc/transcript.json ] && echo --eski-matn) work/ugc/in/*.mp4
+          python -m ugc.bot status "🧠 Agentlar ilmoq, montaj va tavsif ustida ishlayapti…"
+      - name: Agentlar guruhi
+        # claude-code-action emas, CLI: suhbat (transkript, reja) logga chiqmaydi, faqat yakun ko'rinadi
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ env.CLEAN_OAUTH }}
+          # Ishchilar fonda emas, rejissyor kutib turgan holda ishlasin; varaq chizish 2 daqiqadan uzoq
+          CLAUDE_CODE_DISABLE_BACKGROUND_TASKS: "1"
+          BASH_DEFAULT_TIMEOUT_MS: "1200000"
+          BASH_MAX_TIMEOUT_MS: "1800000"
+          MODEL: ${{ vars.UGC_MODEL || 'sonnet' }}
+          GH_TOKEN: ""
+          BRAIN_KEY: ""
+          UGC_BOT_TOKEN: ""
+          UGC_JOB: ""
+        run: |
+          npm i -g --silent @anthropic-ai/claude-code
+          log="$RUNNER_TEMP/agentlar.jsonl"
+          timeout 70m claude -p "$(cat ugc/PROMPT.md)" --model "$MODEL" --max-turns 90 --output-format stream-json --verbose \
+            --allowedTools "Read,Write,Edit,Glob,Grep,Task,Agent,Bash(python3 -m ugc.build:*)" > "$log" 2>&1 || true
+          python3 - "$log" <<'PY'
+          import json, sys
+          r = {}
+          for x in open(sys.argv[1], encoding="utf-8"):
+              try:
+                  d = json.loads(x)
+              except ValueError:
+                  continue
+              r = d if d.get("type") == "result" else r
+          print("yakun:", r.get("subtype", "natija yo'q"), "| qadam:", r.get("num_turns"), "| daqiqa:", round(r.get("duration_ms", 0) / 6e4, 1))
+          sys.exit(1 if r.get("is_error", True) else 0)
+          PY
+      - name: Yakuniy render va sifat tekshiruvi
+        run: |
+          [ ! -f work/ugc/xato.txt ] && [ -f work/ugc/plan.json ]
+          python -m ugc.bot status "🎬 Render qilyapman…"
+          python -m ugc.build final $(python -m ugc.bot reel)
+      - name: Telegram'ga yuborish
+        if: ${{ inputs.job }}
+        run: python -m ugc.bot send
+      - name: Ishni saqlash (shifrlangan, keyin tuzatish uchun)
+        if: ${{ inputs.job }}
+        continue-on-error: true
+        run: |
+          python -m ugc.bot save
+          git config user.name "inbox-agent"
+          git config user.email "inbox-agent@users.noreply.github.com"
+          git add ugc/jobs
+          git diff --cached --quiet && exit 0
+          git commit -q -m "video-bot: ish holati [skip ci]"
+          bash office/gitpush.sh
+      - name: Xato bo'lsa egasiga aytish
+        if: ${{ failure() && inputs.job }}
+        run: python -m ugc.bot fail
+      - name: Sinov natijasi (faqat sun'iy klip)
+        if: ${{ always() && !inputs.job }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: sinov
+          path: |
+            work/ugc/out
+            work/ugc/plan.json
+            work/ugc/transcript.md
+            ${{ runner.temp }}/agentlar.jsonl
+          retention-days: 3

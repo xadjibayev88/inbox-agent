@@ -1,0 +1,11 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+requests>=2.31
+cryptography>=42
+numpy==2.5.5
+opencv-python-headless==5.1.0.95
+onnxruntime==1.32.0
+faster-whisper==1.2.1
+torch==2.16.0+cpu
+torchaudio==2.11.1+cpu
+telethon==1.*
+cryptg

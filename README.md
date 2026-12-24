@@ -96,3 +96,13 @@ Actions → "Inbox (xabarlar)" → Run workflow. Shundan keyin u har 30 daqiqada
 ```
 python -m unittest discover -s tests -t .
 ```
+
+## Video-bot (UGC agentlar guruhi)
+Egasi Telegram'dagi video-botga yozib olgan videosini tashlaydi, bot hook-Reels, muqova va tavsifni qaytaradi (creata.gg / goprep.gg uchun).
+
+- **Sirlar** (Settings → Secrets and variables → Actions): `UGC_BOT_TOKEN` (@BotFather → /newbot, faqat shu ish uchun alohida bot). 20 MB dan katta videolar uchun `TG_API_ID` va `TG_API_HASH` (my.telegram.org → API development tools). `TELEGRAM_OWNER_ID`, `BRAIN_KEY`, `GEMINI_API_KEY`, `CLAUDE_CODE_OAUTH_TOKEN` allaqachon bor.
+- **Yo'li:** `izoh-tez.yml` ichidagi tinglovchi (`ugc/bot.py`) → `ugc.yml`: `ugc.prep` (matn, so'z vaqtlari, maskot) → agentlar (`ugc/PROMPT.md`, `.claude/agents/ugc-*.md`) → `ugc.build` (tekshiruv, varaq, render) → Telegram.
+- **Agentlar:** ugc-hook, ugc-montaj, ugc-qoidachi, ugc-tavsif, ugc-nazorat. Qoidalar: `ugc/QOIDALAR.md`; reja formati: `ugc/REJA.md`; montaj usullari va ovozlar: `ugc/USULLAR.md`.
+- **Tuzatish:** egasi tayyor reelga javob qilib yozadi; ish `ugc/jobs/<kod>.enc` dan (shifrlangan) davom etadi.
+- **Maxfiylik:** repo ochiq, shuning uchun topshiriq shifrlangan holda uzatiladi, video va transkript saqlanmaydi va logga chiqmaydi.
+- **Sinov:** `python -m unittest tests.test_ugc_bot`; to'liq yo'l sun'iy klipda: `ugc.yml` ni `job` siz ishga tushiring.
