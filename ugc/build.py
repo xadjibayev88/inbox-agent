@@ -9,6 +9,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
@@ -315,13 +316,24 @@ def assets(T: dict[str, dict]) -> None:
             db[key] = bool(r)
             if r:
                 np.save(WORK / f"{key}.npy", r["track"])
+                h = [i for i in range(a, a + n) if (fr / f"{i:05d}.webp").exists()]
+                for i in range(h[-1] + 1, a + n):               # klip video oxiridan o'tsa — oxirgi mimika turib qoladi
+                    shutil.copy(fr / f"{h[-1]:05d}.webp", fr / f"{i:05d}.webp")
         return db[key]
 
     def frames(a: int, n: int) -> None:
         if all((raw / f"{i:05d}.jpg").exists() for i in range(a, a + n)):
             return
-        for i, f in enumerate(grab(a, n)):
-            cv2.imwrite(str(raw / f"{a + i:05d}.jpg"), f, [cv2.IMWRITE_JPEG_QUALITY, 93])
+        got, b = [], a
+        while not got:                                      # tasvir ovozdan oldin tugasa — oxirgi kadr turib qoladi
+            got = [f.copy() for f in grab(b, n)]
+            if not got:
+                if b <= 0:
+                    raise SystemExit("videodan kadr o'qilmadi")
+                b = max(0, b - F)
+        got = got[a - b:] or got[-1:]
+        for i in range(n):
+            cv2.imwrite(str(raw / f"{a + i:05d}.jpg"), got[min(i, len(got) - 1)], [cv2.IMWRITE_JPEG_QUALITY, 93])
 
     for name, t in T.items():
         need = []

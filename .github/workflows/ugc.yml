@@ -10,9 +10,6 @@ on:
       job:
         description: "Shifrlangan topshiriq (ugc.bot yozadi). Bo'sh bo'lsa — sun'iy sinov klipi"
         required: false
-  push:
-    branches: [claude/great-johnson-ea5x85]
-    paths: [.github/workflows/ugc.yml]
 
 permissions:
   contents: write

@@ -97,25 +97,26 @@ const stamp=(x,y,s,a,T,br=0)=>{for(const d of br?[-1,1]:[0]){g.save();g.translat
 const H2=79,big=mk(1080,1500),bg2=big.getContext('2d');
 const hookText=(r,t,oq,size=168,cov=false)=>{const two=r.two&&t!==null;const L=r.hook.map(h=>parse(h));let y=cov?285:372;const cw=cov?1000:X1-X0,mx=cov?540:MX;const sz=L.map(ws=>layout(ws,cw,1,size).s);let k=0;L.forEach((ws,i)=>{const s=sz[i],l=layout(ws,cw,1,s).L[0],lw=l.at(-1).x+l.at(-1).q;y+=s*.9;for(const w of l){word(w,mx-lw/2+w.x,y,s,t===null?1:(t+.24-(two&&i?H2/F+.2:0)-k*.05)/.4,oq-k*.03,{sw:.2});k++}y+=s*.3});return y};
 const SLOT=[[838,1000,.13],[236,1010,-.15]];
+let HX=540; // boshning ekrandagi o'rtasi: muhr bo'lsa, buyumlar yuz yonida turadi
 /** Odamning kesib olingan surati — stiker konturi bilan, pastdan chiqadi */
-const person=(img,[cx,top],z,rise)=>{const s=Math.max(1080/img.width,1180/((1-top)*img.height))*z,w=img.width*s,h=img.height*s;const x=cl(540-w*cx,1080-w,0),y=745-top*h+rise;bg2.clearRect(0,0,1080,1500);bg2.drawImage(img,x,y-420,w,h);
+const person=(img,[cx,top],z,rise)=>{const s=Math.max(1080/img.width,1180/((1-top)*img.height))*z,w=img.width*s,h=img.height*s;const x=cl(540-w*cx,1080-w,0);HX=x+w*cx;const y=745-top*h+rise;bg2.clearRect(0,0,1080,1500);bg2.drawImage(img,x,y-420,w,h);
   const sh=mk(1080,1500),q=sh.getContext('2d');q.drawImage(big,0,0);q.globalCompositeOperation='source-in';q.fillStyle=C.cream;q.fillRect(0,0,1080,1500);for(let i=0;i<20;i++){const a=i/20*6.2832;g.drawImage(sh,Math.cos(a)*13,420+Math.sin(a)*13)}g.drawImage(big,0,420)};
 const hookScene=(r,img,t,f,he,cov)=>{const hot=r.mood===1||r.stamp?1:0;stage(t+3,{cy:1120,bright:1,hot});const pop=cov?1:ease((t+.12)/.45);const s=cov?1.18:1.02+.07*ease(t/.5)+t*.03+(r.two?.17*ease((f-H2+1)/11):0);const yy=r.stamp?(cov?1130:1040):r.props.length?1270:1200;
   if(r.hookView==='preppy')preppy(img,540,yy+(1-pop)*240,s*(r.props.length>1?.98:1.03),{rot:Math.sin(t*1.3)*.02,rw:16,scarf:r.scarf});
   else if(r.hookView==='cut')person(img,r.head?.['0']??[.5,.1],(cov?1.05:1+.03*ease(t/.5)+t*.02),(1-pop)*300);
   else{camCard(img,r.head?.['0']?.[0]??.5);fly(FLAT,1,t,t,[[.2,1,0,430],[.2,1,0,430],1])}
-  const e=cov?1:ease((t+.1)/.6),fl=Math.sin(t*2.2)*10;r.props.forEach((p,i)=>{let[x,y,ro]=SLOT[i];if(r.hookView==='cut'){y=1300;x=i?172:872}PROP[p.n](mix(i?-220:1300,x,e),y+(i?-fl:fl),1,ro,cov?1.7:t,p.t)});
-  if(r.stamp){if(cov)stamp(540,1450,1.08,1,r.stamp);else{const q=(f-17)/5;if(q>0)stamp(520,1340,mix(2.4,.98,ease(q)),cl(q*2),r.stamp)}}
+  const e=cov?1:ease((t+.1)/.6),fl=Math.sin(t*2.2)*10;r.props.forEach((p,i)=>{let[x,y,ro]=SLOT[i];if(r.hookView==='cut'){y=1300;x=i?172:872;if(r.stamp){y=i&&HX<560?860:1130;x=i&&HX>=560?HX-400:Math.min(HX+400,905)}}PROP[p.n](mix(i?-220:1300,x,e),y+(i?-fl:fl),1,ro,cov?1.7:t,p.t)});
+  if(r.stamp){if(cov)stamp(540,1450,1.08,1,r.stamp);else{const q=(f-17)/5;if(q>0)stamp(520,r.hookView==='cut'?1430:1340,mix(2.4,.98,ease(q)),cl(q*2),r.stamp)}}
   {const v=g.createLinearGradient(0,240,0,900);v.addColorStop(0,al(C.night,r.hookView==='preppy'?0:.7));v.addColorStop(1,al(C.night,0));g.fillStyle=v;g.fillRect(0,0,W,900)}hookText(r,cov?null:t,cov?0:(f-(he-6))/7,cov?215:168,cov)};
 // ——— kadr
 const segAt=(clip,i)=>{let m=clip[3][0];for(const x of clip[3])if(i>=x[0])m=x;return m[1]+(i-m[0])};
 const easeOutFall=q=>q**1.35;
 /** Klip ichidagi effektlar: buyum kiradi/chiqadi/otiladi/sinadi, muhr uriladi */
-const effects=(r,c,ff,t,view)=>{const sy=view==='preppy'?872:view==='screen'?640:(r.head?.[r.clips.indexOf(c)]?.[1]??0)>.2?340:930;const E=r.ev.filter(e=>e[1]>=c[1]-1&&e[1]<c[1]+c[2]);const ai=view==='preppy';const S=ai?[[846,905,.12],[232,910,-.14],[868,1330,.08]]:view==='screen'?[[790,960,.08],[270,985,-.1],[530,1010,0]]:[[850,1010,.1],[215,1020,-.12],[850,640,.08]];
+const effects=(r,c,ff,t,view)=>{const sy=view==='preppy'?872:view==='screen'?640:(r.head?.[r.clips.indexOf(c)]?.[1]??0)>.2?340:930;const E=r.ev.filter(e=>e[1]>=c[1]-1&&e[1]<c[1]+c[2]);const ai=view==='preppy';const S=ai?[[846,905,.12],[232,910,-.14],[868,1330,.08]]:view==='screen'?[[800,915,.08],[262,930,-.1],[530,930,0]]:[[872,915,.1],[205,925,-.12],[872,640,.08]];
   const P=E.filter(e=>e[0]==='prop');P.forEach((e,i)=>{if(ff<e[1])return;const[x,y,ro]=S[i%3];const z=ease((ff-e[1])/13),o=E.find(q=>q[0]==='out'&&q[2]===e[2]&&q[1]>e[1]),oq=o?easeIn((ff-o[1])/14):0;if(oq>=1)return;PROP[e[2]](mix(x<540?-260:1340,x,z)+(x<540?-1:1)*oq*900,y+Math.sin(t*2+i)*6,ai?1:.92,ro+(1-z)*.5+oq*.6,t,e[3])});
   for(const e of E){const d=ff-e[1];if(e[0]==='stat'&&d>=0){const z=ease((d+1)/12);const L=P.some((p,i)=>i%3===0&&p[1]<=ff&&p[1]<e[1]+40);stat(L?mix(-320,300,z):mix(1400,ai?780:760,z),(ai?1390:890)+Math.sin(t*2)*6,.98,.04+(1-z)*.3,e[2],e[3],ease(d/18))}
     if(e[0]==='throw'){const q=d/9;if(q>-1&&q<0)PROP[e[2]](mix(250,560,1+q),mix(1240,900,1+q),mix(.4,2.3,(1+q)**2),(1+q)*9.5-1,t,e[3]);else if(q>=0&&q<2.6)PROP[e[2]](560,900+easeIn((q-1)/1.6)*1500,2.3,cl(q-1)*.2,t,e[3])}
-    if(e[0]==='break'){const q=cl(d/20);if(d>-14&&q<1){const z=ease((d+14)/10);heart(ai?236:270,ai?905:985,100*z,q>.12?easeOutFall(q):0,-.12)}}
+    if(e[0]==='break'){const q=cl(d/20);if(d>-14&&q<1){const z=ease((d+14)/10);heart(ai?236:view==='screen'?262:205,ai?905:930,100*z,q>.12?easeOutFall(q):0,-.12)}}
     if(e[0]==='stamp'&&d>=0){const o=E.find(q=>q[0]==='unstamp'&&q[1]>e[1]),b=o?cl((ff-o[1])/20):0;if(b<1)stamp(520,sy,mix(2.4,.96,ease(d/5)),cl(d/2.5),e[2],b?easeOutFall(b):0)}
     if(e[0]==='unstamp'&&!E.some(q=>q[0]==='stamp'&&q[1]<e[1])&&d<22&&r.stamp){const q=cl(d/20);stamp(520,ai?sy:1345,.96,1,r.stamp,q>0?easeOutFall(q):0)}}};
 const draw=async(n,ff)=>{const r=PLAN[n],i=Math.floor(ff),t=ff/F;g=main.getContext('2d');g.setTransform(1,0,0,1,0,0);if(i>=r.end)return endCard(n,r,ff-r.end);
