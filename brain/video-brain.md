@@ -23,9 +23,6 @@ Har video oldidan to'liq o'qiladi. Har video tugagach 2-menejer «Darslar» bo'l
 - Bitta shisha shakl sahnadan sahnaga morf bo'lib o'tishi — o'tishlarni bog'laydi.
 
 ## Darslar
-- 20261216: Tayyor o'xshash ish (yil-12-soz) scene.html ni nusxalab ma'lumot va vaqtni almashtirish yana tez ishladi: preview 1 tuzatishdan keyin o'tdi.
-- 20261207: 20261216: A-Z to'r markazini panel markazidan hisobla (7 ustun: 141 + i·133 da panel 60..1020) — aks holda o'ng ustun (G, N, U) chetdan chiqadi.
-- 20261207: 20261216: Nazoratchi o'tish paytidagi kadrni (sanagich oralig'i, nuqta sakrashi) xato deb rad etadi: unga 1.79 s qadam formulasi bilan birga «sahna boshi kadri» ekanini ayt.
 - 20261216: Sarlavha (3 qator, 104–112 px) ostiga kiritish maydonini qo'ysang, u so'nggi qator bilan to'qnashadi: maydonni sarlavha tagidan ≥100 px pastga (≥880 px) qo'y; bo'sh maydonga doim placeholder («Kun: 1–31») yoz.
 - 20261216: 9 bosqichli ro'yxatni qatorlar o'rniga 9 nuqta (faol nuqta 1.35×) + bitta katta 3D karta qilish kontakt varaqda o'qiladi; nuqtalar keyin halqaga uchib o'tib sahnalarni bog'laydi.
 - 20261216: Loop: logo 19.65 dan so'nib, xira Hangul faqat 19.88 dan chiqsin — aks holda oxirgi kadrda ular ustma-ust tushadi.
@@ -48,3 +45,6 @@ Har video oldidan to'liq o'qiladi. Har video tugagach 2-menejer «Darslar» bo'l
 - 20261223: 20261223: Glass pill matni (56–68 px) pill eniga sig'masa kesiladi: pill enini matn uzunligidan hisobla (≥ matn + 300 px) yoki matnni 56 px qil; kengayishda ham tekshir.
 - 20261223: 20261223: 3 qatorli ro'yxatni 320 px balandlikda y≈640 dan boshlash kadrni to'ldiradi (260 px/y 560 da pastki 60% bo'sh qoladi).
 - 20261223: 20261223: Tayyor o'xshash ish (gotopic-1) scene.html dan boshlash — preview 1 tuzatishda o'tdi.
+- 20261224: Pill eni matndan kichik bo'lsa matn kesiladi: pillni kengayish/kichrayishda ham eni ≥ matn + 300 px tut; kichraytirishni eni bilan emas, scale bilan qil.
+- 20261224: 3 qatorli ro'yxatni y≈640 dan 300 px balandlik, 60 px oraliq bilan qo'ysang kadr to'ladi; telefon ichidagi statistika plitalarini 370 px balandlikda qil.
+- 20261224: 20261224: Oldingi kun scene.html dan boshlash tez ishladi; ovoz kaliti yo'q bo'lsa vaqtlarni brief jadvalidan ol.
