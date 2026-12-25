@@ -306,8 +306,10 @@ def plate(k0: int, n: int, size: tuple[int, int], tr: np.ndarray) -> tuple[np.nd
 def assets(T: dict[str, dict]) -> None:
     """Har klipning kadrlarini tayyorlaydi va ko'rinishini hal qiladi: preppy | screen (Preppy bor) yoki cam (odam/ekran videosi)."""
     J = json.loads((WORK / "transcript.json").read_text(encoding="utf-8"))
-    k = min(1, 368 / min(J["w"], J["h"]))
-    size = tuple(round(J[x] * k / 2) * 2 for x in ("w", "h"))
+    aw, ah = J.get("ai") or (J["w"], J["h"])                      # OBS kadri: Preppy alohida faylda (prep.split)
+    psrc = WORK / "preppy.mp4" if J.get("duo") else SRC
+    k = min(1, 368 / min(aw, ah))
+    size = tuple(round(x * k / 2) * 2 for x in (aw, ah))
     fr, raw = WORK / "fr", WORK / "raw"
     fr.mkdir(exist_ok=True), raw.mkdir(exist_ok=True)
     db_f = WORK / "assets.json"
@@ -316,7 +318,7 @@ def assets(T: dict[str, dict]) -> None:
     def mascot(a: int, n: int) -> bool:
         key = f"m{a}-{n}"
         if key not in db:
-            r = J["mascot"] and vec.clip(str(SRC), a / F, (a + n) / F, size, str(fr))
+            r = J["mascot"] and vec.clip(str(psrc), a / F, (a + n) / F, size, str(fr))
             db[key] = bool(r)
             if r:
                 np.save(WORK / f"{key}.npy", r["track"])
@@ -347,7 +349,7 @@ def assets(T: dict[str, dict]) -> None:
         views = []
         for c, R in zip(t["clips"], need):
             want = c[4]
-            ms = want != "cam" and all(mascot(a, n) for a, n in R)
+            ms = want != "cam" and not (J.get("duo") and c[0] == "me") and all(mascot(a, n) for a, n in R)
             if c[0] == "count":
                 views.append(views[-1])
                 if views[-1] == "cam":
@@ -379,7 +381,7 @@ def assets(T: dict[str, dict]) -> None:
         first = t["clips"][0][3][0][1]
         a = min(hs, int(J["dur"] * F) - hn - 2)
         t["hookSrc"] = a
-        if J["mascot"] and mascot(a, hn):
+        if J["mascot"] and not J.get("duo") and mascot(a, hn):
             t["hookView"] = "preppy"
         else:
             t["hookView"], t["hookSrc"] = "cut", (a := first)      # odam gapirayotganda lab harakati ovozga mos bo'lsin

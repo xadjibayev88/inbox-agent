@@ -69,6 +69,45 @@ def normalise(files: list[str]) -> dict:
     return probe(SRC)
 
 
+def duo(p: dict) -> str | None:
+    """OBS kadri: yarmida yozuvchi, yarmida Preppy ekrani. Yozuvchi tomoni ("l"/"r") yoki None."""
+    if p["w"] < 1.5 * p["h"]:
+        return None
+    from ugc.build import cutout
+    c, n, W = cv2.VideoCapture(str(SRC)), 9, p["w"] // 2
+    pr, me = {"l": 0, "r": 0}, {"l": 0, "r": 0}
+    for i in range(n):
+        c.set(cv2.CAP_PROP_POS_MSEC, (i + .5) * p["dur"] / n * 1000)
+        ok, f = c.read()
+        if not ok:
+            continue
+        for s, q in (("l", f[:, :W]), ("r", f[:, W:])):
+            k = 368 / min(q.shape[:2])
+            g = cv2.resize(q, None, fx=k, fy=k, interpolation=cv2.INTER_AREA)[..., ::-1]
+            d = vec.detect(g)
+            if d and d[2] >= 60 and (r := vec.restore([g] * 3, [d] * 3)) is not None and vec.good(vec.health(r)):
+                pr[s] += 1
+            elif cutout(q) is not None:
+                me[s] += 1
+    for s, o in (("l", "r"), ("r", "l")):
+        if pr[o] >= .4 * n and pr[s] <= 1 and me[s] >= .5 * n:
+            return s
+    return None
+
+
+def split(p: dict, side: str) -> dict:
+    """src.mp4 — yozuvchi (ovozi bilan), preppy.mp4 — Preppy ekrani. Chok atrofidagi 24 px tashlanadi."""
+    W, tmp = p["w"] // 4 * 2, WORK / "duo.mp4"
+    x = {"l": (0, W), "r": (W + 24, W)} if side == "r" else {"l": (0, W), "r": (W, W)}
+    me, ai = (x[side][0], W - 24), x["r" if side == "l" else "l"]
+    enc = ["-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-g", "30"]
+    run("ffmpeg", "-v", "error", "-y", "-i", SRC, "-filter_complex",
+        f"[0:v]split[a][b];[a]crop={me[1]}:{p['h']}:{me[0]}:0[m];[b]crop={ai[1]}:{p['h']}:{ai[0]}:0[q]",
+        "-map", "[m]", "-map", "0:a", *enc, "-c:a", "copy", tmp, "-map", "[q]", *enc, WORK / "preppy.mp4")
+    tmp.replace(SRC)
+    return dict(p, w=me[1], ai=[ai[1], p["h"]])
+
+
 def audio16() -> np.ndarray:
     r = run("ffmpeg", "-v", "error", "-i", SRC, "-af", "highpass=f=80", "-ac", "1", "-ar", "16000", "-f", "f32le", "-")
     a = np.frombuffer(r.stdout, np.float32).copy()
@@ -214,6 +253,7 @@ def sheet(dur: float) -> bool:
 
 def write_md(J: dict) -> None:
     L = [f"Video: {J['dur']:.1f} s, {J['w']}×{J['h']}. Preppy (GoPrep maskoti) ko'rinadi: {'ha' if J['mascot'] else 'yo‘q'}.",
+         *(["Kadr ikkiga bo'lingan (OBS): `me` klipda yozuvchining yuzi, `ai` klipda Preppy chiqadi; `ai` + `\"view\":\"cam\"` — Preppy gapirayotganda yozuvchining reaksiyasi."] if J.get("duo") else []),
          "Har gap: raqam | kim (me — yozuvchi, ai — ilova ovozi, ? — o'zing aniqla) | til | boshi–oxiri (s) | matn | o'zbekchasi", "So'zlar: so'z@boshi-oxiri (oxirida ? — vaqti noaniq)", ""]
     for t in J["segs"]:
         L.append(f"#{t['i']} | {t['who']} | {t['lang']} | {t['s']:.2f}–{t['e']:.2f} | {t['text']}" + (f" | {t['uz']}" if t["uz"] and t["uz"] != t["text"] else ""))
@@ -230,8 +270,15 @@ def main(files: list[str], old: bool = False) -> dict:
     if old:                                          # tuzatish: matn avvalgi ishdan (ugc.bot fetch yozgan)
         J = json.loads((WORK / "transcript.json").read_text(encoding="utf-8"))
         sheet(p["dur"])
+        if J.get("duo"):
+            split(p, J["duo"])
         write_md(J)
         return J
+    side = duo(p)
+    seen = sheet(p["dur"]) or bool(side)
+    if side:
+        p = split(p, side)
+        tick("kadr ikkiga bo'lindi: yozuvchi va Preppy")
     a = audio16()
     S = segments(a)
     if not S:
@@ -246,7 +293,9 @@ def main(files: list[str], old: bool = False) -> dict:
     tick("matn tayyor")
     align(a, T)
     tick("so'z vaqtlari tayyor")
-    J = dict(w=p["w"], h=p["h"], dur=p["dur"], mascot=sheet(p["dur"]), segs=T)
+    J = dict(w=p["w"], h=p["h"], dur=p["dur"], mascot=seen, segs=T)
+    if side:
+        J.update(duo=side, ai=p["ai"])
     (WORK / "transcript.json").write_text(json.dumps(J, ensure_ascii=False), encoding="utf-8")
     write_md(J)
     tick(f"tayyor; maskot: {J['mascot']}")
