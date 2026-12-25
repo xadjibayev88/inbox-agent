@@ -3,7 +3,7 @@
 Ofis har ish oldidan shuni o'qiydi. Yangi bilim `brain/learnings.md` ga yoziladi.
 
 ## 🎙 OVOZ (egasining buyrug'i, 2026-12-02)
-- Har bir video **ovozli**: ElevenLabs, **«Qo'qonlik smmchi Yusufxon»** (voice_id `xrpEtydi1ZmspNmYkdHD`, model `eleven_v4`). Boshqa ovoz ishlatilmaydi. Tartib: `office/prompts/video.md` 0-qadam, `office/voice.py`.
+- Har bir video **ovozli**: **VoiceLab** (voicelab.uz, egasi 2026-12-25: «Ovozni voicelab da qil»), o'zbekcha erkak ovozi, Sardor emas, hamma videoda bitta ovoz. Kalit: Secrets `VOICELAB_API_KEY`. Zaxira: ElevenLabs («Qo'qonlik smmchi Yusufxon»), faqat kaliti bo'lsa. Tartib: `office/prompts/video.md` 0-qadam, `office/voice.py`.
 - Harflar/matn qimirlamaydi (doimiy scale/rotate yo'q) — egasi rad etgan.
 - Videolar bir xil bo'lmasin: har kuni boshqa format; har 2-video — ilova ichidagi haqiqiy ekran yozuvi (vazifa bajarilayotgani) telefon maketida.
 
