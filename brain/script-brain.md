@@ -18,8 +18,6 @@ Har ssenariydan oldin o'qiladi. Har ssenariy tugagach «Darslar» bo'limiga 1–
 - 1-qator ilmoq (≤ 8 so'z) → 2–4 qator foyda (✅) → chaqiruv «havola profilda» → 6–10 xeshteg (#fransuztili / #koreystili, #tilorganish, #uzbekistan ...).
 
 ## Darslar
-- 20261207: 20261207: Voilà! kursida oy nomlari artikl bilan («le mars», «l'août») — reklamada artiklsiz yozilsa, brief'da «ixchamlashtirish» deb belgila.
-- 20261207: 20261207: «Interaktiv o'yin» videolarida tavsifga ilovada yo'q funksiya («oyingizni tanlang») yozma — tavsif kursdagi haqiqiy kontentni (oy nomlari) aytsin.
 - 20261216: 9 ta ibora × 1.2 s = 10.8 s: Hori va «30 000 so'z» ni bitta sahnaga birlashtir, shunda 20 s ga hook, izoh, saqlash va logo sig'adi.
 - 20261216: Kun raqami o'yinida 10+ yig'indi qoidasini ekranga emas, tavsifga yoz (ekran ≤4 so'z).
 - 20261208: 20261208: «Tarjima qilib bo'lmaydi» kabi da'voni lug'at izohi tasdiqlamaydi — ilmoqni savolga («bu nima?») qur, da'vo qilma.
@@ -43,3 +41,5 @@ Har ssenariydan oldin o'qiladi. Har ssenariy tugagach «Darslar» bo'limiga 1–
 - 20261223: 20261223: Lug'atda 기다려 yo'q (faqat 기다려지다), 힘내 ham 힘내다 shaklida — buyruq shaklini brief'da «o'zimiz yozdik» deb belgila.
 - 20261224: 20261224: Lug'atda 그리워 / 행복해 / 잘 자 shakllari yo'q (faqat 그리워하다, 행복하다, 자다) — brief'da «o'zimiz yozdik» deb belgila.
 - 20261224: 20261224: job g'oyasidagi «bugungi so'z» ekrani kodda yo'q (20261223 darsi takrori) — ekranga «bugungi so'z» yozma, faqat «Saqlab qo'ying» (post uchun).
+- 20261225: Eshitish-testi so'zlarini avval office/jobs va office/ready da grep qil (12-21 va 12-03 da 바보/아빠/오이/차/오빠/아파, 12-12 da 맛있다, ismim da 김 ishlatilgan).
+- 20261225: 3 so'zli test + ilova ekrani 20 s ga sig'ishi uchun savol pauzasi ~2,6 s, javob 1 s qilib hisobla (job dagi 3 s sig'maydi).

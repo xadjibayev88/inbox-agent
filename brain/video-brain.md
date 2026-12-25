@@ -23,8 +23,6 @@ Har video oldidan to'liq o'qiladi. Har video tugagach 2-menejer «Darslar» bo'l
 - Bitta shisha shakl sahnadan sahnaga morf bo'lib o'tishi — o'tishlarni bog'laydi.
 
 ## Darslar
-- 20261216: Sarlavha (3 qator, 104–112 px) ostiga kiritish maydonini qo'ysang, u so'nggi qator bilan to'qnashadi: maydonni sarlavha tagidan ≥100 px pastga (≥880 px) qo'y; bo'sh maydonga doim placeholder («Kun: 1–31») yoz.
-- 20261216: 9 bosqichli ro'yxatni qatorlar o'rniga 9 nuqta (faol nuqta 1.35×) + bitta katta 3D karta qilish kontakt varaqda o'qiladi; nuqtalar keyin halqaga uchib o'tib sahnalarni bog'laydi.
 - 20261216: Loop: logo 19.65 dan so'nib, xira Hangul faqat 19.88 dan chiqsin — aks holda oxirgi kadrda ular ustma-ust tushadi.
 - 20261208: Kutish holatidagi karta («?» + bo'sh ma'no joyi») yarim bo'sh ko'rinadi: ma'no joyiga xira placeholder («ma'nosi?») qo'y.
 - 20261208: Bir xil 3.4 s sikl (yozish → bosish → 3-2-1 → karta) 4 so'zni tez va bashorat qilinadigan qiladi; mazmun massivdan keladi, bitta card(k, lt) funksiyasi yetadi.
@@ -48,3 +46,5 @@ Har video oldidan to'liq o'qiladi. Har video tugagach 2-menejer «Darslar» bo'l
 - 20261224: Pill eni matndan kichik bo'lsa matn kesiladi: pillni kengayish/kichrayishda ham eni ≥ matn + 300 px tut; kichraytirishni eni bilan emas, scale bilan qil.
 - 20261224: 3 qatorli ro'yxatni y≈640 dan 300 px balandlik, 60 px oraliq bilan qo'ysang kadr to'ladi; telefon ichidagi statistika plitalarini 370 px balandlikda qil.
 - 20261224: 20261224: Oldingi kun scene.html dan boshlash tez ishladi; ovoz kaliti yo'q bo'lsa vaqtlarni brief jadvalidan ol.
+- 20261225: 20261225: Savol/javob ritmi (3 qator, 3.6 s sikl) uchun oldingi kun scene.html dan boshlash va P=[savol, javob, keyingi] massivi yetadi; faol qatorga «ma'nosi?» placeholder qo'yilsa panel bo'sh ko'rinmaydi.
+- 20261225: 20261225: Savol pillida 3 nuqta (so'nuvchi) + matn 40 px, pill eni 940 px — matn kesilmaydi; javob paytida pillni yashirib, qatorga «javob · emas» ni bitta qatorda yoz.
