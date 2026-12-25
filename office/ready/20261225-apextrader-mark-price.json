@@ -1,0 +1,17 @@
+{
+  "id": "20261225-apextrader-mark-price",
+  "app": "apextrader",
+  "idea": "Last price va Mark price farqi: likvidatsiya Mark bo'yicha, stop triggeri tanlanadi, FORMULA-8, ovozsiz",
+  "url": "https://raw.githubusercontent.com/xadjibayev88/inbox-agent/media/20261225-apextrader-mark-price.mp4",
+  "url_alt": "https://cdn.jsdelivr.net/gh/xadjibayev88/inbox-agent@51fa23447dee175c34f71804ba9e1e81dbdcd57f/20261225-apextrader-mark-price.mp4",
+  "cover": "https://raw.githubusercontent.com/xadjibayev88/inbox-agent/media/covers/20261225-apextrader-mark-price.jpg",
+  "caption": "Grafik likvidatsiya narxiga tegmadi, pozitsiya baribir yopildi. Sababi — birjada narx ikkita 👇\n\n• Last price: shu birjadagi oxirgi bitim narxi\n• Mark price: bir nechta birjadagi spot narx (indeks), funding va order kitobi asosida hisoblanadi\n\nBinance'da likvidatsiya va ochiq foyda/zarar Mark price bo'yicha hisoblanadi.\n\nStop qo'yishda ko'p birjada triggerni tanlash mumkin:\n— Last: grafikdagi narxga mos, lekin bitta fitilda ham ishlashi mumkin\n— Mark: fitilga chidamliroq, lekin yopilish narxi biroz farq qilishi mumkin\n\nSizda qaysi biri turibdi? Sozlamani tekshirib, izohda yozing.\n\nVideodagi raqamlar — misol, Mark hisobi soddalashtirilgan.\n\nKanalga obuna bo'ling va videoga layk bosing.\n👉 Apexory (avvalgi ApexTrader) Telegramda ham bor: @Apexory_bot\n\nFoydali bo'lsa, saqlab qo'ying 🔖\n\n⚠️ Futures savdosi yuqori xavfli, mablag'ning hammasini yo'qotish mumkin. Bu moliyaviy maslahat emas.\n\n#apexory #kripto #futures #riskmanagement #treyding",
+  "title": "Narx tegmadi. Likvid bo'ldi: Last va Mark price | Apexory",
+  "publish_at": "2026-12-25T14:00:00Z",
+  "platforms": [
+    "instagram",
+    "telegram"
+  ],
+  "source": "claude-2026-12-25 osish",
+  "priority": 1
+}
