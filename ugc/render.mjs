@@ -11,7 +11,9 @@ const shot=(i,q,pg=p)=>pg.evaluate(async([n,i,q])=>{i<0?await window.cover(n):aw
 const out=f=>join(WORK,'out',`${name}${f}`);writeFileSync(out('-muqova.jpg'),buf(await shot(-1,.94)));
 if(mode==='sheet'){
   const S=new Set([2,Math.round(R.hookEnd/2),R.hookEnd-8]);for(const c of R.caps)if(c[2]>R.hookEnd)S.add(Math.round(Math.max(c[1],R.hookEnd)*.4+c[2]*.6));for(const e of R.ev)if(e[1]>R.hookEnd)S.add(e[1]+4);S.add(R.end+14);S.add(R.total-6);
-  const L=[-1,...[...S].filter(i=>i<R.total).sort((a,b)=>a-b).slice(0,27)],im=[];for(const i of L)im.push([i,await shot(i,.8)]);
+  for(const c of R.clips)if(c[0]==='count')S.add(c[1]+20);
+  // varaqqa 34 kadr sig'adi: ko'p bo'lsa, oxiri kesilmaydi, bir tekis siyraklashadi
+  const A=[...S].filter(i=>i<R.total).sort((a,b)=>a-b),N=Math.min(34,A.length),L=[-1,...Array.from({length:N},(_,i)=>A[Math.round(i*(A.length-1)/(N-1))])],im=[];for(const i of L)im.push([i,await shot(i,.8)]);
   const s=await b.newPage({viewport:{width:1640,height:100}});await s.setContent(`<body style="margin:0;display:grid;grid-template-columns:repeat(7,1fr);gap:4px;background:#999">${im.map(([i,x])=>`<div style="position:relative"><img style="width:100%;display:block" src="${x}"><b style="position:absolute;left:2px;bottom:2px;font:14px sans-serif;background:#fff;padding:1px 4px">${i<0?'MUQOVA':(i/30).toFixed(1)+' s'}</b></div>`).join('')}`);
   await s.waitForFunction(()=>[...document.images].every(i=>i.complete&&i.naturalWidth));await s.screenshot({path:out('-sheet.jpg'),fullPage:true,type:'jpeg',quality:84})}
 else{const ff=spawn('ffmpeg',['-v','error','-y','-f','image2pipe','-framerate','30','-c:v','mjpeg','-i','-','-i',out('.wav'),'-vf','scale=in_range=pc:out_range=tv:out_color_matrix=bt709,format=yuv420p','-c:v','libx264','-profile:v','high','-preset','medium','-crf','18','-threads','2','-color_range','tv','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:a','aac','-b:a','192k','-ar','48000','-shortest','-movflags','+faststart',out('.mp4')],{stdio:['pipe','inherit','inherit']});const done=new Promise(r=>ff.on('close',r));
