@@ -36,7 +36,7 @@ env:
 jobs:
   studio:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
         with:
@@ -174,7 +174,7 @@ jobs:
           claude_args: "--model sonnet --max-turns 100 --allowedTools '${{ env.CLAUDE_TOOLS }},Bash(bash office/build.sh:*),Bash(node:*),Bash(python3:*),Bash(ls:*),Bash(ffprobe:*)'"  # qo'shtirnoq: aks holda probelda bo'linib build.sh rad etiladi
       - name: 3D studiya — oxirgi video (kino.json, limit sarflanmaydi)
         if: steps.take.outputs.id != ''
-        timeout-minutes: 45
+        timeout-minutes: 60
         run: |
           d=office/jobs/${{ steps.take.outputs.id }}
           if [ -f "$d/kino.json" ] && [ ! -f "$d/video.mp4" ]; then bash office/build.sh "${{ steps.take.outputs.id }}" final; fi

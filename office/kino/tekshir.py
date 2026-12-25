@@ -84,8 +84,9 @@ def tekshir(job: Path) -> tuple[dict, list[str]]:
             x.append(f"{n}: {z - t:.1f} s kam, o'qib ulgurish uchun {kerak:.1f} s kerak (yoki matnni qisqartiring)")
         for k, m in matnlar(s):
             u = len(re.sub(r"[*\n]", "", m))
-            if k in CHEGARA and u > CHEGARA[k]:
-                x.append(f"{n}: {k} uzun ({u} belgi, ko'pi {CHEGARA[k]}): {m}")
+            kop = 24 if k == "royxat.xorij" and not any(w.get("mano") for w in s["qatorlar"]) else CHEGARA.get(k, 999)
+            if u > kop:
+                x.append(f"{n}: {k} uzun ({u} belgi, ko'pi {kop}): {m}")
             yoq = sorted({c for c in m if ord(c) not in bor | gap and ord(c) < 0x1F000 and ord(c) not in (0xFE0F, 0x200D)})
             if yoq:
                 x.append(f"{n}: shriftda yo'q belgi {' '.join(yoq)} ({m})")

@@ -25,7 +25,7 @@ export async function bezaklar(X, bek, { ORALIQ }) {
     }
     // yon tomondagi hajmli harf va shakllar
     const S1 = kalit % 2 ? 1 : -1, z = (o) => o;
-    const h1 = harf(pick(), par(rang(kalit))), h2 = harf(pick(), par(rang(kalit + 1))); if (h1) qosh(h1, x + S1 * 3.05, 2.9, -4.6, 1.8, 1); if (h2) qosh(h2, x - S1 * 3.35, 0.2, -4.4, 1.9, 1);
+    const h1 = harf(pick(), par(rang(kalit))), h2 = harf(pick(), par(rang(kalit + 1))); if (h1) qosh(h1, x + S1 * 3.05, 2.9, -4.6, 1.8, 1); if (h2) qosh(h2, x - S1 * 3.6, 0.2, -4.4, 1.8, 1);
     qosh(shar(par(rang(kalit + 2))), x - S1 * 3.0, 4.15, -5.2, 1.15); qosh(kalit % 2 ? halqa(par(rang(kalit + 3))) : kapsula(par(rang(kalit + 3))), x + S1 * 2.7, -0.75, -2.6, 0.95);
     if (!osmon) { const yer = shar(par(rang(kalit + 1))); yer.position.set(x + S1 * 2.45, POL + 0.27, -1.7); yer.scale.setScalar(0.54); sc.add(yer); const y2 = shar(par(rang(kalit + 4))); y2.position.set(x - S1 * 2.35, POL + 0.14, -1.5); y2.scale.setScalar(0.28); sc.add(y2); }
     // bekatlar orasida kamera yonidan o'tadigan katta harflar (uchish paytida chuqurlik beradi)

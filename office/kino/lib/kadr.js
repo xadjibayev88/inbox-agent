@@ -21,7 +21,7 @@ export class Kadr {
     r.setPixelRatio(1); r.setSize(W, H); r.toneMapping = THREE.NoToneMapping; r.outputColorSpace = THREE.LinearSRGBColorSpace; r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; document.body.prepend(r.domElement);
     const rt = (w, h, o = {}) => new THREE.WebGLRenderTarget(Math.round(w), Math.round(h), { type: THREE.HalfFloatType, depthBuffer: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, ...o });
     const dt = new THREE.DepthTexture(W, H); dt.type = THREE.UnsignedIntType;
-    this.sahna = rt(W, H, { depthBuffer: true, samples: namuna, depthTexture: dt }); this.acc = rt(W, H); this.xira = [2, 4, 8].map((k) => rt(W / k, H / k)); this.mip = [2, 4, 8, 16, 32].map((k) => rt(W / k, H / k)); this.up = [2, 4, 8, 16].map((k) => rt(W / k, H / k));
+    this.sahna = rt(W, H, { depthBuffer: true, samples: namuna, depthTexture: dt }); this.TEZ = 0.6; const dt2 = new THREE.DepthTexture(W * 0.6, H * 0.6); dt2.type = THREE.UnsignedIntType; this.tez = rt(W * 0.6, H * 0.6, { depthBuffer: true, depthTexture: dt2 }); this.dt = [dt, dt2]; this.acc = rt(W, H); this.xira = [2, 4, 8].map((k) => rt(W / k, H / k)); this.mip = [2, 4, 8, 16, 32].map((k) => rt(W / k, H / k)); this.up = [2, 4, 8, 16].map((k) => rt(W / k, H / k));
     this.oc = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1); this.q = new THREE.Mesh(new THREE.PlaneGeometry(2, 2)); this.q.frustumCulled = false; this.qs = new THREE.Scene(); this.qs.add(this.q);
     this.mAdd = kv('varying vec2 v;uniform sampler2D a;uniform float k;void main(){gl_FragColor=vec4(min(texture2D(a,v).rgb,vec3(30.))*k,1.);}', { a: N(), k: N(1) }, { blending: THREE.CustomBlending, blendEquation: THREE.AddEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, transparent: true });
     this.mDown = kv('varying vec2 v;uniform sampler2D a;uniform vec2 p;uniform float c;void main(){vec3 s=texture2D(a,v).rgb*4.;s+=texture2D(a,v+p).rgb;s+=texture2D(a,v-p).rgb;s+=texture2D(a,v+vec2(p.x,-p.y)).rgb;s+=texture2D(a,v+vec2(-p.x,p.y)).rgb;s/=8.;if(c>0.){float l=max(s.r,max(s.g,s.b));s*=smoothstep(c*.8,c*1.7,l);}gl_FragColor=vec4(s,1.);}', { a: N(), p: N(new THREE.Vector2()), c: N(0) });
@@ -40,11 +40,12 @@ export class Kadr {
   pass(m, t) { this.q.material = m; this.r.setRenderTarget(t); this.r.render(this.qs, this.oc); }
   /** chiz(t, target, jitter); tezlik — ekrandagi siljish (px/kadr taxminan): shunga qarab namunalar soni. */
   chiz(t, n, chiz) {
-    const r = this.r; r.setRenderTarget(this.acc); r.setClearColor(0, 1); r.clear();
+    // tez harakatda (5+ namuna) kichikroq o'lchamda, MSAA'siz: xiralik farqni yashiradi, kadr ~3 barobar tez chiziladi. Soya kadrda bir marta.
+    const r = this.r, past = n >= 5, T = past ? this.tez : this.sahna, js = past ? 1 / this.TEZ : 1; this.f.dp.value = this.dt[past ? 1 : 0]; r.shadowMap.autoUpdate = false; r.setRenderTarget(this.acc); r.setClearColor(0, 1); r.clear();
     for (let i = 0; i < n; i++) {
-      const j = n > 1 ? [((i * 0.754877666 + 0.5) % 1) - 0.5, ((i * 0.569840291 + 0.5) % 1) - 0.5] : [0, 0];
-      chiz(Math.max(0, t + (n > 1 ? ((i + 0.5) / n - 0.5) * this.qopqoq / this.fps : 0)), this.sahna, j);
-      this.mAdd.uniforms.a.value = this.sahna.texture; this.mAdd.uniforms.k.value = 1 / n; r.autoClear = false; this.pass(this.mAdd, this.acc); r.autoClear = true;
+      const j = n > 1 ? [(((i * 0.754877666 + 0.5) % 1) - 0.5) * js, (((i * 0.569840291 + 0.5) % 1) - 0.5) * js] : [0, 0];
+      if (!i) r.shadowMap.needsUpdate = true; chiz(Math.max(0, t + (n > 1 ? ((i + 0.5) / n - 0.5) * this.qopqoq / this.fps : 0)), T, j);
+      this.mAdd.uniforms.a.value = T.texture; this.mAdd.uniforms.k.value = 1 / n; r.autoClear = false; this.pass(this.mAdd, this.acc); r.autoClear = true;
     }
     const down = (src, m, c) => { this.mDown.uniforms.a.value = src.texture; this.mDown.uniforms.p.value.set(1 / src.width, 1 / src.height); this.mDown.uniforms.c.value = c; this.pass(this.mDown, m); };
     if (this.f.fk.value > 0) { let s = this.acc; for (const m of this.xira) { down(s, m, 0); s = m; } }

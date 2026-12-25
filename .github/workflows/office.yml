@@ -166,7 +166,7 @@ jobs:
     needs: plan
     if: ${{ !inputs.only_channels }}
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 150
     strategy:
       fail-fast: false
       max-parallel: 2
@@ -228,7 +228,7 @@ jobs:
           show_full_output: ${{ inputs.debug == true }}
       - name: 3D studiya — oxirgi video (kino.json, limit sarflanmaydi)
         if: always()
-        timeout-minutes: 45
+        timeout-minutes: 60
         run: |
           d=office/jobs/${{ matrix.id }}
           if [ -f "$d/kino.json" ] && [ ! -f "$d/video.mp4" ]; then bash office/build.sh "${{ matrix.id }}" final; fi

@@ -22,7 +22,7 @@ Egasi: «videolar juda oddiy bo'lgan, eng zo'r motion, smooth usulda yasasin, ha
 | `sarlavha` | `matn` (≤34 belgi), `ost`, `usul` (tik, chuqur, aylan, tush) | ilmoq, katta fikr |
 | `soz` | `xorij`, `oqilish`, `mano`, `izoh`, `raqam`, `ochil` (kartaning aylanish vaqti) | bitta so'z: o'ylatib, keyin ochish |
 | `savol` | `savol`, `javoblar` (2–4 ta, ≤16 belgi), `togri` (0 dan), `ochil` | viktorina, izoh yig'adi |
-| `royxat` | `matn`, `qatorlar: [{xorij, mano, t}]`, `qolsin` | 2–4 ta so'z ketma-ket |
+| `royxat` | `matn`, `qatorlar: [{xorij, mano, t, tur}]`, `qolsin` | 2–4 ta so'z ketma-ket (`tur`: maqsad — yashil, stop — qizil) |
 | `telefon` | `rasm` (bitta yoki `[{f, t}]`), `matn`, `chip`, `surish: [[t, 0..1]]`, `bos: [{x, y, t}]` | ilovaning haqiqiy ekrani |
 | `raqam` | `son`, `qosh`, `izoh` | bitta kuchli va **tasdiqlangan** raqam |
 | `izoh` | `matn`, `misol`, `javob` | «izohga yozing» chaqirig'i |

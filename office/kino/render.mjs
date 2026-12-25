@@ -16,9 +16,9 @@ const srv = http.createServer((q, s) => {
 });
 await new Promise((r) => srv.listen(0, '127.0.0.1', r)); const U = `http://127.0.0.1:${srv.address().port}/kino/sahna.html`, ARG = ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--disable-gpu-watchdog'];
 async function sahifa() {
-  const b = await chromium.launch({ args: ARG, ...(process.env.KINO_CHROME ? { executablePath: process.env.KINO_CHROME } : {}) }), p = await b.newPage({ viewport: { width: 1080, height: 1920 } }); let x = null;
+  const b = await chromium.launch({ args: ARG, ...(process.env.KINO_CHROME ? { executablePath: process.env.KINO_CHROME } : {}) }), p = await b.newPage({ viewport: { width: 1080, height: 1920 } }); p.setDefaultTimeout(240000); let x = null; // GitHub mashinasida birinchi kadr (shaderlar yig'ilishi) 30 s dan oshadi
   p.on('pageerror', (e) => { x ??= e.message; }); p.on('console', (m) => { if (m.type() === 'error') x ??= m.text() + ' ' + (m.location()?.url || ''); }); await p.goto(U);
-  await p.waitForFunction('window.READY===true', null, { timeout: 90000 }).catch(() => { throw new Error('sahna ochilmadi: ' + (x || 'vaqt tugadi')); }); return { b, p, x: () => x };
+  await p.waitForFunction('window.READY===true', null, { timeout: 240000 }).catch(() => { throw new Error('sahna ochilmadi: ' + (x || 'vaqt tugadi')); }); return { b, p, x: () => x };
 }
 const t0 = Date.now(), sek = () => ((Date.now() - t0) / 1000).toFixed(1), D = S.duration;
 if (opt('rasm')) {
