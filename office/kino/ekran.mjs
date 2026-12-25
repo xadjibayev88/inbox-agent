@@ -20,14 +20,22 @@ await c.addInitScript(([h, k, TK, til]) => {
   try { for (const q of ['salut.state.v1', `safar.state.${til}.v1`]) if (!localStorage.getItem(q)) localStorage.setItem(q, h); for (const a of ['gotopic', 'voila', 'safar', 'salut']) { localStorage.setItem(`${a}.introSeen`, '1'); localStorage.setItem(`${a}.lang`, 'uz'); localStorage.setItem(`${a}.ui`, 'uz'); } localStorage.setItem('lang', 'uz'); if (!localStorage.getItem(TK)) localStorage.setItem(TK, til); } catch { /* bo'sh */ }
   const yo = Storage.prototype.getItem; Storage.prototype.getItem = function (q) { return /\.(pal|mood|say)[.:]/.test(q) ? k : yo.call(this, q); }; // maskot gapi suratga tushmasin
 }, [JSON.stringify(holat), kun(0), 'safar.target', til]);
-fs.mkdirSync(chiq, { recursive: true }); const p = await c.newPage(); let n = 0;
+fs.mkdirSync(chiq, { recursive: true }); let p = await c.newPage(), n = 0;
+// Bir martalik tabrik oynalari (hafta yakuni, yil yakuni, yangi libos…) pastki menyuni yopib tursa — o'tkazib yuboriladi. Ketma-ket chiqadi, shuning uchun menyu ikki marta ochiq ko'ringuncha.
+const ochiqmi = () => p.evaluate(() => !!document.elementFromPoint(195, 806)?.closest('nav,[class*="tabbar"],[class*="tab-bar"]'));
+async function tozala(tinch = 1, marta = 8) {
+  for (let i = 0, ok = 0; i < marta && ok < tinch; i++) {
+    if (await ochiqmi()) { ok++; if (ok < tinch) await kut(1500); continue; } ok = 0;
+    for (const y of [/^yopish$|^close$/i, /haftani boshlash/i, /^davom etish$/i, /^keyinroq$/i]) { const q = p.getByRole('button', { name: y }).last(); if (await q.isVisible().catch(() => false)) { await q.click({ timeout: 1500 }).catch(() => {}); break; } }
+    await kut(900);
+  }
+}
+await p.goto(`${U}/#/learn`); await kut(3500); await tozala(3, 14);
 for (const [nom, yol] of Object.entries(SAHIFA)) {
   try {
+    if (p.isClosed()) p = await c.newPage(); // og'ir sahifa (3D) yopilib qolsa — yangisi
     await p.goto(`${U}/#/${yol}`); await p.reload({ waitUntil: 'load' }); await kut(2600);
-    for (let i = 0; i < 3; i++) { // bir martalik tabrik oynalari pastki menyuni yopib tursa — o'tkazib yuboriladi
-      if (await p.evaluate(() => !!document.elementFromPoint(195, 806)?.closest('nav,[class*="tabbar"],[class*="tab-bar"]'))) break;
-      for (const y of ['Yangi haftani boshlash', 'Davom etish', 'Keyinroq', 'Yopish']) { const q = p.getByRole('button', { name: y, exact: true }).last(); if (await q.isVisible().catch(() => false)) { await q.click({ timeout: 1500 }).catch(() => {}); break; } } await kut(900);
-    }
+    await tozala(2);
     await p.addStyleTag({ content: '[class*="toast"],[class*="cookie"],[class*="pal-say"],[class*="install"]{display:none!important}' }); await kut(150);
     await p.screenshot({ path: path.join(chiq, nom + '.jpg'), type: 'jpeg', quality: 88 }); n++;
   } catch (e) { console.error(nom, String(e.message).split('\n')[0]); }

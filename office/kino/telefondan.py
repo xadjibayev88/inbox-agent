@@ -38,7 +38,7 @@ def ssenariy(e: dict) -> dict:
         s["ochil"] = round(s["t"] + 2.3, 2)
     if len(juft) > 1:
         t0 = t
-        qosh("royxat", 1.4 + 1.3 * (len(juft) - 1) + 0.9, qatorlar=[{"xorij": a, "mano": b, "t": round(t0 + 1.0 + i * 1.3, 2)} for i, (a, b) in enumerate(juft[1:])])
+        qosh("royxat", 1.4 + 1.3 * len(juft) + 0.9, qolsin=True, qatorlar=[{"xorij": a, "mano": b, "t": round(t0 + 1.0 + i * 1.3, 2)} for i, (a, b) in enumerate(juft)])
     if app == "apexory":
         qosh("sham", 4.6, matn="Reja *oldindan* bor", darajalar=[{"matn": "TP 1", "y": 0.86, "tur": "maqsad"}, {"matn": "Kirish", "y": 0.45}, {"matn": "Stop", "y": 0.1, "tur": "stop"}])
     elif len(juft) < 2:
