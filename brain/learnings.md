@@ -1,7 +1,7 @@
 # Xulosalar (analitik yozadi)
 
-## 2026-12-25 (oldingi xulosa almashtirildi)
-Manba: `office/stats.md` (id lar 11-28..12-26, ~4 hafta; "14 kun" emas), `office/plan.json` (sanasi 12-24, 5 ish). Instagram qatorlari: 89. Ko'rish raqami faqat gotopic ning 55 tasida bor; qolgan 34 qatorda (Voila/ApexTrader/Safar va ba'zi gotopic) raqam yo'q, ular bo'yicha xulosa yo'q. 12-26 id li video stats.da bor (id sanasi bugundan keyin; shundayligicha olindi).
+## 2026-12-25 (qayta tekshirildi; oldingi xulosa almashtirildi)
+Manba: `office/stats.md` (id lar 11-28..12-26, ~4 hafta; "14 kun" emas), `office/plan.json` (sanasi 12-25, 6 ish). Stats.md raqamlari oldingi tahlildan o'zgarmagan: yangi natija yo'q. Instagram qatorlari: 89. Ko'rish raqami faqat gotopic ning 55 tasida bor; qolgan 34 qatorda (Voila/ApexTrader/Safar va ba'zi gotopic) raqam yo'q, ular bo'yicha xulosa yo'q. 12-26 id li video stats.da bor (id sanasi bugundan keyin; shundayligicha olindi).
 Hisob 55 video bo'yicha: jami 370162 ko'rish, mediana 584. 1000 dan past 36/55 (65%); 10 000+ 3/55 (5%). Oldingi xulosadan: ismim 219112 -> 223325, sozingiz 81203 -> 81471, kpop-sozlar 10140 -> 10241, oy 9581 -> 9586.
 
 ### Eng yaxshi 3 va eng yomon (gotopic)
@@ -25,9 +25,9 @@ Hisob 55 video bo'yicha: jami 370162 ko'rish, mediana 584. 1000 dan past 36/55 (
 - Oxirgi 20 video (12-20..12-26 id): o'rtacha 593, mediana 364; 1000 dan yuqori 4 ta (qizil-kun 1574, eshitish-testi 1531, K-pop 12-23 1496, 12-22 ismim 1118).
 - Usul, prompt, nashr vaqti: stats.md da ustun yo'q, bo'yicha xulosa yo'q (taxmin qilinmaydi).
 
-### Reja bilan moslik (plan.json 12-24)
-- gotopic-1 (K-pop saqlash, 17:00): 650 ko'rish, saqlash 4 (0.62%): rejadagi saqlash 2,4% maqsadiga yetmadi.
-- gotopic-2 (ismim tajribasi, 12-24 20:30), gotopic-3 (3 so'z, 12-25 12:30), voila-1/2, safar-1: stats.da id yo'q; joylanganmi, natija nima, ma'lumot yo'q.
+### Reja bilan moslik
+- 12-24 gotopic-1 (K-pop saqlash): 650 ko'rish, saqlash 4 (0.62%): 2,4% maqsadiga yetmadi.
+- 12-24 gotopic-2 (ismim tajribasi) va 12-24/25 reja (plan.json 12-25: gotopic-1 eshitish-testi, gotopic-2 ismim, gotopic-3 3 so'z, voila-1/2, safar-1): stats.da id yo'q; natija ma'lumoti yo'q. Rejadagi «ismim» tajribasi 5,0% izoh/ko'rish bilan o'lchanadi, lekin faqat stats.da paydo bo'lgach.
 - Stats.da rejada yo'q: 12-24 hinbu (310), qizil-kun (1574), servis (228), 12-25 kafedagi-ish (304), 12-26 bosh-soz (343).
 
 ### YouTube (oxirgi 8 video)

@@ -353,3 +353,9 @@ Hozir 10:57, 2 soat qoidasi: bugungi 12:30 slotlari o'tdi. Bugun 17:00 va 20:30,
 - 📤 nashr: avtomatik (Safar — faqat Instagram).
 
 **Xavf:** @gotopic.uz obunachi soni o'lchanmayapti; status-agent va Signal Reels ❌; memory.md MAQSAD jadvali eskirgan; Voilà videolari 12-23 dan beri rejalashtirilib ishlab chiqarilmagan; Voilà/Safar uchun ko'rish raqamlari yo'q.
+
+## 2026-12-25 13:06 — kunlik reja (qayta tasdiqlandi)
+10:57 dagi reja o'zgarishsiz qoldi: 20261225-gotopic-1 (17:00) allaqachon tayyor (`office/ready`), 12:30 slotlari o'tgan, 17:00 hozirdan 2 soatdan ko'p keyin. Reja: Go Topic 17:00 eshitish-testi + haqiqiy seriya ekrani (saqlab qolish), 20:30 «ismim» asl mexanikasi, 12-26 12:30 «3 so'z» (대박, 미안해, 헐); Voilà 20:30 yolg'on do'st, 12-26 12:30 fransuz sleng; Safar 17:00 yapon (faqat Instagram, narxsiz).
+**Nega:** 6 kun qoldi; nusxalar ishlamagani uchun faqat >1000 qaytgan formatlar va ismim asl mexanikasi. Go Topic 3/3 interaktiv/K-drama (70% dan yuqori).
+**Topshiriq:** ssenariychi + fakt-tekshiruvchi (so'zlar, 헐 ma'nosi), motion-dizayner (≥3 usul, harf qimirlamaydi, Yusufxon; Safar ovozsiz), sifat-nazoratchi kontakt varag'i. Juma — saqlab-qolish qatori kerak emas.
+**Xavf:** «ikkita variant» qoidasi bu safar 1 ta ismim bilan (nusxalar mediana 824); obunachi soni o'lchanmayapti; Safar bugun ofisdan tashqari 2 ta navbatda (18:00, 20:00); status-agent va Signal Reels ❌.
