@@ -20,7 +20,7 @@ REPOS = {
     "shorts-agent": ("Bilarmidingiz + apex_wealths YouTube/Instagram", {"YouTube Shorts Agent": 26, "apex_wealths (YouTube + Instagram)": 26,
                                                                         "Kanal statistikasi (kunlik)": 30}),
     "status-agent": ("@h6yotiy Instagram iqtiboslari", {"Status joylash": 6}),
-    "Apex_Agent_Gemini": ("ApexTrader Telegram + Instagram", {"Signal va chorlov Reels (Instagram)": 30, "Forex maktabi (kunlik dars + viktorina)": 30,
+    "Apex_Agent_Gemini": ("Apexory Telegram + Instagram", {"Signal va chorlov Reels (Instagram)": 30, "Forex maktabi (kunlik dars + viktorina)": 30,
                                                               "Post to Telegram": None}),
     "inbox-agent": ("Inbox + video ofisi", {"Inbox (xabarlar)": 2, "Kunlik xulosa": 30}),
     "Xm-Forex": ("XM Forex Telegram bot", {"Telegram bot (buyruqlar, har soat)": 3,

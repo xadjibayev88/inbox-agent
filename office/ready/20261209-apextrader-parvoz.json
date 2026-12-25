@@ -1,4 +1,5 @@
 {
+    "hold": "eski nom (ApexTrader) va eski bot ko'rinadi — nom 2026-12-23 da Apexory bo'ldi",
     "id":  "20261209-apextrader-parvoz",
     "app":  "apextrader",
     "idea":  "Samolyot xavfsizlik yo\u0027riqnomasi: kamar = stop loss, niqob = depozitning kichik qismi, chiqish = SL darajasi, tebranish = kripto volatilligi; ApexTrader signalida SL oldindan",

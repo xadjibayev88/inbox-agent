@@ -16,7 +16,9 @@ Egasidan so'ramasdan har kuni o'zi ishlaydi. Hamma qaror shu fayl, `brain/memory
 ```
 
 Kanallar: Voilà! va Go Topic (ilova reklama videolari — ofis yasaydi va egasidan so'ramasdan Instagram/YouTube/Telegram'ga joylaydi, egasining qarori 2026-11-28; kaliti yo'q platforma kaliti qo'shilguncha kutadi), Bilarmidingiz va apex_wealths
-(`shorts-agent` navbatlari), @h6yotiy (`status-agent/matnlar.json`), ApexTrader (`Apex_Agent_Gemini` — faqat texnik nazorat).
+(`shorts-agent` navbatlari), @h6yotiy (`status-agent/matnlar.json`), Apexory (avvalgi ApexTrader; `Apex_Agent_Gemini` — faqat texnik nazorat).
+
+**Navbat himoyasi (2026-12-25, `inbox/publish.py`)**: vaqtidan 7 kundan ko'p kechikkan video o'zi chiqmaydi, navbatdan qolganlari kamida 4 soat oraliq bilan chiqadi (`priority` 5 va undan katta — «hozir joyla», oraliq kutmaydi). `office/ready/<id>.json` ga `"hold": "sabab"` qo'yilsa, u to'xtatib turiladi; fayl o'chirilmaydi, qayta chiqarish uchun `hold` olib tashlanib, `publish_at` yangilanadi.
 
 | Rol | Kim | Qachon | Nima qiladi | Natija |
 |---|---|---|---|---|

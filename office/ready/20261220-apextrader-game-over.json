@@ -1,4 +1,5 @@
 {
+  "hold": "eski nom (ApexTrader) va eski bot ko'rinadi — nom 2026-12-23 da Apexory bo'ldi",
   "id": "20261220-apextrader-game-over",
   "app": "apextrader",
   "idea": "8-bit platformer: 1-daraja stop loss'siz chuqurga tushadi = GAME OVER (3 jon ketdi), 2-daraja STOP LOSS to'ri ushlab qoladi = 1 jon ketdi, CONTINUE; ApexTrader signalida KIRISH/SL/TP oldindan",

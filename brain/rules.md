@@ -7,7 +7,7 @@ Bitta odam yuritadigan, AI agentlar va avtomatika bilan ishlaydigan o'zbek media
 - **Bilarmidingiz** (YouTube Shorts): qiziqarli faktlar (koinot, hayvonlar, inson tanasi, tarix, okean, texnologiya, tabiat, davlatlar, taomlar, qadimiy tsivilizatsiyalar).
 - **apex_wealths** (YouTube + Instagram, "Apex | Motivatsiya • Biznes"): motivatsiya, biznes va tarix darslari.
 - **@h6yotiy** (Instagram): hikmatli so'zlar statuslari (Navoiy, Seneka, Mark Avreliy, maqollar).
-- **ApexTrader_Uz** (Telegram + Instagram): trading yangiliklari va Forex maktabi.
+- **Apexory** (avvalgi ApexTrader; Telegram kanal @Apexory_AI, bot @Apexory_bot, Instagram @apextrader_uz): trading yangiliklari, signallar va Forex maktabi.
 - **@voila_ai.uz** (Instagram): Voila ilovasi — fransuz tilini o'zbek tilida o'rganish, AI ustoz Vivi (mushukcha).
 - **@gotopic.uz** (Instagram): Go Topic ilovasi — koreys tilini o'zbek tilida o'rganish, AI ustoz Ho'ri (yo'lbarscha), TOPIK.
 

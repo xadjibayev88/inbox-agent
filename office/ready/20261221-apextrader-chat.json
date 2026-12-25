@@ -1,4 +1,5 @@
 {
+  "hold": "eski nom (ApexTrader) va eski bot ko'rinadi — nom 2026-12-23 da Apexory bo'ldi",
   "id": "20261221-apextrader-chat",
   "app": "apextrader",
   "idea": "Sahnalashtirilgan tungi chat (23:47): do'st butun depozitni bitta savdoga, 50x, stop loss'siz qo'yadi, 00:12 da likvidatsiya. Ikki qoida: bitta savdoga depozitning kichik qismi + har savdoda stop loss; ApexTrader signalida KIRISH/SL/TP oldindan; do'stga yuborish chaqirig'i",

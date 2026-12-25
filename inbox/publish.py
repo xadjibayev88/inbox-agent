@@ -10,6 +10,7 @@ Kalitlar (Secrets), har ilova uchun alohida:
   YouTube:   YT_CLIENT_ID_<APP>, YT_CLIENT_SECRET_<APP>, YT_REFRESH_TOKEN_<APP>
   Telegram:  TG_CHANNEL_<APP> (inbox boti o'sha kanalda admin bo'lishi kerak)
 Kaliti yo'q platforma o'tkazib yuboriladi va egasiga bir marta aytiladi.
+"hold": "sabab" qo'yilgan video chiqmaydi; 7 kundan eski qolib ketgani ham (ESKI, KECH, ORALIQ pastda).
 """
 from __future__ import annotations
 
@@ -17,6 +18,7 @@ import json
 import logging
 import os
 import time
+from datetime import datetime, timedelta
 from pathlib import Path
 
 import requests
@@ -33,6 +35,11 @@ POSTED = ROOT / "office" / "posted"
 IG = "https://graph.instagram.com/v23.0"
 from . import igapi  # noqa: E402
 MAX_TRIES = 3
+# Kalit uzoq ishlamay turib tiklansa, yig'ilib qolgan o'nlab eski video har yarim soatda bittadan to'kilib ketmasin (2026-12-25):
+ESKI = timedelta(days=7)      # shundan ko'p kechikkani o'zi chiqmaydi (fayl joyida qoladi; kerak bo'lsa publish_at yangilanadi)
+KECH = timedelta(hours=2)     # shundan ko'p kechikkani — «navbatdan qolgan»
+ORALIQ = timedelta(hours=4)   # navbatdan qolganlar orasidagi eng kam vaqt
+SHOSHILINCH = 5               # priority shundan katta bo'lsa — egasi «hozir joyla» degan, oraliq kutilmaydi
 
 
 def _env(name: str) -> str:
@@ -242,14 +249,41 @@ def _save_marker(vid: str, plat: str, mid: str) -> None:
     log.warning("Belgi push qilinmadi: %s", m.name)
 
 
+def _oxirgi_nashr(items: list[dict], vids: dict) -> dict[tuple[str, str], datetime]:
+    """Har akkaunt+platformaga oxirgi joylangan vaqt (belgi fayllari va holatdan)."""
+    out: dict[tuple[str, str], datetime] = {}
+    for item in items:
+        for plat in item.get("platforms", list(PLATFORMS)):
+            m = _marker(item["id"], plat)
+            qator = m.read_text(encoding="utf-8").split("\n") if m.exists() else []
+            at = (qator[1] if len(qator) > 1 else "") or ((vids.get(item["id"]) or {}).get(plat) or {}).get("at")
+            if at:
+                kalit = (item["app"], plat)
+                out[kalit] = max(out.get(kalit, store.parse(at)), store.parse(at))
+    return out
+
+
+def _kutadi(item: dict, kech: timedelta, oxirgi: datetime | None, now: datetime) -> bool:
+    """Vaqti kelgan bo'lsa ham hozir chiqmaydigan video: «hold» qo'yilgan, juda eski yoki navbatdan qolganlar oralig'i."""
+    if item.get("hold") or kech > ESKI:
+        return True
+    shoshilinch = int(item.get("priority", 0)) >= SHOSHILINCH
+    return not shoshilinch and kech > KECH and oxirgi is not None and now - oxirgi < ORALIQ
+
+
 def publish_due(state: dict) -> list[str]:
     """Vaqti kelgan videolarni joylaydi. Egasiga yuboriladigan qisqa hisobotlar ro'yxatini qaytaradi."""
     notes: list[str] = []
     vids = state.setdefault("videos", {})
+    aytilgan = state.setdefault("kalit_yoq", {})  # qaysi akkaunt kaliti haqida egasiga aytilgan
     now = store.now()
+    items = ready_items()
+    oxirgi = _oxirgi_nashr(items, vids)
     busy: set[str] = set()   # bir ishga tushishda har ilovaga ko'pi bilan bitta video — navbatma-navbat chiqadi
-    for item in sorted(ready_items(), key=lambda i: (-int(i.get("priority", 0)), i["publish_at"], i["id"])):
-        if store.parse(item["publish_at"]) > now or item["app"] in busy:
+    kalitsiz: set[tuple[str, str]] = set()  # shu ishga tushishda kaliti ishlamagan akkauntlar — qolgan videolari bilan qayta urinilmaydi
+    for item in sorted(items, key=lambda i: (-int(i.get("priority", 0)), i["publish_at"], i["id"])):
+        app, kech = item["app"], now - store.parse(item["publish_at"])
+        if kech < timedelta(0) or app in busy:
             continue
         st = vids.setdefault(item["id"], {})
         if st.get("cancelled"):
@@ -259,17 +293,22 @@ def publish_due(state: dict) -> list[str]:
             if not cur.get("done") and _marker(item["id"], plat).exists():  # boshqa ishga tushish allaqachon joylagan
                 mid = _marker(item["id"], plat).read_text(encoding="utf-8").split("\n")[0]
                 st[plat] = cur = {"done": True, "id": mid, "at": store.iso()}
-            if cur.get("done") or cur.get("tries", 0) >= MAX_TRIES:
+            if cur.get("done") or cur.get("tries", 0) >= MAX_TRIES or (app, plat) in kalitsiz:
+                continue
+            if _kutadi(item, kech, oxirgi.get((app, plat)), now):
                 continue
             try:
                 mid = PLATFORMS[plat](item)
                 st[plat] = {"done": True, "id": mid, "at": store.iso()}
                 _save_marker(item["id"], plat, str(mid))
-                busy.add(item["app"])
-                notes.append(f"📤 {item['app']} · {item['id']} → {plat}: joylandi")
-            except LookupError as e:  # kalit yo'q — xato emas, kutamiz
-                if not cur.get("missing_reported"):
-                    notes.append(f"⏸ {item['id']} → {plat}: {e}. Kalit qo'shilgach o'zi joylanadi.")
+                busy.add(app)
+                aytilgan.pop(f"{app}:{plat}", None)
+                notes.append(f"📤 {app} · {item['id']} → {plat}: joylandi")
+            except LookupError as e:  # kalit yo'q yoki o'lik — xato emas, kutamiz
+                kalitsiz.add((app, plat))
+                if not cur.get("missing_reported") and f"{app}:{plat}" not in aytilgan:
+                    notes.append(f"⏸ {app} → {plat}: {e}. Kalit yangilangach, oxirgi 7 kunlik videolar o'zi chiqa boshlaydi.")
+                aytilgan.setdefault(f"{app}:{plat}", store.iso())
                 st[plat] = {**cur, "missing_reported": True}
             except Exception as e:  # noqa: BLE001
                 tries = cur.get("tries", 0) + 1

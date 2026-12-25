@@ -1,4 +1,5 @@
 {
+    "hold": "eski nom (ApexTrader) va eski bot ko'rinadi — nom 2026-12-23 da Apexory bo'ldi",
     "id":  "20261214-apextrader-bozor-prognozi",
     "app":  "apextrader",
     "idea":  "TV ob-havo prognozi: bugun bozorda bo\u0027ron; 3 qator (tinch bozor, yangilik soati, katta leverage); soyabon = stop loss, kirishdan oldin; ApexTrader signalida SL oldindan yozilgan",

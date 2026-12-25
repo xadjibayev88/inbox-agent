@@ -52,19 +52,50 @@ class PublishTest(unittest.TestCase):
         self.assertEqual(ig.call_count, 1)
         self.assertTrue((self.tmp / ".posted" / "a.instagram").exists())
 
-    def test_one_video_per_app_per_run_oldest_first(self):
-        import json as _j
-        for vid, at in (("z-intro", "2026-11-01T00:00:00Z"), ("y-next", "2026-11-02T00:00:00Z")):
-            (publish.READY / f"{vid}.json").write_text(_j.dumps({"id": vid, "app": "gotopic", "url": "u", "publish_at": at, "platforms": ["instagram"]}), encoding="utf-8")
-        state = {}
-        ig = mock.Mock(return_value="m")
+    def _navbat(self, *videolar):
+        """(id, vaqt, qo'shimcha maydonlar) — gotopic uchun navbat fayllari."""
+        for vid, at, *extra in videolar:
+            (publish.READY / f"{vid}.json").write_text(json.dumps({"id": vid, "app": "gotopic", "url": "u", "publish_at": at,
+                                                                   "platforms": ["instagram"], **(extra[0] if extra else {})}), encoding="utf-8")
+
+    def _chiqdi(self, state, *vaqtlar, ig=None):
+        """Berilgan vaqtlarda ketma-ket ishga tushirib, joylangan gotopic videolarining id'larini qaytaradi."""
+        ig = ig or mock.Mock(return_value="m")
         with mock.patch.dict(publish.PLATFORMS, {"instagram": ig}):
-            publish.publish_due(state)
-            first = [c.args[0]["id"] for c in ig.call_args_list if c.args[0]["app"] == "gotopic"]
-            publish.publish_due(state)
-            both = [c.args[0]["id"] for c in ig.call_args_list if c.args[0]["app"] == "gotopic"]
-        self.assertEqual(first, ["z-intro"])
-        self.assertEqual(both, ["z-intro", "y-next"])
+            for t in vaqtlar:
+                with mock.patch.object(store, "now", return_value=store.parse(t)):
+                    publish.publish_due(state)
+        return [c.args[0]["id"] for c in ig.call_args_list if c.args[0]["app"] == "gotopic"]
+
+    def test_one_video_per_app_per_run_oldest_first(self):
+        self._navbat(("z-intro", "2026-11-29T14:30:00Z"), ("y-next", "2026-11-29T15:30:00Z"))
+        state = {}
+        self.assertEqual(self._chiqdi(state, "2026-11-29T16:00:00Z"), ["z-intro"])
+        self.assertEqual(self._chiqdi(state, "2026-11-29T16:30:00Z"), ["y-next"])  # o'z vaqtida kelgani oraliq kutmaydi
+
+    def test_backlog_is_spaced_and_old_ones_stay(self):
+        # Kalit uzoq ishlamay tiklangan holat: navbatda eskilar yig'ilib qolgan.
+        self._navbat(("juda-eski", "2026-11-20T10:00:00Z"), ("k1", "2026-11-27T10:00:00Z"), ("k2", "2026-11-28T10:00:00Z"))
+        state = {}
+        self.assertEqual(self._chiqdi(state, "2026-11-29T08:00:00Z", "2026-11-29T08:30:00Z", "2026-11-29T11:30:00Z"), ["k1"])
+        self.assertEqual(self._chiqdi(state, "2026-11-29T12:00:00Z", "2026-11-29T16:30:00Z"), ["k2"])  # 4 soatdan keyin, eskisi chiqmaydi
+
+    def test_urgent_and_hold(self):
+        self._navbat(("k1", "2026-11-28T10:00:00Z"), ("hozir", "2026-11-28T11:00:00Z", {"priority": publish.SHOSHILINCH}),
+                     ("toxta", "2026-11-29T15:00:00Z", {"hold": "eski nom"}))
+        self.assertEqual(self._chiqdi({}, "2026-11-29T16:00:00Z", "2026-11-29T16:30:00Z"), ["hozir"])
+        self._navbat(("hozir2", "2026-11-28T11:00:00Z", {"priority": publish.SHOSHILINCH}))
+        self.assertEqual(self._chiqdi({}, "2026-11-29T17:00:00Z"), ["hozir2"])  # «hozir joyla» oraliqni kutmaydi
+
+    def test_dead_account_is_tried_once_per_run(self):
+        self._navbat(("k1", "2026-11-28T10:00:00Z"), ("k2", "2026-11-28T11:00:00Z"), ("k3", "2026-11-29T15:00:00Z"))
+        ig, state = mock.Mock(side_effect=LookupError("IG_TOKEN_GOTOPIC yaroqsiz")), {}
+        with mock.patch.dict(publish.PLATFORMS, {"instagram": ig, "telegram": mock.Mock(return_value="1")}):
+            n1 = publish.publish_due(state)
+            n2 = publish.publish_due(state)
+        self.assertEqual([c.args[0]["id"] for c in ig.call_args_list if c.args[0]["app"] == "gotopic"], ["k1", "k1"])
+        self.assertEqual(sum("IG_TOKEN_GOTOPIC" in n and "gotopic" in n for n in n1 + n2), 1)
+        self.assertEqual(self._chiqdi(state, "2026-11-29T16:30:00Z"), ["k1"])  # kalit tiklangach o'zi chiqadi
 
     def test_errors_retry_then_stop_and_cancel(self):
         state = {}

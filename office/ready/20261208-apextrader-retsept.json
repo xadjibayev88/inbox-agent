@@ -1,4 +1,5 @@
 {
+ "hold": "eski nom (ApexTrader) va eski bot ko'rinadi — nom 2026-12-23 da Apexory bo'ldi",
  "id": "20261208-apextrader-retsept",
  "app": "apextrader",
  "idea": "Oshpazlik shousi (teskari retsept): 50x plecho + stop loss yo'q + butun depozit + FOMO = likvidatsiya; 50x da narx 2% ga yetmay teskari yursa pozitsiya yopiladi; ApexTrader signalida stop loss oldindan yoziladi",

@@ -1,4 +1,5 @@
 {
+  "hold": "eski nom (ApexTrader) va eski bot ko'rinadi — nom 2026-12-23 da Apexory bo'ldi",
   "id": "20261210-apextrader-tashxis",
   "app": "apextrader",
   "idea": "Shifokor tashxisi: zarardan keyin darrov qayta kirish = qasos savdosi (revenge trading); 3 belgi, 3 qatorli retsept (pauza, reja oldindan, hajmni oshirmaslik); ApexTrader signalida kirish/SL/TP kirishdan oldin yoziladi",
