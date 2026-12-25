@@ -147,7 +147,8 @@ def _ig_post(item: dict, token: str, env: str) -> str:
     r = requests.post(igapi.url(token, env, "me/media"), timeout=60, data={
         "access_token": token, "media_type": "REELS", "video_url": _live_url(item),
         "caption": cap_hashtags(item.get("caption", ""))[:2200], "share_to_feed": "true",
-        **({"cover_url": item["cover"]} if item.get("cover") else {})})   # hook yozilgan muqova (grid'da ko'rinadi)
+        **({"cover_url": item["cover"]} if item.get("cover") else  # hook yozilgan muqova (grid'da ko'rinadi)
+           {"thumb_offset": str(int(item["thumb"]))} if item.get("thumb") else {})})   # yoki videoning shu millisekunddagi kadri
     if not r.ok:
         if _auth_dead(r.text):
             raise LookupError(f"{env} yaroqsiz yoki API bloklangan (token yangilansa o'zi joylanadi)")

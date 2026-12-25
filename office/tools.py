@@ -122,6 +122,8 @@ def ready(jid: str, url: str, url_alt: str = "") -> None:
             "title": (d / "title.txt").read_text(encoding="utf-8").strip() if (d / "title.txt").exists() else j["idea"],
             "publish_at": local.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "platforms": j.get("platforms", sorted(PLATFORMS)), "source": j.get("source", "")}
+    if (d / "kino.json").exists():
+        item["thumb"] = 1600  # 3D studiya: 1,6-soniyada ilmoq to'liq ko'rinadi — Instagram sahifasidagi muqova shu kadr
     (OFFICE / "ready").mkdir(exist_ok=True)
     (OFFICE / "ready" / f"{jid}.json").write_text(json.dumps(item, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"Navbatga qo'yildi: {jid} → {j['publish_at']} (Toshkent)")

@@ -151,6 +151,22 @@ class StudioToolsTest(unittest.TestCase):
             shutil.rmtree(tmp)
 
 
+class CoverTest(unittest.TestCase):
+    def _yuborildi(self, item):
+        ok = mock.Mock(ok=True, json=lambda: {"id": "1", "status_code": "FINISHED"})
+        with mock.patch.object(publish.igapi, "url", return_value="x"), mock.patch.object(publish, "_live_url", return_value="u"), \
+                mock.patch.object(publish.requests, "post", return_value=ok) as post, mock.patch.object(publish.requests, "get", return_value=ok):
+            publish._ig_post({"id": "a", "app": "gotopic", "caption": "c", **item}, "t", "IG_TOKEN_GOTOPIC")
+        return post.call_args_list[0].kwargs["data"]
+
+    def test_cover_or_frame(self):
+        self.assertEqual(self._yuborildi({"thumb": 1600})["thumb_offset"], "1600")
+        d = self._yuborildi({"thumb": 1600, "cover": "https://c"})
+        self.assertEqual(d["cover_url"], "https://c")
+        self.assertNotIn("thumb_offset", d)
+        self.assertNotIn("thumb_offset", self._yuborildi({}))
+
+
 class LessonsTest(unittest.TestCase):
     def test_merge_dedupes_and_marks(self):
         import os
