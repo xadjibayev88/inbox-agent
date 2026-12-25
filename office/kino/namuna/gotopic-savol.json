@@ -1,0 +1,73 @@
+{
+ "app": "gotopic",
+ "muhit": "studio",
+ "duration": 25,
+ "urug": 11,
+ "sahnalar": [
+  {
+   "tur": "sarlavha",
+   "t": 0,
+   "matn": "Bu so'zni *noto'g'ri* aytasiz",
+   "ost": "Tekshirib ko'ring"
+  },
+  {
+   "tur": "savol",
+   "t": 3.0,
+   "savol": "«Rahmat» *koreyscha?*",
+   "javoblar": [
+    "안녕하세요",
+    "감사합니다",
+    "사랑해요"
+   ],
+   "togri": 1,
+   "ochil": 7.0
+  },
+  {
+   "tur": "soz",
+   "t": 8.6,
+   "xorij": "감사합니다",
+   "oqilish": "kamsahamnida",
+   "mano": "Rahmat",
+   "izoh": "hurmat bilan aytiladi",
+   "raqam": "1",
+   "ochil": 10.8
+  },
+  {
+   "tur": "telefon",
+   "t": 13.2,
+   "matn": "O'zingiz *yozib* ko'ring",
+   "rasm": [
+    {
+     "f": "office/kino/ekran/gotopic/darslar.jpg",
+     "t": -1
+    },
+    {
+     "f": "office/kino/ekran/gotopic/yozish.jpg",
+     "t": 15.6
+    }
+   ],
+   "chip": [
+    "Bepul boshlash"
+   ],
+   "bos": [
+    {
+     "x": 0.5,
+     "y": 0.55,
+     "t": 15.3
+    }
+   ]
+  },
+  {
+   "tur": "izoh",
+   "t": 18.0,
+   "matn": "Izohga *yozing*",
+   "misol": "감사합니다",
+   "javob": "Zo'r!"
+  },
+  {
+   "tur": "logo",
+   "t": 22.0,
+   "shior": "Koreys tili — o'zbekcha"
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+{
+  "name": "kino",
+  "private": true,
+  "type": "module",
+  "description": "Ofisning 3D studiyasi: Three.js (WebGL) + Playwright",
+  "dependencies": {
+    "playwright": "1.63.0",
+    "three": "0.170.0"
+  }
+}

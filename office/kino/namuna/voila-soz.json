@@ -1,0 +1,68 @@
+{
+ "app": "voila",
+ "muhit": "osmon",
+ "duration": 24,
+ "urug": 4,
+ "sahnalar": [
+  {
+   "tur": "sarlavha",
+   "t": 0,
+   "matn": "6 harf, *5 tasi* unli",
+   "ost": "Buni o'qiy olasizmi?"
+  },
+  {
+   "tur": "soz",
+   "t": 3.2,
+   "xorij": "oiseau",
+   "oqilish": "o'qilishi?",
+   "mano": "uazo",
+   "izoh": "qush degani",
+   "ochil": 6.0
+  },
+  {
+   "tur": "royxat",
+   "t": 8.6,
+   "matn": "Yana *3 ta* shunday",
+   "qatorlar": [
+    {
+     "xorij": "eau",
+     "mano": "o",
+     "t": 9.6
+    },
+    {
+     "xorij": "beaucoup",
+     "mano": "boku",
+     "t": 10.9
+    },
+    {
+     "xorij": "monsieur",
+     "mano": "mesyo",
+     "t": 12.2
+    }
+   ]
+  },
+  {
+   "tur": "telefon",
+   "t": 14.0,
+   "rasm": [
+    "office/kino/ekran/voila/lugat.jpg"
+   ],
+   "chip": [
+    "1600+ so'z",
+    "Ovozi bilan"
+   ]
+  },
+  {
+   "tur": "buyum",
+   "t": 17.2,
+   "nom": "olov",
+   "matn": "Har kuni *1 so'z*",
+   "ost": "5 daqiqa yetadi"
+  },
+  {
+   "tur": "logo",
+   "t": 20.6,
+   "shior": "Fransuz tili — o'zbekcha"
+  }
+ ]
+}

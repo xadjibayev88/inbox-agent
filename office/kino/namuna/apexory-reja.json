@@ -1,0 +1,79 @@
+{
+ "app": "apexory",
+ "muhit": "tun",
+ "duration": 24,
+ "urug": 2,
+ "sahnalar": [
+  {
+   "tur": "sarlavha",
+   "t": 0,
+   "matn": "$100 → *$0*",
+   "ost": "bitta stopsiz savdo"
+  },
+  {
+   "tur": "sham",
+   "t": 2.8,
+   "matn": "Reja *oldindan* bor",
+   "darajalar": [
+    {
+     "matn": "TP 1",
+     "y": 0.86,
+     "tur": "maqsad"
+    },
+    {
+     "matn": "Kirish",
+     "y": 0.45
+    },
+    {
+     "matn": "Stop",
+     "y": 0.1,
+     "tur": "stop"
+    }
+   ]
+  },
+  {
+   "tur": "telefon",
+   "t": 7.2,
+   "matn": "Hammasi *bitta joyda*",
+   "rasm": [
+    {
+     "f": "office/kino/ekran/apexory/bozor.jpg",
+     "t": -1
+    },
+    {
+     "f": "office/kino/ekran/apexory/signal.jpg",
+     "t": 9.6
+    }
+   ],
+   "chip": [
+    "Kirish",
+    "3 ta TP"
+   ],
+   "bos": [
+    {
+     "x": 0.5,
+     "y": 0.6,
+     "t": 9.3
+    }
+   ]
+  },
+  {
+   "tur": "raqam",
+   "t": 12.4,
+   "son": 3,
+   "izoh": "ta TP — *har signalda*"
+  },
+  {
+   "tur": "izoh",
+   "t": 15.4,
+   "matn": "Izohga *yozing*",
+   "misol": "STOP",
+   "javob": "Rejani ko'ring"
+  },
+  {
+   "tur": "logo",
+   "t": 19.6,
+   "shior": "Avval reja, keyin savdo"
+  }
+ ]
+}

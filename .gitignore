@@ -16,3 +16,5 @@ office/jobs/*/assets/ph/
 .fast_replied.json
 .fast_variety.json
 work/ugc/
+node_modules/
+office/jobs/*/qism/

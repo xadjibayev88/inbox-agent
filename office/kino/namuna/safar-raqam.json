@@ -1,0 +1,68 @@
+{
+ "app": "safar",
+ "muhit": "studio",
+ "duration": 24,
+ "urug": 9,
+ "sahnalar": [
+  {
+   "tur": "raqam",
+   "t": 0,
+   "son": 5,
+   "izoh": "ta so'z — *ish suhbati* uchun"
+  },
+  {
+   "tur": "royxat",
+   "t": 3.2,
+   "matn": "Nemischa *so'rashadi*",
+   "qolsin": true,
+   "qatorlar": [
+    {
+     "xorij": "Erfahrung",
+     "mano": "tajriba",
+     "t": 4.2
+    },
+    {
+     "xorij": "Lohn",
+     "mano": "maosh",
+     "t": 5.8
+    },
+    {
+     "xorij": "Vertrag",
+     "mano": "shartnoma",
+     "t": 7.4
+    }
+   ]
+  },
+  {
+   "tur": "soz",
+   "t": 10.2,
+   "xorij": "Arbeitszeit",
+   "oqilish": "arbayts-sayt",
+   "mano": "ish vaqti",
+   "izoh": "shuni albatta so'rang",
+   "ochil": 12.6
+  },
+  {
+   "tur": "telefon",
+   "t": 15.2,
+   "matn": "Mashq *shu yerda*",
+   "rasm": [
+    "office/kino/ekran/safar/sozlar.jpg"
+   ],
+   "chip": [
+    "6 ta til"
+   ]
+  },
+  {
+   "tur": "buyum",
+   "t": 18.2,
+   "nom": "suhbat",
+   "matn": "AI bilan *gapiring*"
+  },
+  {
+   "tur": "logo",
+   "t": 21.0,
+   "shior": "Chet elda ishlash uchun til"
+  }
+ ]
+}

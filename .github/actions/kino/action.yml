@@ -1,0 +1,19 @@
+name: 3D studiya vositalari
+description: Three.js va brauzerni o'rnatadi (office/kino), keshdan foydalanadi
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: "22"
+        cache: npm
+        cache-dependency-path: office/kino/package-lock.json
+    - uses: actions/cache@v4
+      with:
+        path: ~/.cache/ms-playwright
+        key: kino-pw-${{ hashFiles('office/kino/package-lock.json') }}
+    - shell: bash
+      working-directory: office/kino
+      run: npm ci --no-audit --no-fund && npx playwright install --with-deps --only-shell chromium
+    - shell: bash
+      run: command -v ffmpeg >/dev/null || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)

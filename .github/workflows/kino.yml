@@ -1,0 +1,115 @@
+name: Video yasash (3D studiya)
+
+# Telefondan video yasash: GitHub ilovasi → inbox-agent → Actions → «Video yasash (3D studiya)» → Run workflow.
+# Maydonlarni to'ldirasiz, 6 ta kompyuter parallel chizadi, tayyor MP4 havolasi ishning oxirida (Summary) chiqadi.
+# Hech qayerga joylanmaydi, AI limiti sarflanmaydi. Usul: office/kino/QOLLANMA.md
+on:
+  workflow_dispatch:
+    inputs:
+      ilova:
+        description: "Qaysi ilova uchun"
+        type: choice
+        options: [gotopic, voila, safar, apexory]
+        default: gotopic
+      ilmoq:
+        description: "Birinchi gap (ilmoq). Rangli so'zni *yulduzcha* ichiga yozing"
+        default: "Bu o'zbekcha *emas!*"
+      ost:
+        description: "Uning tagidagi kichik yozuv (bo'sh qoldirsa ham bo'ladi)"
+        default: ""
+      sozlar:
+        description: "So'zlar: 오빠=aka; 언니=opa; 친구=do'st (4 tagacha)"
+        default: ""
+      izoh:
+        description: "Izohda nima deb yozishsin?"
+        default: ""
+      muhit:
+        description: "Ko'rinishi"
+        type: choice
+        options: [avto, studio, tun, osmon]
+        default: avto
+      namuna:
+        description: "Yoki tayyor namuna (tanlansa, yuqoridagilar hisobga olinmaydi)"
+        type: choice
+        options: ["yoq", gotopic-savol, voila-soz, safar-raqam, apexory-reja]
+        default: "yoq"
+      sinov:
+        description: "Faqat texnik sinov (video chiqmaydi)"
+        type: boolean
+        default: false
+
+concurrency:
+  group: kino-${{ github.run_id }}
+
+permissions:
+  contents: read
+
+env:
+  ILOVA: ${{ inputs.ilova }}
+  ILMOQ: ${{ inputs.ilmoq }}
+  OST: ${{ inputs.ost }}
+  SOZLAR: ${{ inputs.sozlar }}
+  IZOH: ${{ inputs.izoh }}
+  MUHIT: ${{ inputs.muhit }}
+  NAMUNA: ${{ inputs.namuna }}
+  JAMI: ${{ inputs.sinov && '60' || '6' }}
+  ID: video-${{ github.run_number }}
+
+jobs:
+  chiz:
+    name: Chizish
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        bolak: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ssenariy
+        run: python3 office/kino/telefondan.py "$ID" && python3 office/kino/tekshir.py "office/jobs/$ID" | tee -a "$GITHUB_STEP_SUMMARY" && exit "${PIPESTATUS[0]}"
+      - uses: ./.github/actions/kino
+      - name: Bo'lakni chizish
+        run: node office/kino/render.mjs "office/jobs/$ID" "qism/${{ matrix.bolak }}.mp4" --bolak ${{ matrix.bolak }} --jami "$JAMI"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qism-${{ matrix.bolak }}
+          path: qism/
+          retention-days: 1
+
+  yig:
+    name: Yig'ish
+    needs: chiz
+    if: ${{ !inputs.sinov }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write # tayyor videoni «videolar» relizi ichiga qo'yish uchun
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { repository: xadjibayev88/gotopic, path: apps/gotopic, fetch-depth: 1, sparse-checkout: media/sfx }
+      - run: ln -sfn gotopic apps/Salut # tovushlar ikkala ilovada bir xil
+      - name: Ssenariy va ovoz nuqtalari
+        run: python3 office/kino/telefondan.py "$ID" && python3 office/kino/tekshir.py "office/jobs/$ID"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: qism-*
+          merge-multiple: true
+          path: qism-hammasi
+      - name: Video
+        run: |
+          command -v ffmpeg >/dev/null || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+          mkdir -p "office/jobs/$ID/qism" && mv qism-hammasi/*.mp4 "office/jobs/$ID/qism/"
+          bash office/build.sh "$ID" final
+          mkdir -p out && mv "office/jobs/$ID/video.mp4" "out/$ILOVA-$ID.mp4"
+      - name: Havola
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view videolar >/dev/null 2>&1 || gh release create videolar --prerelease --title "Telefondan yasalgan videolar" --notes "«Video yasash (3D studiya)» ishi qo'ygan fayllar."
+          gh release upload videolar out/*.mp4 --clobber
+          {
+            echo "## Video tayyor"
+            echo "[Yuklab olish](https://github.com/$GITHUB_REPOSITORY/releases/download/videolar/$ILOVA-$ID.mp4)"
+          } >> "$GITHUB_STEP_SUMMARY"
