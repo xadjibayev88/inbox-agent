@@ -10,5 +10,5 @@ Egasi o'zbekcha yozadi; javoblar o'zbekcha (lotin). Bu repo egasining barcha akk
 ## Video ofisi
 Tuzilma va qoidalar: `office/ORG.md`. Miya: `brain/memory.md` (Claude memory'dan), `brain/learnings.md` (3-menejer yozadi).
 Ishchilar: `.claude/agents/` (17 ta). Miyalar: `brain/script-brain.md`, `brain/video-brain.md`, `brain/hooks.md`, `brain/trends.md`, `brain/prompts.md`.
-Tartiblar: `office/prompts/*.md`. Motion vositalari: `office/lib/motion.js`. Render: `bash office/build.sh <id> preview|final`.
+Tartiblar: `office/prompts/*.md`. **Video usuli — 3D studiya (egasi 2026-12-25): har video `kino.json` dan, `office/kino/QOLLANMA.md`**; eski usul (`scene.html` + `office/lib/motion.js`) faqat zaxira. Render: `bash office/build.sh <id> preview|final`. Telefondan video: Actions → «Video yasash (3D studiya)» (`kino.yml`).
 Ofis egasidan hech narsa so'ramaydi; noaniq joyda xavfsiz variantni tanlab, hisobotda aytadi.

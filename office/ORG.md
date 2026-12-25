@@ -23,7 +23,7 @@ Kanallar: Voilà! va Go Topic (ilova reklama videolari — ofis yasaydi va egasi
 | 📤 3-menejer: tahlil | Claude (`analitik` ishchisi) | Har kuni 06:41, birinchi | Kechagi va haftalik statistikani o'qiydi, nima ishladi / nima ishlamadi, xulosani yozadi | `brain/learnings.md` |
 | 👔 Boshliq | Claude | Tahlildan keyin | Miya + xulosalar asosida kunlik reja tuzadi: qaysi ilova, qaysi funksiya, qaysi namuna/prompt, qachon joylanadi. Menejerlarga topshiriq beradi | `office/plan.json` |
 | ✍️ 1-menejer: kontent | Claude (`ssenariychi`) | Har topshiriq uchun | Sahnama-sahna ssenariy (vaqtlari bilan), ekrandagi so'zlar, ovoz nuqtalari, Instagram/YouTube/Telegram tavsiflari | `office/jobs/<id>/brief.md`, `caption.txt`, `title.txt` |
-| 🎬 2-menejer: video | Claude (`motion-dizayner`, `sifat-nazoratchi`) | 1-menejerdan keyin | Motion sahnani HTML'da quradi, renderlaydi, kadrlarni MOTION.md bo'yicha tekshiradi, xatoni tuzatib qayta renderlaydi | `office/ready/<id>.json` + video |
+| 🎬 2-menejer: video | Claude (`motion-dizayner`, `sifat-nazoratchi`) | 1-menejerdan keyin | **3D studiya** (`office/kino/`, 2026-12-25): `kino.json` ssenariysini yozadi, tekshiruvchidan o'tkazadi, kadrlarni ko'radi; oxirgi videoni workflow chizadi | `office/ready/<id>.json` + video |
 | 📤 3-menejer: nashr | Kod (`inbox/publish.py`) | Har 30 daqiqa | Vaqti kelgan videoni Instagram, YouTube, Telegram'ga joylaydi, statistikani yig'adi | shifrlangan holat |
 | ✍️ 1-menejer: kanallar | Claude (`kanal-muharriri`, `iqtibos-muharriri`, `fakt-tekshiruvchi`) | Har kuni + har studiya ishga tushishida (`office/prompts/kanallar.md`) | Bilarmidingiz navbati < 6 yoki apex_wealths < 4 bo'lsa — trend va hook asosida fakt-tekshirilgan hikoyalar; har 7 kunda @h6yotiy uchun 5 iqtibos | `shorts-agent/queue*`, `status-agent/matnlar.json` (REPOS_PAT bilan) |
 | 🎙 Ovoz bo'limi | Claude (`talaffuz-muharriri`) + kod (`shorts-agent/agent/voice.py`: ovoz-tanlovchi, ovoz-nazoratchi, ovoz-muhandisi) | Har navbat to'ldirilganda + har video | `say` matni (to'g'ri talaffuz); bir nechta ovoz yozilib Whisper bilan eng aniqi tanlanadi; ovoz tiniqlashtiriladi. apex_wealths: egasi ovozi bo'lsa o'sha, bo'lmasa AI ovoz | Bilarmidingiz va apex_wealths videolaridagi ovoz |
@@ -36,6 +36,6 @@ Kanallar: Voilà! va Go Topic (ilova reklama videolari — ofis yasaydi va egasi
 - Egasidan savol so'ralmaydi. Noaniq joyda miyadagi qoidaga, u bo'lmasa eng xavfsiz variantga qaror qilinadi va hisobotda aytiladi.
 - Faqat Voilà! (fransuz tili) va Go Topic (koreys tili) ilovalari uchun reklama videolari. Faktlar yoki trading kanallariga joylanmaydi.
 - Har video: MOTION.md dagi kamida 3 ta usul, kuchli o'tishlar, ilovaning haqiqiy ikonkasi va funksiyalari, SFX, oxirida logo + havola. Oddiy slayd-shou taqiqlangan.
-- Har video prompt-kutubxonadan (gotopic/prompt-library) yoki egasining namuna videolaridan (media/motion-examples) bitta g'oyani oladi va qaysi biri olinganini yozadi.
+- Har video prompt-kutubxonadan (brain/prompt-library) yoki egasining namuna videolaridan (media/motion-examples) bitta g'oyani oladi va qaysi biri olinganini yozadi.
 - Pul sarflanmaydi. Fayllar o'chirilmaydi. Kalitlar faylga yozilmaydi. Repo public — shaxsiy ma'lumot yozilmaydi.
 - Mualliflik huquqi bor tovush (`other/clash-royale-king-cry.mp3`) ishlatilmaydi.

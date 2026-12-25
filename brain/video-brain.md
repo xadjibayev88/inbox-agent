@@ -4,7 +4,8 @@ Har video oldidan to'liq o'qiladi. Har video tugagach 2-menejer «Darslar» bo'l
 (takrorini emas, eskirganini almashtirib). Fayl ≤ 120 qator.
 
 ## Ishlab chiqarish qoidalari (tasdiqlangan)
-- Sahna faqat `window.seek(t)` dan hisoblanadi; `office/lib/motion.js` dagi vositalardan foydalan (prujina, easing, kursor, yozish, niqob, shisha).
+- **Doim 3D studiya (egasi 2026-12-25: «videolar juda oddiy», «har doim shu usulda»):** `kino.json` + `office/kino/QOLLANMA.md`. Oldingi kunning ishidan nusxa olinmaydi: muhit, sahnalar tartibi va ilmoq turi har safar boshqa (`tekshir.py` rad etadi). Pastdagi `scene.html` haqidagi darslar faqat zaxira usul uchun.
+- Eski usulda sahna faqat `window.seek(t)` dan hisoblanadi (`office/lib/motion.js`).
 - Har sahnada kamida bitta ko'rinadigan harakat; 0.5 s dan ortiq qotib turmaydi (sekin push-in yoki suzish).
 - Ilova ikonkasi va haqiqiy funksiya nomlari ekranda bo'lsin (`apps/<repo>/public/icon-512.png`).
 - Loop video bo'lsa — oxirgi kadr birinchisiga piksel-piksel teng.

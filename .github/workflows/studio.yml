@@ -44,7 +44,7 @@ jobs:
       - uses: actions/checkout@v4
         with: { repository: xadjibayev88/Salut, path: apps/Salut, fetch-depth: 1 }
       - uses: actions/checkout@v4
-        with: { repository: xadjibayev88/gotopic, ref: ccr-fc013c7c-skmvcg, path: apps/gotopic, fetch-depth: 1 }
+        with: { repository: xadjibayev88/gotopic, path: apps/gotopic, fetch-depth: 1 }
       - uses: actions/checkout@v4
         with: { repository: xadjibayev88/safar-ai, path: apps/safar-ai, fetch-depth: 1 }
       - uses: actions/checkout@v4
@@ -156,6 +156,8 @@ jobs:
           command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
           echo "id=$NEXT_ID" >> "$GITHUB_OUTPUT"
           python3 office/tools.py say video "Studiya: «$(python3 -c "import json;print(json.load(open('office/jobs/$NEXT_ID/job.json'))['idea'][:160])")» videosini boshladim."
+      - uses: ./.github/actions/kino
+        if: steps.take.outputs.id != ''
       - name: 🎬 Video xonasi
         if: steps.take.outputs.id != ''
         continue-on-error: true
@@ -170,6 +172,12 @@ jobs:
             Sen ofisning 2-menejerisan (video). office/prompts/video.md dagi tartibni bajar:
             <JOB> = office/jobs/${{ steps.take.outputs.id }}, <ID> = ${{ steps.take.outputs.id }}.
           claude_args: "--model sonnet --max-turns 100 --allowedTools '${{ env.CLAUDE_TOOLS }},Bash(bash office/build.sh:*),Bash(node:*),Bash(python3:*),Bash(ls:*),Bash(ffprobe:*)'"  # qo'shtirnoq: aks holda probelda bo'linib build.sh rad etiladi
+      - name: 3D studiya — oxirgi video (kino.json, limit sarflanmaydi)
+        if: steps.take.outputs.id != ''
+        timeout-minutes: 45
+        run: |
+          d=office/jobs/${{ steps.take.outputs.id }}
+          if [ -f "$d/kino.json" ] && [ ! -f "$d/video.mp4" ]; then bash office/build.sh "${{ steps.take.outputs.id }}" final; fi
       - name: Videoni joylash va egasiga yuborish
         if: steps.take.outputs.id != ''
         env: { GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }

@@ -1,0 +1,41 @@
+name: Ilova ekranlari (videolar uchun)
+
+# Videolardagi telefonda ilovaning hozirgi ko'rinishi chiqsin: ilovalar shu yerda ishga tushirilib, sahifalari suratga olinadi
+# (office/kino/ekran/). Har oyning 1-kuni va ilova dizayni o'zgarganda qo'lda.
+on:
+  schedule:
+    - cron: "17 2 1 * *"
+  workflow_dispatch:
+
+concurrency:
+  group: ekranlar
+
+permissions:
+  contents: write
+
+jobs:
+  ekran:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { repository: xadjibayev88/gotopic, path: apps/gotopic, fetch-depth: 1 }
+      - uses: actions/checkout@v4
+        with: { repository: xadjibayev88/Salut, path: apps/voila, fetch-depth: 1 }
+      - uses: actions/checkout@v4
+        with: { repository: xadjibayev88/safar-ai, path: apps/safar, fetch-depth: 1 }
+      - uses: ./.github/actions/kino
+      - name: Suratga olish
+        run: |
+          for a in gotopic voila safar; do
+            echo "::group::$a"
+            (cd "apps/$a" && npm ci --silent --no-audit --no-fund && npm run build --silent) && node office/kino/ekran.mjs "$a" "apps/$a" || echo "::warning::$a: ekranlar olinmadi, eskilari qoldi"
+            echo "::endgroup::"
+          done
+      - name: Saqlash
+        run: |
+          git config user.name "ofis-studiya"; git config user.email "inbox-agent@users.noreply.github.com"
+          git add office/kino/ekran
+          git diff --cached --quiet || git commit -q -m "studiya: ilova ekranlari yangilandi [skip ci]"
+          bash office/gitpush.sh

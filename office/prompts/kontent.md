@@ -8,7 +8,8 @@ Avval o'qi: `brain/script-brain.md`, `brain/hooks.md`, `brain/trends.md`, `brain
 
 1. `hook-ustasi` → `<JOB>/hooks.md` (5 variant, tanlangani).
 2. `ssenariychi` → `<JOB>/brief.md`, `caption.txt`, `title.txt` (tanlangan hook bilan boshlansin).
+   Sahnalar `office/kino/QOLLANMA.md` dagi turlardan yig'ilsin (sarlavha, soz, savol, royxat, telefon, raqam, izoh, buyum, sham, logo): har sahna yonida `tur` nomi va ekrandagi yozuv. Oldingi 3 videodan boshqa tartib va boshqa ilmoq turi.
 3. `ssenariy-tahrirchi` → brief/caption/title ni tuzatadi.
-4. O'zing tekshir: faktlar brand.md / INSTAGRAM.md ga mos, vaqt qoidalari, ≥ 3 MOTION.md usuli, ekranda ≤ 4 so'z.
+4. O'zing tekshir: faktlar brand.md / INSTAGRAM.md ga mos, vaqt qoidalari, ≥ 4 xil sahna turi, ekranda bir vaqtda ≤ 5 so'z.
 5. `<JOB>/report-kontent.md` — 2–4 qatorlik o'zbekcha hisobot (g'oya, hook, manba: prompt/namuna/trend).
 6. `<JOB>/lessons-script.md` — bu ishdan 1–2 ta yangi dars (har biri bitta qator, «- » bilan). Yangi narsa bo'lmasa — fayl yozma.

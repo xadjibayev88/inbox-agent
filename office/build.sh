@@ -26,6 +26,8 @@ if [ -n "$kino" ]; then
   if ls "$job"/qism/*.mp4 >/dev/null 2>&1; then  # parallel ishlar chizgan bo'laklar (kino.yml, office.yml)
     for f in "$job"/qism/*.mp4; do echo "file '$PWD/$f'"; done > "$tmp/r.txt"; ffmpeg -hide_banner -v error -y -f concat -safe 0 -i "$tmp/r.txt" -c copy "$tmp/kino.mp4"
   else node office/kino/render.mjs "$job" "$tmp/kino.mp4"; fi
+  bor=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$tmp/kino.mp4")
+  python3 -c "import sys; sys.exit(0 if float('$bor') >= float('$dur') - 0.2 else 1)" || { echo "Video chala: $bor s, kerak $dur s (bo'lak yetishmayapti)"; exit 1; }
   kadr=(-i "$tmp/kino.mp4")
 else node office/render.cjs "$job/scene.html" "$tmp/frames" "$dur" 30; kadr=(-framerate 30 -i "$tmp/frames/%05d.jpg"); fi
 python3 office/mix.py "$job/cues.json" "$repo/media/sfx" "$tmp/bed.wav"

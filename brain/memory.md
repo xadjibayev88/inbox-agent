@@ -47,7 +47,7 @@ Ofis har ish oldidan shuni o'qiydi. Yangi bilim `brain/learnings.md` ga yoziladi
 - Musiqa har videoga mos, kesishlar zarbga tushadi.
 
 ## Prompt kutubxonasi
-- `gotopic/prompt-library/` — prompt-motion.com dan 239 ta video prompt (`README.md` jadvali, `prompts.json`). Video uchun mosini tanlab, ilovaga moslash va qaysi prompt olinganini yozish kerak.
+- `brain/prompt-library/` — prompt-motion.com dan 239 ta video prompt (`README.md` jadvali, `prompts.json`). Video uchun mosini tanlab, ilovaga moslash va qaysi prompt olinganini yozish kerak.
 - Product-film skill (Remotion mahsulot videolari) ham bor, lekin ofis HTML + seek(t) usulida ishlaydi.
 
 ## Joylash jadvali (oldingi kelishuv)
