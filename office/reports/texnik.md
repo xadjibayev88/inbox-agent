@@ -1,12 +1,16 @@
 # Texnik hisobot (2026-12-25)
 
-Run loglari o'qilmadi (`gh run view` ruxsati yo'q). Sabablar kodni o'qishdan chiqarilgan **taxminlar**. Hech narsa o'zgartirilmadi.
+Muammolar bor, lekin sabablari aniqlanmadi: `gh run view/list` buyruqlari ruxsat so'ramoqda (ham ishchi, ham men uchun bloklangan). Hech narsa o'zgartirilmadi.
 
-## Muammolar
-1. **status-agent / Status joylash** (9/9 yiqilgan, hech qachon ishlamagan). Ehtimol Secrets yetishmayapti yoki eskirgan: `IG_ACCESS_TOKEN`, `VIDEO_REPO`, `VIDEO_REPO_TOKEN` (yoki `CLOUDINARY_URL`). Kod va cron to'g'ri ko'rinadi. Kerak: Secrets'ni tekshirish, so'ng workflow'ni qo'lda ishga tushirish. Log: https://github.com/xadjibayev88/status-agent/actions/runs/51675372080
-2. **Apex_Agent_Gemini / Signal va chorlov Reels** (12/13 yiqilgan). Ehtimol `IG_ACCESS_TOKEN` eskirgan, Instagram kunlik limiti yoki `GEMINI_API_KEY` kvotasi tugagan. 13 ta cron ortiqcha urinish yaratadi. Kerak: logdagi aniq xatoni ko'rish: https://github.com/xadjibayev88/Apex_Agent_Gemini/actions/runs/51669803220
-3. **Apex_Agent_Gemini / Forex maktabi** (41 soatdan beri ishlamagan). Dars matnlari normal, kontent xatosi yo'q. Ehtimol `TELEGRAM_BOT_TOKEN` yoki `TELEGRAM_CHANNEL` yo'q yoki noto'g'ri, yoki bot kanalda admin emas. Kerak: `school.yml` ni qo'lda ishga tushirib logni ko'rish. `school_state.json` ni qo'lda tahrirlama.
-4. **inbox-agent / Tuzatuvchi** (❌, lekin 0 xato, 42 ta run). Ehtimol soxta signal. Hech narsa kerak emas.
+1. **status-agent / Status joylash** — 9/9 yiqilgan, hech qachon ishlamagan.
+   Sabab: noma'lum (log o'qilmadi). Hech qachon ishlamagani odatda sozlash xatosini bildiradi (kalit/secret yo'q yoki workflow xatosi).
+   Log: https://github.com/xadjibayev88/status-agent/actions/runs/51675372080
+2. **Apex_Agent_Gemini / Signal va chorlov Reels** — 12/13 yiqilgan.
+   Sabab: noma'lum. Bitta ish o'tgani uchun kod to'liq buzuq emas. Tashqi sabab bo'lishi mumkin (API limiti, token muddati).
+   Log: https://github.com/xadjibayev88/Apex_Agent_Gemini/actions/runs/51669803220
+3. **Apex_Agent_Gemini / Forex maktabi** — 43 soat ishlamagan. Oxirgi ish 12-24 12:28 UTC da yiqilgan, keyin yangi ish chiqmagan.
+   Sabab: noma'lum. Jadval to'xtagan bo'lishi mumkin.
 
-## Xulosa
-Muammolar kod xatosi emas, tashqi sabab (kalit, token, kvota) ko'rinadi. Aniq tasdiqlash uchun run loglarini o'qish kerak.
+**Keyingi qadam:** `gh run view <id> -R <repo> --log-failed` va `gh run list` buyruqlariga ruxsat berilsa, sabab topiladi va xavfsiz tuzatish qilinadi.
+
+Eslatma: inbox-agent ichidagi "Tuzatuvchi" (❌, 0 xato) va "Ofis" (1 xato) holatlari ham tekshirilmadi.
