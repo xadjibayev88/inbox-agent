@@ -1,4 +1,4 @@
-# Hook banki (hook-ovchi yozadi) — yangilangan: 2026-12-24 (<=80 qator)
+# Hook banki (hook-ovchi yozadi) — yangilangan: 2026-12-25 (<=80 qator)
 
 Format: EN shablon -> UZ variant (lotin, <=7 so'z) -> nega ishlaydi -> manba.
 Ustuvorlik: `brain/learnings.md` (12-22, Instagram @gotopic, 40 o'lchangan video, mediana 694): ismim (ism/tug'ilgan sana izohga) 206 519; sozingiz (so'zni izohga yoz) 80 228; kpop-sozlar 9 804 (saqlash 2,4%, ulashish 3,7%); oy 9 532. 1000 dan past: ilmoq (313-377), funksiya reklamasi, quruq fakt, ilova ichidan yozuv, K-drama viktorina. «O'zingni top» 6 variant o'rt. 1 039: interaktivning o'zi yetarli emas. Ismim 12-21 varianti 318 (bitta o'lchov). Oxirgi 5 video o'rt. 342: yangi format kuniga <=1. Natija 2 ta chiqishga tayanadi (84%).
@@ -76,4 +76,5 @@ Taqiq: yolg'on clickbait, qo'rqitish, savdo maslahati, «obuna bo'ling» bilan o
 
 ## Egasining iboralari (Kasbly karuseli, 12-01) va tekshirilmaganlar
 - Boshlanish: «Buni endi bildim…» · «Mana, nega bu ishlamaydi…» · Ushlab turish: «Lekin bu yerda bir muammo bor…» · Yakun (hook emas): «Foydali bo'lsa, saqlab qo'ying…»
+- 12-25 (3 qidiruv; yana birlamchi tadqiqot YO'Q, vendor): learnings 12-25 (55 video, mediana 584): ismim 223 325 (izoh 5,0%), sozingiz 81 471 (10,5%), kpop-sozlar 10 241; >1000 qaytgan: qizil-kun 1574 (sanali mavzu), eshitish-testi 1531, fasl 2280, 3soz 2225. Yangi sinov (kuniga <=1): Go Topic "Bugun qizil kun: 빨간 날 nima?" (sanali, 25-27 dek) · "3 so'zni to'g'ri ayta olasanmi?" (eshitish-testi); Voilà "2027: 5 fransuzcha ibora" + «maqsadingni yoz». Yangi umumiy dalil yo'q: "hook 70-80%", "real odam 3 s ichida" (Metricool) tekshirilmagan; o'z retention egri chizig'ingda sinab ko'r. [HookConfessions](https://t.me/s/HookConfessions/11) [Metricool](https://newsletter.metricool.com/p/8-ideas-for-your-short-videos-and-a-100-meter-world-record) [Opus](https://www.opus.pro/blog/youtube-shorts-hook-formulas)
 - Tekshirilmagan (birlamchi manbasiz, va'da emas): "3 s ushlash 68%/71%", "84% yakuniy ko'rish", "pain-point +23%", "loop 2x", "curiosity +42%", "85% ovozsiz", "1,3 s Meta", ">60% retention", "<30% swipe".

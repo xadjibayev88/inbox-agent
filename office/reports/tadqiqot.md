@@ -1,4 +1,5 @@
-# Tadqiqot hisoboti — 2026-12-24
-1. **Yil-yakuni formatlari** ("December Really Said…", "2026 da eng ko'p so'ralgan 5 so'z" karuseli): Go Topic va Voilà uchun 31-dekabrgacha "2027 uchun 10 ta so'z" karuseli va "12 soniyada 12 so'z" qo'yilsin. Manbalar faqat vendor bloglari, ko'rish soni tasdiqlanmagan.
-2. **Til-ilova reklamalarida "X demang, Y deng" va "ustoz xatoni tuzatadi" hooklari** (RocketShip, 12 071 reklama, snapshot): Go Topic — «Do'stga 감사합니다 demang. 고마워 deng»; Voilà — «Do'stga "Bonjour" demang. "Salut" deng». Kuniga 1 tadan, sinov sifatida.
-3. **Yangi motion usul/prompt topilmadi** (prompts_new.json bo'sh): eng yaxshi 3 o'zgarmadi — U29, U22, U27. Nusxalar (mediana ~824) originalga yetmayapti, shuning uchun >1000 qaytgan formatlarga (3soz, fasl, eshitish-testi, K-pop so'z) yangi so'z bilan tayaning.
+# Tadqiqot hisoboti — 2026-12-25
+1. **Yil-yakuni formatlari:** yangi viral format topilmadi (manbalar faqat vendor bloglari). 31-dekabrgacha "2027" karuseli va "12 soniyada 12 so'z" ustuvor: Go Topic va Voilà ikkalasiga.
+2. **Hook:** ishlagan "ismim" (223 325) va "sozingiz" (81 471) o'zagini saqlang. Go Topic uchun sinov: «Bugun qizil kun: 빨간 날 nima?» va «3 so'zni to'g'ri ayta olasanmi?», kuniga ≤1 ta. Voilà: «2027: 5 fransuzcha ibora» + «maqsadingni yoz» (sinov, ko'rish raqami yo'q).
+3. **Prompt/usul:** yangi prompt yo'q (prompts_new.json bo'sh). Bitta usul qo'shildi, U41: renderdan oldin talabni aniqlash, keyin kadrlarni tekshirish. Barcha ofis videolariga qo'llanadi.
+Cheklov: platformaning birlamchi ma'lumoti topilmadi; "70–80%" kabi raqamlar tekshirilmagan.
