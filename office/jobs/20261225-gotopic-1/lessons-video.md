@@ -1,0 +1,2 @@
+- 20261225: Savol/javob ritmi (3 qator, 3.6 s sikl) uchun oldingi kun scene.html dan boshlash va P=[savol, javob, keyingi] massivi yetadi; faol qatorga «ma'nosi?» placeholder qo'yilsa panel bo'sh ko'rinmaydi.
+- 20261225: Savol pillida 3 nuqta (so'nuvchi) + matn 40 px, pill eni 940 px — matn kesilmaydi; javob paytida pillni yashirib, qatorga «javob · emas» ni bitta qatorda yoz.
