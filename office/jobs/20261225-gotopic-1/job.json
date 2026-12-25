@@ -1,0 +1,20 @@
+{
+ "id": "20261225-gotopic-1",
+ "app": "gotopic",
+ "idea": "SAQLAB QOLISH + K-drama eshitish testi (eshitish-testi 1 531, haftasiga 1 ta qaytgan format): «Drama'da eshitgan so'zingiz o'zbekcha eshitiladi!» — 3 ta koreys so'zi o'zbekcha tovushga o'xshab eshitiladi (Yusufxon o'qiydi), 3 s da «nima deb eshitdingiz?», so'ng haqiqiy ma'no. So'zlar 12-21 eshitish-testi va oldingi «soxta do'st» videolaridagilardan boshqa bo'lsin (ssenariychi tekshiradi), fakt-tekshiruvchi tasdiqlaydi. Oxirida ilovaning HAQIQIY «kunlik so'z» va seriya ekrani (faqat mavjud ekran): «Yil tugashiga 6 kun — bugungi seriyani uzmang». «Izohga: nima deb eshitdingiz?» va «saqlab qo'ying». Qo'shiq audiosi, drama kadri va aktyor yo'q; harflar qimirlamaydi.",
+ "feature": "Kunlik so'z, seriya va XP (haqiqiy ekran)",
+ "source": "learnings 12-25 tavsiya 3 (eshitish-testi 1 531 qaytgan format) + trends C.14 «Misheard lyrics» (BuzzFeed 2026-12-04, qo'shiqsiz) + hooks Go Topic #8 + prompts U17 screencast-birinchi + prompt-library: adamdesgns-478d6d + reference: ref-14",
+ "techniques": [
+  "Faol nuqtali ro'yxat",
+  "Niqobli va kinetik matn",
+  "Shisha pill va nur",
+  "Bo'lim paneli"
+ ],
+ "duration": 20,
+ "publish_at": "2026-12-25 17:00",
+ "platforms": [
+  "instagram",
+  "youtube",
+  "telegram"
+ ]
+}

@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8">
+<title>Go Topic — Nima deb eshitdingiz?</title>
+<link rel="stylesheet" href="../20261202-gotopic-ilova-topik/assets/fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0B0D24}
+.a{position:absolute;left:0;top:0}
+.ub{font-family:'Unbounded',sans-serif;font-weight:900;color:#EEF0FF}
+.on{font-family:'Onest',sans-serif;font-weight:700;color:#EEF0FF}
+.kr{font-family:'Noto Sans KR',sans-serif;font-weight:900;color:#EEF0FF}
+.c{position:absolute;left:0;width:1080px;text-align:center;white-space:nowrap}
+.glow{position:absolute;border-radius:50%;filter:blur(150px)}
+.gl{background:rgba(255,255,255,.12);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:1.5px solid rgba(255,255,255,.22);border-radius:36px}
+.grad{background:linear-gradient(135deg,#B49CFF,#FF8FD0)}
+.sc{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.pk{color:#FF8FD0}.gd{color:#FFD23F}.dk{color:#0B0D24}
+</style></head><body>
+<div id="g1" class="glow" style="width:900px;height:900px;background:#7B5CF0;opacity:.35"></div>
+<div id="g2" class="glow" style="width:800px;height:800px;background:#E0479E;opacity:.26"></div>
+
+<!-- 1: hook (loop: t=0 va t=20 bir xil, kirish niqobi yo'q) -->
+<div id="s1" class="sc">
+  <div class="c ub" style="top:560px;font-size:110px;line-height:136px">Bu o'zbekcha</div>
+  <div class="c ub pk" style="top:710px;font-size:190px;line-height:230px">emas!</div>
+  <div class="c kr" style="top:1050px;font-size:150px;line-height:180px;opacity:.28">얼마 몰라</div>
+</div>
+<!-- 2-7: ro'yxat + pill -->
+<div id="s3" class="sc">
+  <div id="rows"></div>
+  <div id="dot" class="a" style="left:60px;top:0;width:44px;height:44px;border-radius:50%;background:#FFD23F;box-shadow:0 0 30px #FFD23F"></div>
+  <div id="qp" class="a gl" style="left:70px;top:1460px;width:940px;height:210px;border-radius:105px;overflow:hidden">
+    <div class="a" style="left:46px;top:87px;width:36px;height:36px;border-radius:50%;background:#FFD23F" id="d0"></div>
+    <div class="a" style="left:100px;top:87px;width:36px;height:36px;border-radius:50%;background:#FF8FD0" id="d1"></div>
+    <div class="a" style="left:154px;top:87px;width:36px;height:36px;border-radius:50%;background:#B49CFF" id="d2"></div>
+    <div class="a ub" style="left:230px;top:0;font-size:40px;line-height:210px;white-space:nowrap">Nima deb eshitdingiz?</div></div>
+</div>
+<!-- 8-9: telefon -->
+<div id="s6" class="sc" style="perspective:2400px">
+  <div id="t6" class="c ub" style="top:200px;font-size:112px;line-height:136px">Uzmang</div>
+  <div id="ph" class="a gl" style="left:160px;top:470px;width:760px;height:1300px;border-radius:70px;overflow:hidden">
+    <div id="p6" class="a" style="left:0;top:0;width:760px;height:1300px">
+      <div class="a" style="left:0;top:90px;width:760px;text-align:center"><svg width="190" height="190" viewBox="0 0 24 24"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-4 3-6 .5 2 1.5 2.5 2 2.500C11 8 10 5 12 2z" fill="#FFB020" stroke="#FFD23F" stroke-width=".6"/></svg></div>
+      <div id="sn" class="a ub" style="left:0;top:300px;width:760px;text-align:center;font-size:200px;line-height:220px">3</div>
+      <div class="a ub" style="left:0;top:540px;width:760px;text-align:center;font-size:62px;line-height:80px">kunlik seriya!</div>
+      <div id="wk" class="a" style="left:50px;top:700px;width:660px;height:120px"></div>
+      <div class="a on" style="left:60px;top:880px;width:640px;text-align:center;font-size:44px;line-height:60px;opacity:.7">Ketma-ket 3 kun o'qiyapsiz. To'xtamang!</div>
+      <div class="a grad" style="left:60px;top:1080px;width:640px;height:130px;border-radius:65px"><div class="a ub dk" style="left:0;width:640px;text-align:center;font-size:44px;line-height:130px">Davom etish</div></div>
+    </div>
+    <div id="p7" class="a" style="left:0;top:0;width:760px;height:1300px">
+      <div class="a" style="left:0;top:0;width:760px;height:140px;background:rgba(255,255,255,.08);border-bottom:1.5px solid rgba(255,255,255,.18)"><img class="a" src="../../../apps/gotopic/public/icon-512.png" style="left:34px;top:22px;width:96px;height:96px;border-radius:24px"><div class="a ub" style="left:160px;top:30px;font-size:48px;line-height:80px">Profil</div></div>
+      <div class="a ub" style="left:40px;top:180px;font-size:44px;line-height:70px;opacity:.8">Statistika</div>
+      <div id="st"></div><div class="a" style="left:40px;top:1090px;width:660px;height:170px;border-radius:40px;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.2)"><div class="a ub" style="left:30px;top:20px;font-size:84px;line-height:130px">5</div><div class="a on" style="left:150px;top:50px;font-size:40px;line-height:70px;opacity:.75">Xatosiz dars</div></div>
+    </div>
+  </div>
+  <div id="t7a" class="c ub" style="top:200px;font-size:96px;line-height:120px">Yil tugashiga</div>
+  <div id="t7b" class="c ub gd" style="top:330px;font-size:112px;line-height:136px">6 kun</div>
+</div>
+<!-- 10: saqlash pill -->
+<div id="s8" class="sc">
+  <div id="ch8" class="sc"></div>
+  <div id="pill8" class="a gl" style="border-radius:130px;overflow:hidden">
+    <div class="a grad" style="left:50px;top:50px;width:160px;height:160px;border-radius:50%"><svg width="160" height="160" viewBox="0 0 24 24"><path d="M8 5h8v14l-4-3-4 3z" fill="#0B0D24"/></svg></div>
+    <div class="a ub" style="left:250px;top:76px;font-size:58px;line-height:108px;white-space:nowrap">Saqlab qo'ying</div></div>
+</div>
+<!-- 11: chiplar -->
+<div id="s9" class="sc">
+  <div id="ch9"></div>
+  <div id="bub" class="a gl" style="left:90px;top:420px;width:900px;height:150px;border-radius:75px"><div class="a ub" style="left:0;width:900px;text-align:center;font-size:42px;line-height:150px">Nima deb eshitdingiz?</div></div>
+</div>
+<!-- 12: logo -->
+<div id="logo" class="a" style="overflow:hidden;background:radial-gradient(circle at 35% 30%,#FF8FD0,#7B5CF0 70%)"><img id="lgi" src="../../../apps/gotopic/public/icon-512.png" style="width:100%;height:100%;display:block;opacity:0"></div>
+<div id="lname" class="c ub" style="top:1060px;font-size:110px;line-height:130px">Go Topic</div>
+<div id="llink" class="c on" style="top:1210px;font-size:50px;color:#B49CFF">gotopic.up.railway.app</div>
+
+<script src="../../lib/motion.js"></script>
+<script>
+const {clamp, lerp, ease, prog, reveal, tf} = M;
+const $ = (id) => document.getElementById(id);
+const px = (el, x, y, w, h) => Object.assign(el.style, {left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px'});
+const vis = (el, o) => { el.style.opacity = clamp(o); el.style.display = o > 0.002 ? '' : 'none'; };
+const win = (t, a, b, i = 0.25, o = 0.25) => t < a || t >= b ? 0 : Math.min(prog(t, a, i), 1 - prog(t, b - o, o, ease.inCubic));
+const kf = (t, k, fn = ease.inOutExpo) => {
+  if (t <= k[0][0]) return k[0].slice(1);
+  for (let i = 0; i < k.length - 1; i++) if (t < k[i + 1][0]) { const p = fn((t - k[i][0]) / (k[i + 1][0] - k[i][0])); return k[i].slice(1).map((v, j) => lerp(v, k[i + 1][j + 1], p)); }
+  return k[k.length - 1].slice(1);
+};
+// [Hangul, [javob, "emas" so'zi]]; P = [savol boshi, javob boshi, keyingisi]
+const W = [['얼마', ['qancha?', 'olma emas']], ['몰라', ['bilmayman', 'molla emas']], ['다리', ["ko'prik", 'dori emas']]];
+const P = [[1.4, 4.0, 5.0], [5.0, 7.6, 8.6], [8.6, 11.2, 12.2]];
+const RY = (i) => 300 + i * 370;
+$('rows').innerHTML = W.map((w, i) => `<div id="rw${i}" class="a gl" style="left:60px;top:${RY(i)}px;width:960px;height:330px;border-radius:56px;overflow:hidden">
+  <div id="rb${i}" class="a grad" style="left:0;top:0;width:960px;height:330px;opacity:0"></div>
+  <div class="a ub" id="rn${i}" style="right:50px;top:0;font-size:64px;line-height:330px;opacity:.3">${i + 1}</div>
+  <div id="rk${i}" class="a kr" style="left:0;top:0;width:960px;text-align:center;font-size:170px;line-height:330px">${w[0]}</div>
+  <div id="rq${i}" class="a on dk" style="left:0;top:236px;width:960px;text-align:center;font-size:50px;line-height:70px;opacity:0">ma'nosi?</div>
+  <div id="rm${i}" class="a on dk" style="left:0;top:236px;width:960px;text-align:center;font-size:50px;line-height:70px;opacity:0;white-space:nowrap">${w[1][0]} · ${w[1][1]}</div></div>`).join('');
+$('wk').innerHTML = ['Du', 'Se', 'Ch', 'Pa', 'Ju', 'Sh', 'Ya'].map((d, i) => `<div class="a" style="left:${i * 96}px;top:0;width:84px;text-align:center"><div class="a ${i < 3 ? 'grad' : ''}" style="left:12px;top:0;width:60px;height:60px;border-radius:50%;${i < 3 ? '' : 'background:rgba(255,255,255,.15)'}"></div><div class="a on" style="left:0;top:70px;width:84px;font-size:32px;opacity:.6">${d}</div></div>`).join('');
+const STAT = [['3', 'Kunlik seriya', '#FFB020'], ['120', 'Jami XP', '#FFD23F'], ['24', "O'rganilgan so'z", '#B49CFF'], ['3', 'Eng uzun seriya', '#FF8FD0']];
+$('st').innerHTML = STAT.map((s, i) => `<div id="sg${i}" class="a" style="left:${40 + (i % 2) * 340}px;top:${280 + Math.floor(i / 2) * 400}px;width:320px;height:370px;border-radius:40px;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.2)"><div class="a" style="left:30px;top:34px;width:20px;height:20px;border-radius:50%;background:${s[2]}"></div><div class="a ub" style="left:30px;top:110px;font-size:100px;line-height:110px">${s[0]}</div><div class="a on" style="left:30px;top:280px;font-size:34px;opacity:.75;white-space:nowrap">${s[1]}</div></div>`).join('');
+const CH = ['얼마', '몰라', '다리'];
+const CP = [[70, 760], [670, 760], [370, 1060]];
+const chip = (id, i) => `<div id="${id}${i}" class="a gl" style="left:${CP[i][0]}px;top:${CP[i][1]}px;width:340px;height:260px;border-radius:50px"><div class="a kr" style="left:0;width:340px;text-align:center;font-size:110px;line-height:260px">${CH[i]}</div></div>`;
+$('ch8').innerHTML = CH.map((c, i) => chip('c8_', i)).join('');
+$('ch9').innerHTML = CH.map((c, i) => chip('c9_', i)).join('');
+
+function seek(t) {
+  const ph = 2 * Math.PI * t / 20;
+  tf($('g1'), {x: 90 + 260 * Math.sin(ph), y: 160 + 120 * Math.cos(ph)});
+  tf($('g2'), {x: 260 - 240 * Math.sin(ph), y: 1000 + 160 * Math.sin(ph + 1)});
+
+  // 1 (0–1.4; 19.8 dan qaytadi)
+  const s1 = $('s1');
+  const s1o = t < 1.4 ? 1 : t >= 19.8 ? prog(t, 19.8, 0.2, ease.linear) : 0;
+  vis(s1, s1o); s1.style.clipPath = t < 1.4 ? `inset(0 0 ${prog(t, 1.0, 0.4, ease.inOutExpo) * 100}% 0)` : 'none';
+
+  // 2–7 (1.4–12.3): ro'yxat
+  const w3 = t >= 1.4 && t < 12.3; vis($('s3'), w3 ? Math.min(prog(t, 1.4, 0.3), 1 - prog(t, 12.0, 0.3, ease.inCubic)) : 0);
+  if (w3) {
+    const idx = t < 5.0 ? 0 : t < 8.6 ? 1 : 2, [st, as] = P[idx];
+    const ans = prog(t, as, 0.25), isAns = t >= as;
+    for (let i = 0; i < 3; i++) {
+      const act = i === idx ? prog(t, st, 0.18) : (i === idx - 1 ? 1 - prog(t, st, 0.18) : 0);
+      $('rb' + i).style.opacity = act; $('rw' + i).style.opacity = i === idx ? 1 : 0.5;
+      $('rk' + i).style.color = act > 0.5 ? '#0B0D24' : '#EEF0FF';
+      $('rk' + i).style.lineHeight = lerp(330, 220, act) + 'px';
+      $('rq' + i).style.opacity = i === idx ? 0.5 * act * (1 - ans) : 0;
+      $('rm' + i).style.opacity = i === idx ? ans : (i < idx ? 0 : 0);
+      $('rn' + i).style.opacity = i === idx ? 0 : 0.3;
+      $('rw' + i).style.transform = `translateX(${(1 - prog(t, 1.4 + i * 0.08, 0.5)) * 140}px)`;
+    }
+    const prev = Math.max(idx - 1, 0), jp = idx === 0 ? 1 : prog(t, st, 0.35, ease.outCubic);
+    const y = lerp(RY(prev), RY(idx), jp) + 143 - 80 * Math.sin(Math.PI * jp) * (idx === 0 ? 0 : 1);
+    $('dot').style.opacity = idx === 0 ? prog(t, 1.5, 0.2) : 1; $('dot').style.transform = `translateY(${y}px)`;
+    // savol pill: javob paytida yo'qoladi; 3-2-1 nuqtalari so'nadi
+    const qa = (isAns ? 0 : prog(t, st, 0.25)) * 1;
+    vis($('qp'), qa); $('qp').style.transform = `translateY(${(1 - qa) * 40}px)`;
+    for (let k = 0; k < 3; k++) $('d' + k).style.opacity = 1 - prog(t, st + 0.9 + k * 0.5, 0.2, ease.linear);
+  }
+
+  // 8–9 (12.0–15.9): telefon
+  const w6 = t >= 12.0 && t < 15.9; vis($('s6'), w6 ? Math.min(prog(t, 12.0, 0.3), 1 - prog(t, 15.6, 0.3, ease.inCubic)) : 0);
+  if (w6) {
+    const g = prog(t, 12.0, 0.6, ease.outExpo), sw = prog(t, 14.0, 0.4, ease.inOutExpo);
+    const tilt = t < 14.0 ? 20 * prog(t, 12.2, 1.4, ease.inOutExpo) : 20 * (1 - sw);
+    $('ph').style.transform = `rotateX(${tilt}deg) scale(${lerp(0.6, 1, g)})`;
+    $('p6').style.opacity = 1 - sw; $('p7').style.opacity = sw;
+    $('p6').style.display = sw > 0.99 ? 'none' : ''; $('p7').style.display = sw < 0.01 ? 'none' : '';
+    $('sn').textContent = Math.round(lerp(0, 3, prog(t, 12.4, 0.6, ease.outCubic)));
+    const a6 = 1 - prog(t, 13.8, 0.2, ease.inCubic);
+    vis($('t6'), Math.min(prog(t, 12.3, 0.3), a6));
+    const a7 = Math.min(prog(t, 14.1, 0.3), 1 - prog(t, 15.5, 0.2, ease.inCubic));
+    vis($('t7a'), a7); vis($('t7b'), a7); $('t7a').style.clipPath = reveal(prog(t, 14.1, 0.35)); $('t7b').style.clipPath = reveal(prog(t, 14.2, 0.35));
+    for (let i = 0; i < 4; i++) { const p = prog(t, 14.1 + i * 0.08, 0.35); tf($('sg' + i), {y: 30 * (1 - p), o: p}); }
+  }
+
+  // 10 (15.8–17.7): saqlash pill
+  const w8 = win(t, 15.8, 17.7, 0.2, 0.2); vis($('s8'), w8);
+  if (w8 > 0) {
+    const k = prog(t, 17.2, 0.45, ease.inOutExpo);
+    px($('pill8'), 100, 840, 880, 260); $('pill8').style.transform = `translateY(${60 * k}px) scale(${1 - 0.6 * k})`;
+    CH.forEach((c, i) => { const e = $('c8_' + i); e.style.opacity = 0.3 * prog(t, 15.9 + i * 0.12, 0.4); e.style.filter = 'blur(6px)'; });
+  }
+
+  // 11 (17.6–18.4): chiplar
+  const w9 = win(t, 17.6, 18.5, 0.15, 0.2); vis($('s9'), w9);
+  if (w9 > 0) {
+    const gat = prog(t, 17.95, 0.4, ease.inOutExpo);
+    CH.forEach((c, i) => { const p = prog(t, 17.6 + i * 0.08, 0.3), e = $('c9_' + i);
+      e.style.opacity = p; e.style.transform = `translate(${(540 - 170 - CP[i][0]) * gat}px,${(1000 - CP[i][1]) * gat}px) scale(${1 - 0.7 * gat}) translateY(${40 * (1 - p)}px)`; });
+    const b = prog(t, 17.65, 0.3); $('bub').style.opacity = b * (1 - gat); $('bub').style.transform = `translateY(${(1 - b) * 30}px)`;
+  }
+
+  // 12 (18.0–20): logo
+  const lg = $('logo');
+  const [lx, ly, ld, lr] = kf(t, [[18.0, 540, 1000, 200, 50], [18.5, 540, 1000, 720, 50], [18.9, 540, 1000, 720, 50], [19.2, 540, 760, 320, 22]], (p) => (p >= 1 ? 1 : 1 - Math.pow(1 - p, 3)));
+  const fade = prog(t, 18.2, 0.2, ease.linear) * (1 - prog(t, 19.6, 0.2, ease.inCubic));
+  lg.style.display = t >= 18.2 && fade > 0.01 ? '' : 'none';
+  px(lg, lx - ld / 2, ly - ld / 2, ld, ld); lg.style.borderRadius = lr + '%'; lg.style.opacity = fade;
+  $('lgi').style.opacity = prog(t, 18.7, 0.3);
+  tf($('lname'), {y: 30 * (1 - prog(t, 19.1, 0.3)), o: prog(t, 19.1, 0.3) * (1 - prog(t, 19.6, 0.2, ease.inCubic))}); $('lname').style.clipPath = reveal(prog(t, 19.1, 0.3));
+  tf($('llink'), {o: prog(t, 19.3, 0.2) * (1 - prog(t, 19.6, 0.2, ease.inCubic))});
+}
+window.seek = seek;
+window.ready = M.ready().then(() => document.fonts.load("900 40px 'Noto Sans KR'", '얼마몰라다리')).then(() => seek(0));
+</script></body></html>

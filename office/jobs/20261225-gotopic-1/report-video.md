@@ -1,0 +1,3 @@
+Video tayyor (20 s, 9:16, 5.2 MB): niqobli hook «Bu o'zbekcha emas!», 얼마/몰라/다리 faol nuqtali ro'yxati + shisha pill (3-2-1), ilovaning Result va Profil ekranlari telefon maketida, «Saqlab qo'ying» pilli, chiplar → logo (loop).
+Ovoz: ELEVENLABS_API_KEY yo'qligi sababli voice.mp3 yaratilmadi — video faqat musiqa/sfx bilan; voice.txt tayyor, kalit qo'shilgach `python3 office/voice.py` va final qayta ishga tushiriladi. Vaqtlar brief jadvalidan.
+Tuzatish: 0 (preview 1-urinishda o'tdi). Ishchi agentlar chaqirilmadi, sifat nazoratini sheet.jpg bo'yicha o'zim qildim (bitta tekshiruv, talab 2 ta). Ekran «haqiqiy yozuv» emas, ilova ekranlarining qayta chizilgan nusxasi (oldingi videolardagidek). 몰라 ma'nosi taxminiy.

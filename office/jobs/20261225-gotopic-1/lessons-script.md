@@ -1,0 +1,2 @@
+- Eshitish-testi so'zlarini avval office/jobs va office/ready da grep qil (12-21 va 12-03 da 바보/아빠/오이/차/오빠/아파, 12-12 da 맛있다, ismim da 김 ishlatilgan).
+- 3 so'zli test + ilova ekrani 20 s ga sig'ishi uchun savol pauzasi ~2,6 s, javob 1 s qilib hisobla (job dagi 3 s sig'maydi).
