@@ -187,7 +187,7 @@ jobs:
           id=${{ steps.take.outputs.id }}; d=office/jobs/$id
           python3 office/tools.py say video "$d/report-video.md" || true
           git config user.name "ofis-studiya"; git config user.email "inbox-agent@users.noreply.github.com"
-          git add "$d"/*.md "$d"/*.txt "$d"/*.json "$d"/scene.html "$d"/sheet.jpg 2>/dev/null || true
+          for f in "$d"/*.md "$d"/*.txt "$d"/*.json "$d"/scene.html "$d"/sheet.jpg; do [ ! -f "$f" ] || git add "$f"; done  # yo'q fayl bitta bo'lsa ham git add hech narsa qo'shmaydi
           git diff --cached --quiet || git commit -q -m "studiya: $id ish fayllari [skip ci]"
           bash office/gitpush.sh || true
           if [ ! -f "$d/video.mp4" ]; then
