@@ -28,6 +28,8 @@ env:
   INBOX_BOT_TOKEN: ${{ secrets.INBOX_BOT_TOKEN }}
   TELEGRAM_OWNER_ID: ${{ secrets.TELEGRAM_OWNER_ID }}
   CLAUDE_CODE_DISABLE_BACKGROUND_TASKS: "1"
+  BASH_DEFAULT_TIMEOUT_MS: "600000"  # 3D kadrlar (preview) 2 daqiqadan oshishi mumkin
+  BASH_MAX_TIMEOUT_MS: "1800000"
   CLAUDE_TOOLS: "Read,Write,Edit,Glob,Grep,Task,Agent"
   BACKLOG_TARGET: "6"
   HAS_PAT: ${{ secrets.REPOS_PAT != '' }}

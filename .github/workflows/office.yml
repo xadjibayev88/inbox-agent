@@ -38,6 +38,8 @@ env:
   # Ishchilar (subagentlar) fonda emas, menejer kutib turgan holda ishlasin — aks holda sessiya
   # tugaganda ular ham to'xtaydi (2026-11-28 dagi birinchi ishga tushishda shunday bo'lgan).
   CLAUDE_CODE_DISABLE_BACKGROUND_TASKS: "1"
+  BASH_DEFAULT_TIMEOUT_MS: "600000"  # 3D kadrlar (preview) 2 daqiqadan oshishi mumkin
+  BASH_MAX_TIMEOUT_MS: "1800000"
 
 jobs:
   plan:
