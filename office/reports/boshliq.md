@@ -335,3 +335,21 @@ Hozir 12:52, 2 soat qoidasi: 12:30 slotlari o'tdi. Bugun 17:00 va 20:30, ikkinch
 
 saqlab-qolish ishchisi: brain/retention.md ni yangilash kerak (bugun payshanba; fayl hali yo'q).
 **Xavf:** @gotopic.uz obunachi soni o'lchanmayapti; status-agent va Signal Reels ❌; memory.md MAQSAD jadvali eskirgan (oy 9 581, ismim 219 112, sozingiz 81 203, kpop-sozlar 10 140).
+
+## 2026-12-25 10:57 — kunlik reja
+Hozir 10:57, 2 soat qoidasi: bugungi 12:30 slotlari o'tdi. Bugun 17:00 va 20:30, ikkinchi 12:30 slotlari ertaga (12-26). Bugun juma, saqlab-qolish qatori kerak emas (brain/retention.md hali yo'q).
+1. **Go Topic** 17:00 — SAQLAB QOLISH + K-drama eshitish testi (eshitish-testi 1 531 formati, yangi so'zlar): o'zbekcha eshitiladigan 3 koreys so'zi, oxirida ilovaning haqiqiy kunlik so'z/seriya ekrani, «saqlab qo'ying».
+2. **Go Topic** 20:30 — «ismim» asl mexanikasi aynan (yil/oy/kun raqamlari → koreyscha ism), faqat hook yangi. Bitta tajriba.
+3. **Go Topic** 12-26 12:30 — K-drama «3 so'z» (대박, 미안해, 헐; 오빠 olinmadi, u 12-16 da bor).
+4. **Voilà!** 20:30 — «yolg'on do'st» viktorinasi; 12-26 12:30 — fransuz sleng (ikkalasi 12-23 dan beri ishlab chiqarilmagan, qayta qo'yildi).
+5. **Safar AI** 17:00 — YAPON tili, «Ish suhbatida o'zingizni tanishtirish» (course-ja-c.ts dan, narxsiz, faqat Instagram; ingliz va polyak yaqinda bo'lgan).
+
+**Nega:** 31-dekabrgacha 1000+ obunachi, 6 kun qoldi. Analitik: nusxalar mexanikani o'zgartirgani uchun ishlamadi, K-pop «saqlab qo'ying» nusxasi 10 241 → 650 (to'xtatildi, bugun K-pop so'z yo'q). >1000 qaytgan formatlardan eshitish-testi va 3 so'z olindi. Go Topic 3/3 interaktiv/K-pop/K-drama (70% dan yuqori). FORMULA-8, hikoya reels, yangi-yil/servis, funksiya reklamasi rejada yo'q.
+**Qaror (egasidan so'ralmadi):** «eng yaxshi videoning 2 ta varianti» qoidasi bu safar faqat 1 ta ismim varianti bilan bajarildi: ismim nusxalari mediana 824, shuning uchun ikkinchi variantga alohida kun kutiladi — 12-24 dagi shu tajribaning natijasi stats.da yo'q.
+
+**Topshiriqlar:**
+- ✍️ ssenariychi: brief/caption/title; koreys va fransuz so'zlarini avval fakt-tekshiruvchi tasdiqlasin (헐 ma'nosi, eshitish-testi so'zlari 12-21 dagilardan farq qilsin); «ismim» da mexanika o'zgarmasin, to'liq ism so'ralmasin; seriya ekrani faqat ilovada mavjud bo'lsa; Safar iboralari faqat course-ja-c.ts dan, narxsiz.
+- 🎬 motion-dizayner: MOTION.md dan ≥3 usul, harflar qimirlamaydi, Hangul va yapon yozuvi xavfsiz zonada, ovoz — Yusufxon (Safar: ovozsiz); sifat-nazoratchi kontakt varag'ini tekshiradi.
+- 📤 nashr: avtomatik (Safar — faqat Instagram).
+
+**Xavf:** @gotopic.uz obunachi soni o'lchanmayapti; status-agent va Signal Reels ❌; memory.md MAQSAD jadvali eskirgan; Voilà videolari 12-23 dan beri rejalashtirilib ishlab chiqarilmagan; Voilà/Safar uchun ko'rish raqamlari yo'q.
