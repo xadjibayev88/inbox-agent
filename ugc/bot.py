@@ -288,6 +288,25 @@ def fail() -> None:
     say(j["chat"], "⚠️ Bu safar tayyorlab bo'lmadi." + (f"\nSabab: {html.escape(why)}" if why else "") + "\nVideoni qayta yuborib ko'ring; yana shunday bo'lsa, menga (Claude) ayting.", j.get("reply"))
 
 
+def check() -> None:
+    """Sirlar va 20 MB dan katta fayl yo'li ishlashini tekshiradi: egasiga ovozsiz sinov fayli, Telethon bilan qayta yuklash, o'chirish."""
+    print("bot:", "@" + api("getMe")["username"])
+    print("sirlar:", {k: bool(env(k)) for k in ("TELEGRAM_OWNER_ID", "BRAIN_KEY", "TG_API_ID", "TG_API_HASH")})
+    data, out = os.urandom(24 << 20), WORK / "tekshir"
+    out.mkdir(parents=True, exist_ok=True)
+    (f := out / "sinov.bin").write_bytes(data)
+    m = api("sendDocument", {"document": f}, chat_id=env("TELEGRAM_OWNER_ID"), disable_notification=True, caption="Tekshiruv, hozir o'chadi")
+    try:
+        asyncio.run(telethon([{"msg": m["message_id"]}], out))
+    except Exception as e:
+        raise SystemExit(f"katta fayl: XATO {type(e).__name__}") from None      # xato matnida sir bo'lishi mumkin
+    finally:
+        api("deleteMessage", chat_id=m["chat"]["id"], message_id=m["message_id"])
+    if not (out / "0.mp4").exists() or (out / "0.mp4").read_bytes() != data:
+        raise SystemExit("katta fayl: XATO, yuklangan fayl asliga teng emas")
+    print("katta fayl: joyida, 24 MB to'liq yuklandi")
+
+
 def main() -> None:
     a = sys.argv[1:]
     if a[0] == "listen":
@@ -297,7 +316,7 @@ def main() -> None:
     elif a[0] == "reel":                                              # tuzatishda faqat aytilgan reel render qilinadi
         print((job().get("reel") if (WORK / "job.json").exists() else None) or "")
     else:
-        {"fetch": fetch, "send": send, "save": save, "fail": fail}[a[0]]()
+        {"fetch": fetch, "send": send, "save": save, "fail": fail, "check": check}[a[0]]()
 
 
 if __name__ == "__main__":
