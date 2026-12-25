@@ -1,0 +1,26 @@
+name: Video-bot tekshiruvi
+
+# Qo'lda ishga tushiriladi: sirlar to'g'rimi va 20 MB dan katta video yo'li ishlaydimi (ugc/bot.py check). Logga sir chiqmaydi.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tekshir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -q "requests>=2.31" "cryptography>=42" "telethon==1.*" cryptg
+      - run: python -m ugc.bot check
+        env:
+          UGC_BOT_TOKEN: ${{ secrets.UGC_BOT_TOKEN }}
+          TELEGRAM_OWNER_ID: ${{ secrets.TELEGRAM_OWNER_ID }}
+          BRAIN_KEY: ${{ secrets.BRAIN_KEY }}
+          TG_API_ID: ${{ secrets.TG_API_ID }}
+          TG_API_HASH: ${{ secrets.TG_API_HASH }}
