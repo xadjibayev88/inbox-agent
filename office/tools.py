@@ -11,6 +11,7 @@ python3 office/tools.py when <id>               — tavsiya qilingan joylash vaq
 import json
 import os
 import sys
+import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -71,10 +72,20 @@ def _tg(method: str, **kw):
     if not (token and owner):
         print("Telegram kaliti yo'q — hisobot yuborilmadi", file=sys.stderr)
         return
-    r = requests.post(f"https://api.telegram.org/bot{token}/{method}", timeout=120,
-                      data={"chat_id": owner, **kw.pop("data", {})}, files=kw.pop("files", None))
-    if not r.json().get("ok"):
-        print(f"Telegram: {r.json().get('description')}", file=sys.stderr)
+    data, files = {"chat_id": owner, **kw.pop("data", {})}, kw.pop("files", None)
+    # Katta video sekin yuklanadi: hisobot yuborilmasa ham navbatga qo'yish ishi yiqilmasin (2026-12-25 dagi uzilish).
+    for n in range(3):
+        for f in (files or {}).values():
+            f.seek(0)
+        try:
+            r = requests.post(f"https://api.telegram.org/bot{token}/{method}", timeout=(20, 300), data=data, files=files).json()
+        except (requests.RequestException, ValueError) as e:
+            print(f"::warning::Telegram {method}: {type(e).__name__}, urinish {n + 1}/3")
+            time.sleep(5 * (n + 1))
+            continue
+        if not r.get("ok"):
+            print(f"Telegram: {r.get('description')}", file=sys.stderr)
+        return
 
 
 def say(role: str, src: str) -> None:
