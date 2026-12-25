@@ -105,7 +105,7 @@ const hookScene=(r,img,t,f,he,cov)=>{const hot=r.mood===1||r.stamp?1:0;stage(t+3
   if(r.hookView==='preppy')preppy(img,540,yy+(1-pop)*240,s*(r.props.length>1?.98:1.03),{rot:Math.sin(t*1.3)*.02,rw:16,scarf:r.scarf});
   else if(r.hookView==='cut')person(img,r.head?.['0']??[.5,.1],(cov?1.05:1+.03*ease(t/.5)+t*.02),(1-pop)*300);
   else{camCard(img,r.head?.['0']?.[0]??.5);fly(FLAT,1,t,t,[[.2,1,0,430],[.2,1,0,430],1])}
-  const e=cov?1:ease((t+.1)/.6),fl=Math.sin(t*2.2)*10;r.props.forEach((p,i)=>{let[x,y,ro]=SLOT[i];if(r.hookView==='cut'){y=1300;x=i?172:872;if(r.stamp){y=i&&HX<560?860:1130;x=i&&HX>=560?HX-400:Math.min(HX+400,905)}}PROP[p.n](mix(i?-220:1300,x,e),y+(i?-fl:fl),1,ro,cov?1.7:t,p.t)});
+  const e=cov?1:ease((t+.1)/.6),fl=Math.sin(t*2.2)*10;r.props.forEach((p,i)=>{let[x,y,ro]=SLOT[i];if(r.hookView==='cut'){y=1440;x=i?172:872;if(r.stamp){y=i&&HX<560?860:1130;x=i&&HX>=560?HX-400:Math.min(HX+400,905)}}PROP[p.n](mix(i?-220:1300,x,e),y+(i?-fl:fl),1,ro,cov?1.7:t,p.t)});
   if(r.stamp){if(cov)stamp(540,1450,1.08,1,r.stamp);else{const q=(f-17)/5;if(q>0)stamp(520,r.hookView==='cut'?1430:1340,mix(2.4,.98,ease(q)),cl(q*2),r.stamp)}}
   {const v=g.createLinearGradient(0,240,0,900);v.addColorStop(0,al(C.night,r.hookView==='preppy'?0:.7));v.addColorStop(1,al(C.night,0));g.fillStyle=v;g.fillRect(0,0,W,900)}hookText(r,cov?null:t,cov?0:(f-(he-6))/7,cov?215:168,cov)};
 // ——— kadr
@@ -132,7 +132,7 @@ const draw=async(n,ff)=>{const r=PLAN[n],i=Math.floor(ff),t=ff/F;g=main.getConte
   else if(INFO.w/INFO.h>.8){stage(t,{cy:700,hot:who==='me'?1:0,bright:.25});camCard(img,r.head?.[ci]?.[0]??.5);fly(FLAT,mix(.55,1,ease((a+1)/13)),a/F,t,sh)}
   else{const Z=[1.02,1.13,1.06,1.18],q=ease((ff-jt+1)/11),z=mix(j?Z[(j-1)%4]:1.16,Z[j%4],q)+(lf/F)*.012;g.filter='contrast(1.07) saturate(1.14)';cover(g,img,W,H,r.head?.[ci]?.[0]??.5,z,.42);g.filter='none';const v=g.createLinearGradient(0,0,0,420);v.addColorStop(0,al(C.night,.55));v.addColorStop(1,al(C.night,0));g.fillStyle=v;g.fillRect(0,0,W,420)}
   {const v=g.createLinearGradient(0,1010,0,1230);v.addColorStop(0,al(C.night,0));v.addColorStop(1,al(C.night,.9));g.fillStyle=v;g.fillRect(0,1010,W,H-1010)}
-  if(cap)caption(cap[0],ff-cap[1],cap[2]-cap[1],1296,108,2);pill(who,E,i,1096,a/12-(end<5?1:0));effects(r,c,ff,t,view)};
+  if(cap)caption(cap[0],ff-cap[1],cap[2]-cap[1],1296,108,2);effects(r,c,ff,t,view);pill(who,E,i,1096,a/12-(end<5?1:0))};
 const count=(img,f,len,t)=>{const j=Math.floor(f/8),q=(f%8)/8;stage(t,{hot:j>=3?1:0,cy:900});if(j>=5){const z=(f-40)/8;stage(t,{cy:1060});g.fillStyle=al(C.night,.72);g.fillRect(0,0,W,H);img&&preppy(img,540,1080,1.25+z*.12,{rim:C.vio2,rw:10});return}
   img&&preppy(img,540,1330,.8+f*.004,{});const d=String(5-j),s=mix(980,720,ease((q+.12)*1.4));g.save();g.translate(MX,880);g.strokeStyle=al(C.vio,.35);g.lineWidth=26;g.beginPath();g.arc(0,-40,400,0,7);g.stroke();g.strokeStyle=j===4?C.pink:C.vio;g.lineCap='round';g.beginPath();g.arc(0,-40,400,-1.57,-1.57+6.283*cl(1-f/40));g.stroke();font(s*.72);g.textAlign='center';g.lineJoin='round';g.lineWidth=60;g.strokeStyle=C.night;g.strokeText(d,0,s*.26-40);g.fillStyle=j===4?C.pink:C.txt;g.fillText(d,0,s*.26-40);g.restore();img&&preppy(img,540,1330,.8+f*.004,{})};
 // ——— yakun: Preppy GoPrep logosidagi kapsulaga aylanadi
