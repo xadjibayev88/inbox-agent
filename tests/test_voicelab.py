@@ -33,6 +33,13 @@ class Res:
         return self._d
 
 
+# Haqiqiy javobda (2026-12-26) language=uz so'ralsa ham boshqa til ovozlari qaytadi.
+VOICES = [{"id": "v0", "name": "Adam", "gender": "male", "language": "fr", "category": "narration"},
+          {"id": "v1", "name": "Sardor", "gender": "male", "language": "uz", "category": "narration"},
+          {"id": "v2", "name": "Lola", "gender": "female", "language": "uz"},
+          {"id": "v3", "name": "Jasur", "gender": "male", "language": "uz"}]
+
+
 class Http:
     """Soxta VoiceLab: tarmoqqa chiqmaydi."""
     def __init__(self, posts=None):
@@ -42,8 +49,8 @@ class Http:
         if url.endswith("/v1/tts/languages"):
             return Res(data={"models": [{"id": "lison", "languages": ["uz"]}, {"id": "lison-v2", "languages": ["en", "uz"]}]})
         if url.endswith("/v1/voices"):
-            return Res(data={"data": [{"id": "v1", "name": "Sardor", "gender": "male"}, {"id": "v2", "name": "Lola", "gender": "female"},
-                                      {"id": "v3", "name": "Jasur", "gender": "male"}]})
+            page = (params or {}).get("page", 1)
+            return Res(data={"data": VOICES[page - 1:page], "pagination": {"has_next": page < len(VOICES)}})   # haqiqiy javobdek sahifalangan
         if url.startswith("https://audio"):
             assert headers is None      # imzolangan havolaga kalit ketmasin
             return Res(content=tone(1))
@@ -70,6 +77,14 @@ class VoiceLabTest(unittest.TestCase):
 
     def test_sardor_tanlanmaydi(self):
         self.assertEqual(vl.Client("k", Http()).choose()[1]["name"], "Jasur")
+
+    def test_faqat_ozbek_ovozi(self):
+        with self.assertRaises(vl.VoiceLabError):
+            vl.pick_voice(VOICES[:2])
+
+    def test_suniy_hikoyachi_ovoz_birinchi(self):
+        amir = {"id": "v9", "name": "Zafar", "gender": "male", "language": "uz", "category": "Narration", "description": "An original synthetic adult voice"}
+        self.assertEqual(vl.pick_voice([*VOICES, amir])["id"], "v9")
 
     def test_soz_vaqtlari(self):
         http = Http()

@@ -79,11 +79,17 @@ def pick_model(catalog: dict) -> str:
 
 
 def pick_voice(voices: list[dict]) -> dict:
-    """Har safar bitta ovoz: brend ovozi o'zgarib turmasin. Erkak ovozi, Sardor emas."""
-    ok = [v for v in voices if not any(s in v.get("name", "").lower() for s in SKIP_VOICES)]
+    """Har safar bitta ovoz: brend ovozi o'zgarib turmasin. Faqat o'zbek ovozi (xizmat boshqa tillarnikini ham qaytaradi),
+    Sardor emas; hikoya o'qishga mo'ljallangan sun'iy ovoz birinchi — real odam ovozidan ko'ra xavfsiz."""
+    ok = [v for v in voices if v.get("language") == LANG and not any(s in v.get("name", "").lower() for s in SKIP_VOICES)]
     if not ok:
         raise VoiceLabError("mos o'zbekcha ovoz topilmadi")
-    return min(ok, key=lambda v: (v.get("gender") != "male", v.get("featured_rank") or 999, v.get("name", ""), v["id"]))
+
+    def rank(v: dict) -> tuple:
+        about = f"{v.get('description') or ''} {v.get('short_description') or ''}".lower()
+        return ("synthetic" not in about and "sintetik" not in about, "narration" not in (v.get("category") or "").lower(),
+                v.get("gender") != "male", v.get("featured_rank") or 999, v.get("name", ""), v["id"])
+    return min(ok, key=rank)
 
 
 def trim(pcm: array.array, keep: float = 0.04) -> array.array:
@@ -146,7 +152,16 @@ class Client:
         fixed = os.environ.get("VOICELAB_VOICE_ID", "").strip()
         if fixed:
             return model, {"id": fixed, "name": fixed}
-        return model, pick_voice(self._get("/v1/voices", language=LANG, model_id=model).get("data", []))
+        return model, pick_voice(self._voices(model))
+
+    def _voices(self, model: str) -> list[dict]:
+        out: list[dict] = []
+        for page in range(1, 11):
+            d = self._get("/v1/voices", language=LANG, model_id=model, page_size=100, page=page)
+            out += d.get("data", [])
+            if not (d.get("pagination") or {}).get("has_next"):
+                break
+        return out
 
     def say(self, text: str, model: str, voice: str) -> bytes:
         body = {"text": text, "language": LANG, "voice_id": voice, "model_id": model, "use_cache": True}
