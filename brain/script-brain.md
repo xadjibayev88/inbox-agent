@@ -18,8 +18,6 @@ Har ssenariydan oldin o'qiladi. Har ssenariy tugagach «Darslar» bo'limiga 1–
 - 1-qator ilmoq (≤ 8 so'z) → 2–4 qator foyda (✅) → chaqiruv «havola profilda» → 6–10 xeshteg (#fransuztili / #koreystili, #tilorganish, #uzbekistan ...).
 
 ## Darslar
-- 20261208: 20261208: «Tarjima qilib bo'lmaydi» kabi da'voni lug'at izohi tasdiqlamaydi — ilmoqni savolga («bu nima?») qur, da'vo qilma.
-- 20261217: 20261217: job g'oyasidagi «o'yinlar (2x XP)» kodda yo'q — 2x do'kondan olinadigan 15 daqiqalik kuchaytirgich (game.ts); ekranga faqat «2x» belgisi, narx va «o'yinlarda» da'vosi yozilmaydi.
 - 20261217: 20261217: 화이팅 yana job.json da (20261208/20261213 darsi takrori) — ekranda 파이팅; ssenariydan oldin Hangul so'zni lug'atda grep qil.
 - 20261208: 20261208: Jim harf haqidagi videoda kursda yozilmagan «sabab» va transkripsiyani va'da qilma — faqat kursdagi so'zni ko'rsat, jim harfni chiz, ovozni ilovaning tinglash tugmasiga qoldir.
 - 20261208: 20261208: Mashq savollarida topik.ts da to'g'ri javob har doim birinchi variant — videoda variantlar tartibini aralashtir (spoyler bo'lmasin) va izohni (why) aynan o'sha savoldan ol.
@@ -43,3 +41,5 @@ Har ssenariydan oldin o'qiladi. Har ssenariy tugagach «Darslar» bo'limiga 1–
 - 20261225: 3 so'zli test + ilova ekrani 20 s ga sig'ishi uchun savol pauzasi ~2,6 s, javob 1 s qilib hisobla (job dagi 3 s sig'maydi).
 - 20261221: Safar polyak: «Boli» (yakka) va «Bolą» (ko'plik: plecy) farqi kursning o'zida bor — ikkala ibora bitta videoda bo'lsa, shakl farqini ekranda belgila va transkripsiya yozma (kursda yo'q).
 - 20261221: Voilà slengi: kursdagi etimologiya (fou→louf→chelou) bahsli — ssenariyda faqat kursda va umum tanilgan juftni (femme→meuf) ayt, qolganiga faqat ma'no yoz va «norasmiy» belgila.
+- 20261222: Hori ovozli qo'ng'irog'ida (VoiceHub/LiveCall) so'z-so'z talaffuz bahosi kodda yo'q — talaffuz videosida Hori «eshitadi/gaplashing» deydi, «baholaydi» demaydi.
+- 20261222: «Ayting» oynasi 3 s emas, 2 s: 3 so'zli quiz 20 s ga faqat shunda hook, izoh va logo bilan sig'adi.
