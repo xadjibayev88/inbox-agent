@@ -18,8 +18,6 @@ Har ssenariydan oldin o'qiladi. Har ssenariy tugagach «Darslar» bo'limiga 1–
 - 1-qator ilmoq (≤ 8 so'z) → 2–4 qator foyda (✅) → chaqiruv «havola profilda» → 6–10 xeshteg (#fransuztili / #koreystili, #tilorganish, #uzbekistan ...).
 
 ## Darslar
-- 20261217: 20261217: 화이팅 yana job.json da (20261208/20261213 darsi takrori) — ekranda 파이팅; ssenariydan oldin Hangul so'zni lug'atda grep qil.
-- 20261208: 20261208: Jim harf haqidagi videoda kursda yozilmagan «sabab» va transkripsiyani va'da qilma — faqat kursdagi so'zni ko'rsat, jim harfni chiz, ovozni ilovaning tinglash tugmasiga qoldir.
 - 20261208: 20261208: Mashq savollarida topik.ts da to'g'ri javob har doim birinchi variant — videoda variantlar tartibini aralashtir (spoyler bo'lmasin) va izohni (why) aynan o'sha savoldan ol.
 - 20261208: 20261208: Hangul gap + chiplar qatori bor sahnalarda ekran so'zi hisobini brief boshida belgila (gap=1 blok, chiplar=1 blok, sanagich=1).
 - 20261208: 20261208: Hookda karta/sanagich raqamlari ekran so'zi hisobiga kiradi — raqamsiz hook tanlab, 1/2/3 ni keyingi sahnaga qo'y.
@@ -43,3 +41,5 @@ Har ssenariydan oldin o'qiladi. Har ssenariy tugagach «Darslar» bo'limiga 1–
 - 20261221: Voilà slengi: kursdagi etimologiya (fou→louf→chelou) bahsli — ssenariyda faqat kursda va umum tanilgan juftni (femme→meuf) ayt, qolganiga faqat ma'no yoz va «norasmiy» belgila.
 - 20261222: Hori ovozli qo'ng'irog'ida (VoiceHub/LiveCall) so'z-so'z talaffuz bahosi kodda yo'q — talaffuz videosida Hori «eshitadi/gaplashing» deydi, «baholaydi» demaydi.
 - 20261222: «Ayting» oynasi 3 s emas, 2 s: 3 so'zli quiz 20 s ga faqat shunda hook, izoh va logo bilan sig'adi.
+- 20261222: Safar nemis: «Halt» faqat qo'llanmada (course-de.ts:197), u4l2 so'zlarida yo'q — so'z sahnasini qo'llanma ekranidan qur.
+- 20261222: Sahnada «to'rtta belgi» deganda sanab ko'r: Achtung + 3 belgi = 4 so'z; sarlavha («Xavfsizlik so'zlari») ham ekran so'zi hisobiga kiradi.
