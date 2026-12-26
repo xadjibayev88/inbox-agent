@@ -18,7 +18,6 @@ Har ssenariydan oldin o'qiladi. Har ssenariy tugagach «Darslar» bo'limiga 1–
 - 1-qator ilmoq (≤ 8 so'z) → 2–4 qator foyda (✅) → chaqiruv «havola profilda» → 6–10 xeshteg (#fransuztili / #koreystili, #tilorganish, #uzbekistan ...).
 
 ## Darslar
-- 20261216: 9 ta ibora × 1.2 s = 10.8 s: Hori va «30 000 so'z» ni bitta sahnaga birlashtir, shunda 20 s ga hook, izoh, saqlash va logo sig'adi.
 - 20261216: Kun raqami o'yinida 10+ yig'indi qoidasini ekranga emas, tavsifga yoz (ekran ≤4 so'z).
 - 20261208: 20261208: «Tarjima qilib bo'lmaydi» kabi da'voni lug'at izohi tasdiqlamaydi — ilmoqni savolga («bu nima?») qur, da'vo qilma.
 - 20261217: 20261217: job g'oyasidagi «o'yinlar (2x XP)» kodda yo'q — 2x do'kondan olinadigan 15 daqiqalik kuchaytirgich (game.ts); ekranga faqat «2x» belgisi, narx va «o'yinlarda» da'vosi yozilmaydi.
@@ -43,3 +42,4 @@ Har ssenariydan oldin o'qiladi. Har ssenariy tugagach «Darslar» bo'limiga 1–
 - 20261224: 20261224: job g'oyasidagi «bugungi so'z» ekrani kodda yo'q (20261223 darsi takrori) — ekranga «bugungi so'z» yozma, faqat «Saqlab qo'ying» (post uchun).
 - 20261225: Eshitish-testi so'zlarini avval office/jobs va office/ready da grep qil (12-21 va 12-03 da 바보/아빠/오이/차/오빠/아파, 12-12 da 맛있다, ismim da 김 ishlatilgan).
 - 20261225: 3 so'zli test + ilova ekrani 20 s ga sig'ishi uchun savol pauzasi ~2,6 s, javob 1 s qilib hisobla (job dagi 3 s sig'maydi).
+- 20261221: Safar polyak: «Boli» (yakka) va «Bolą» (ko'plik: plecy) farqi kursning o'zida bor — ikkala ibora bitta videoda bo'lsa, shakl farqini ekranda belgila va transkripsiya yozma (kursda yo'q).
