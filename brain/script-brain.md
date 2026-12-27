@@ -18,8 +18,6 @@ Har ssenariydan oldin o'qiladi. Har ssenariy tugagach «Darslar» bo'limiga 1–
 - 1-qator ilmoq (≤ 8 so'z) → 2–4 qator foyda (✅) → chaqiruv «havola profilda» → 6–10 xeshteg (#fransuztili / #koreystili, #tilorganish, #uzbekistan ...).
 
 ## Darslar
-- 20261208: 20261208: Mashq savollarida topik.ts da to'g'ri javob har doim birinchi variant — videoda variantlar tartibini aralashtir (spoyler bo'lmasin) va izohni (why) aynan o'sha savoldan ol.
-- 20261208: 20261208: Hangul gap + chiplar qatori bor sahnalarda ekran so'zi hisobini brief boshida belgila (gap=1 blok, chiplar=1 blok, sanagich=1).
 - 20261208: 20261208: Hookda karta/sanagich raqamlari ekran so'zi hisobiga kiradi — raqamsiz hook tanlab, 1/2/3 ni keyingi sahnaga qo'y.
 - 20261208: 20261208: «Belgi/taqdir» o'yinlari brief'da «hazil» deb belgilanadi; hook va'dasi «hech qachon unutmaysiz» kabi xotira kafolatiga aylanmasin (Aqlli takrorlash faqat kuch chizig'i).
 - 20261216: 20261216: Safar so'z juftlari course-<til>.ts da bir qatorda turadi (pl: 155) — brief manbasiga qator raqamini yoz; kursor yozgan matn ekranda ko'rinmasa ham so'z hisobiga kirishini aniq belgila.
@@ -43,3 +41,5 @@ Har ssenariydan oldin o'qiladi. Har ssenariy tugagach «Darslar» bo'limiga 1–
 - 20261222: «Ayting» oynasi 3 s emas, 2 s: 3 so'zli quiz 20 s ga faqat shunda hook, izoh va logo bilan sig'adi.
 - 20261222: Safar nemis: «Halt» faqat qo'llanmada (course-de.ts:197), u4l2 so'zlarida yo'q — so'z sahnasini qo'llanma ekranidan qur.
 - 20261222: Sahnada «to'rtta belgi» deganda sanab ko'r: Achtung + 3 belgi = 4 so'z; sarlavha («Xavfsizlik so'zlari») ham ekran so'zi hisobiga kiradi.
+- 20261223: 20261223: Kunlik vazifalar matnlari QUEST_POOL da {n} shablon (game.ts:578-585) va kunga qarab o'zgaradi — brief'da bitta kombinatsiyani tanla va «bugungi vazifa» deb da'vo qilma; «Hori bilan {n} ta xabar…» 6 so'z, ≤4 qoidasiga sig'maydi.
+- 20261223: 20261223: UI kartasidagi barcha o'qiladigan matn ekran so'zi hisobiga kiradi — kartaning boshqa qatorlarini xira (blur) qil va bir vaqtda faqat bitta qatorni ochiq qoldir.
