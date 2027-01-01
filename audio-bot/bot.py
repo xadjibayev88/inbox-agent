@@ -1,7 +1,7 @@
 """@audio_ajrat_bot — videodan musiqani (ovozni) MP3 qilib ajratadi. Faqat standart kutubxona va ffmpeg.
 
 Webhook rejimi: xabar kelganda server uyg'onadi, bo'sh turganda uxlaydi. Fayllar ish tugashi bilan o'chadi, hech narsa saqlanmaydi.
-Muhit: TELEGRAM_BOT_TOKEN (majburiy), PORT, RAILWAY_PUBLIC_DOMAIN (webhook manzili).
+Muhit: TELEGRAM_BOT_TOKEN (majburiy), PORT, RENDER_EXTERNAL_HOSTNAME yoki RAILWAY_PUBLIC_DOMAIN (webhook manzili, serverning o'zi beradi).
 """
 import hashlib
 import hmac
@@ -160,9 +160,9 @@ class Server(BaseHTTPRequestHandler):
 
 def sozla():
     """Webhook, buyruqlar va bot tavsifi."""
-    domen = os.environ.get("RAILWAY_PUBLIC_DOMAIN")
+    domen = os.environ.get("RENDER_EXTERNAL_HOSTNAME") or os.environ.get("RAILWAY_PUBLIC_DOMAIN")
     if not domen:
-        log("RAILWAY_PUBLIC_DOMAIN yo'q: webhook qo'yilmadi")
+        log("server manzili noma'lum: webhook qo'yilmadi")
         return
     url = f"https://{domen}/telegram"
     try:
