@@ -19,7 +19,7 @@ Egasi: «videolar juda oddiy bo'lgan, eng zo'r motion, smooth usulda yasasin, ha
 
 | tur | maydonlar | qachon |
 |---|---|---|
-| `sarlavha` | `matn` (≤34 belgi), `ost`, `usul` (tik, chuqur, aylan, tush) | ilmoq, katta fikr |
+| `sarlavha` | `matn` (≤34 belgi), `ost`, `usul` (tik, chuqur, aylan, tush, tiniq — harflar xiradan tiniqlashadi) | ilmoq, katta fikr |
 | `soz` | `xorij`, `oqilish`, `mano`, `izoh`, `raqam`, `ochil` (kartaning aylanish vaqti) | bitta so'z: o'ylatib, keyin ochish |
 | `savol` | `savol`, `javoblar` (2–4 ta, ≤16 belgi), `togri` (0 dan), `ochil` | viktorina, izoh yig'adi |
 | `royxat` | `matn`, `qatorlar: [{xorij, mano, t, tur}]`, `qolsin` | 2–4 ta so'z ketma-ket (`tur`: maqsad — yashil, stop — qizil) |
@@ -28,7 +28,13 @@ Egasi: «videolar juda oddiy bo'lgan, eng zo'r motion, smooth usulda yasasin, ha
 | `izoh` | `matn`, `misol`, `javob` | «izohga yozing» chaqirig'i |
 | `buyum` | `nom`, `matn`, `ost` | 3D buyum: olov, tanga, chaqmoq, baliq, soyabon, kubok, nishon, quloqchin, kitob, film, yulduz, qalqon, belgi, medal, suhbat, kompas, taqvim, harf, sovga |
 | `sham` | `matn`, `darajalar: [{matn, y, tur: maqsad\|stop}]`, `yonalish` | Apexory: sham grafik |
-| `logo` | `shior`, `havola`, `matn` | oxiri (≥2,2 s) |
+| `logo` | `shior`, `havola`, `matn`, `usul` (aylan, yigil) | oxiri (≥2,2 s); `yigil` — rangli bo'laklar ilova belgisiga yig'iladi |
+| **`yol`** | `nuqtalar: [{matn, t}]` (2–4 ta, ≤18 belgi), `matn` | 3D xaritada yorug' yo'l o'sib boradi, oxirgi nuqta yashil: bosqichlar, reja, o'quv yo'li |
+| **`dasta`** | `kartalar` (3–5 ta, ≤18 belgi), `tanla` (0 dan), `ochil`, `matn` | kartalar yoyiladi, to'g'risi aylanib oldinga chiqadi: tanlov, «qaysi biri?» |
+| **`yigil`** | `rasm`, `sozlar` (3–6 ta, ≤12 belgi), `matn` | so'zlar uchib telefonga yig'iladi: lug'at, «hammasi bitta joyda» |
+| **`kayfiyat`** | `holatlar: [{ob, matn, t}]` (2–4 ta; `ob`: kun, yomgir, shom, tun), `matn` | osmon o'zgaradi, yozuv ag'dariladi: kun tartibi, seriya, «har doim vaqt bor» |
+
+**Har videoda qalin yozilgan to'rttadan kamida bittasi bo'ladi (egasi 2027-01-01: «shu namunalar har bir videoda ishlatilsin»), ketma-ket ikki videoda bittasi takrorlanmaydi — tekshiruvchi rad etadi.** Usullar manbasi: `status-videos/docs/motion-vexio-usullari.md` (faqat usul olingan; u yerdagi video, logo va matn ko'chirilmaydi).
 
 Ilova ekranlari tayyor: `office/kino/ekran/<ilova>/*.jpg` (haqiqiy ilovadan olingan, «Ilova ekranlari» ishi har oyning 1-kuni va qo'lda yangilaydi). Boshqa sahifa kerak bo'lsa — `ekran.mjs` dagi `SAHIFA` ga qo'shiladi.
 
@@ -43,4 +49,4 @@ Ilova ekranlari tayyor: `office/kino/ekran/<ilova>/*.jpg` (haqiqiy ilovadan olin
 - Apexory: foyda va'dasi yo'q, `caption.txt` da xavf ogohlantirishi bor (oxirgi kartada o'zi chiqadi).
 
 ## Yangi narsa qo'shish
-Yangi sahna turi — `bloklar.js` (qaytaradi `{g, at(t), tez(t)}`, hammasi faqat `t` dan) + `tekshir.py` dagi `TUR` va `CHEGARA`. Yangi buyum — `gotopic/tools/hud3d/scene.js` da chizilib, `buyum.js` ga. Kadrlar: `node office/kino/render.mjs <JOB> <papka> --rasm 1,5,9`.
+Yangi sahna turi — `bloklar.js` yoki `usullar.js` (qaytaradi `{g, at(t), tez(t)}`, hammasi faqat `t` dan) + `tekshir.py` dagi `TUR` va `CHEGARA`. Yangi buyum — `gotopic/tools/hud3d/scene.js` da chizilib, `buyum.js` ga. Kadrlar: `node office/kino/render.mjs <JOB> <papka> --rasm 1,5,9`.

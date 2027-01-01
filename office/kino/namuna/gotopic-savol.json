@@ -33,29 +33,18 @@
    "ochil": 10.8
   },
   {
-   "tur": "telefon",
-   "t": 13.2,
-   "matn": "O'zingiz *yozib* ko'ring",
-   "rasm": [
-    {
-     "f": "office/kino/ekran/gotopic/darslar.jpg",
-     "t": -1
-    },
-    {
-     "f": "office/kino/ekran/gotopic/yozish.jpg",
-     "t": 15.6
-    }
+   "tur": "yigil",
+   "matn": "30 000 so'z *bitta joyda*",
+   "rasm": "office/kino/ekran/gotopic/lugat.jpg",
+   "sozlar": [
+    "물",
+    "밥",
+    "집",
+    "학교",
+    "친구",
+    "사랑"
    ],
-   "chip": [
-    "Bepul boshlash"
-   ],
-   "bos": [
-    {
-     "x": 0.5,
-     "y": 0.55,
-     "t": 15.3
-    }
-   ]
+   "t": 13.2
   },
   {
    "tur": "izoh",

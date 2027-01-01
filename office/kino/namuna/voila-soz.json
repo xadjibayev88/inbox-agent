@@ -1,7 +1,7 @@
 {
  "app": "voila",
  "muhit": "osmon",
- "duration": 24,
+ "duration": 26,
  "urug": 4,
  "sahnalar": [
   {
@@ -53,15 +53,27 @@
    ]
   },
   {
-   "tur": "buyum",
-   "t": 17.2,
-   "nom": "olov",
-   "matn": "Har kuni *1 so'z*",
-   "ost": "5 daqiqa yetadi"
+   "tur": "kayfiyat",
+   "matn": "5 daqiqa *doim bor*",
+   "holatlar": [
+    {
+     "ob": "kun",
+     "matn": "Yo'lda"
+    },
+    {
+     "ob": "shom",
+     "matn": "Ishdan keyin"
+    },
+    {
+     "ob": "tun",
+     "matn": "Uxlashdan oldin"
+    }
+   ],
+   "t": 17.2
   },
   {
    "tur": "logo",
-   "t": 20.6,
+   "t": 22.6,
    "shior": "Fransuz tili — o'zbekcha"
   }
  ]

@@ -1,7 +1,7 @@
 {
  "app": "apexory",
  "muhit": "tun",
- "duration": 24,
+ "duration": 25.6,
  "urug": 2,
  "sahnalar": [
   {
@@ -58,21 +58,26 @@
    ]
   },
   {
-   "tur": "raqam",
-   "t": 12.4,
-   "son": 3,
-   "izoh": "ta TP — *har signalda*"
+   "tur": "dasta",
+   "matn": "Avval nima *kerak?*",
+   "kartalar": [
+    "Foyda",
+    "Stop",
+    "Yelka"
+   ],
+   "tanla": 1,
+   "t": 12.4
   },
   {
    "tur": "izoh",
-   "t": 15.4,
+   "t": 17.0,
    "matn": "Izohga *yozing*",
    "misol": "STOP",
    "javob": "Rejani ko'ring"
   },
   {
    "tur": "logo",
-   "t": 19.6,
+   "t": 21.2,
    "shior": "Avval reja, keyin savdo"
   }
  ]

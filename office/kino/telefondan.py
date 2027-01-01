@@ -39,6 +39,13 @@ def ssenariy(e: dict) -> dict:
     if len(juft) > 1:
         t0 = t
         qosh("royxat", 1.4 + 1.3 * len(juft) + 0.9, qolsin=True, qatorlar=[{"xorij": a, "mano": b, "t": round(t0 + 1.0 + i * 1.3, 2)} for i, (a, b) in enumerate(juft)])
+    YOL = {"gotopic": ["Birinchi so'z", "Birinchi gap", "TOPIK"], "voila": ["Birinchi so'z", "Birinchi gap", "DELF"], "safar": ["Birinchi so'z", "Suhbat", "Ish suhbati"], "apexory": ["Kirish", "Stop", "Maqsad"]}[app]
+    if app != "apexory" and u % 3 == 0:
+        qosh("kayfiyat", 6.4, matn="5 daqiqa *doim bor*", holatlar=[{"ob": "kun", "matn": "Yo'lda"}, {"ob": "shom", "matn": "Ishdan keyin"}, {"ob": "tun", "matn": "Uxlashdan oldin"}])
+    elif u % 3 == 1:
+        qosh("yol", 5.2, matn="Reja *qadam-baqadam*" if app == "apexory" else "Har kuni *bitta qadam*", nuqtalar=[{"matn": m} for m in YOL])
+    else:
+        qosh("dasta", 5.0, matn="Avval nima *kerak?*" if app == "apexory" else "Nimadan *boshlaysiz?*", kartalar=["Foyda", "Stop", "Yelka"] if app == "apexory" else ["Grammatika", "So'zlar", "Yozuv"], tanla=1)
     if app == "apexory":
         qosh("sham", 4.6, matn="Reja *oldindan* bor", darajalar=[{"matn": "TP 1", "y": 0.86, "tur": "maqsad"}, {"matn": "Kirish", "y": 0.45}, {"matn": "Stop", "y": 0.1, "tur": "stop"}])
     elif len(juft) < 2:

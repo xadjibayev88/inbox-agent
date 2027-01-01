@@ -43,21 +43,20 @@
    "ochil": 12.6
   },
   {
-   "tur": "telefon",
-   "t": 15.2,
-   "matn": "Mashq *shu yerda*",
-   "rasm": [
-    "office/kino/ekran/safar/sozlar.jpg"
+   "tur": "yol",
+   "matn": "Har kuni *bitta qadam*",
+   "nuqtalar": [
+    {
+     "matn": "Birinchi so'z"
+    },
+    {
+     "matn": "Suhbat"
+    },
+    {
+     "matn": "Ish suhbati"
+    }
    ],
-   "chip": [
-    "6 ta til"
-   ]
-  },
-  {
-   "tur": "buyum",
-   "t": 18.2,
-   "nom": "suhbat",
-   "matn": "AI bilan *gapiring*"
+   "t": 15.2
   },
   {
    "tur": "logo",

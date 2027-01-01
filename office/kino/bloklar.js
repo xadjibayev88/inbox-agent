@@ -1,6 +1,7 @@
 // Sahna turlari. Har biri {g, at(t), tez(t)} qaytaradi. Vaqtlar mutlaq (videoning soniyasi). Matn o'rnida qimirlamaydi: harakat faqat kirish va ochilishda.
 import { THREE, clamp, lerp, seg, eo, eo5, eio, eio3, ss, pr } from './lib/kadr.js';
 import { YASHIL } from './brend.js';
+import { yol, dasta, yigil, kayfiyat, bolaklar } from './usullar.js';
 
 const G = () => new THREE.Group(), TEPA = 3.2; // TEPA — kontentning eng baland nuqtasi (yuqori xavfsiz zona)
 const ichida = (t, a, d) => (t > a && t < a + d ? 1 : 0);
@@ -12,7 +13,7 @@ function podium(X, w, h, matn, y = X.POL) { // matn tagidagi supacha; old tomoni
   if (matn) { const z = X.yozuv(matn, { bw: w - 0.7, bh: h - 0.26, maxS: 0.42, maxN: 2, depth: 0.06, bevel: 0.006, mat: X.mat.matnPl }); z.g.position.set(0, y + h / 2, -0.25 + d / 2 + 0.03); g.add(z.g); }
   return g;
 }
-/** Harflar kirishi: 'tik' — yotgan joyidan turadi, 'chuqur' — ichkaridan uchib keladi, 'aylan' — o'qi atrofida ochiladi, 'tush' — tepadan qo'nadi. */
+/** Harflar kirishi: 'tik' — yotgan joyidan turadi, 'chuqur' — ichkaridan uchib keladi, 'aylan' — o'qi atrofida ochiladi, 'tush' — tepadan qo'nadi, 'tiniq' — xira holatda oldindan kelib tiniqlashadi. */
 function kir(Y, usul, t, t0, qadam) {
   const n = Y.harf.length, st = qadam ?? Math.min(0.035, 0.55 / n);
   Y.harf.forEach((o, i) => {
@@ -20,16 +21,17 @@ function kir(Y, usul, t, t0, qadam) {
     if (usul === 'tik') { o.rotation.x = (1 - p) * -1.5; o.position.set(u.x0, u.y0, 0); }
     else if (usul === 'aylan') { o.rotation.y = (1 - p) * -1.9; o.position.set(u.x0, u.y0, (1 - p) * -1.2); }
     else if (usul === 'chuqur') { o.position.set(lerp(u.x0 * 1.7, u.x0, p), lerp(u.y0 * 1.3, u.y0, p), (1 - p) * -11); }
+    else if (usul === 'tiniq') { const z = (1 - pr(x, 6.5)) * 7.5; o.position.set(u.x0 * (1 - z * 0.05), u.y0 * (1 - z * 0.05), z); o.scale.setScalar(t0 < 0 ? 1 : Math.max(0.001, pr(x, 16))); }
     else { o.position.set(u.x0, u.y0 + (1 - p) * 6.5, 0); o.rotation.z = (1 - p) * (i % 2 ? 0.5 : -0.5); }
   });
   return t0 + n * st + 0.55;
 }
-const USUL = ['tik', 'chuqur', 'aylan', 'tush'];
+const USUL = ['tik', 'chuqur', 'aylan', 'tush', 'tiniq'];
 
 async function sarlavha(X, s, q) {
   const g = G(), ostH = s.ost ? 0.86 : 0, Y = X.yozuv(s.matn, { bw: 3.95, bh: 3.35, maxS: s.olcham || 1.3, maxN: 5, depth: 0.34, bevel: 0.024 });
   const markaz = 0.62, past = markaz - Y.boy / 2, ph = Math.max(ostH || 0.34, past - X.POL - 0.02); if (!X.osmon || s.ost) g.add(podium(X, Math.min(4.5, Math.max(Y.eni + 0.6, 3.2)), ph, s.ost)); Y.g.position.set(0, X.POL + ph + Y.boy / 2 + 0.02, 0); g.add(Y.g);
-  const u = s.usul || (q.i === 0 ? 'tik' : USUL[(q.i + (X.S.urug || 0)) % 4]), t0 = kirish(q); let oxir = t0 + 1;
+  const u = s.usul || (q.i === 0 ? 'tik' : USUL[(q.i + (X.S.urug || 0)) % 5]), t0 = kirish(q); let oxir = t0 + 1;
   return { g, at: (t) => { oxir = kir(Y, u, t, t0); }, tez: (t) => (t > t0 && t < oxir ? 3 : 0) };
 }
 
@@ -123,8 +125,8 @@ async function logo(X, s, q) {
   if (hv) { const T = X.yozuv(hv, { bw: 3.2, bh: 0.46, maxS: 0.38, maxN: 1, depth: 0.06, bevel: 0.006, mat: X.mat.oq }); H1 = G(); const pl = X.plita(T.eni + 0.7, 0.74, 0.24, X.M('#ffffff', { vertexColors: true, roughness: 0.26, clearcoat: 0.9 }), 0.36); T.g.position.z = 0.15; H1.add(pl, T.g); H1.position.set(0, y + 0.37, 0.2); g.add(H1); y += 0.74 + 0.2; }
   if (X.S.app === 'apexory') { const V = X.yozuv('Savdo xavfli. Moliyaviy maslahat emas.', { bw: 4.1, bh: 0.24, maxS: 0.2, maxN: 1, depth: 0.03, bevel: 0.003 }); V.g.position.set(0, y + V.boy / 2, 0.1); g.add(V.g); y += V.boy + 0.1; }
   if (s.shior) { const Z = X.yozuv(s.shior, { bw: 3.8, bh: 0.7, maxS: 0.33, maxN: 2, depth: 0.08, bevel: 0.007 }); Z.g.position.set(0, y + Z.boy / 2, 0.1); g.add(Z.g); y += Z.boy + 0.08; }
-  Y.g.position.set(0, y + Y.boy / 2, 0); y += Y.boy + 0.22; const ks = Math.min(1.12, (TEPA - y) / w); I.position.y = y + w * ks / 2; g.add(I, Y.g);
-  return { g, at: (t) => { const k = pr(t - t0, 5.5); I.rotation.y = (1 - k) * -6.6 + 0; I.scale.setScalar(ks * Math.max(0.001, pr(t - t0, 8))); kir(Y, 'tik', t, t0 + 0.2, 0.03); if (H1) { const z = pr(t - t0 - 0.55, 8); H1.visible = t > t0 + 0.55; H1.scale.setScalar(Math.max(0.001, z)); } }, tez: (t) => (ichida(t, t0, 1.0) ? 4 : 0) };
+  Y.g.position.set(0, y + Y.boy / 2, 0); y += Y.boy + 0.22; const ks = Math.min(1.12, (TEPA - y) / w); I.position.y = y + w * ks / 2; g.add(I, Y.g); const yig = (s.usul || ((X.S.urug || 0) % 2 ? 'yigil' : 'aylan')) === 'yigil', bo = yig ? bolaklar(X, g, w) : null;
+  return { g, at: (t) => { const k = pr(t - t0, 5.5); if (yig) { const z = pr(t - t0 - 0.8, 10); I.visible = t > t0 + 0.8; I.scale.setScalar(ks * (0.82 + 0.18 * z)); bo(t, t0, 0, I.position.y, ks); } else { I.rotation.y = (1 - k) * -6.6; I.scale.setScalar(ks * Math.max(0.001, pr(t - t0, 8))); } kir(Y, 'tik', t, t0 + 0.2, 0.03); if (H1) { const z = pr(t - t0 - 0.55, 8); H1.visible = t > t0 + 0.55; H1.scale.setScalar(Math.max(0.001, z)); } }, tez: (t) => (ichida(t, t0, 1.0) ? 4 : 0) };
 }
 
-export const BLOK = { sarlavha, soz, savol, royxat, telefon, raqam, izoh, buyum, sham, logo };
+export const BLOK = { sarlavha, soz, savol, royxat, telefon, raqam, izoh, buyum, sham, logo, yol: (X, s, q) => yol(X, s, q, kir), dasta: (X, s, q) => dasta(X, s, q, kir, belgiCheck), yigil: (X, s, q) => yigil(X, s, q, telefon), kayfiyat: (X, s, q) => kayfiyat(X, s, q, kir) };

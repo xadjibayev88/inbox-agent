@@ -9,6 +9,7 @@ To'liq o'qi: `office/kino/QOLLANMA.md`. Ko'z yugurtir: `office/kino/namuna/*.jso
 Vazifa: `office/jobs/<id>/kino.json`.
 - `voice.words.json` bo'lsa, har sahnaning `t` si va `ochil` vaqti shu so'zlardan (+0,10 s); diktor aytgan so'z shu paytda ekranda ochilsin.
 - Birinchi sahna — hook; muhit, sahnalar tartibi va birinchi sahna turi oldingi videodan boshqa.
+- Yangi usullardan kamida bittasi (`yol`, `dasta`, `yigil`, `kayfiyat`), oldingi videodagidan boshqasi.
 - Yozuv qisqa (diktor gapini to'liq ko'chirma: subtitr o'zi chiqadi). Ekranda faqat kalit so'z.
 Tekshiruv: `python3 office/kino/tekshir.py office/jobs/<id>` toza bo'lguncha tuzat, keyin `bash office/build.sh <id> preview` va `sheet.jpg` ni Read bilan ko'r. Matn kesilgan yoki sahna bo'sh ko'rinsa — tuzat.
 `scene.html` va `cues.json` ni qo'lda yozma. Faqat dvigatel xatosida eski usul: `office/prompts/video.md`, 6-qadam.
