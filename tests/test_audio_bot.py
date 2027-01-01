@@ -88,6 +88,23 @@ class AudioBot(unittest.TestCase):
         self.yubor({"text": "/start"})
         self.assertIn("Salom", json.loads(self.kut("sendMessage"))["text"])
 
+    def test_havola(self):
+        asl, d = self.bot.havoladan, Path(self.d.name)
+        try:
+            self.bot.havoladan = lambda url, papka: (d / "bor.mp4", "kimdir")
+            self.yubor({"text": "mana https://www.instagram.com/reel/AbC_12-x/?igsh=1"})
+            self.assertIn("Instagram · kimdir".encode(), self.kut("sendAudio"))
+
+            def yoq(url, papka):
+                raise self.bot.Berilmadi("login")
+            self.bot.havoladan = yoq
+            self.yubor({"text": "https://instagram.com/p/AbC/"})
+            self.assertIn("bermadi", json.loads(self.kut("sendMessage"))["text"])
+        finally:
+            self.bot.havoladan = asl
+        for u in ("https://evil.com/instagram.com/reel/x/", "http://127.0.0.1/reel/x", "https://instagram.com.evil.com/reel/x/"):
+            self.assertIsNone(self.bot.HAVOLA.search(u))
+
     def test_begona_va_takror(self):
         with self.assertRaises(urllib.error.HTTPError) as e:
             self.yubor({"text": "/start"}, sir="xato")

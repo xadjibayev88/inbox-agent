@@ -1,4 +1,4 @@
-"""@audio_ajrat_bot — videodan musiqani (ovozni) MP3 qilib ajratadi. Faqat standart kutubxona va ffmpeg.
+"""@audio_ajrat_bot — videodan musiqani (ovozni) MP3 qilib ajratadi. ffmpeg; Instagram havolasi uchun yt-dlp (faqat ochiq videolar, login ishlatilmaydi).
 
 Webhook rejimi: xabar kelganda server uyg'onadi, bo'sh turganda uxlaydi. Fayllar ish tugashi bilan o'chadi, hech narsa saqlanmaydi.
 Muhit: TELEGRAM_BOT_TOKEN (majburiy), PORT, RENDER_EXTERNAL_HOSTNAME yoki RAILWAY_PUBLIC_DOMAIN (webhook manzili, serverning o'zi beradi).
@@ -29,8 +29,11 @@ ISHCHI = threading.Semaphore(2)   # kichik server: bir vaqtda ikkita video
 KORILGAN = deque(maxlen=500)
 QULF = threading.Lock()
 
-SALOM = ("Salom! Menga video yuboring, undagi musiqani MP3 qilib qaytaraman.\n\n"
-         "• Oddiy video, dumaloq video yoki video fayl bo'ladi\n• Hajmi 20 MB gacha\n\nVideoni shu yerga tashlang.")
+HAVOLA = re.compile(r"https?://(?:www\.|m\.)?instagram\.com/(?:[\w.]+/)?(?:reels?|p|tv|share)/[\w\-/]+", re.I)   # faqat shu sayt: bot boshqa manzilga so'rov yubormaydi
+SALOM = ("Salom! Videodagi musiqani MP3 qilib beraman.\n\n"
+         "• Instagram havolasini yuboring (ochiq akkauntdagi reels yoki post)\n• Yoki videoning o'zini tashlang, 20 MB gacha")
+YOPIQ = ("Instagram bu videoni bermadi. Akkaunt yopiq bo'lishi yoki Instagram serverni vaqtincha to'sgan bo'lishi mumkin.\n\n"
+         "Videoni telefoningizga saqlab, shu yerga tashlang, musiqasini ajratib beraman.")
 KATTA = "Bu video 20 MB dan katta, Telegram bunday faylni botga bermaydi.\n\nVideoni qisqartirib yoki sifatini pasaytirib qayta yuboring."
 
 
@@ -67,6 +70,21 @@ def media(x):
     return None
 
 
+class Berilmadi(Exception):
+    """Sayt videoni bermadi (yopiq akkaunt, login talabi, cheklov)."""
+
+
+def havoladan(url, papka):
+    """Ochiq Instagram videosi: (fayl, nom)."""
+    r = subprocess.run([sys.executable, "-m", "yt_dlp", "--no-playlist", "--playlist-items", "1", "--no-progress", "--no-warnings", "--no-cache-dir", "--socket-timeout", "20", "--retries", "2",
+                        "--max-filesize", "90M", "-f", "bestaudio/best", "-o", str(Path(papka) / "havola.%(ext)s"), "--print", "after_move:%(uploader,channel|)s", "--", url],
+                       capture_output=True, text=True, timeout=150)
+    fayl = next((f for f in Path(papka).glob("havola.*") if f.suffix not in (".part", ".ytdl")), None)
+    if r.returncode or not fayl:
+        raise Berilmadi((r.stderr.strip().splitlines() or ["fayl kelmadi"])[-1][:220])
+    return fayl, (r.stdout.strip().splitlines() or [""])[-1]
+
+
 def toza_nom(s):
     return re.sub(r"\s+", " ", re.sub(r'[\\/:*?"<>|\r\n\x00-\x1f]+', " ", s or "")).strip()[:60]
 
@@ -83,41 +101,52 @@ def mp3(kirish, chiqish):
         raise RuntimeError("ffmpeg: " + r.stderr.strip()[-200:])
 
 
-def ajrat(chat, xabar, file_id, nom):
+def ajrat(chat, xabar, nom, file_id=None, url=None):
+    javob = {"message_id": xabar, "allow_sending_without_reply": True}
     with ISHCHI, tempfile.TemporaryDirectory() as d:
         api("sendChatAction", chat_id=chat, action="upload_voice")
-        f = api("getFile", file_id=file_id)
-        kirish, chiqish = Path(d) / "kirish", Path(d) / "musiqa.mp3"
-        try:
-            with urllib.request.urlopen(f"{ASOS}/file/bot{TOKEN}/{f['file_path']}", timeout=180) as j, open(kirish, "wb") as fh:
-                while b := j.read(1 << 18):
-                    fh.write(b)
-        except urllib.error.URLError as e:
-            raise RuntimeError(f"yuklab olish: {type(e).__name__}") from None
+        if url:
+            kirish, kim = havoladan(url, d)
+            nom = f"Instagram · {kim}" if kim else "Instagram"
+        else:
+            f, kirish = api("getFile", file_id=file_id), Path(d) / "kirish"
+            try:
+                with urllib.request.urlopen(f"{ASOS}/file/bot{TOKEN}/{f['file_path']}", timeout=180) as j, open(kirish, "wb") as fh:
+                    while b := j.read(1 << 18):
+                        fh.write(b)
+            except urllib.error.URLError as e:
+                raise RuntimeError(f"yuklab olish: {type(e).__name__}") from None
         if not ovoz_bormi(kirish):
-            return api("sendMessage", chat_id=chat, text="Bu videoda ovoz yo'q ekan. Boshqasini yuboring.", reply_parameters={"message_id": xabar, "allow_sending_without_reply": True})
+            return api("sendMessage", chat_id=chat, text="Bu videoda ovoz yo'q ekan. Boshqasini yuboring.", reply_parameters=javob)
+        chiqish = Path(d) / "musiqa.mp3"
         mp3(kirish, chiqish)
-        nom = toza_nom(nom) or "Musiqa"
-        return api("sendAudio", ("audio", chiqish, "musiqa.mp3"), chat_id=chat, title=nom, performer="@audio_ajrat_bot",
-                   reply_parameters=json.dumps({"message_id": xabar, "allow_sending_without_reply": True}))
+        return api("sendAudio", ("audio", chiqish, "musiqa.mp3"), chat_id=chat, title=toza_nom(nom) or "Musiqa", performer="@audio_ajrat_bot", reply_parameters=json.dumps(javob))
 
 
 def ishla(u):
     x = u.get("message")
     if not x:
         return
-    chat, m = x["chat"]["id"], media(x)
+    chat, m, h = x["chat"]["id"], media(x), HAVOLA.search(x.get("text") or x.get("caption") or "")
     try:
+        if h and not m:
+            t = time.time()
+            ajrat(chat, x["message_id"], "", url=h.group(0))
+            log(f"havola tayyor: {time.time() - t:.1f} s")
+            return
         if not m:
             if x["chat"]["type"] == "private":   # guruhda oddiy gaplarga javob bermaydi
-                api("sendMessage", chat_id=chat, text=SALOM if str(x.get("text", "")).startswith("/") else "Menga video yuboring, musiqasini MP3 qilib beraman.")
+                api("sendMessage", chat_id=chat, text=SALOM if str(x.get("text", "")).startswith("/") else "Instagram havolasini yoki videoning o'zini yuboring, musiqasini MP3 qilib beraman.")
             return
         if m[1] > ENG_KATTA:
             api("sendMessage", chat_id=chat, text=KATTA)
             return
         t = time.time()
-        ajrat(chat, x["message_id"], m[0], m[2] or x.get("caption", ""))
+        ajrat(chat, x["message_id"], m[2] or x.get("caption", ""), file_id=m[0])
         log(f"tayyor: {m[1] / 1e6:.1f} MB, {time.time() - t:.1f} s")
+    except Berilmadi as e:
+        log("havola berilmadi:", e)
+        api("sendMessage", chat_id=chat, text=YOPIQ)
     except Exception as e:  # noqa: BLE001 — odam javobsiz qolmasin
         log("xato:", type(e).__name__, str(e)[:200])
         try:
@@ -166,9 +195,9 @@ def sozla():
         return
     url = f"https://{domen}/telegram"
     try:
-        if api("getWebhookInfo").get("url") != url:
+        if "Instagram" not in api("getMyDescription").get("description", ""):
             api("setMyCommands", commands=[{"command": "start", "description": "Boshlash"}])
-            api("setMyDescription", description="Video yuboring, undagi musiqani MP3 qilib qaytaraman.")
+            api("setMyDescription", description="Instagram havolasini yoki videoni yuboring, musiqasini MP3 qilib qaytaraman.")
             api("setMyShortDescription", short_description="Videodan musiqa ajratadi (MP3)")
         api("setWebhook", url=url, secret_token=SIR, allowed_updates=["message"], max_connections=10)
         log("webhook tayyor")
@@ -179,6 +208,15 @@ def sozla():
 if __name__ == "__main__":
     if not TOKEN:
         sys.exit("TELEGRAM_BOT_TOKEN yo'q")
+    if os.environ.get("SINOV_HAVOLA"):   # serverdan havola ochilishini tekshirish: natija faqat logda
+        def sinov():
+            with tempfile.TemporaryDirectory() as d:
+                try:
+                    f, kim = havoladan(os.environ["SINOV_HAVOLA"], d)
+                    log("SINOV:", f.name, f.stat().st_size, "ovoz:", ovoz_bormi(f), kim)
+                except Exception as e:  # noqa: BLE001
+                    log("SINOV xato:", type(e).__name__, str(e)[:300])
+        threading.Thread(target=sinov, daemon=True).start()
     srv = ThreadingHTTPServer(("0.0.0.0", int(os.environ.get("PORT", "8080"))), Server)
     threading.Thread(target=sozla, daemon=True).start()
     log("ishga tushdi")
